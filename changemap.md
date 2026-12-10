@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## T-AUDIT-QUEUE — Audit queue extension (2026-12-10)
+
+Status: DONE. Added AUD-16 to AUD-21 (tracked backup, embedding stub shadowing, scraped company and location, repository junk, documentation drift, runtime dependency drift) and an operational log to `AGENTS.md`. Logged the live AUD-01 `.htaccess` stopgap with its local HTTPS 403/200 checks, and the backup move outside the web root.
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

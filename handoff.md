@@ -1682,3 +1682,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 ### Next Step
 - Stage and commit only the Action 0 files.
 - Push the feature branch after the scoped commit.
+
+## 2026-12-10 — Audit queue extension (T-AUDIT-QUEUE)
+
+- Branch: `feat/T-AUDIT-PLAN-continuation`
+- Added AUD-16 to AUD-21 and an operational log to `AGENTS.md`.
+- Live stopgap for AUD-01: a root `.htaccess` allow-list is in place and checked locally (private paths return 403, the frontend and API return 200). The backup moved outside the web root.
+- Next: AUD-16, then AUD-17 to AUD-20, each on its own branch from this one and pushed.
