@@ -44,6 +44,12 @@ Status: DONE (pushed on `feat/AUD-03-admin-identity`; not yet merged or deployed
 
 Tests run: ruff clean; pytest backend/tests 412 passed (8 new in test_admin_identity.py: anonymous 401, ordinary 403, unverified admin-email 403, verified admin 200, Google unverified 401, password revoked on link)
 
+## AUD-04 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-04-session-purpose`; not yet merged or deployed). get_current_user now accepts only type=access JWTs. Refresh and password-reset tokens can no longer authorize API requests; refresh and reset remain confined to their own endpoints.
+
+Tests run: ruff clean; pytest backend/tests 415 passed (3 new in test_session_purpose.py covering access/refresh/reset/expired); the new test fails with the fix reverted
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

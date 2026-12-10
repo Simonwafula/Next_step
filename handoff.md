@@ -1731,3 +1731,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Admin now requires an active, verified account whose email is in ADMIN_EMAILS. Google sign-in rejects unverified Google emails, and linking an unverified password account through Google revokes its old password (pre-registration takeover). DEPLOY PRECONDITION: admin accounts must be is_verified (sign in once with Google) or they lose admin access.
 - Checks: ruff clean; pytest backend/tests 412 passed (8 new in test_admin_identity.py: anonymous 401, ordinary 403, unverified admin-email 403, verified admin 200, Google unverified 401, password revoked on link)
 - Next: AUD-04 session purpose
+
+## 2026-12-10 17:38 — AUD-04
+
+- Branch: `feat/AUD-04-session-purpose`
+- get_current_user now accepts only type=access JWTs. Refresh and password-reset tokens can no longer authorize API requests; refresh and reset remain confined to their own endpoints.
+- Checks: ruff clean; pytest backend/tests 415 passed (3 new in test_session_purpose.py covering access/refresh/reset/expired); the new test fails with the fix reverted
+- Next: AUD-05 maintenance authorization

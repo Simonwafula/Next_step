@@ -257,6 +257,14 @@ async def get_current_user(
             headers={"WWW-Authenticate": "Bearer"},
         )
     payload = auth_service.verify_token(token)
+    # Only access tokens authorize API requests; refresh and password-reset
+    # tokens are confined to their own endpoints.
+    if payload.get("type") != "access":
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Could not validate credentials",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
 
     user_id_raw = payload.get("sub")
     if user_id_raw is None:
