@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## AUD-12 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-12-google-sign-in`; not yet merged or deployed; activation needs the owner's Google credentials in `.env`). Registered callback `https://nextstep.co.ke/auth-callback.html`, served from the new `frontend/` docroot. `auth-callback.html` forwards Google's `state` and handles `error`; the frontend no longer sends `redirect_uri`, and the backend pins it to `GOOGLE_OAUTH_REDIRECT_URI` (400 on mismatch, 503 when unconfigured). `redirectAfterAuth` follows `?next=` only to same-origin pages. Tests: new `backend/tests/test_google_oauth.py` (valid round trip, missing/empty/forged state, missing state cookie, foreign redirect_uri, unconfigured). Checks: ruff check and format clean; pytest 486 passed; `node --check` on main.js and the callback script.
+
 ## T-AUDIT-QUEUE — Audit queue extension (2026-12-10)
 
 Status: DONE. Added AUD-16 to AUD-21 (tracked backup, embedding stub shadowing, scraped company and location, repository junk, documentation drift, runtime dependency drift) and an operational log to `AGENTS.md`. Logged the live AUD-01 `.htaccess` stopgap with its local HTTPS 403/200 checks, and the backup move outside the web root.

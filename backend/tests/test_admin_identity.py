@@ -130,6 +130,9 @@ def _fake_google(monkeypatch, userinfo):
     monkeypatch.setattr(auth_routes.httpx, "AsyncClient", FakeClient)
     monkeypatch.setattr(settings, "GOOGLE_OAUTH_CLIENT_ID", "cid", raising=False)
     monkeypatch.setattr(settings, "GOOGLE_OAUTH_CLIENT_SECRET", "cs", raising=False)
+    monkeypatch.setattr(
+        settings, "GOOGLE_OAUTH_REDIRECT_URI", "https://x/cb", raising=False
+    )
 
 
 def _callback(client):

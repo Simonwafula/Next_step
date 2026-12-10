@@ -1,5 +1,9 @@
 # Handoff
 
+## 2026-12-10 20:45 (AUD-12 Google sign-in)
+
+Branch `feat/AUD-12-google-sign-in`, pushed and not merged. The code is fixed and tested (see changemap). Next: the owner adds the three `GOOGLE_OAUTH_*` keys to `/home/nextstep.co.ke/.env`; then merge to `main`, `git pull` in the live tree, restart `nextstep-backend.service` (operator-approved), and run a real browser sign-in. Next open issue: AUD-10.
+
 ## 2026-12-10 (T-AUDIT-PLAN)
 
 The audit remediation queue is in `AGENTS.md`. All 15 issues are open. Coordinate AUD-01 with the hosting operator and start AUD-02 in the application. Push each verified issue solution and confirm its remote commit before moving on. Planning branch: `feat/T-AUDIT-PLAN-continuation`.

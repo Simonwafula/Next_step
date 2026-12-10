@@ -303,6 +303,27 @@ async def reset_password(payload: PasswordResetConfirm, db: Session = Depends(ge
 OAUTH_STATE_COOKIE = "nextstep_oauth_state"
 
 
+def _google_redirect_uri(requested: str | None) -> str:
+    """Return the registered Google redirect URI.
+
+    The redirect URI is fixed by configuration (it must match the one
+    registered with Google).  A client-supplied value is accepted only when
+    it is identical, so callers cannot steer the flow elsewhere.
+    """
+    configured = settings.GOOGLE_OAUTH_REDIRECT_URI
+    if not configured:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Google OAuth not configured",
+        )
+    if requested and requested != configured:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="redirect_uri does not match the registered callback",
+        )
+    return configured
+
+
 @router.get("/google/url")
 async def google_auth_url(
     response: Response,
@@ -318,15 +339,11 @@ async def google_auth_url(
     client_id = settings.GOOGLE_OAUTH_CLIENT_ID
     if not client_id:
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Google OAuth not configured",
         )
 
-    redirect = redirect_uri or settings.GOOGLE_OAUTH_REDIRECT_URI
-    if not redirect:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="redirect_uri required"
-        )
+    redirect = _google_redirect_uri(redirect_uri)
 
     # Generate a random state token for CSRF protection.
     csrf_state = secrets.token_urlsafe(32)
@@ -393,15 +410,11 @@ async def google_callback(
     client_secret = settings.GOOGLE_OAUTH_CLIENT_SECRET
     if not client_id or not client_secret:
         raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="Google OAuth not configured",
         )
 
-    redirect = redirect_uri or settings.GOOGLE_OAUTH_REDIRECT_URI
-    if not redirect:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="redirect_uri required"
-        )
+    redirect = _google_redirect_uri(redirect_uri)
 
     async with httpx.AsyncClient(timeout=20) as client:
         token_resp = await client.post(

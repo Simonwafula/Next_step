@@ -190,9 +190,26 @@ const setGuidedMode = (mode, options = {}) => {
     }
 };
 
+// Only follow ?next= to a page on this site; anything else (other hosts,
+// protocol-relative or javascript: URLs) falls back to the default page.
+const safeLocalDestination = (next) => {
+    if (!next) {
+        return null;
+    }
+    try {
+        const target = new URL(next, window.location.href);
+        if (target.origin !== window.location.origin) {
+            return null;
+        }
+        return `${target.pathname}${target.search}${target.hash}`;
+    } catch (error) {
+        return null;
+    }
+};
+
 const redirectAfterAuth = (user) => {
     const params = new URLSearchParams(window.location.search);
-    const next = params.get('next');
+    const next = safeLocalDestination(params.get('next'));
     if (next) {
         window.location.href = next;
         return;
@@ -272,10 +289,9 @@ const startGoogleAuth = async (context) => {
     } else {
         clearPendingProfile();
     }
-    const redirectUri = `${window.location.origin}/auth-callback.html`;
-    const data = await requestJson(
-        `${apiBase}/auth/google/url?redirect_uri=${encodeURIComponent(redirectUri)}`
-    );
+    // The backend uses the callback registered with Google
+    // (GOOGLE_OAUTH_REDIRECT_URI) and sets the state cookie.
+    const data = await requestJson(`${apiBase}/auth/google/url`);
     window.location.href = data.authorization_url;
 };
 
