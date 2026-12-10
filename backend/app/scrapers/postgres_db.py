@@ -82,8 +82,14 @@ class PostgresJobDatabase:
             return None
 
     def parse_job_content(self, content: str) -> Dict[str, Any]:
-        """Parse job content to extract structured information"""
-        parsed = {
+        """Split scraped page text into raw fields.
+
+        Employer and location are deliberately *not* guessed here: the
+        deterministic entity extractor in post-ingestion processing owns that
+        (AUD-18/AUD-26). Guessing from the first five lines produced junk
+        organizations such as "Why Work at Haco Industries Kenya Limited?".
+        """
+        return {
             "description_raw": content,
             "requirements_raw": None,
             "organization_name": None,
@@ -91,28 +97,14 @@ class PostgresJobDatabase:
             "salary_info": None,
         }
 
-        if not content:
-            return parsed
-
-        # Try to extract organization name from content
-        lines = content.split("\n")
-        for line in lines[:5]:  # Check first 5 lines
-            line = line.strip()
-            if line and len(line) < 100 and not line.startswith("http"):
-                # Potential company name
-                if any(
-                    keyword in line.lower()
-                    for keyword in ["company", "ltd", "inc", "corp", "limited"]
-                ):
-                    parsed["organization_name"] = line
-                    break
-
-        return parsed
-
-    def batch_insert(self, rows: List[Tuple[str, str, str]]) -> int:
+    def batch_insert(self, rows: List[Tuple[str, str, str, Optional[str]]]) -> int:
         """
         Insert multiple rows into the job_post table.
-        `rows` is an iterable of (title, full_link, content) tuples.
+
+        `rows` is an iterable of (title, full_link, content) or
+        (title, full_link, content, application_url) tuples. Only a real
+        application destination is stored; the listing page is kept in `url`
+        and `source_url` so the API can distinguish the two.
         Returns number of new rows inserted.
         """
         if not self.session:
@@ -121,7 +113,9 @@ class PostgresJobDatabase:
         inserted = 0
         seen_urls: set[str] = set()
         try:
-            for title, link, content in rows:
+            for row in rows:
+                title, link, content = row[0], row[1], row[2]
+                application_url = row[3] if len(row) > 3 else None
                 link = (link or "").strip()
                 if not link:
                     continue
@@ -139,15 +133,9 @@ class PostgresJobDatabase:
                         existing.last_seen = datetime.utcnow()
                         continue
 
-                    # Parse job content
+                    # Parse job content (description only; entities are
+                    # extracted deterministically in post-ingestion processing)
                     parsed_content = self.parse_job_content(content or "")
-
-                    # Get or create organization
-                    org_id = None
-                    if parsed_content["organization_name"]:
-                        org_id = self.get_or_create_organization(
-                            parsed_content["organization_name"]
-                        )
 
                     # Extract source from URL
                     source = self.extract_domain_from_url(link)
@@ -158,10 +146,9 @@ class PostgresJobDatabase:
                         source=source,
                         url=url,
                         source_url=url,
-                        application_url=url,
+                        application_url=(application_url or None),
                         first_seen=datetime.utcnow(),
                         last_seen=datetime.utcnow(),
-                        org_id=org_id,
                         title_raw=title or "",
                         description_raw=parsed_content["description_raw"],
                         requirements_raw=parsed_content["requirements_raw"],

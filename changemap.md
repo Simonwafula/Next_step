@@ -1,5 +1,13 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## AUD-26 (2026-12-10)
+
+Status: DONE (committed on `feat/AUD-26-entity-extraction`; not pushed, merged, or deployed). Scraper extraction now stores raw text and only a real application destination: `parse_job_content` no longer guesses employers from the first five lines, `batch_insert` leaves `org_id` NULL and no longer copies the listing URL into `application_url`, and detail pages are scanned for "Apply" links. Post-ingestion processing uses the new deterministic `app/normalization/entities.py`: employer from title `<role> at <company>`, labelled lines, or short legal-suffix lines; location from labelled lines, phrases ("based in Nairobi", "operates in Kisii County"), or a standalone place line. Every result carries value/confidence/evidence and is stored in `JobEntities.entities`. Unverified placeholder employers and empty location rows are replaceable; verified/real links are preserved.
+
+Dry run on the 505 live active rows (read-only export): employer 374 (74%), location 114 (23%, up from 65 with title/label rules only). No suspicious employer candidates in the sample; prose mentions such as "clients from Mombasa to Kisumu" are still ignored.
+
+Tests run: ruff 0.14.14 check + format clean on 9 files; pytest 58 passed (test_job_entities.py + existing org/location and post-ingestion suites); full suite see handoff.
+
 ## T-AUDIT-PLAN — December 2026 audit remediation
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.

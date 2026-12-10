@@ -108,6 +108,20 @@ def _canonical_place(match: str) -> str:
     return _PLACE_CANON.get(key, match.strip().title())
 
 
+def extract_place_mention(text: str | None) -> str | None:
+    """Return the first known Kenyan place mentioned anywhere in short text.
+
+    Callers pass a bounded window (a labelled line or a phrase such as
+    "operates in Kisii County"), never a whole prose block.
+    """
+    if not text:
+        return None
+    match = _PLACE_PATTERN.search(text)
+    if not match:
+        return None
+    return _canonical_place(match.group(1))
+
+
 def extract_location_raw(
     title: str | None, description: str | None = None
 ) -> str | None:

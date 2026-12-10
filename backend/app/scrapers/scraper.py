@@ -18,7 +18,7 @@ from bs4 import BeautifulSoup
 from .config import SITES, USE_POSTGRES, get_site_cfg
 from .db import Database
 from .postgres_db import PostgresJobDatabase
-from .utils import get_session, rate_limited_get
+from .utils import extract_application_url, get_session, rate_limited_get
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -88,6 +88,12 @@ class SiteSpider:
         node = soup.select_one(self.content_sel)
         return node.get_text(strip=True) if node else ""
 
+    def parse_application_url(self, html: str, page_url: str):
+        """Find a real application destination on the detail page, if any."""
+        return extract_application_url(
+            html, page_url, content_selector=self.content_sel
+        )
+
     def run(self) -> int:
         self.db.connect()
         logging.info("Starting scraper run until non-200 or empty page...")
@@ -104,14 +110,14 @@ class SiteSpider:
         def worker(item):
             title, link = item
             resp = self.fetch(link)
-            content = (
-                self.parse_content(resp.text)
-                if resp and resp.status_code == 200
-                else ""
-            )
+            content = ""
+            application_url = None
+            if resp and resp.status_code == 200:
+                content = self.parse_content(resp.text)
+                application_url = self.parse_application_url(resp.text, link)
             if content_max_chars and len(content) > content_max_chars:
                 content = content[:content_max_chars]
-            return (title, link, content)
+            return (title, link, content, application_url)
 
         executor = ThreadPoolExecutor(max_workers=max_workers)
         try:

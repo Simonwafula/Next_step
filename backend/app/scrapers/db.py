@@ -44,7 +44,9 @@ class Database:
     def batch_insert(self, rows):
         """
         Insert multiple rows into the jobs table.
-        `rows` is an iterable of (title, full_link, content) tuples.
+        `rows` is an iterable of (title, full_link, content) or
+        (title, full_link, content, application_url) tuples; the optional
+        application URL is ignored by this legacy SQLite schema.
         Returns number of new rows inserted.
         """
         if not self.conn:
@@ -53,7 +55,8 @@ class Database:
         cursor = self.conn.cursor()
         inserted = 0
         try:
-            for title, link, content in rows:
+            for row in rows:
+                title, link, content = row[0], row[1], row[2]
                 try:
                     cursor.execute(
                         f"""

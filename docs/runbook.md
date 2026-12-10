@@ -40,6 +40,25 @@ python -m cli embed
 python -m cli analytics
 ```
 
+## Entity Extraction (AUD-26)
+
+The scraper stores raw page text and, when the detail page has one, a real `application_url`. It never guesses an employer and never treats the listing page as the application destination.
+
+Post-ingestion processing (`python -m cli post-process`) runs `app/normalization/entities.py`:
+
+- employer: title `<role> at <company>`, `Company:`/`Employer:` lines, then short lines ending in a legal or institutional suffix;
+- location: labelled lines (`Location:`, `Duty Station:`), phrases (`based in Nairobi`, `operates in Kisii County`), then a standalone place line in the first 25 description lines;
+- every result keeps a value, confidence and evidence snippet, stored under `JobEntities.entities` alongside skills and education.
+
+Placeholders (`Unknown`, `N/A`, `Why work at ...`, empty location rows) can be replaced on the next post-process or backfill; real and verified links are never overwritten. To repair existing rows, dry run first and only apply with operator approval:
+
+```bash
+python -m cli backfill-org-location          # dry run
+python -m cli backfill-org-location --apply  # production data change
+```
+
+This is a deterministic Kenyan-context layer, not a trained model. A learned NER model can be added behind the same functions once labelled examples exist; it must keep the value/confidence/evidence contract.
+
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).
 - Database lock timeouts during batch writes.

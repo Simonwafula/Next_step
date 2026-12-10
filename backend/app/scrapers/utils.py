@@ -1,6 +1,7 @@
 import logging
 import re
 import time
+from urllib.parse import urljoin, urlparse
 
 import requests
 from bs4 import BeautifulSoup
@@ -11,6 +12,87 @@ from urllib3.util.retry import Retry
 from .config import REQUESTS_PER_MINUTE
 
 ONE_MINUTE = 60
+
+# Links that look like "apply" but leave the job (social sharing etc.).
+_APPLY_SKIP_TEXT = re.compile(
+    r"share|tweet|whatsapp|facebook|linkedin|instagram|print|email this",
+    flags=re.IGNORECASE,
+)
+_APPLY_TEXT = re.compile(r"\bapply\b|\bapplication\b", flags=re.IGNORECASE)
+_APPLY_SKIP_HOSTS = (
+    "facebook.com",
+    "twitter.com",
+    "x.com",
+    "linkedin.com",
+    "instagram.com",
+    "whatsapp.com",
+    "t.me",
+    "youtube.com",
+)
+
+
+def extract_application_url(
+    html: str,
+    page_url: str,
+    content_selector: str | None = None,
+) -> str | None:
+    """Return the destination of an "Apply" link on a job detail page.
+
+    Only real http(s) destinations are returned, and sharing links are skipped.
+    The link is not followed; the API redirects to it later.
+    """
+    if not html:
+        return None
+
+    soup = BeautifulSoup(html, "html.parser")
+    scopes = []
+    if content_selector:
+        node = soup.select_one(content_selector)
+        if node is not None:
+            scopes.append(node)
+    scopes.append(soup)
+
+    page_key = page_url.split("#")[0].rstrip("/")
+    page_host = urlparse(page_url).netloc.lower().removeprefix("www.")
+    best: tuple[int, str] | None = None
+
+    for scope in scopes:
+        for anchor in scope.find_all("a", href=True):
+            text = " ".join(anchor.get_text(" ", strip=True).split())
+            if not text or not _APPLY_TEXT.search(text):
+                continue
+            if _APPLY_SKIP_TEXT.search(text):
+                continue
+
+            href = (anchor.get("href") or "").strip()
+            if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
+                continue
+
+            url = urljoin(page_url, href)
+            parsed = urlparse(url)
+            if parsed.scheme not in {"http", "https"}:
+                continue
+            host = parsed.netloc.lower().removeprefix("www.")
+            if any(
+                host == skip or host.endswith(f".{skip}") for skip in _APPLY_SKIP_HOSTS
+            ):
+                continue
+            if url.split("#")[0].rstrip("/") == page_key:
+                continue
+
+            score = 0
+            if "apply" in text.lower():
+                score += 3
+            if "application" in text.lower():
+                score += 2
+            if host != page_host:
+                score += 1
+            if best is None or score > best[0]:
+                best = (score, url)
+        if best is not None:
+            break
+
+    return best[1] if best else None
 
 
 def get_session(retries: int = 3, backoff: float = 0.3) -> requests.Session:

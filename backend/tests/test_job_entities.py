@@ -1,0 +1,213 @@
+"""AUD-26: source-agnostic entity extraction and scraper persistence."""
+
+from datetime import datetime
+
+import pytest
+
+from app.db.models import JobEntities, JobPost, Location, Organization
+from app.normalization.companies import is_placeholder_company_name
+from app.normalization.entities import (
+    extract_company_detailed,
+    extract_location_detailed,
+)
+from app.scrapers.postgres_db import PostgresJobDatabase
+from app.scrapers.utils import extract_application_url
+from app.services.post_ingestion_processing_service import process_job_posts
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        ("Unknown", True),
+        ("N/A", True),
+        ("Why Work at Haco Industries Kenya Limited?", True),
+        ("About Kenya Broadcasting Corporation (KBC)", True),
+        ("a leading FMCG company", True),
+        ("Our Client", True),
+        ("Safaricom PLC", False),
+        ("Equity Bank Kenya Limited", False),
+        ("", True),
+        (None, True),
+    ],
+)  # fmt: skip
+def test_placeholder_company_names(raw, expected):
+    assert is_placeholder_company_name(raw) is expected
+
+
+@pytest.mark.parametrize(
+    ("title", "description", "expected"),
+    [
+        ("Accountant", "Company: Equity Bank Kenya\nApply now", "Equity Bank Kenya"),
+        ("Driver", "Employer: Safaricom PLC", "Safaricom PLC"),
+        ("Nurse", "About The Nairobi Hospital\nWe are hiring.", "The Nairobi Hospital"),
+        (
+            "Teacher",
+            "We are a leading school in Nairobi.",
+            None,
+        ),
+        (
+            "Sales Rep",
+            "Our client is a regional distributor.",
+            None,
+        ),
+        (
+            "Coordinator",
+            "The position reports to the Ministry of Health headquarters in "
+            "Nairobi and involves a wide range of duties.",
+            None,
+        ),
+        # Title pattern keeps precedence over description text.
+        (
+            "Data Analyst at Britam",
+            "Company: Some Other Ltd",
+            "Britam",
+        ),
+    ],
+)  # fmt: skip
+def test_extract_company_detailed(title, description, expected):
+    result = extract_company_detailed(title, description)
+    if expected is None:
+        assert result is None
+    else:
+        assert result["value"] == expected
+        assert result["confidence"] > 0
+        assert result["evidence"]
+
+
+@pytest.mark.parametrize(
+    ("title", "description", "expected", "source"),
+    [
+        ("Accountant at X", "Job Location: Nairobi, Kenya", "Nairobi",
+         "description_line"),
+        ("Accountant at X", "Nairobi, Kenya\nAbout the role", "Nairobi",
+         "description_place_line"),
+        ("Coordinator", "The organisation is based in Nairobi.", "Nairobi",
+         "location_phrase"),
+        ("Field Officer", "GRACE operates in Kisii County.", "Kisii",
+         "location_phrase"),
+        ("Coordinator - Moyale at Save the Children", "", "Moyale", "title"),
+        ("Accountant at X", "We serve clients from Mombasa to Kisumu.", None, None),
+        ("Accountant at X", "Location: Head Office", None, None),
+        # The employer name is not a duty station.
+        ("Careers at University of Nairobi", "", None, None),
+    ],
+)  # fmt: skip
+def test_extract_location_detailed(title, description, expected, source):
+    result = extract_location_detailed(title, description)
+    if expected is None:
+        assert result is None
+    else:
+        assert result["value"] == expected
+        assert result["source"] == source
+        assert result["confidence"] > 0
+        assert result["evidence"]
+
+
+def _job(db, n, title, description="", org_id=None):
+    job = JobPost(
+        source="www.myjobmag.co.ke",
+        url=f"https://example.com/jobs/aud26-{n}",
+        url_hash=f"hash-aud26-{n}",
+        title_raw=title,
+        org_id=org_id,
+        description_raw=description,
+        first_seen=datetime.utcnow(),
+        last_seen=datetime.utcnow(),
+    )
+    db.add(job)
+    return job
+
+
+def test_pipeline_links_entities_from_description(db_session_factory):
+    db = db_session_factory()
+    _job(
+        db,
+        1,
+        "Accountant",
+        "Company: Equity Bank Kenya\nLocation: Nairobi, Kenya",
+    )
+    db.commit()
+
+    result = process_job_posts(db, limit=10, only_unprocessed=True)
+
+    assert result["orgs_linked"] == 1
+    assert result["locations_linked"] == 1
+    job = db.query(JobPost).one()
+    assert job.org_id is not None
+    assert job.location_id is not None
+    assert db.query(Organization).one().name == "Equity Bank Kenya"
+    loc = db.query(Location).one()
+    assert (loc.city, loc.country) == ("Nairobi", "Kenya")
+
+    entities = db.query(JobEntities).one()
+    payload = entities.entities["entities"]
+    assert payload["organization"]["value"] == "Equity Bank Kenya"
+    assert payload["location"]["value"] == "Nairobi"
+
+
+def test_pipeline_replaces_placeholder_org_but_keeps_verified(db_session_factory):
+    db = db_session_factory()
+    placeholder = Organization(name="Unknown", verified=False)
+    verified = Organization(name="Verified Employer", verified=True)
+    db.add_all([placeholder, verified])
+    db.flush()
+    _job(db, 1, "Jobs at Old Mutual Kenya", "", org_id=placeholder.id)
+    _job(db, 2, "Analyst at Someone Else", "", org_id=verified.id)
+    db.commit()
+
+    process_job_posts(db, limit=10, only_unprocessed=True)
+
+    jobs = db.query(JobPost).order_by(JobPost.id).all()
+    assert jobs[0].org_id != placeholder.id
+    assert jobs[1].org_id == verified.id
+    assert db.query(Organization).filter(Organization.name == "Unknown").count() == 1
+
+
+def test_batch_insert_stores_application_url_and_no_guessed_org(
+    db_session_factory,
+):
+    session = db_session_factory()
+    saver = PostgresJobDatabase()
+    saver.session = session
+
+    inserted = saver.batch_insert(
+        [
+            (
+                "Accountant",
+                "https://example.com/jobs/42",
+                "Company: Equity Bank Kenya\nLocation: Nairobi",
+                "https://ats.example.com/apply/42",
+            )
+        ]
+    )
+
+    assert inserted == 1
+    job = session.query(JobPost).one()
+    assert job.url == "https://example.com/jobs/42"
+    assert job.source_url == job.url
+    assert job.application_url == "https://ats.example.com/apply/42"
+    assert job.org_id is None
+    assert session.query(Organization).count() == 0
+
+
+def test_application_url_prefers_apply_over_share_links():
+    html = """
+    <html><body>
+      <div class="nav"><a href="https://facebook.com/share.php">Share</a></div>
+      <article class="job">
+        <a href="/apply/77">Apply for this job</a>
+        <a href="https://linkedin.com/shareArticle?url=x">Share on LinkedIn</a>
+        <a href="https://example.com/jobs/77">Apply via listing</a>
+      </article>
+    </body></html>
+    """
+    assert (
+        extract_application_url(html, "https://example.com/jobs/77", "article.job")
+        == "https://example.com/apply/77"
+    )
+
+
+def test_application_url_ignores_same_page_and_missing_links():
+    html = '<a href="https://example.com/jobs/1">Apply</a>'
+    assert extract_application_url(html, "https://example.com/jobs/1") is None
+    assert extract_application_url("", "https://example.com/jobs/1") is None

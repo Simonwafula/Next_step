@@ -31,6 +31,41 @@ COMPANY_ARTIFACT_PATTERNS = [
     r"^our vision is to be .+$",
 ]
 
+# Names that a scraper or upstream source may leave behind when the employer is
+# unknown or the text was misread. They must never become a real Organization
+# and may be replaced when a better extraction is available.
+PLACEHOLDER_COMPANY_NAMES = {
+    "",
+    "unknown",
+    "unknown company",
+    "n/a",
+    "na",
+    "none",
+    "null",
+    "confidential",
+    "undisclosed",
+    "various",
+    "multiple",
+    "several",
+    "not specified",
+    "not disclosed",
+    "private",
+    "client",
+    "our client",
+    "the client",
+}
+
+PLACEHOLDER_COMPANY_PREFIXES = (
+    "why work at ",
+    "why join ",
+    "about ",
+    "our vision ",
+    "the latest recruitment ",
+    "collection activities ",
+    "company developing ",
+    "interviews, and ",
+)
+
 
 def normalize_company_name(raw: str) -> str:
     """
@@ -112,7 +147,7 @@ def extract_company_from_title(title: str | None) -> str | None:
         return None
     candidate = parts[-1]
     candidate = _TRAILING_COUNTRY.sub("", candidate)
-    candidate = candidate.strip(" .,:;-–—|")
+    candidate = candidate.strip(" .,:;-–—|\"'?!")
     if not (2 <= len(candidate) <= 120):
         return None
     if not re.search(r"[A-Za-z]", candidate):
@@ -121,4 +156,26 @@ def extract_company_from_title(title: str | None) -> str | None:
         return None
     if candidate.lower().startswith(("http", "www.")):
         return None
+    if is_placeholder_company_name(candidate):
+        return None
     return candidate
+
+
+def is_placeholder_company_name(raw: str | None) -> bool:
+    """Return True when a company name carries no real employer information.
+
+    Covers explicit placeholders ("Unknown", "Confidential"), generic
+    placeholders ("a leading company") and noisy scraped sentences such as
+    "Why Work at Haco Industries Kenya Limited?".
+    """
+    if not raw:
+        return True
+    name = re.sub(r"\s+", " ", str(raw)).strip()
+    lowered = name.lower().rstrip("?!.:;,")
+    if lowered in PLACEHOLDER_COMPANY_NAMES:
+        return True
+    if any(lowered.startswith(prefix) for prefix in PLACEHOLDER_COMPANY_PREFIXES):
+        return True
+    if _GENERIC_COMPANY.search(name):
+        return True
+    return not normalize_company_name(name)

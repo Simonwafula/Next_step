@@ -16,15 +16,15 @@ from ..db.models import (
     TitleNorm,
 )
 from ..db.upsert import upsert_skill
-from ..normalization.companies import extract_company_from_title
-from ..normalization.company_ner import extract_company_ner, match_known_company
+from ..normalization.companies import is_placeholder_company_name
+from ..normalization.entities import extract_job_entities
 from ..normalization.extractors import (
     classify_seniority_detailed,
     extract_education_detailed,
     extract_experience_years_detailed,
     extract_task_statements,
 )
-from ..normalization.locations import extract_location_raw, normalize_location
+from ..normalization.locations import normalize_location
 from ..normalization.skills import extract_skills_detailed
 from ..normalization.titles import normalize_title
 from .processing_quality import calculate_quality_score, is_generic_title
@@ -141,35 +141,66 @@ def _known_org_names(db: Session, org_cache: dict[str, int]) -> list[str]:
     return names  # type: ignore[return-value]
 
 
+def _org_needs_replacement(db: Session, job: JobPost) -> bool:
+    """True when the current employer link is an unverified placeholder."""
+    if job.org_id is None:
+        return True
+    org = db.get(Organization, job.org_id)
+    return bool(
+        org is not None and not org.verified and is_placeholder_company_name(org.name)
+    )
+
+
+def _location_needs_replacement(db: Session, job: JobPost) -> bool:
+    """True when the current location row carries no usable place data."""
+    if job.location_id is None:
+        return True
+    loc = db.get(Location, job.location_id)
+    if loc is None:
+        return True
+    return not any((loc.raw, loc.city, loc.region, loc.country))
+
+
 def link_org_and_location(
     db: Session,
     job: JobPost,
     org_cache: dict[str, int],
     loc_cache: dict[str, int],
-) -> tuple[bool, bool]:
-    """Fill a missing org_id/location_id from the job's own title and text.
+    *,
+    replace_placeholders: bool = False,
+) -> tuple[bool, bool, Dict[str, Any] | None, Dict[str, Any] | None]:
+    """Fill a missing (or placeholder) org/location from the job's own text.
 
-    Company sources, in order: "<role> at <company>" titles, then titles that
-    start with a known organization, then spaCy NER on company-first roundup
-    titles (AUD-22). Existing links are never overwritten.
-    Returns (org_linked, location_linked).
+    Company sources, in order: "<role> at <company>" titles, titles that start
+    with a known organization, spaCy NER on company-first roundup titles
+    (AUD-22), then labelled/suffix lines in the description (AUD-26).
+    Existing links are never overwritten. With ``replace_placeholders``, an
+    unverified placeholder employer ("Unknown") or an empty location row may be
+    replaced. Returns (org_linked, location_linked, company_entity,
+    location_entity).
     """
     org_linked = loc_linked = False
-    if job.org_id is None:
-        company = (
-            extract_company_from_title(job.title_raw)
-            or match_known_company(job.title_raw, _known_org_names(db, org_cache))
-            or extract_company_ner(job.title_raw, job.description_raw)
-        )
-        if company:
-            job.org_id = _get_or_create_org_id(db, company, org_cache)
-            org_linked = job.org_id is not None
-    if job.location_id is None:
-        place = extract_location_raw(job.title_raw, job.description_raw)
-        if place:
-            job.location_id = _get_or_create_location_id(db, place, loc_cache)
-            loc_linked = job.location_id is not None
-    return org_linked, loc_linked
+    company, place = extract_job_entities(
+        job.title_raw,
+        job.description_raw,
+        known_orgs=_known_org_names(db, org_cache),
+    )
+
+    if company and (replace_placeholders or job.org_id is None):
+        if _org_needs_replacement(db, job):
+            org_id = _get_or_create_org_id(db, company["value"], org_cache)
+            if org_id and org_id != job.org_id:
+                job.org_id = org_id
+                org_linked = True
+
+    if place and (replace_placeholders or job.location_id is None):
+        if _location_needs_replacement(db, job):
+            loc_id = _get_or_create_location_id(db, place["value"], loc_cache)
+            if loc_id and loc_id != job.location_id:
+                job.location_id = loc_id
+                loc_linked = True
+
+    return org_linked, loc_linked, company, place
 
 
 def backfill_org_location(
@@ -190,7 +221,13 @@ def backfill_org_location(
     loc_cache: dict[str, int] = {}
     orgs = locs = 0
     for job in jobs:
-        org_linked, loc_linked = link_org_and_location(db, job, org_cache, loc_cache)
+        org_linked, loc_linked, _company, _place = link_org_and_location(
+            db,
+            job,
+            org_cache,
+            loc_cache,
+            replace_placeholders=True,
+        )
         orgs += int(org_linked)
         locs += int(loc_linked)
     result = {
@@ -256,7 +293,18 @@ def process_job_posts(
             job.title_norm_id = tn_id
             title_normed += 1
 
-        org_linked, loc_linked = link_org_and_location(db, job, org_cache, loc_cache)
+        (
+            org_linked,
+            loc_linked,
+            company_entity,
+            location_entity,
+        ) = link_org_and_location(
+            db,
+            job,
+            org_cache,
+            loc_cache,
+            replace_placeholders=True,
+        )
         orgs_linked += int(org_linked)
         locations_linked += int(loc_linked)
 
@@ -337,6 +385,10 @@ def process_job_posts(
             "experience": exp_d or {},
             "seniority": seniority_d or {},
             "tasks": tasks_d[:30],
+            "entities": {
+                "organization": company_entity,
+                "location": location_entity,
+            },
             "processed_at": now.isoformat(),
             "source": "post_ingestion_processing_service",
         }
