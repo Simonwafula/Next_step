@@ -103,7 +103,8 @@ def test_subscription_checkout_rejects_unsupported_provider(
     assert response.json()["detail"] == "Unsupported payment provider"
 
 
-def test_subscription_activate_upgrades_user_tier(db_session_factory):
+def test_subscription_activate_denied_for_ordinary_user(db_session_factory):
+    """AUD-08: a signed-in customer cannot grant themselves a paid tier."""
     user_id = _create_basic_user(db_session_factory)
     app = _create_test_app(db_session_factory, user_id)
 
@@ -113,13 +114,49 @@ def test_subscription_activate_upgrades_user_tier(db_session_factory):
             json={"plan_code": "professional_monthly"},
         )
 
+    assert response.status_code == 403
+
+    db = db_session_factory()
+    user = db.execute(select(User).where(User.id == user_id)).scalar_one()
+    assert user.subscription_tier == "basic"
+    db.close()
+
+
+def test_subscription_activate_admin_grants_target_user(
+    db_session_factory, monkeypatch
+):
+    from app.core.config import settings
+
+    customer_id = _create_basic_user(db_session_factory)
+    db = db_session_factory()
+    admin = User(
+        uuid="paywall-admin",
+        email="paywall.admin@example.com",
+        hashed_password="x",
+        full_name="Admin",
+        is_active=True,
+        is_verified=True,
+    )
+    db.add(admin)
+    db.commit()
+    admin_id = admin.id
+    db.close()
+    monkeypatch.setattr(settings, "ADMIN_EMAILS", "paywall.admin@example.com")
+    app = _create_test_app(db_session_factory, admin_id)
+
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/users/subscription/activate",
+            json={"plan_code": "professional_monthly", "user_id": customer_id},
+        )
+
     assert response.status_code == 200
     payload = response.json()
     assert payload["subscription_tier"] == "professional"
     assert payload["plan_code"] == "professional_monthly"
 
     db = db_session_factory()
-    user = db.execute(select(User).where(User.id == user_id)).scalar_one()
+    user = db.execute(select(User).where(User.id == customer_id)).scalar_one()
     assert user.subscription_tier == "professional"
     assert user.subscription_expires is not None
     assert user.subscription_expires > datetime.utcnow()

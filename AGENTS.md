@@ -95,6 +95,8 @@ On resuming the NextStep audit, start with the first open item below. AUD-01 nee
 - 2026-12-10 The live tree has uncommitted scraper changes from another session: a new `runinga` source and TLS verification in `backend/app/scrapers/`. The production pipeline already runs them. They are not part of any audit branch, so the owner should review and commit them.
 - 2026-12-10 Code work for AUD-16 onward runs in a separate git worktree. Each issue gets its own branch, which is pushed to origin. The live checkout on `main` is not switched or modified by these branches.
 
+- 2026-12-10 AUD-08 containment: POST /api/users/subscription/activate let any signed-in user grant themselves any paid plan without paying. It is now administrator-only (a manual grant to user_id). Customer paid access now comes only from the signed provider webhooks. AUD-08 STAYS OPEN: a persisted order model, settlement matching (plan/amount/currency), idempotent fulfilment, and concurrency tests are still needed. Related AUD-09 finding: the Stripe webhook check uses a plain HMAC, not Stripe's 't=...,v1=...' signature scheme, so real Stripe events will be rejected. Branch `feat/AUD-08-paid-access-containment`.
+
 ### Commit, push, and resume
 
 - Give each issue its own feature branch and commit with its issue ID. Include the fix, regression checks, and handoff in that commit. **Push every issue solution to origin as soon as its checks pass, before starting the next solution.**

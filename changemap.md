@@ -62,6 +62,12 @@ Status: DONE (pushed on `feat/AUD-06-employer-access`; not yet merged or deploye
 
 Tests run: ruff clean; pytest backend/tests 434 passed (4 new in test_employer_access.py: two employers, an applicant, and a nonapplicant); 3 of the new tests fail with the fix reverted
 
+## AUD-08 containment (2026-12-10)
+
+Status: IN_PROGRESS (containment pushed on `feat/AUD-08-paid-access-containment`; not yet merged or deployed). AUD-08 containment: POST /api/users/subscription/activate let any signed-in user grant themselves any paid plan without paying. It is now administrator-only (a manual grant to user_id). Customer paid access now comes only from the signed provider webhooks. AUD-08 STAYS OPEN: a persisted order model, settlement matching (plan/amount/currency), idempotent fulfilment, and concurrency tests are still needed. Related AUD-09 finding: the Stripe webhook check uses a plain HMAC, not Stripe's 't=...,v1=...' signature scheme, so real Stripe events will be rejected.
+
+Tests run: ruff clean; pytest backend/tests 435 passed (an ordinary user gets 403 with the tier unchanged; an admin grants a target user)
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

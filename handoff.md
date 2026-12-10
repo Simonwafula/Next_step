@@ -1752,3 +1752,9 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Employer scoring, shortlisting, and rating now require that the job belongs to the employer's organization (404 otherwise, so other organizations' postings cannot be probed). Shortlists and ratings also require every candidate to have applied to that job (403). Denied requests return no candidate data and write no records. Existing shortlist and rating tests now use real applicants.
 - Checks: ruff clean; pytest backend/tests 434 passed (4 new in test_employer_access.py: two employers, an applicant, and a nonapplicant); 3 of the new tests fail with the fix reverted
 - Next: AUD-07 beta administration UI
+
+## 2026-12-10 17:47 — AUD-08 containment
+
+- Branch: `feat/AUD-08-paid-access-containment`
+- AUD-08 containment: POST /api/users/subscription/activate let any signed-in user grant themselves any paid plan without paying. It is now administrator-only (a manual grant to user_id). Customer paid access now comes only from the signed provider webhooks. AUD-08 STAYS OPEN: a persisted order model, settlement matching (plan/amount/currency), idempotent fulfilment, and concurrency tests are still needed. Related AUD-09 finding: the Stripe webhook check uses a plain HMAC, not Stripe's 't=...,v1=...' signature scheme, so real Stripe events will be rejected.
+- Next: AUD-08 order model; AUD-02/07/11 beta items

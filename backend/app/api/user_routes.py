@@ -6,7 +6,11 @@ from sqlalchemy.orm import Session, joinedload
 from pydantic import BaseModel
 
 from ..db.database import get_db
-from ..services.auth_service import get_current_user, require_subscription
+from ..services.auth_service import (
+    get_current_user,
+    require_admin,
+    require_subscription,
+)
 from ..services.personalized_recommendations import personalized_recommendations
 from ..services.ai_service import ai_service
 from ..services.matching_service import (
@@ -106,6 +110,7 @@ class SubscriptionCheckoutRequest(BaseModel):
 
 class SubscriptionActivationRequest(BaseModel):
     plan_code: str = "professional_monthly"
+    user_id: int | None = None
 
 
 def _build_location_text(location: Location | None) -> str:
@@ -166,14 +171,20 @@ async def create_subscription_checkout(
 @router.post("/subscription/activate")
 async def activate_subscription(
     request: SubscriptionActivationRequest,
-    current_user: User = Depends(get_current_user),
+    admin_user: User = Depends(require_admin()),
     db: Session = Depends(get_db),
 ):
-    """Activate a subscription plan after payment confirmation."""
-    return subscription_service.activate_plan(
-        db=db,
-        user=current_user,
-        plan_code=request.plan_code,
+    """Manually grant a plan (administrators only).
+
+    Paid access for customers is granted only by the signed payment-provider
+    webhooks. Self-service activation let any signed-in user upgrade without
+    paying (AUD-08), so this endpoint is now an operator tool that targets
+    ``user_id`` (defaulting to the calling administrator).
+    """
+    return subscription_service.activate_plan_by_user_id(
+        db,
+        request.user_id or admin_user.id,
+        request.plan_code,
     )
 
 
