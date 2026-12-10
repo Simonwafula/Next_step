@@ -36,7 +36,10 @@ SKILL_PATTERNS = {
     "customer service": [" customer service", "client service", "call center"],
     "accounting": [" accounting", "bookkeeping", "ifrs"],
     "finance": [" finance", "financial analysis", "budgeting"],
-    "hr": [" human resources", "hr", "talent acquisition", "recruitment"],
+    # "recruitment" is job-board boilerplate ("100% recruitment control",
+    # "no fees for recruitment") in most posts, so it is not evidence that the
+    # applicant needs HR skills (AUD-31). The remaining needles name HR itself.
+    "hr": [" human resources", " human resource", "hr", "talent acquisition"],
     "monitoring & evaluation": [
         " m&e",
         " monitoring and evaluation",
