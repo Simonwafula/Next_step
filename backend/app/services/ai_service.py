@@ -2,6 +2,7 @@ import logging
 from typing import List, Dict, Any, Tuple
 import numpy as np
 from ..ml.embeddings import embed_text
+from .llm_client import chat, llm_configured
 
 try:
     from sentence_transformers import SentenceTransformer  # type: ignore
@@ -12,7 +13,6 @@ except Exception:
     HAS_SENTENCE_TRANSFORMERS = False
 from sklearn.metrics.pairwise import cosine_similarity
 from sklearn.feature_extraction.text import TfidfVectorizer
-import openai
 
 from ..db.models import JobPost, UserProfile
 from ..core.config import settings
@@ -28,9 +28,7 @@ class AIService:
             max_features=5000, stop_words="english", ngram_range=(1, 2)
         )
 
-        # OpenAI client
-        if hasattr(settings, "OPENAI_API_KEY") and settings.OPENAI_API_KEY:
-            openai.api_key = settings.OPENAI_API_KEY
+        # LLM provider (Gemini or OpenAI) is resolved per call in llm_client.
 
         # Skills extraction patterns
         self.skill_patterns = {
@@ -246,8 +244,8 @@ class AIService:
     ) -> str:
         """Generate AI-powered career advice."""
         try:
-            if not hasattr(settings, "OPENAI_API_KEY") or not settings.OPENAI_API_KEY:
-                return "AI career advice requires OpenAI API configuration."
+            if not llm_configured():
+                return "AI career advice is not configured yet."
 
             # Prepare context
             context = f"""
@@ -262,20 +260,12 @@ class AIService:
             User Question: {query}
             """
 
-            response = await openai.ChatCompletion.acreate(
-                model="gpt-3.5-turbo",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": "You are a career advisor for the Kenyan job market. Provide practical, actionable advice based on the user's profile and question. Keep responses concise and focused on the Kenyan context.",
-                    },
-                    {"role": "user", "content": context},
-                ],
+            return await chat(
+                "You are a career advisor for the Kenyan job market. Provide practical, actionable advice based on the user's profile and question. Keep responses concise and focused on the Kenyan context.",
+                context,
                 max_tokens=500,
                 temperature=0.7,
             )
-
-            return response.choices[0].message.content.strip()
 
         except Exception as e:
             logger.error(f"Error generating career advice: {e}")
@@ -286,7 +276,7 @@ class AIService:
     ) -> List[str]:
         """Generate AI-powered interview questions for a specific role."""
         try:
-            if not hasattr(settings, "OPENAI_API_KEY") or not settings.OPENAI_API_KEY:
+            if not llm_configured():
                 return [
                     "Tell me about yourself and your experience.",
                     "Why are you interested in this role?",
@@ -309,21 +299,14 @@ class AIService:
             Focus on questions commonly asked in the Kenyan job market.
             """
 
-            response = await openai.ChatCompletion.acreate(
-                model="gpt-3.5-turbo",
-                messages=[
-                    {
-                        "role": "system",
-                        "content": "You are an HR expert who creates interview questions. Generate practical, relevant questions that help assess candidates effectively.",
-                    },
-                    {"role": "user", "content": prompt},
-                ],
+            content = await chat(
+                "You are an HR expert who creates interview questions. Generate practical, relevant questions that help assess candidates effectively.",
+                prompt,
                 max_tokens=800,
                 temperature=0.6,
             )
 
             # Parse response into list of questions
-            content = response.choices[0].message.content.strip()
             questions = [
                 q.strip()
                 for q in content.split("\n")

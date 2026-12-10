@@ -92,6 +92,12 @@ Status: DONE (pushed on `feat/AUD-22-company-ner`). Company-first roundup titles
 
 Tests run: ruff clean; pytest backend/tests 470 passed (new test_company_ner.py)
 
+## AI-01 (2026-12-10)
+
+Status: DONE in code (pushed on `feat/AI-01-gemini-llm`); activation needs the key. New app/services/llm_client.py: one openai-v1 AsyncOpenAI client for Google AI Studio Gemini (OpenAI-compatible endpoint, default model alias gemini-flash-latest) or OpenAI. Gemini is used when GEMINI_API_KEY is set; LLM_PROVIDER, LLM_MODEL, and LLM_TIMEOUT_SECONDS override. Career advice and interview questions previously called openai.ChatCompletion.acreate, which was removed in the installed openai 1.35.3, so they could not work even with a key; they now use the client. The CV, cover-letter, and statement generators in career_tools_service are still mocks and are not routed. ACTIVATION: the owner adds GEMINI_API_KEY to /home/nextstep.co.ke/.env, then nextstep-backend is restarted. On the free tier, Google may use prompts to improve its products; the prompts contain profile role, skills, education, and goals, but no name, email, or phone.
+
+Tests run: ruff clean; pytest backend/tests 476 passed (6 new in test_llm_client.py, using a fake client and no network)
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 
