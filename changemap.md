@@ -80,6 +80,12 @@ Status: DONE (pushed on `feat/AUD-02-beta-privacy`; not yet merged or deployed).
 
 Tests run: ruff clean; pytest backend/tests 444 passed (7 new in test_beta_privacy.py: two participants, a nonparticipant, an unverified email squatter, and an admin)
 
+## AUD-07 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-07-beta-admin-ui`; not yet merged or deployed). beta-admin.html now renders participant fields (name, email, university, year, field, status) with textContent and binds row actions with addEventListener instead of innerHTML and inline onclick strings. Before, a public beta signup could inject script into the admin's browser. Status is restricted to known values before use as a CSS class. The university breakdown is built the same way.
+
+Tests run: ruff clean; pytest backend/tests 445 passed, incl. new test_beta_admin_ui.py, which runs the page's render functions in Node with markup and quote characters in every field and asserts text-only rendering and raw values passed to handlers
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

@@ -1772,3 +1772,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Beta roster (/beta/users, which exposed names, emails, and phones), activity, stats, and metrics are now admin-only. Public GET /api/beta/users returned 200 on 2026-12-10, and an .htaccess stopgap cannot cover /api, so this fix needs deploying. New /beta/me returns only the verified caller's progress, matched by email, and the seeker dashboard uses it instead of downloading the roster. /beta/track records activity only for the caller's own signup (admins may name a beta_id), validates event_type, and commits the activity and counters together.
 - Checks: ruff clean; pytest backend/tests 444 passed (7 new in test_beta_privacy.py: two participants, a nonparticipant, an unverified email squatter, and an admin)
 - Next: AUD-07 beta administration UI
+
+## 2026-12-10 17:56 — AUD-07
+
+- Branch: `feat/AUD-07-beta-admin-ui`
+- beta-admin.html now renders participant fields (name, email, university, year, field, status) with textContent and binds row actions with addEventListener instead of innerHTML and inline onclick strings. Before, a public beta signup could inject script into the admin's browser. Status is restricted to known values before use as a CSS class. The university breakdown is built the same way.
+- Checks: ruff clean; pytest backend/tests 445 passed, incl. new test_beta_admin_ui.py, which runs the page's render functions in Node with markup and quote characters in every field and asserts text-only rendering and raw values passed to handlers
+- Next: AUD-10 browser sign-out

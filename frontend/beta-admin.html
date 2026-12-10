@@ -520,26 +520,36 @@
             document.getElementById('funnelApplication').style.width = `${appPct}%`;
         }
 
+        // AUD-07: participant-supplied fields are rendered as text only.
+        function el(tag, text, style) {
+            const node = document.createElement(tag);
+            if (text !== undefined && text !== null) node.textContent = String(text);
+            if (style) node.style.cssText = style;
+            return node;
+        }
+
         function renderUniversityBreakdown(byUniversity) {
             const container = document.getElementById('universityBreakdown');
+            container.replaceChildren();
             if (!byUniversity || Object.keys(byUniversity).length === 0) {
-                container.innerHTML = '<p style="color: #718096;">No data yet</p>';
+                container.appendChild(el('p', 'No data yet', 'color: #718096;'));
                 return;
             }
 
             const sorted = Object.entries(byUniversity).sort((a, b) => b[1] - a[1]);
-            const html = sorted.map(([university, count]) => `
-                <div style="margin-bottom: 12px;">
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
-                        <span style="font-weight: 500;">${university}</span>
-                        <span style="font-weight: 600;">${count} students</span>
-                    </div>
-                    <div style="height: 8px; background: #e2e8f0; border-radius: 4px;">
-                        <div style="height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); border-radius: 4px; width: ${(count / sorted[0][1]) * 100}%;"></div>
-                    </div>
-                </div>
-            `).join('');
-            container.innerHTML = html;
+            const max = Number(sorted[0][1]) || 1;
+            sorted.forEach(([university, count]) => {
+                const row = el('div', null, 'margin-bottom: 12px;');
+                const header = el('div', null, 'display: flex; justify-content: space-between; margin-bottom: 4px;');
+                header.appendChild(el('span', university, 'font-weight: 500;'));
+                header.appendChild(el('span', `${Number(count) || 0} students`, 'font-weight: 600;'));
+                const track = el('div', null, 'height: 8px; background: #e2e8f0; border-radius: 4px;');
+                const bar = el('div', null, 'height: 100%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%); border-radius: 4px;');
+                bar.style.width = `${Math.max(0, Math.min(100, ((Number(count) || 0) / max) * 100))}%`;
+                track.appendChild(bar);
+                row.append(header, track);
+                container.appendChild(row);
+            });
         }
 
         function calculateEngagementScore(user) {
@@ -558,40 +568,71 @@
             return '<span style="color: #a0aec0; font-weight: 600;">❌ None</span>';
         }
 
+        const KNOWN_STATUSES = new Set(['pending', 'active', 'paid', 'churned', 'rewarded', 'inactive']);
+
         function renderUsersTable(users) {
             const tbody = document.getElementById('recentUsersTable');
+            tbody.replaceChildren();
             if (users.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 24px;">No users found</td></tr>';
+                const row = el('tr');
+                const cell = el('td', 'No users found', 'text-align: center; padding: 24px;');
+                cell.colSpan = 8;
+                row.appendChild(cell);
+                tbody.appendChild(row);
                 return;
             }
 
-            const html = users.map(user => {
+            users.forEach(user => {
                 const engagementScore = calculateEngagementScore(user);
-                return `
-                <tr data-email="${user.email}" data-university="${user.university}" data-status="${user.status}">
-                    <td>
-                        <div style="font-weight: 500;">${user.full_name}</div>
-                        <div style="font-size: 12px; color: #718096;">${user.email}</div>
-                    </td>
-                    <td>${user.university}</td>
-                    <td>Year ${user.year_of_study}</td>
-                    <td>${user.field_of_study}</td>
-                    <td><span class="status-badge ${user.status}">${user.status}</span></td>
-                    <td>
-                        <div style="font-weight: 600;">${engagementScore}%</div>
-                        <div style="font-size: 11px;">${getEngagementBadge(engagementScore)}</div>
-                    </td>
-                    <td>
-                        <div>${new Date(user.signed_up_at).toLocaleDateString()}</div>
-                        <div style="font-size: 11px; color: #718096;">${user.last_active_at ? new Date(user.last_active_at).toLocaleDateString() : 'Never'}</div>
-                    </td>
-                    <td>
-                        <button class="btn btn-sm btn-primary" onclick="sendWhatsAppToUser('${user.phone}', '${user.full_name}')">📱</button>
-                        <button class="btn btn-sm btn-outline" onclick="viewUserDetails(${user.id})">👁️</button>
-                    </td>
-                </tr>
-            `}).join('');
-            tbody.innerHTML = html;
+                const status = KNOWN_STATUSES.has(user.status) ? user.status : 'pending';
+                const row = el('tr');
+                row.dataset.email = user.email || '';
+                row.dataset.university = user.university || '';
+                row.dataset.status = status;
+
+                const who = el('td');
+                who.append(
+                    el('div', user.full_name, 'font-weight: 500;'),
+                    el('div', user.email, 'font-size: 12px; color: #718096;')
+                );
+                const statusCell = el('td');
+                const badge = el('span', status);
+                badge.className = `status-badge ${status}`;
+                statusCell.appendChild(badge);
+
+                const engagement = el('td');
+                engagement.appendChild(el('div', `${engagementScore}%`, 'font-weight: 600;'));
+                const badgeWrap = el('div', null, 'font-size: 11px;');
+                badgeWrap.innerHTML = getEngagementBadge(engagementScore); // fixed markup, no user data
+                engagement.appendChild(badgeWrap);
+
+                const dates = el('td');
+                dates.append(
+                    el('div', new Date(user.signed_up_at).toLocaleDateString()),
+                    el('div', user.last_active_at ? new Date(user.last_active_at).toLocaleDateString() : 'Never', 'font-size: 11px; color: #718096;')
+                );
+
+                const actions = el('td');
+                const waBtn = el('button', '📱');
+                waBtn.className = 'btn btn-sm btn-primary';
+                waBtn.addEventListener('click', () => sendWhatsAppToUser(user.phone, user.full_name));
+                const viewBtn = el('button', '👁️');
+                viewBtn.className = 'btn btn-sm btn-outline';
+                viewBtn.addEventListener('click', () => viewUserDetails(user.id));
+                actions.append(waBtn, viewBtn);
+
+                row.append(
+                    who,
+                    el('td', user.university),
+                    el('td', `Year ${user.year_of_study ?? ''}`),
+                    el('td', user.field_of_study),
+                    statusCell,
+                    engagement,
+                    dates,
+                    actions
+                );
+                tbody.appendChild(row);
+            });
         }
 
         // Filter functions
