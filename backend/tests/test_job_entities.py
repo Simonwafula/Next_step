@@ -52,6 +52,27 @@ def test_placeholder_company_names(raw, expected):
         ),
         (
             "Coordinator",
+            "potential.Working closely with local and international partners",
+            None,
+        ),
+        (
+            "HR Manager",
+            "department heads.• Lead talent acquisition, including sourcing",
+            None,
+        ),
+        (
+            "Programme Officer",
+            "exchange programs, entrepreneurship, school feeding, and "
+            "sustainable farming",
+            None,
+        ),
+        (
+            "Coordinator",
+            "\u00a0the Government Advertising Agency (GAA)",
+            "Government Advertising Agency (GAA)",
+        ),
+        (
+            "Coordinator",
             "The position reports to the Ministry of Health headquarters in "
             "Nairobi and involves a wide range of duties.",
             None,

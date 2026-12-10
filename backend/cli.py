@@ -1,6 +1,8 @@
+import json
 import subprocess
 import sys
 from pathlib import Path
+from typing import Optional
 
 import typer
 
@@ -8,6 +10,21 @@ import typer
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from app.db.database import SessionLocal  # noqa: E402
+from app.db.models import Organization  # noqa: E402
+from app.evaluation.entity_annotation import (  # noqa: E402
+    latest_labels,
+    run_annotation_session,
+)
+from app.evaluation.entity_benchmark import (  # noqa: E402
+    DEFAULT_SEED,
+    DEFAULT_SIZE,
+    load_documents,
+    read_jsonl,
+    sample_benchmark,
+    write_jsonl,
+)
+from app.evaluation.entity_metrics import evaluate, format_report  # noqa: E402
+from app.evaluation.entity_predictions import predict_benchmark  # noqa: E402
 from app.ingestion.runner import (  # noqa: E402
     run_all_sources,
     run_incremental_sources,
@@ -146,6 +163,179 @@ def backfill_org_location_cmd(
     try:
         result = backfill_org_location(db, limit=limit, dry_run=not apply)
         typer.echo(result)
+    finally:
+        db.close()
+
+
+BENCHMARK_DIR = Path(__file__).resolve().parent / "var" / "ner" / "ner-benchmark-v1"
+
+
+@app.command("ner-benchmark")
+def ner_benchmark_cmd(
+    out: Path = typer.Option(BENCHMARK_DIR, help="Benchmark output directory"),
+    size: int = typer.Option(DEFAULT_SIZE, help="Number of posts to sample"),
+    seed: int = typer.Option(DEFAULT_SEED, help="Sampling seed"),
+    force: bool = typer.Option(False, help="Overwrite an existing benchmark"),
+    refresh: bool = typer.Option(
+        False, help="Keep the manifest and re-run the extractor"
+    ),
+):
+    """Freeze a stratified benchmark and pre-label it with the pipeline."""
+    manifest_path = out / "manifest.jsonl"
+    if manifest_path.exists() and not force and not refresh:
+        typer.echo(
+            f"Benchmark already exists at {out}; pass --force to replace "
+            "or --refresh to re-label."
+        )
+        raise typer.Exit(code=1)
+    db = SessionLocal()
+    try:
+        manifest = (
+            read_jsonl(manifest_path)
+            if refresh
+            else sample_benchmark(db, size=size, seed=seed)
+        )
+        documents = load_documents(db, manifest)
+        known_orgs = [name for (name,) in db.query(Organization.name).all() if name]
+        predictions = predict_benchmark(documents, known_orgs=known_orgs)
+        write_jsonl(manifest_path, manifest)
+        write_jsonl(out / "predictions.jsonl", predictions)
+        counts = {
+            "by_source": {},
+            "by_shape": {},
+            "with_employer": sum(1 for p in predictions if p["organization"]),
+            "with_location": sum(1 for p in predictions if p["location"]),
+        }
+        for item in manifest:
+            counts["by_source"][item["source"]] = (
+                counts["by_source"].get(item["source"], 0) + 1
+            )
+            counts["by_shape"][item["title_shape"]] = (
+                counts["by_shape"].get(item["title_shape"], 0) + 1
+            )
+        summary = {
+            "benchmark_version": manifest[0]["benchmark_version"] if manifest else None,
+            "seed": manifest[0].get("seed", seed) if manifest else seed,
+            "requested": size,
+            "sampled": len(manifest),
+            **counts,
+        }
+        (out / "summary.json").write_text(
+            json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+        )
+        typer.echo(json.dumps(summary, indent=2))
+        typer.echo(f"Wrote benchmark to {out}")
+    finally:
+        db.close()
+
+
+@app.command("ner-eval")
+def ner_eval_cmd(
+    benchmark: Path = typer.Option(BENCHMARK_DIR, help="Benchmark directory"),
+    labels: Optional[Path] = typer.Option(
+        None, help="Review JSONL (default: labels.jsonl, else predictions)"
+    ),
+    fresh: bool = typer.Option(
+        False, help="Re-run the extractor instead of using saved predictions"
+    ),
+    as_json: bool = typer.Option(False, "--json", help="Print raw JSON"),
+):
+    """Score entity predictions against reviewed labels or saved predictions."""
+    db = SessionLocal()
+    try:
+        manifest = read_jsonl(benchmark / "manifest.jsonl")
+        if not manifest:
+            typer.echo(f"No benchmark manifest at {benchmark}")
+            raise typer.Exit(code=1)
+        documents = load_documents(db, manifest)
+        label_path = labels
+        if label_path is None:
+            reviewed = benchmark / "labels.jsonl"
+            label_path = (
+                reviewed if reviewed.exists() else benchmark / "predictions.jsonl"
+            )
+        label_records = read_jsonl(label_path)
+        by_job = latest_labels(
+            item for item in label_records if item.get("status") != "skipped"
+        )
+        docs_by_id = {int(item["job_id"]): item for item in documents}
+        stale = [
+            job_id
+            for job_id, item in by_job.items()
+            if job_id in docs_by_id
+            and item.get("text_sha256")
+            and item["text_sha256"] != docs_by_id[job_id]["text_sha256"]
+        ]
+        stale_ids = set(stale)
+        reviewed_labels = [
+            item
+            for job_id, item in by_job.items()
+            if job_id in docs_by_id and job_id not in stale_ids
+        ]
+        if fresh:
+            known_orgs = [name for (name,) in db.query(Organization.name).all() if name]
+            predictions = predict_benchmark(documents, known_orgs=known_orgs)
+        else:
+            predictions = read_jsonl(benchmark / "predictions.jsonl")
+        prediction_by_id = {
+            int(item["job_id"]): item for item in predictions if item.get("job_id")
+        }
+        report = evaluate(reviewed_labels, prediction_by_id)
+        report["labels_file"] = str(label_path)
+        report["stale_labels_skipped"] = len(stale)
+        report["label_status"] = sorted(
+            {item.get("status") for item in reviewed_labels}
+        )
+        if as_json:
+            typer.echo(json.dumps(report, indent=2))
+        else:
+            typer.echo(
+                format_report(
+                    report,
+                    source=f"labels: {label_path} ({len(reviewed_labels)} docs)",
+                )
+            )
+            if stale:
+                typer.echo(f"Skipped {len(stale)} stale label(s) for changed text.")
+            if reviewed_labels and all(
+                item.get("status") == "predicted" for item in reviewed_labels
+            ):
+                typer.echo(
+                    "NOTE: these are pipeline pre-labels, not human-reviewed gold; "
+                    "agreement is self-consistency only."
+                )
+    finally:
+        db.close()
+
+
+@app.command("ner-annotate")
+def ner_annotate_cmd(
+    benchmark: Path = typer.Option(BENCHMARK_DIR, help="Benchmark directory"),
+    labels: Optional[Path] = typer.Option(None, help="Review JSONL output"),
+    annotator: str = typer.Option("operator", help="Reviewer name"),
+):
+    """Review the benchmark: accept, edit, or mark posts with no entity."""
+    label_path = labels or (benchmark / "labels.jsonl")
+    db = SessionLocal()
+    try:
+        manifest = read_jsonl(benchmark / "manifest.jsonl")
+        if not manifest:
+            typer.echo(f"No benchmark manifest at {benchmark}")
+            raise typer.Exit(code=1)
+        documents = load_documents(db, manifest)
+        existing = latest_labels(read_jsonl(label_path))
+        predictions = {
+            int(item["job_id"]): item
+            for item in read_jsonl(benchmark / "predictions.jsonl")
+            if item.get("job_id")
+        }
+        run_annotation_session(
+            documents,
+            existing,
+            predictions,
+            label_path,
+            annotator=annotator,
+        )
     finally:
         db.close()
 

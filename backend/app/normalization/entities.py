@@ -79,6 +79,10 @@ def _clean_candidate(raw: str | None) -> str | None:
         return None
     if not re.search(r"[A-Za-z]", text):
         return None
+    # Joined prose ("potential.Working closely...") and bullet fragments are
+    # never a company name; a trailing legal abbreviation such as "Ltd." is.
+    if re.search(r"[!?;\u2022]|\.\S", text):
+        return None
     if re.search(r"[<>{}@]|https?://|www\.", text, flags=re.IGNORECASE):
         return None
     if len(text.split()) > 9:
@@ -125,10 +129,16 @@ def _company_from_suffix_lines(description: str) -> Dict[str, Any] | None:
             continue
         if _LINE_NOISE_START.match(line):
             continue
-        if not _COMPANY_SUFFIX.search(line):
+        # A suffix anywhere in a sentence is not an employer line: require it
+        # near the end of a short line, and reject comma-list prose.
+        suffix = _COMPANY_SUFFIX.search(line)
+        if suffix is None or suffix.start() < len(line) - 30:
+            continue
+        if re.search(r",\s+[a-z]|\band\s+[a-z]", line):
             continue
         candidate = _clean_candidate(line)
         if candidate:
+            candidate = re.sub(r"^the\s+", "", candidate).strip()
             return {
                 "value": candidate,
                 "confidence": 0.62,
