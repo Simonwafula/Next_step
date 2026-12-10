@@ -38,6 +38,12 @@ Status: DONE (pushed on `feat/AUD-20-docs-drift`; not yet merged or deployed). d
 
 Tests run: docs-only change; facts verified via systemctl show and local HTTPS status checks
 
+## AUD-03 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-03-admin-identity`; not yet merged or deployed). Admin now requires an active, verified account whose email is in ADMIN_EMAILS. Google sign-in rejects unverified Google emails, and linking an unverified password account through Google revokes its old password (pre-registration takeover). DEPLOY PRECONDITION: admin accounts must be is_verified (sign in once with Google) or they lose admin access.
+
+Tests run: ruff clean; pytest backend/tests 412 passed (8 new in test_admin_identity.py: anonymous 401, ordinary 403, unverified admin-email 403, verified admin 200, Google unverified 401, password revoked on link)
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

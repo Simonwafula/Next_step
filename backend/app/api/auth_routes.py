@@ -443,6 +443,11 @@ async def google_callback(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Google account missing email",
         )
+    if userinfo.get("email_verified") is not True:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Google account email is not verified",
+        )
 
     user = auth_service.get_user_by_email(db, email)
     if not user:
@@ -455,6 +460,9 @@ async def google_callback(
         db.commit()
         db.refresh(user)
     elif not user.is_verified:
+        # The existing password was never proven to belong to this mailbox
+        # owner; revoke it so a pre-registered account cannot be hijacked.
+        auth_service.set_user_password(db, user, uuid.uuid4().hex)
         user.is_verified = True
         db.commit()
 

@@ -1724,3 +1724,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - deployment.md now matches the live state checked read-only on 2026-12-10: app user nexts6451, backend unit plus the 6-hourly pipeline timer, no Celery units, the live docroot with the stopgap, and the public /r/ and /health returning 404. product.md is marked as the legacy CareerSearch design, and operations.md notes that the Celery units are not in use.
 - Checks: docs-only change; facts verified via systemctl show and local HTTPS status checks
 - Next: AUD-21 runtime dependency drift (operator decision); AUD-02..AUD-12 security queue
+
+## 2026-12-10 17:35 — AUD-03
+
+- Branch: `feat/AUD-03-admin-identity`
+- Admin now requires an active, verified account whose email is in ADMIN_EMAILS. Google sign-in rejects unverified Google emails, and linking an unverified password account through Google revokes its old password (pre-registration takeover). DEPLOY PRECONDITION: admin accounts must be is_verified (sign in once with Google) or they lose admin access.
+- Checks: ruff clean; pytest backend/tests 412 passed (8 new in test_admin_identity.py: anonymous 401, ordinary 403, unverified admin-email 403, verified admin 200, Google unverified 401, password revoked on link)
+- Next: AUD-04 session purpose

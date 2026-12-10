@@ -223,14 +223,21 @@ auth_service = AuthService()
 
 
 def is_admin_user(user: User) -> bool:
+    """Admin = active, verified account whose email is provisioned in ADMIN_EMAILS.
+
+    Requiring ``is_verified`` stops anyone who registers an admin address with
+    a password (accounts start unverified) from inheriting admin rights.
+    """
     admin_emails = {
         email.strip().lower()
         for email in settings.ADMIN_EMAILS.split(",")
         if email.strip()
     }
-    if not admin_emails:
+    if not admin_emails or user is None:
         return False
-    return user.email.lower() in admin_emails
+    if not getattr(user, "is_active", False) or not getattr(user, "is_verified", False):
+        return False
+    return (getattr(user, "email", "") or "").lower() in admin_emails
 
 
 # Dependency to get current user
