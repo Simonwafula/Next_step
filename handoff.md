@@ -1787,3 +1787,7 @@ Branch: `feat/T-1A12-seniority-rollout`
 ## 2026-12-10 18:05 — Deploy (T-AUDIT-DEPLOY)
 
 2026-12-10 18:05 DEPLOYED with owner approval: fast-forwarded live `main` to `09b952d` (all branches through T-AUDIT-HANDOFF), pushed `origin/main`, and restarted `nextstep-backend.service`. Checks: health 200; the route count changed from 167 to 168 (`/beta/me`); public anonymous GET on /api/beta/{users,activity,stats,me}, /api/scrapers/{status,recent-jobs}, /api/workflow/workflow-status, and /api/users/subscription/plans returns 401; search, the frontend pages, and the `.git` 403 stopgap are unchanged. No admin account is verified yet, so admin access is unavailable until each admin signs in once with Google (owner decision). The unowned scraper edits stay uncommitted in the live tree. The AUD-18 backfill has not been run.
+
+## 2026-12-10 18:13 — AUD-18 backfill applied
+
+2026-12-10 18:13 AUD-18 backfill APPLIED with owner approval: `backfill-org-location --apply` scanned 611 jobs and linked 370 organizations and 67 locations (identical to the dry run). Live search now shows 385/505 jobs with a company (about 14 before) and 67 with a location. Manual CLI runs must use the service environment, or they fail with host `postgres`: `systemd-run --quiet --wait --pipe --collect -p User=nexts6451 -p WorkingDirectory=/home/nextstep.co.ke/public_html/backend -p EnvironmentFile=/home/nextstep.co.ke/.env /home/nextstep.co.ke/.venv/bin/python -m cli <command>`.
