@@ -5,7 +5,7 @@ from passlib.context import CryptContext
 from fastapi import HTTPException, status, Depends, Header, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlalchemy import func, select
 import uuid
 import secrets
 
@@ -238,6 +238,38 @@ def is_admin_user(user: User) -> bool:
     if not getattr(user, "is_active", False) or not getattr(user, "is_verified", False):
         return False
     return (getattr(user, "email", "") or "").lower() in admin_emails
+
+
+def verify_provisioned_admin(db: Session, email: str) -> dict:
+    """Mark an existing account verified if its email is in ADMIN_EMAILS.
+
+    Operator bootstrap for admin access when Google sign-in and email
+    verification are unavailable. Never creates accounts or sets passwords.
+    """
+    target = (email or "").strip().lower()
+    provisioned = {
+        e.strip().lower() for e in settings.ADMIN_EMAILS.split(",") if e.strip()
+    }
+    if target not in provisioned:
+        return {"status": "refused", "reason": "email not listed in ADMIN_EMAILS"}
+    user = db.execute(
+        select(User).where(func.lower(User.email) == target)
+    ).scalar_one_or_none()
+    if user is None:
+        return {
+            "status": "refused",
+            "reason": "no account with this email; register first",
+        }
+    if not user.is_active:
+        return {"status": "refused", "reason": "account is inactive"}
+    already = bool(user.is_verified)
+    user.is_verified = True
+    db.commit()
+    return {
+        "status": "ok",
+        "already_verified": already,
+        "is_admin": is_admin_user(user),
+    }
 
 
 # Dependency to get current user

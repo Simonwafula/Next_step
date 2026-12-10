@@ -98,6 +98,12 @@ Status: DONE in code (pushed on `feat/AI-01-gemini-llm`); activation needs the k
 
 Tests run: ruff clean; pytest backend/tests 476 passed (6 new in test_llm_client.py, using a fake client and no network)
 
+## AUD-03b (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-03b-verify-admin`). Added the `python -m cli verify-admin <email>` command (auth_service.verify_provisioned_admin). It marks an existing, active account verified only if its email is in ADMIN_EMAILS; it never creates accounts or sets passwords. Removed scripts/create_admin_user.py, which created a pre-verified owner account with the hard-coded password 'Password123!'. A read-only check showed production has 0 users, so that script was never run there.
+
+Tests run: ruff clean; pytest backend/tests 479 passed (3 new in test_verify_admin.py)
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

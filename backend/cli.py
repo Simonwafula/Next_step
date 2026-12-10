@@ -119,6 +119,21 @@ def post_process(
         db.close()
 
 
+@app.command("verify-admin")
+def verify_admin_cmd(email: str = typer.Argument(..., help="Registered admin email")):
+    """Mark a registered account verified if its email is in ADMIN_EMAILS."""
+    from app.services.auth_service import verify_provisioned_admin
+
+    db = SessionLocal()
+    try:
+        result = verify_provisioned_admin(db, email)
+        typer.echo(result)
+        if result["status"] != "ok":
+            raise typer.Exit(code=1)
+    finally:
+        db.close()
+
+
 @app.command("backfill-org-location")
 def backfill_org_location_cmd(
     limit: int = typer.Option(5000, help="Max job posts to scan"),
