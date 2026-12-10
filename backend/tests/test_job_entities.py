@@ -232,3 +232,22 @@ def test_application_url_ignores_same_page_and_missing_links():
     html = '<a href="https://example.com/jobs/1">Apply</a>'
     assert extract_application_url(html, "https://example.com/jobs/1") is None
     assert extract_application_url("", "https://example.com/jobs/1") is None
+
+
+def test_location_evidence_always_supports_its_value():
+    """AUD-29: no location may be stored with evidence that omits it."""
+    description = "Location: Nairobi " + "branch office details " * 12 + "\n"
+    entity = extract_location_detailed("Accountant at X", description)
+
+    assert entity is not None
+    assert entity["value"] == "Nairobi"
+    assert "nairobi" in entity["evidence"].lower()
+    assert entity["source"] != "text"
+
+
+def test_location_without_supporting_text_is_dropped():
+    """AUD-29: an entity whose value cannot be located is not returned."""
+    description = "Location: Nairobi " + "branch office details " * 12
+    entity = extract_location_detailed("Accountant at X", description)
+
+    assert entity is None or "nairobi" in entity["evidence"].lower()

@@ -257,10 +257,17 @@ def extract_company_detailed(
 
 def _location_evidence(
     title: str | None, description: str | None, value: str
-) -> tuple[str, str]:
-    """Find the text and source that support an extracted location value."""
+) -> tuple[str, str] | None:
+    """Find the text and source that support an extracted location value.
+
+    Evidence must always contain the value it supports (AUD-29); when no line
+    or title segment does, a bounded window around the match is returned, and
+    a value that appears nowhere yields ``None`` so the caller drops it.
+    """
     lowered = (value or "").lower()
-    if description and lowered:
+    if not lowered:
+        return None
+    if description:
         for line in description.splitlines():
             stripped = line.strip(" \t-*•|")
             if not stripped:
@@ -268,9 +275,18 @@ def _location_evidence(
             if lowered in stripped.lower() and len(stripped) <= 120:
                 return stripped, "description_line"
     role_part = re.split(r"\s+at\s+", title or "", flags=re.IGNORECASE)[0]
-    if lowered and lowered in role_part.lower():
+    if lowered in role_part.lower():
         return role_part.strip(), "title"
-    return (title or description or "")[:120], "text"
+    for field, text in (("description", description), ("title", title)):
+        if not text:
+            continue
+        match = re.search(re.escape(value), text, flags=re.IGNORECASE)
+        if match:
+            start = max(0, match.start() - 40)
+            end = min(len(text), match.end() + 40)
+            window = " ".join(text[start:end].split()).strip()
+            return window, field
+    return None
 
 
 def _location_from_phrase(description: str) -> tuple[str, str, str] | None:
@@ -361,9 +377,13 @@ def extract_location_detailed(
             description,
         )
 
-    evidence, source = _location_evidence(title, description, value)
+    support = _location_evidence(title, description, value)
+    if support is None:
+        return None
+    evidence, source = support
     confidence = {
         "description_line": 0.9,
+        "description": 0.75,
         "title": 0.8,
     }.get(source, 0.7)
     city, region, country = normalize_location(value)
