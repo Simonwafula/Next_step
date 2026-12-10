@@ -86,6 +86,12 @@ Status: DONE (pushed on `feat/AUD-07-beta-admin-ui`; not yet merged or deployed)
 
 Tests run: ruff clean; pytest backend/tests 445 passed, incl. new test_beta_admin_ui.py, which runs the page's render functions in Node with markup and quote characters in every field and asserts text-only rendering and raw values passed to handlers
 
+## AUD-22 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-22-company-ner`). Company-first roundup titles are now resolved by matching titles that start with a known organization, then spaCy en_core_web_sm NER, used only on roundup titles (a year plus a hiring word). Candidates must start the title and contain no digits or hiring words; trailing seniority words are trimmed; bare acronyms such as 'IFRC Jobs 2026' and '... of Kenya' endings are handled. Read-only trial on the 226 unknown production jobs: 5 known-company matches and 33 NER matches, all correct by review, with no role titles taken as companies. spaCy 3.7.5 and en_core_web_sm 3.7.1 were installed into the production venv with owner approval (additions only; typer and typer-slim pinned at 0.12.3; pinned in requirements.txt).
+
+Tests run: ruff clean; pytest backend/tests 470 passed (new test_company_ner.py)
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

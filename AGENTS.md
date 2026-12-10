@@ -88,6 +88,7 @@ On resuming the NextStep audit, start with the first open item below. AUD-01 nee
 | [x] | AUD-19 Repository junk | Remove the stray `backend/=0.5.0` file and the tracked `backend/venv3.11/bin/ruff`. Leave ad-hoc scripts and `alembic_old/` until their owners confirm. Verify the tests and ruff pass. |
 | [x] | AUD-20 Documentation drift | Make `docs/deployment.md` match the live layout: app user, services (the backend plus the 6-hourly pipeline timer, not Celery units), and the actual docroot and stopgap. Mark `docs/product.md` as the legacy CareerSearch design. Verify each documented fact against read-only service state. |
 | [ ] | AUD-21 Runtime dependency drift | The runtime venv does not match `backend/requirements.txt`: torch, spaCy, and pytest are missing, and search runs in degraded mode. The operator decides on an install plan and restart window. Move test tooling into `requirements-dev.txt`. Verify `/health/detailed` or the search response reports semantic mode after the operator install. |
+| [x] | AUD-22 Company-first titles | Roundup titles such as "Safaricom Jobs 2026" name the employer first, without "at". Match titles that start with a known organization, then use spaCy NER (en_core_web_sm) only on roundup-shaped titles (a year plus a hiring word), with checks for title-start, denylist, and no digits or hiring words. Verify on real titles that plain role titles are never taken as companies. |
 
 ### Operational log
 

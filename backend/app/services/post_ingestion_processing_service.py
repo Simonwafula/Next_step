@@ -17,6 +17,7 @@ from ..db.models import (
 )
 from ..db.upsert import upsert_skill
 from ..normalization.companies import extract_company_from_title
+from ..normalization.company_ner import extract_company_ner, match_known_company
 from ..normalization.extractors import (
     classify_seniority_detailed,
     extract_education_detailed,
@@ -100,6 +101,9 @@ def _get_or_create_org_id(db: Session, name: str, cache: dict[str, int]) -> int 
         org = Organization(name=name[:255], verified=False)
         db.add(org)
         db.flush()
+        known = cache.get("__known_names__")
+        if isinstance(known, list):
+            known.append(org.name)
     cache[key] = org.id
     return org.id
 
@@ -129,6 +133,14 @@ def _get_or_create_location_id(
     return loc.id
 
 
+def _known_org_names(db: Session, org_cache: dict[str, int]) -> list[str]:
+    names = org_cache.get("__known_names__")
+    if names is None:
+        names = [n for (n,) in db.query(Organization.name).all() if n]
+        org_cache["__known_names__"] = names  # type: ignore[assignment]
+    return names  # type: ignore[return-value]
+
+
 def link_org_and_location(
     db: Session,
     job: JobPost,
@@ -137,11 +149,18 @@ def link_org_and_location(
 ) -> tuple[bool, bool]:
     """Fill a missing org_id/location_id from the job's own title and text.
 
-    Existing links are never overwritten. Returns (org_linked, location_linked).
+    Company sources, in order: "<role> at <company>" titles, then titles that
+    start with a known organization, then spaCy NER on company-first roundup
+    titles (AUD-22). Existing links are never overwritten.
+    Returns (org_linked, location_linked).
     """
     org_linked = loc_linked = False
     if job.org_id is None:
-        company = extract_company_from_title(job.title_raw)
+        company = (
+            extract_company_from_title(job.title_raw)
+            or match_known_company(job.title_raw, _known_org_names(db, org_cache))
+            or extract_company_ner(job.title_raw, job.description_raw)
+        )
         if company:
             job.org_id = _get_or_create_org_id(db, company, org_cache)
             org_linked = job.org_id is not None

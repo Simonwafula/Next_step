@@ -1791,3 +1791,9 @@ Branch: `feat/T-1A12-seniority-rollout`
 ## 2026-12-10 18:13 — AUD-18 backfill applied
 
 2026-12-10 18:13 AUD-18 backfill APPLIED with owner approval: `backfill-org-location --apply` scanned 611 jobs and linked 370 organizations and 67 locations (identical to the dry run). Live search now shows 385/505 jobs with a company (about 14 before) and 67 with a location. Manual CLI runs must use the service environment, or they fail with host `postgres`: `systemd-run --quiet --wait --pipe --collect -p User=nexts6451 -p WorkingDirectory=/home/nextstep.co.ke/public_html/backend -p EnvironmentFile=/home/nextstep.co.ke/.env /home/nextstep.co.ke/.venv/bin/python -m cli <command>`.
+
+## 2026-12-10 18:43 — AUD-22
+
+- Branch: `feat/AUD-22-company-ner`
+- Company-first roundup titles are now resolved by matching titles that start with a known organization, then spaCy en_core_web_sm NER, used only on roundup titles (a year plus a hiring word). Candidates must start the title and contain no digits or hiring words; trailing seniority words are trimmed; bare acronyms such as 'IFRC Jobs 2026' and '... of Kenya' endings are handled. Read-only trial on the 226 unknown production jobs: 5 known-company matches and 33 NER matches, all correct by review, with no role titles taken as companies. spaCy 3.7.5 and en_core_web_sm 3.7.1 were installed into the production venv with owner approval (additions only; typer and typer-slim pinned at 0.12.3; pinned in requirements.txt).
+- Next: deploy (fast-forward main), run the backfill dry run, and apply after owner review
