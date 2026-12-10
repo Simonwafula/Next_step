@@ -25,6 +25,7 @@ from .locations import (
     extract_place_mention,
     normalize_location,
 )
+from .text_segmentation import segment_glued_fields
 
 MAX_COMPANY_LENGTH = 120
 MAX_LINE_LENGTH = 100
@@ -54,6 +55,17 @@ _LINE_NOISE_START = re.compile(
     flags=re.IGNORECASE,
 )
 
+# A "Key: value" metadata line is never itself an employer name, even if its
+# value contains words such as "operations" or "department".
+_FIELD_HEADER_LINE = re.compile(
+    r"^(?:company|employer|organization|organisation|department|division|"
+    r"job\s+title|title|position|reports\s+to|job\s+category|industry|"
+    r"job\s+type|employment\s+type|location|state|country|salary|"
+    r"deadline|qualifications?|experience|job\s+descriptions?|"
+    r"job\s+summary|job\s+purpose|responsibilities)\s*:",
+    flags=re.IGNORECASE,
+)
+
 _COMPANY_CLEAN_PREFIX = re.compile(
     r"^(?:why\s+work\s+at|why\s+join|about)\s+",
     flags=re.IGNORECASE,
@@ -68,6 +80,17 @@ _LOCATION_PHRASE = re.compile(
 )
 
 _SENTENCE_SUFFIXES = re.compile(r"\b(?:ltd|limited|inc|plc|co)\.$", re.IGNORECASE)
+
+# A short line that names an employer or a field, not a duty station, even if it
+# contains a place word ("Company: Machakos County Public Service Board").
+_ORG_LINE = re.compile(
+    r"^(?:company|employer|organization|organisation|client|job\s+title|"
+    r"position|department|reports\s+to|industry|job\s+category)\b"
+    r"|\b(?:limited|ltd|plc|board|authority|university|college|polytechnic|"
+    r"institute|bank|sacco|group|holdings|agency|commission|ministry|"
+    r"foundation|trust|association|cooperative)\b",
+    flags=re.IGNORECASE,
+)
 
 
 def _clean_candidate(raw: str | None) -> str | None:
@@ -127,7 +150,7 @@ def _company_from_suffix_lines(description: str) -> Dict[str, Any] | None:
             break
         if len(line) > MAX_LINE_LENGTH or len(line.split()) > 8:
             continue
-        if _LINE_NOISE_START.match(line):
+        if _LINE_NOISE_START.match(line) or _FIELD_HEADER_LINE.match(line):
             continue
         # A suffix anywhere in a sentence is not an employer line: require it
         # near the end of a short line, and reject comma-list prose.
@@ -178,7 +201,11 @@ def extract_company_detailed(
     starts with, spaCy NER on company-first roundup titles, explicit
     "Company:" style lines, then a short standalone line carrying a legal or
     institutional suffix.
+
+    Glued descriptions are segmented first (AUD-27), so returned span offsets
+    refer to the segmented description rather than the stored raw text.
     """
+    description = segment_glued_fields(description)
     from_title = extract_company_from_title(title)
     if from_title:
         return _with_span(
@@ -279,6 +306,8 @@ def _location_from_short_line(description: str) -> tuple[str, str] | None:
             continue
         if re.search(r"[.!?;]", stripped):
             continue
+        if _ORG_LINE.search(stripped):
+            continue
         place = extract_location_raw(stripped, None)
         if place:
             return place, stripped
@@ -288,7 +317,12 @@ def _location_from_short_line(description: str) -> tuple[str, str] | None:
 def extract_location_detailed(
     title: str | None, description: str | None = None
 ) -> Dict[str, Any] | None:
-    """Return a known Kenyan place (or "Remote") with confidence and evidence."""
+    """Return a known Kenyan place (or "Remote") with confidence and evidence.
+
+    Glued descriptions are segmented first (AUD-27); span offsets refer to the
+    segmented description.
+    """
+    description = segment_glued_fields(description)
     value = extract_location_raw(title, description)
     if not value:
         phrase = _location_from_phrase(description or "")

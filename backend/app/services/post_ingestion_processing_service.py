@@ -26,6 +26,7 @@ from ..normalization.extractors import (
 )
 from ..normalization.locations import normalize_location
 from ..normalization.skills import extract_skills_detailed
+from ..normalization.text_segmentation import clean_description
 from ..normalization.titles import normalize_title
 from .processing_quality import calculate_quality_score, is_generic_title
 
@@ -285,7 +286,7 @@ def process_job_posts(
     now = datetime.utcnow()
     for job in jobs:
         title_raw = _clean_text(job.title_raw) or job.title_raw
-        desc_raw = _clean_text(job.description_raw)
+        desc_raw = clean_description(job.description_raw)
 
         family, canonical = normalize_title(title_raw or "")
         tn_id = _get_or_create_title_norm(db, family, canonical)

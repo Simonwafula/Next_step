@@ -1,5 +1,7 @@
 import re
 
+from .text_segmentation import segment_glued_fields
+
 # Kenya-specific location mappings (main cities and counties)
 KENYA_LOCATIONS = {
     "nairobi": [
@@ -127,18 +129,22 @@ def extract_location_raw(
 ) -> str | None:
     """Return a known Kenyan place (or "Remote") for a scraped job, if stated.
 
-    The description's labelled lines ("Location: Nairobi") take precedence,
-    then the role part of the title ("Coordinator – Moyale at Save the
-    Children"). The employer part of the title is ignored so "Careers at
-    University of Nairobi" does not imply a duty station.
+    The role part of the title ("Coordinator – Moyale at Save the Children")
+    takes precedence because a specific title is more job-specific than the
+    source's generic metadata (jobwebkenya titles "Moyale" but labels every
+    post "State: Nairobi"). Then the description's labelled lines
+    ("Location: Nairobi"). The employer part of the title is ignored so
+    "Careers at University of Nairobi" does not imply a duty station.
     """
-    for labelled in _LABELLED_LOCATION.findall(description or "")[:3]:
-        found = _PLACE_PATTERN.search(labelled)
-        if found:
-            return _canonical_place(found.group(1))
+    description = segment_glued_fields(description)
 
     role_part = re.split(r"\s+at\s+", title or "", flags=re.IGNORECASE)[0]
     found = _PLACE_PATTERN.search(role_part)
     if found:
         return _canonical_place(found.group(1))
+
+    for labelled in _LABELLED_LOCATION.findall(description or "")[:3]:
+        found = _PLACE_PATTERN.search(labelled)
+        if found:
+            return _canonical_place(found.group(1))
     return None

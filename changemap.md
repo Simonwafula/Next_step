@@ -10,6 +10,14 @@ Benchmark tooling added: `backend/app/evaluation/` (stratified sampler with text
 
 Tests run: ruff 0.14.14 check + format clean; pytest 531 passed, 1 skipped (full backend suite), including new benchmark/metrics/annotation tests and the AUD-22/AUD-26 reconciliation tests. Live benchmark generation was read-only against `nextstep_lmi`; no production rows were written.
 
+## AUD-27 (2026-12-10)
+
+Status: DONE in code (branch `feat/AUD-27-text-segmentation`; not pushed, merged, or deployed). Ingestion cleaned descriptions with `" ".join(text.split())`, which flattened every source into one line and hid all labelled fields from the entity, skill, and task extractors. New `app/normalization/text_segmentation.py` restores boundaries at a fixed field-label vocabulary (`Location`, `Job Type`, `Experience`, `State`, `Working Hours`, `Job descriptions & requirements`, ...) and `clean_description` keeps lines while collapsing intra-line whitespace. Segmentation runs on stored descriptions and inside `extract_location_raw`, so it also repairs rows already in the database. Three supporting fixes fell out of the benchmark: the title's role-part place now outranks a source's generic `State:` metadata (job 649 says Moyale in the title and Nairobi in metadata), short lines that name an employer (`Company: Machakos County Public Service Board`) are no longer read as duty stations, and a `Key: value` metadata line can no longer become an employer in the suffix-line pass.
+
+Benchmark (`ner-benchmark-v1`, 150 posts, same extractor with segmentation on/off): locations 37 → 122, labelled-line hits 21 → 55, employers 126 → 126. The 53 extra locations use `State: <place>` metadata or `based in <place>` phrases and were spot-checked; two former false positives ("Kiambu-Kamiti Road" in prose) are gone.
+
+Tests run: ruff 0.14.14 check + format clean; pytest tests/test_text_segmentation.py + test_job_entities.py + test_org_location_extraction.py + test_entity_evaluation.py 71 passed
+
 ## T-AUDIT-QUEUE2 — Entity pipeline fixes (2026-12-10)
 
 Status: OPEN. Recorded AUD-27 to AUD-33 in `AGENTS.md` from the read-only pipeline audit of 2026-12-10. Evidence: 520 of 611 stored descriptions have fewer than five newlines and the median is zero because ingestion runs `" ".join(text.split())`; only 9 of 72 benchmark posts with a location label resolve, but 54 resolve once camel-case/field boundaries are restored; `normalize_location("Kiambu")` maps to Thika; 7 of 37 benchmark location labels have `source: text` without a supporting span; a title employer keeps a trailing year (`Metrotrans Investment Limited Kenya 2026`); the `hr` skill is linked to 430 of 504 jobs; documents are embedded without the e5 `passage: ` prefix or the title; and no ranking artifacts exist, so ranking is always lexicographic.
