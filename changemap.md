@@ -74,6 +74,12 @@ Status: DONE (pushed on `feat/AUD-11-beta-signup`; not yet merged or deployed). 
 
 Tests run: ruff clean; pytest backend/tests 437 passed (2 new in test_beta_signup.py: first signup + retry gives one row and a clear response each time; hybrid await of refresh/get/flush)
 
+## AUD-02 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-02-beta-privacy`; not yet merged or deployed). Beta roster (/beta/users, which exposed names, emails, and phones), activity, stats, and metrics are now admin-only. Public GET /api/beta/users returned 200 on 2026-12-10, and an .htaccess stopgap cannot cover /api, so this fix needs deploying. New /beta/me returns only the verified caller's progress, matched by email, and the seeker dashboard uses it instead of downloading the roster. /beta/track records activity only for the caller's own signup (admins may name a beta_id), validates event_type, and commits the activity and counters together.
+
+Tests run: ruff clean; pytest backend/tests 444 passed (7 new in test_beta_privacy.py: two participants, a nonparticipant, an unverified email squatter, and an admin)
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

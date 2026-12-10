@@ -4,7 +4,12 @@ import logging
 from datetime import datetime
 
 from app.db.database import get_db
-from app.db.models import BetaActivity, BetaSignup
+from app.db.models import BetaActivity, BetaSignup, User
+from app.services.auth_service import (
+    get_current_user,
+    is_admin_user,
+    require_admin,
+)
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, EmailStr
 from sqlalchemy import func, select
@@ -12,6 +17,15 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/beta", tags=["beta"])
+
+TRACKABLE_EVENTS = {
+    "login",
+    "profile_complete",
+    "job_view",
+    "job_save",
+    "job_apply",
+    "search",
+}
 
 
 class BetaSignupRequest(BaseModel):
@@ -99,7 +113,9 @@ async def beta_signup(
 
 
 @router.get("/stats")
-async def beta_stats(session: AsyncSession = Depends(get_db)):
+async def beta_stats(
+    session: AsyncSession = Depends(get_db), _admin: User = Depends(require_admin())
+):
     """Get beta program statistics."""
 
     total = await session.execute(select(func.count()).select_from(BetaSignup))
@@ -140,7 +156,9 @@ async def beta_stats(session: AsyncSession = Depends(get_db)):
 
 @router.get("/activity")
 async def beta_activity(
-    session: AsyncSession = Depends(get_db), beta_id: int | None = None
+    session: AsyncSession = Depends(get_db),
+    beta_id: int | None = None,
+    _admin: User = Depends(require_admin()),
 ):
     """Get beta user activity metrics."""
 
@@ -166,12 +184,47 @@ async def beta_activity(
     }
 
 
+async def _participant_for(session: AsyncSession, user: User) -> BetaSignup | None:
+    """Return the beta signup owned by a verified user (matched by email)."""
+    if not getattr(user, "is_verified", False) or not getattr(user, "email", None):
+        return None
+    result = await session.execute(
+        select(BetaSignup).where(func.lower(BetaSignup.email) == user.email.lower())
+    )
+    return result.scalar_one_or_none()
+
+
+@router.get("/me")
+async def beta_me(
+    session: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
+):
+    """Beta progress for the signed-in participant only."""
+    participant = await _participant_for(session, current_user)
+    if not participant:
+        raise HTTPException(status_code=404, detail="Not a beta participant")
+    return {
+        "id": participant.id,
+        "status": participant.status,
+        "signed_up_at": participant.signed_up_at.isoformat(),
+        "last_active_at": participant.last_active_at.isoformat()
+        if participant.last_active_at
+        else None,
+        "profile_completed": participant.profile_completed,
+        "jobs_viewed": participant.jobs_viewed,
+        "jobs_saved": participant.jobs_saved,
+        "jobs_applied": participant.jobs_applied,
+        "searches_performed": participant.searches_performed,
+    }
+
+
 @router.post("/track")
 async def track_beta_activity(
-    beta_id: int,
     event_type: str,
+    beta_id: int | None = None,
     event_data: dict[str, str] | None = None,
     session: AsyncSession = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
     """
     Track beta user activity.
@@ -184,6 +237,23 @@ async def track_beta_activity(
     - job_apply: Applied to a job
     - search: Performed a search
     """
+    if event_type not in TRACKABLE_EVENTS:
+        raise HTTPException(status_code=422, detail="Unknown event_type")
+
+    # Participants may only record their own activity; administrators (the
+    # trusted operator path) may record activity for a given beta_id.
+    if is_admin_user(current_user) and beta_id is not None:
+        beta_user = await session.get(BetaSignup, beta_id)
+    else:
+        beta_user = await _participant_for(session, current_user)
+        if beta_id is not None and beta_user and beta_user.id != beta_id:
+            beta_user = None
+    if not beta_user:
+        raise HTTPException(
+            status_code=403, detail="Not allowed to track this participant"
+        )
+    beta_id = beta_user.id
+
     activity = BetaActivity(
         beta_id=beta_id,
         event_type=event_type,
@@ -192,9 +262,6 @@ async def track_beta_activity(
     )
 
     session.add(activity)
-    await session.commit()
-
-    beta_user = await session.get(BetaSignup, beta_id)
     if beta_user:
         if event_type == "profile_complete":
             beta_user.profile_completed = True
@@ -214,7 +281,9 @@ async def track_beta_activity(
 
 
 @router.get("/metrics")
-async def beta_metrics(session: AsyncSession = Depends(get_db)):
+async def beta_metrics(
+    session: AsyncSession = Depends(get_db), _admin: User = Depends(require_admin())
+):
     """Detailed metrics for admin dashboard and ROI calculator."""
 
     profile_complete_query = await session.execute(
@@ -286,7 +355,11 @@ async def beta_metrics(session: AsyncSession = Depends(get_db)):
 
 
 @router.get("/users")
-async def beta_users(session: AsyncSession = Depends(get_db), limit: int = 20):
+async def beta_users(
+    session: AsyncSession = Depends(get_db),
+    limit: int = 20,
+    _admin: User = Depends(require_admin()),
+):
     """List beta users for admin dashboard."""
 
     query = select(BetaSignup).order_by(BetaSignup.signed_up_at.desc()).limit(limit)

@@ -1765,3 +1765,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - The hybrid DB session (now module-level _HybridSession) makes refresh/get/flush awaitable. Beta signup awaited session.refresh() after a successful commit, so participants were saved but got a 500, and /beta/track's session.get() failed the same way. Signup and beta.html confirmation copy no longer promise an email/WhatsApp that is never sent.
 - Checks: ruff clean; pytest backend/tests 437 passed (2 new in test_beta_signup.py: first signup + retry gives one row and a clear response each time; hybrid await of refresh/get/flush)
 - Next: AUD-02 beta participant privacy
+
+## 2026-12-10 17:53 — AUD-02
+
+- Branch: `feat/AUD-02-beta-privacy`
+- Beta roster (/beta/users, which exposed names, emails, and phones), activity, stats, and metrics are now admin-only. Public GET /api/beta/users returned 200 on 2026-12-10, and an .htaccess stopgap cannot cover /api, so this fix needs deploying. New /beta/me returns only the verified caller's progress, matched by email, and the seeker dashboard uses it instead of downloading the roster. /beta/track records activity only for the caller's own signup (admins may name a beta_id), validates event_type, and commits the activity and counters together.
+- Checks: ruff clean; pytest backend/tests 444 passed (7 new in test_beta_privacy.py: two participants, a nonparticipant, an unverified email squatter, and an admin)
+- Next: AUD-07 beta administration UI

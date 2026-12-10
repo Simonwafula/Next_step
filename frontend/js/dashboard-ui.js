@@ -147,8 +147,8 @@ const loadBetaProgress = async (token, email) => {
     if (!betaPanel) return;
 
     try {
-        const usersResponse = await requestJson(`${apiBase}/beta/users?limit=50`);
-        const betaUser = (usersResponse.users || []).find(u => u.email === email);
+        // Only the signed-in participant's own progress is available (AUD-02).
+        const betaUser = await requestJson(`${apiBase}/beta/me`);
 
         if (!betaUser) {
             betaPanel.style.display = 'none';
