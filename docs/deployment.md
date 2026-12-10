@@ -8,18 +8,20 @@ If this file disagrees with older deployment notes in the repo, follow this file
 
 - Domain: `nextstep.co.ke`
 - Repo root: `/home/nextstep.co.ke/public_html`
-- Frontend docroot: `/home/nextstep.co.ke/public_html/frontend`
+- Frontend docroot (intended): `/home/nextstep.co.ke/public_html/frontend`
+- Frontend docroot (live as of 2026-12-10): `/home/nextstep.co.ke/public_html`, protected by a root `.htaccess` allow-list stopgap. See AUD-01 in `AGENTS.md`. Change the vhost docroot to `frontend/` and then remove the stopgap.
 - Shared env file: `/home/nextstep.co.ke/.env`
 - Python runtime: `/home/nextstep.co.ke/.venv`
-- App user/group: `nexts9742:nexts9742`
+- App user/group: `nexts6451:nexts6451` (the `User=` of the live systemd units)
 - Backend bind address: `127.0.0.1:8010`
 - Reverse proxy: OpenLiteSpeed vhost for `nextstep.co.ke`
 
 ## Live Services
 
-- `nextstep-backend.service`
-- `nextstep-celery.service`
-- `nextstep-celery-beat.service`
+- `nextstep-backend.service`: the FastAPI app on `127.0.0.1:8010`, working directory `public_html/backend`
+- `nextstep-pipeline.timer` → `nextstep-pipeline.service`: runs every 6 hours as `python -m cli pipeline --scrape --no-ingest --process --dedupe --no-embed --analytics`
+
+No Celery worker or beat units are installed on the live server (checked 2026-12-10). The Celery units in `deploy/systemd/` and `docs/operations.md` are not in use.
 
 The backend should remain bound to localhost only. Public access should go through LiteSpeed.
 
@@ -28,10 +30,10 @@ The backend should remain bound to localhost only. Public access should go throu
 The `nextstep.co.ke` vhost should:
 
 - serve `/` from the frontend docroot
-- proxy `/api/` to `127.0.0.1:8010`
-- proxy `/r/` to `127.0.0.1:8010`
-- proxy `/health` to `127.0.0.1:8010`
-- proxy `/health/detailed` to `127.0.0.1:8010`
+- proxy `/api/` to `127.0.0.1:8010` (live: works)
+- proxy `/r/` to `127.0.0.1:8010` (live: **not routed**, the public URL returns 404)
+- proxy `/health` to `127.0.0.1:8010` (live: **not routed**, the public URL returns 404; tracked as AUD-13)
+- do not route `/health/detailed` publicly, because it contains internal diagnostics
 
 ## Standard Deploy Procedure
 
@@ -47,7 +49,7 @@ The `nextstep.co.ke` vhost should:
    - `/home/nextstep.co.ke/.venv/bin/alembic -c alembic.ini current`
    - If multiple heads exist, inspect before upgrading.
 5. Restart app services:
-   - `sudo systemctl restart nextstep-backend.service nextstep-celery.service nextstep-celery-beat.service`
+   - `sudo systemctl restart nextstep-backend.service` (the pipeline timer picks up new code on its next run)
 6. Verify:
    - `curl http://127.0.0.1:8010/health`
    - `curl http://127.0.0.1:8010/api/search?limit=1`
@@ -67,8 +69,8 @@ Repo-managed references:
 Live server files:
 
 - `/etc/systemd/system/nextstep-backend.service`
-- `/etc/systemd/system/nextstep-celery.service`
-- `/etc/systemd/system/nextstep-celery-beat.service`
+- `/etc/systemd/system/nextstep-pipeline.service`
+- `/etc/systemd/system/nextstep-pipeline.timer`
 - `/usr/local/lsws/conf/vhosts/nextstep.co.ke/vhost.conf`
 
 Long term, the repo should generate or fully define the live server files above.

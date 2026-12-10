@@ -1,5 +1,7 @@
 # Product
 
+> **Legacy document.** Most of this file describes the earlier "CareerSearch" design. It includes features such as the AI CV builder and cover-letter generator that are not part of the current NextStep product. For current scope see `docs/features.md`, `docs/PIVOT_TO_B2C.md`, and the audit queue in `AGENTS.md`.
+
 Consolidated documentation.
 
 ## CareerSearch - Complete Job Search Platform

@@ -32,6 +32,12 @@ Status: DONE (pushed on `feat/AUD-19-repo-junk`; not yet merged or deployed). Re
 
 Tests run: ruff check + format clean; pytest backend/tests 404 passed
 
+## AUD-20 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-20-docs-drift`; not yet merged or deployed). deployment.md now matches the live state checked read-only on 2026-12-10: app user nexts6451, backend unit plus the 6-hourly pipeline timer, no Celery units, the live docroot with the stopgap, and the public /r/ and /health returning 404. product.md is marked as the legacy CareerSearch design, and operations.md notes that the Celery units are not in use.
+
+Tests run: docs-only change; facts verified via systemctl show and local HTTPS status checks
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

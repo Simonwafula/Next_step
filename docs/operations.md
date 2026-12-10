@@ -193,6 +193,8 @@ Restart=always
 WantedBy=multi-user.target
 ```
 
+> Note (2026-12-10): the live server runs no Celery units. Scheduling is done by `nextstep-pipeline.timer`. See `docs/deployment.md`.
+
 ##### Create Systemd Service for Celery Worker
 ```bash
 sudo nano /etc/systemd/system/nextstep-celery.service

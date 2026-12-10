@@ -1717,3 +1717,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Removed stray backend/=0.5.0, the empty spiders/spider.py, and the tracked backend/venv3.11/bin/ruff shim (it pointed at the production .venv, which has no ruff). Pointed AGENTS.md and runbook tool paths at a separate dev venv and added pytest to requirements-dev.txt. ad-hoc backend/test_*.py scripts and alembic_old/ left for owner review.
 - Checks: ruff check + format clean; pytest backend/tests 404 passed
 - Next: AUD-20 documentation drift
+
+## 2026-12-10 17:30 — AUD-20
+
+- Branch: `feat/AUD-20-docs-drift`
+- deployment.md now matches the live state checked read-only on 2026-12-10: app user nexts6451, backend unit plus the 6-hourly pipeline timer, no Celery units, the live docroot with the stopgap, and the public /r/ and /health returning 404. product.md is marked as the legacy CareerSearch design, and operations.md notes that the Celery units are not in use.
+- Checks: docs-only change; facts verified via systemctl show and local HTTPS status checks
+- Next: AUD-21 runtime dependency drift (operator decision); AUD-02..AUD-12 security queue
