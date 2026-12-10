@@ -9,7 +9,7 @@ Operational guide for Next Step ingestion, analytics, and monitoring. This is a 
 
 ## Preconditions
 - `.env` configured for database + Redis.
-- Access to `backend/venv3.11/` tools.
+- A dev venv outside the web root built from `backend/requirements.txt` + `backend/requirements-dev.txt` (never install dev tools into the production `.venv`).
 - Jobs database ready (SQLite or Postgres).
 
 ## Daily Checks
@@ -20,9 +20,9 @@ Operational guide for Next Step ingestion, analytics, and monitoring. This is a 
 
 ## Common Commands
 ```bash
-backend/venv3.11/bin/ruff check backend
-backend/venv3.11/bin/ruff format backend
-backend/venv3.11/bin/pytest backend
+<dev-venv>/bin/ruff check backend
+<dev-venv>/bin/ruff format backend
+DATABASE_URL=sqlite:// <dev-venv>/bin/pytest backend/tests
 ```
 
 ```bash

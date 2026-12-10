@@ -28,13 +28,13 @@ Build Next Step: job matching + labor market intelligence from jobs.sqlite3.
 - `backend/`: FastAPI service, SQLAlchemy models, ingestion jobs.
 - `frontend/`: static UI (HTML/JS/CSS).
 - `dbt/`: analytics models.
-- **Production Plan**: See [docs/ml-db-production-plan.md](file:///Users/hp/Library/CloudStorage/OneDrive-Personal/Codes/Next_step/docs/ml-db-production-plan.md) for ML/DB transition and VPS deployment rules.
+- **Production Plan**: See `docs/ml-db-production-plan.md` for ML/DB transition and VPS deployment rules.
 - Default jobs DB: `jobs.sqlite3` (root, 1.2GB) or `backend/jobs.sqlite3` (sample/dev).
 - App DB: `backend/var/nextstep.sqlite`.
-- Virtual Env: `backend/venv3.11`.
-- Tool paths:
-  - `backend/venv3.11/bin/ruff`
-  - `backend/venv3.11/bin/pytest`
+- Virtual envs: production runtime is `/home/nextstep.co.ke/.venv` (do not install dev tools into it). For checks, use a separate dev venv outside the web root built from `backend/requirements.txt` + `backend/requirements-dev.txt`.
+- Checks (from the repo root, with `DATABASE_URL=sqlite://` so tests never reach production):
+  - `<dev-venv>/bin/ruff check backend` and `<dev-venv>/bin/ruff format --check backend`
+  - `<dev-venv>/bin/pytest backend/tests`
 - Skill extraction:
   - SkillNER data: `backend/app/normalization/skillner_data/`
   - Mapping file: `backend/app/normalization/skill_mapping.json`
@@ -85,7 +85,7 @@ On resuming the NextStep audit, start with the first open item below. AUD-01 nee
 | [x] | AUD-16 Tracked backup | Stop tracking `backend/backups/` and ignore backups and database files. The file stays in git history, so the repository owner confirms repository visibility and rotates exposed credentials if needed. Verify `git ls-files` lists no backup or database files. |
 | [x] | AUD-17 Embedding stub shadowing | `backend/sentence_transformers.py` is a test stub. The services run from `backend/`, so the stub shadows the real library and returns zero vectors. Move it into the test setup. Verify production imports cannot resolve to the stub and the tests still pass. Semantic mode also needs torch and sentence-transformers in the runtime venv, which is an operator-approved install tracked in AUD-21. |
 | [x] | AUD-18 Scraped company and location | Scraped posts get an organization only when content contains a company keyword, and never a location, so most search cards show "Unknown Company" with no location. Extract the company from title patterns such as "<role> at <company>" and the location from labelled content lines. Test it on real title shapes. Backfilling existing rows is a production data change that needs approval. |
-| [ ] | AUD-19 Repository junk | Remove the stray `backend/=0.5.0` file and the tracked `backend/venv3.11/bin/ruff`. Leave ad-hoc scripts and `alembic_old/` until their owners confirm. Verify the tests and ruff pass. |
+| [x] | AUD-19 Repository junk | Remove the stray `backend/=0.5.0` file and the tracked `backend/venv3.11/bin/ruff`. Leave ad-hoc scripts and `alembic_old/` until their owners confirm. Verify the tests and ruff pass. |
 | [ ] | AUD-20 Documentation drift | Make `docs/deployment.md` match the live layout: app user, services (the backend plus the 6-hourly pipeline timer, not Celery units), and the actual docroot and stopgap. Mark `docs/product.md` as the legacy CareerSearch design. Verify each documented fact against read-only service state. |
 | [ ] | AUD-21 Runtime dependency drift | The runtime venv does not match `backend/requirements.txt`: torch, spaCy, and pytest are missing, and search runs in degraded mode. The operator decides on an install plan and restart window. Move test tooling into `requirements-dev.txt`. Verify `/health/detailed` or the search response reports semantic mode after the operator install. |
 

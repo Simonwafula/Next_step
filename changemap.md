@@ -26,6 +26,12 @@ Status: DONE (pushed on `feat/AUD-18-company-location`; not yet merged or deploy
 
 Tests run: ruff check + format clean; pytest backend/tests 404 passed (24 new in test_org_location_extraction.py)
 
+## AUD-19 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-19-repo-junk`; not yet merged or deployed). Removed stray backend/=0.5.0, the empty spiders/spider.py, and the tracked backend/venv3.11/bin/ruff shim (it pointed at the production .venv, which has no ruff). Pointed AGENTS.md and runbook tool paths at a separate dev venv and added pytest to requirements-dev.txt. ad-hoc backend/test_*.py scripts and alembic_old/ left for owner review.
+
+Tests run: ruff check + format clean; pytest backend/tests 404 passed
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

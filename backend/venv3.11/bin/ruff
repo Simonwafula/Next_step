@@ -1,3 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-exec /home/nextstep.co.ke/.venv/bin/python -m ruff "$@"
