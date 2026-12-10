@@ -1,5 +1,9 @@
 # Handoff
 
+## 2026-12-10 (T-SEARCH-QUEUE)
+
+The guest search findings and four open tasks are in `AGENTS.md` and `changemap.md`. Start the search work with the ten-query baseline (AUD-22), then implement AUD-23 through AUD-25. Repeat the review on the same inputs. Follow the existing per-issue push and remote verification rule.
+
 ## 2026-12-10 (T-AUDIT-PLAN)
 
 The audit remediation queue is in `AGENTS.md`. All 15 issues are open. Coordinate AUD-01 with the hosting operator and start AUD-02 in the application. Push each verified issue solution and confirm its remote commit before moving on. Planning branch: `feat/T-AUDIT-PLAN-continuation`.

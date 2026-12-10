@@ -1,5 +1,14 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## T-SEARCH-QUEUE — Guest search follow-up (2026-12-10)
+
+Full acceptance checks are in the `AGENTS.md` issue queue. Capture the AUD-22 baseline before starting the three fixes.
+
+- [ ] AUD-22 — Review the first five results and vacancy destinations for ten Kenyan guest queries. Repeat after the fixes.
+- [ ] AUD-23 — Carry degree, skills, and location through candidate selection and ranking.
+- [ ] AUD-24 — Show an advert-backed match reason and distinguish posting and discovery dates.
+- [ ] AUD-25 — Use consistent guest application links and distinguish source-listing fallbacks.
+
 ## T-AUDIT-PLAN — December 2026 audit remediation
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
