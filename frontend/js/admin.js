@@ -126,16 +126,9 @@ const setActionButtonsDisabled = (isDisabled) => {
     });
 };
 
-const requestJson = async (url, options = {}) => {
-    const response = await fetch(url, options);
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) {
-        const error = new Error(payload.detail || `Request failed (${response.status})`);
-        error.status = response.status;
-        throw error;
-    }
-    return payload;
-};
+// Renews the 30-minute access token automatically (js/session.js).
+const session = window.NEXTSTEP_SESSION.createSession({ apiBase, storageKey: authStorageKey });
+const requestJson = session.requestJson;
 
 const showGate = (message) => {
     adminGate.hidden = false;
