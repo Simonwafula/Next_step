@@ -10,6 +10,12 @@ Benchmark tooling added: `backend/app/evaluation/` (stratified sampler with text
 
 Tests run: ruff 0.14.14 check + format clean; pytest 531 passed, 1 skipped (full backend suite), including new benchmark/metrics/annotation tests and the AUD-22/AUD-26 reconciliation tests. Live benchmark generation was read-only against `nextstep_lmi`; no production rows were written.
 
+## T-AUDIT-QUEUE2 — Entity pipeline fixes (2026-12-10)
+
+Status: OPEN. Recorded AUD-27 to AUD-33 in `AGENTS.md` from the read-only pipeline audit of 2026-12-10. Evidence: 520 of 611 stored descriptions have fewer than five newlines and the median is zero because ingestion runs `" ".join(text.split())`; only 9 of 72 benchmark posts with a location label resolve, but 54 resolve once camel-case/field boundaries are restored; `normalize_location("Kiambu")` maps to Thika; 7 of 37 benchmark location labels have `source: text` without a supporting span; a title employer keeps a trailing year (`Metrotrans Investment Limited Kenya 2026`); the `hr` skill is linked to 430 of 504 jobs; documents are embedded without the e5 `passage: ` prefix or the title; and no ranking artifacts exist, so ranking is always lexicographic.
+
+Order: AUD-27 (segmentation, largest measured gain) → AUD-28/29/30 (cheap correctness) → AUD-31 (skill precision) → AUD-32/33 (retrieval and ranking, need re-embed or training approval).
+
 ## T-AUDIT-PLAN — December 2026 audit remediation
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
