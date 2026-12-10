@@ -86,3 +86,9 @@ backend/celerybeat-schedule
 .ipynb_checkpoints/
 notebooks/data/
 .worktrees/
+
+# Database backups and dumps (AUD-16): keep outside the repo and web root
+backups/
+*.sqlite.gz
+*.sql.gz
+*.dump

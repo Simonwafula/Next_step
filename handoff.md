@@ -1689,3 +1689,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Added AUD-16 to AUD-21 and an operational log to `AGENTS.md`.
 - Live stopgap for AUD-01: a root `.htaccess` allow-list is in place and checked locally (private paths return 403, the frontend and API return 200). The backup moved outside the web root.
 - Next: AUD-16, then AUD-17 to AUD-20, each on its own branch from this one and pushed.
+
+## 2026-12-10 17:19 — AUD-16
+
+- Branch: `feat/AUD-16-untrack-backup`
+- Untracked backend/backups/ database backup and ignored backup/dump files. The file remains in git history; the owner confirms repo visibility and rotates credentials if needed.
+- Checks: git ls-files shows no backup/db files; git check-ignore matches backups/
+- Next: AUD-17 embedding stub shadowing

@@ -8,6 +8,12 @@ Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verifie
 
 Status: DONE. Added AUD-16 to AUD-21 (tracked backup, embedding stub shadowing, scraped company and location, repository junk, documentation drift, runtime dependency drift) and an operational log to `AGENTS.md`. Logged the live AUD-01 `.htaccess` stopgap with its local HTTPS 403/200 checks, and the backup move outside the web root.
 
+## AUD-16 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-16-untrack-backup`; not yet merged or deployed). Untracked backend/backups/ database backup and ignored backup/dump files. The file remains in git history; the owner confirms repo visibility and rotates credentials if needed.
+
+Tests run: git ls-files shows no backup/db files; git check-ignore matches backups/
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 
