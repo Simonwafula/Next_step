@@ -14,6 +14,12 @@ Status: DONE (pushed on `feat/AUD-16-untrack-backup`; not yet merged or deployed
 
 Tests run: git ls-files shows no backup/db files; git check-ignore matches backups/
 
+## AUD-17 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-17-embedding-stub`; not yet merged or deployed). Removed backend/sentence_transformers.py. It is a zero-vector stub that shadowed the real library because the services run from backend/. ai_service now takes its existing ImportError fallback. No test imports the stub. Semantic mode still needs the AUD-21 runtime install.
+
+Tests run: ruff check + format clean; pytest backend/tests 380 passed
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

@@ -1696,3 +1696,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Untracked backend/backups/ database backup and ignored backup/dump files. The file remains in git history; the owner confirms repo visibility and rotates credentials if needed.
 - Checks: git ls-files shows no backup/db files; git check-ignore matches backups/
 - Next: AUD-17 embedding stub shadowing
+
+## 2026-12-10 17:23 — AUD-17
+
+- Branch: `feat/AUD-17-embedding-stub`
+- Removed backend/sentence_transformers.py. It is a zero-vector stub that shadowed the real library because the services run from backend/. ai_service now takes its existing ImportError fallback. No test imports the stub. Semantic mode still needs the AUD-21 runtime install.
+- Checks: ruff check + format clean; pytest backend/tests 380 passed
+- Next: AUD-18 scraped company and location
