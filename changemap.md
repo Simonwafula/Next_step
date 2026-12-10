@@ -1,5 +1,9 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## T-AUDIT-PLAN — December 2026 audit remediation
+
+Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

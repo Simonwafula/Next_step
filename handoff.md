@@ -1,5 +1,9 @@
 # Handoff
 
+## 2026-12-10 (T-AUDIT-PLAN)
+
+The audit remediation queue is in `AGENTS.md`. All 15 issues are open. Coordinate AUD-01 with the hosting operator and start AUD-02 in the application. Push each verified issue solution and confirm its remote commit before moving on. Planning branch: `feat/T-AUDIT-PLAN-continuation`.
+
 ## 2026-05-27 (T-PUBLIC-INTEL-010: Public Market Pulse Widget)
 
 Branch: `main`
