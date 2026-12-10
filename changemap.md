@@ -20,6 +20,12 @@ Status: DONE (pushed on `feat/AUD-17-embedding-stub`; not yet merged or deployed
 
 Tests run: ruff check + format clean; pytest backend/tests 380 passed
 
+## AUD-18 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-18-company-location`; not yet merged or deployed). Scraped posts now get organization from '<role> at <company>' titles and location from labelled lines or Kenyan places in the role part of the title. Existing links are never overwritten, and orgs are reused case-insensitively. Coverage on the 442 live titles went from 14 to 311 companies. Backfill for existing rows: 'python -m cli backfill-org-location' (dry run) then '--apply'. Run it only with operator approval.
+
+Tests run: ruff check + format clean; pytest backend/tests 404 passed (24 new in test_org_location_extraction.py)
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

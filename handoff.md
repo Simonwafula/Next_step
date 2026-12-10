@@ -1703,3 +1703,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Removed backend/sentence_transformers.py. It is a zero-vector stub that shadowed the real library because the services run from backend/. ai_service now takes its existing ImportError fallback. No test imports the stub. Semantic mode still needs the AUD-21 runtime install.
 - Checks: ruff check + format clean; pytest backend/tests 380 passed
 - Next: AUD-18 scraped company and location
+
+## 2026-12-10 17:27 — AUD-18
+
+- Branch: `feat/AUD-18-company-location`
+- Scraped posts now get organization from '<role> at <company>' titles and location from labelled lines or Kenyan places in the role part of the title. Existing links are never overwritten, and orgs are reused case-insensitively. Coverage on the 442 live titles went from 14 to 311 companies. Backfill for existing rows: 'python -m cli backfill-org-location' (dry run) then '--apply'. Run it only with operator approval.
+- Checks: ruff check + format clean; pytest backend/tests 404 passed (24 new in test_org_location_extraction.py)
+- Next: AUD-19 repository junk; operator: run backfill dry-run, then --apply

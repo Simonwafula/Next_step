@@ -78,3 +78,47 @@ def normalize_company_name(raw: str) -> str:
         name = ALIASES[name]
 
     return name.title()  # Return title case for cleaner storage
+
+
+# ---------------------------------------------------------------------------
+# Company extraction from scraped job titles (AUD-18)
+# ---------------------------------------------------------------------------
+
+# Kenyan job boards title posts as "<role> at <company>", optionally with a
+# trailing country marker, e.g. "Assistant Finance Officer Job at X – Kenya".
+_TITLE_AT_SPLIT = re.compile(r"\s+at\s+", flags=re.IGNORECASE)
+_TRAILING_COUNTRY = re.compile(r"\s*[-–—|,(]\s*kenya\s*\)?\s*$", flags=re.IGNORECASE)
+_GENERIC_COMPANY = re.compile(
+    r"^(a|an|the)\s+(leading|reputable|well[- ]established|growing|reputed|"
+    r"top|large|fast[- ]growing|renowned|client|company|organi[sz]ation)\b|"
+    r"^(our|my)\s+client\b|^(confidential|undisclosed|various|multiple|"
+    r"several|unknown|n/?a)\b",
+    flags=re.IGNORECASE,
+)
+
+
+def extract_company_from_title(title: str | None) -> str | None:
+    """Return the employer named in a "<role> at <company>" title, if any.
+
+    The result keeps the source casing for display ("Britam", "DIB Bank
+    Kenya Limited (DIBBKE)"). Generic placeholders such as "a leading
+    company" are rejected so they never become Organization rows.
+    """
+    if not title:
+        return None
+    text = re.sub(r"\s+", " ", title).strip()
+    parts = _TITLE_AT_SPLIT.split(text)
+    if len(parts) < 2:
+        return None
+    candidate = parts[-1]
+    candidate = _TRAILING_COUNTRY.sub("", candidate)
+    candidate = candidate.strip(" .,:;-–—|")
+    if not (2 <= len(candidate) <= 120):
+        return None
+    if not re.search(r"[A-Za-z]", candidate):
+        return None
+    if _GENERIC_COMPANY.search(candidate):
+        return None
+    if candidate.lower().startswith(("http", "www.")):
+        return None
+    return candidate

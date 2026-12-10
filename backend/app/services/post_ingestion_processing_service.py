@@ -4,17 +4,26 @@ from collections import Counter
 from datetime import datetime
 from typing import Any, Dict
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
-from ..db.models import JobEntities, JobPost, JobSkill, TitleNorm
+from ..db.models import (
+    JobEntities,
+    JobPost,
+    JobSkill,
+    Location,
+    Organization,
+    TitleNorm,
+)
 from ..db.upsert import upsert_skill
+from ..normalization.companies import extract_company_from_title
 from ..normalization.extractors import (
     classify_seniority_detailed,
     extract_education_detailed,
     extract_experience_years_detailed,
     extract_task_statements,
 )
+from ..normalization.locations import extract_location_raw, normalize_location
 from ..normalization.skills import extract_skills_detailed
 from ..normalization.titles import normalize_title
 from .processing_quality import calculate_quality_score, is_generic_title
@@ -77,6 +86,107 @@ def _upsert_job_entities(
     db.add(je)
 
 
+def _get_or_create_org_id(db: Session, name: str, cache: dict[str, int]) -> int | None:
+    key = name.lower()
+    if key in cache:
+        return cache[key]
+    org = (
+        db.query(Organization)
+        .filter(func.lower(Organization.name) == key)
+        .order_by(Organization.id)
+        .first()
+    )
+    if not org:
+        org = Organization(name=name[:255], verified=False)
+        db.add(org)
+        db.flush()
+    cache[key] = org.id
+    return org.id
+
+
+def _get_or_create_location_id(
+    db: Session, raw: str, cache: dict[str, int]
+) -> int | None:
+    city, region, country = normalize_location(raw)
+    key = f"{city}|{region}|{country}"
+    if key in cache:
+        return cache[key]
+    loc = (
+        db.query(Location)
+        .filter(
+            Location.city == city,
+            Location.region == region,
+            Location.country == country,
+        )
+        .order_by(Location.id)
+        .first()
+    )
+    if not loc:
+        loc = Location(raw=raw, city=city, region=region, country=country)
+        db.add(loc)
+        db.flush()
+    cache[key] = loc.id
+    return loc.id
+
+
+def link_org_and_location(
+    db: Session,
+    job: JobPost,
+    org_cache: dict[str, int],
+    loc_cache: dict[str, int],
+) -> tuple[bool, bool]:
+    """Fill a missing org_id/location_id from the job's own title and text.
+
+    Existing links are never overwritten. Returns (org_linked, location_linked).
+    """
+    org_linked = loc_linked = False
+    if job.org_id is None:
+        company = extract_company_from_title(job.title_raw)
+        if company:
+            job.org_id = _get_or_create_org_id(db, company, org_cache)
+            org_linked = job.org_id is not None
+    if job.location_id is None:
+        place = extract_location_raw(job.title_raw, job.description_raw)
+        if place:
+            job.location_id = _get_or_create_location_id(db, place, loc_cache)
+            loc_linked = job.location_id is not None
+    return org_linked, loc_linked
+
+
+def backfill_org_location(
+    db: Session, *, limit: int = 5000, dry_run: bool = True
+) -> Dict[str, Any]:
+    """Link existing job posts that lack an organization or location.
+
+    Defaults to a dry run so operators can review counts before writing.
+    """
+    jobs = (
+        db.query(JobPost)
+        .filter((JobPost.org_id.is_(None)) | (JobPost.location_id.is_(None)))
+        .order_by(JobPost.first_seen.desc())
+        .limit(limit)
+        .all()
+    )
+    org_cache: dict[str, int] = {}
+    loc_cache: dict[str, int] = {}
+    orgs = locs = 0
+    for job in jobs:
+        org_linked, loc_linked = link_org_and_location(db, job, org_cache, loc_cache)
+        orgs += int(org_linked)
+        locs += int(loc_linked)
+    result = {
+        "scanned": len(jobs),
+        "orgs_linked": orgs,
+        "locations_linked": locs,
+        "dry_run": dry_run,
+    }
+    if dry_run:
+        db.rollback()
+    else:
+        db.commit()
+    return result
+
+
 def process_job_posts(
     db: Session,
     *,
@@ -111,6 +221,10 @@ def process_job_posts(
 
     # Cache Skill.name -> id during a run to avoid repeated lookups.
     skill_cache: dict[str, int] = {}
+    org_cache: dict[str, int] = {}
+    loc_cache: dict[str, int] = {}
+    orgs_linked = 0
+    locations_linked = 0
 
     now = datetime.utcnow()
     for job in jobs:
@@ -122,6 +236,10 @@ def process_job_posts(
         if tn_id and job.title_norm_id != tn_id:
             job.title_norm_id = tn_id
             title_normed += 1
+
+        org_linked, loc_linked = link_org_and_location(db, job, org_cache, loc_cache)
+        orgs_linked += int(org_linked)
+        locations_linked += int(loc_linked)
 
         skills_detailed = extract_skills_detailed(desc_raw or "")
         skills_sorted = sorted(
@@ -220,6 +338,8 @@ def process_job_posts(
         "title_norm_updated": title_normed,
         "skills_upserted": skills_upserted,
         "job_skills_created": jobskills_created,
+        "orgs_linked": orgs_linked,
+        "locations_linked": locations_linked,
         "quality": {
             "avg": round(sum(quality_scores) / len(quality_scores), 4)
             if quality_scores

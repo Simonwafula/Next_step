@@ -32,7 +32,10 @@ from app.services.pipeline_service import (  # noqa: E402
     PipelineOptions,
     run_incremental_pipeline,
 )
-from app.services.post_ingestion_processing_service import process_job_posts  # noqa: E402
+from app.services.post_ingestion_processing_service import (  # noqa: E402
+    backfill_org_location,
+    process_job_posts,
+)
 from app.services.processing_log_service import (  # noqa: E402
     log_processing_event,
 )
@@ -112,6 +115,22 @@ def post_process(
             "Post-process complete: "
             f"{result.get('processed', 0)} processed (source={source or 'all'})."
         )
+    finally:
+        db.close()
+
+
+@app.command("backfill-org-location")
+def backfill_org_location_cmd(
+    limit: int = typer.Option(5000, help="Max job posts to scan"),
+    apply: bool = typer.Option(
+        False, "--apply", help="Write changes (default is a dry run)"
+    ),
+):
+    """Link job posts missing an organization/location using their own text."""
+    db = SessionLocal()
+    try:
+        result = backfill_org_location(db, limit=limit, dry_run=not apply)
+        typer.echo(result)
     finally:
         db.close()
 

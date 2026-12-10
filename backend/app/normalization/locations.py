@@ -59,3 +59,72 @@ def normalize_location(raw: str) -> tuple[str, str, str]:
         return (parts[0], parts[0], "Kenya")
 
     return (None, None, "Kenya")
+
+
+# ---------------------------------------------------------------------------
+# Location extraction from scraped titles and descriptions (AUD-18)
+# ---------------------------------------------------------------------------
+
+# The 47 counties plus frequently posted towns. Matching is restricted to this
+# list so free text never becomes a bogus Location row.
+KENYA_COUNTIES = [
+    "Mombasa", "Kwale", "Kilifi", "Tana River", "Lamu", "Taita Taveta",
+    "Garissa", "Wajir", "Mandera", "Marsabit", "Isiolo", "Meru",
+    "Tharaka Nithi", "Embu", "Kitui", "Machakos", "Makueni", "Nyandarua",
+    "Nyeri", "Kirinyaga", "Murang'a", "Kiambu", "Turkana", "West Pokot",
+    "Samburu", "Trans Nzoia", "Uasin Gishu", "Elgeyo Marakwet", "Nandi",
+    "Baringo", "Laikipia", "Nakuru", "Narok", "Kajiado", "Kericho", "Bomet",
+    "Kakamega", "Vihiga", "Bungoma", "Busia", "Siaya", "Kisumu", "Homa Bay",
+    "Migori", "Kisii", "Nyamira", "Nairobi",
+]  # fmt: skip
+KENYA_TOWNS = [
+    "Eldoret", "Thika", "Naivasha", "Malindi", "Kitale", "Nanyuki", "Kakuma",
+    "Dadaab", "Lodwar", "Moyale", "Voi", "Ruiru", "Athi River", "Kerugoya",
+    "Watamu", "Diani", "Ukunda", "Kilimani", "Westlands", "Upper Hill",
+    "Karen", "Mlolongo", "Syokimau", "Kitengela", "Juja", "Limuru",
+]  # fmt: skip
+
+_PLACE_PATTERN = re.compile(
+    r"\b("
+    + "|".join(
+        re.escape(p).replace("\\ ", r"[\s-]+")
+        for p in sorted(KENYA_COUNTIES + KENYA_TOWNS, key=len, reverse=True)
+    )
+    + r"|remote)\b",
+    flags=re.IGNORECASE,
+)
+_PLACE_CANON = {p.lower(): p for p in KENYA_COUNTIES + KENYA_TOWNS}
+_LABELLED_LOCATION = re.compile(
+    r"(?:job\s+location|work\s+location|duty\s+station|work\s+station|"
+    r"location|based\s+in)\s*[:\-–]\s*([^\n|;]{2,80})",
+    flags=re.IGNORECASE,
+)
+
+
+def _canonical_place(match: str) -> str:
+    key = re.sub(r"[\s-]+", " ", match.strip().lower())
+    if key == "remote":
+        return "Remote"
+    return _PLACE_CANON.get(key, match.strip().title())
+
+
+def extract_location_raw(
+    title: str | None, description: str | None = None
+) -> str | None:
+    """Return a known Kenyan place (or "Remote") for a scraped job, if stated.
+
+    The description's labelled lines ("Location: Nairobi") take precedence,
+    then the role part of the title ("Coordinator – Moyale at Save the
+    Children"). The employer part of the title is ignored so "Careers at
+    University of Nairobi" does not imply a duty station.
+    """
+    for labelled in _LABELLED_LOCATION.findall(description or "")[:3]:
+        found = _PLACE_PATTERN.search(labelled)
+        if found:
+            return _canonical_place(found.group(1))
+
+    role_part = re.split(r"\s+at\s+", title or "", flags=re.IGNORECASE)[0]
+    found = _PLACE_PATTERN.search(role_part)
+    if found:
+        return _canonical_place(found.group(1))
+    return None
