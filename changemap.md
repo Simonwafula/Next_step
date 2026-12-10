@@ -10,6 +10,12 @@ Benchmark tooling added: `backend/app/evaluation/` (stratified sampler with text
 
 Tests run: ruff 0.14.14 check + format clean; pytest 531 passed, 1 skipped (full backend suite), including new benchmark/metrics/annotation tests and the AUD-22/AUD-26 reconciliation tests. Live benchmark generation was read-only against `nextstep_lmi`; no production rows were written.
 
+## AUD-28 (2026-12-10)
+
+Status: DONE in code (branch `feat/AUD-27-text-segmentation`; not pushed, merged, or deployed). `normalize_location("Kiambu")` returned Thika because the legacy alias table listed `kiambu` under `thika`. Counties and towns from the gazetteer are now canonicalised before the alias table, so Kiambu stays Kiambu and Murang'a keeps its apostrophe. A new `TOWN_COUNTY` map records the county for the 25 posted towns, so a town keeps its county in `region` (`Thika` → `Thika/Kiambu`) instead of repeating itself.
+
+Tests run: ruff clean; pytest test_org_location_extraction.py + test_assignment_quality_improvements.py + test_job_entities.py 75 passed
+
 ## AUD-27 (2026-12-10)
 
 Status: DONE in code (branch `feat/AUD-27-text-segmentation`; not pushed, merged, or deployed). Ingestion cleaned descriptions with `" ".join(text.split())`, which flattened every source into one line and hid all labelled fields from the entity, skill, and task extractors. New `app/normalization/text_segmentation.py` restores boundaries at a fixed field-label vocabulary (`Location`, `Job Type`, `Experience`, `State`, `Working Hours`, `Job descriptions & requirements`, ...) and `clean_description` keeps lines while collapsing intra-line whitespace. Segmentation runs on stored descriptions and inside `extract_location_raw`, so it also repairs rows already in the database. Three supporting fixes fell out of the benchmark: the title's role-part place now outranks a source's generic `State:` metadata (job 649 says Moyale in the title and Nairobi in metadata), short lines that name an employer (`Company: Machakos County Public Service Board`) are no longer read as duty stations, and a `Key: value` metadata line can no longer become an employer in the suffix-line pass.

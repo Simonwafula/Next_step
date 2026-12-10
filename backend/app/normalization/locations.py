@@ -17,7 +17,8 @@ KENYA_LOCATIONS = {
     "kisumu": ["kisumu"],
     "nakuru": ["nakuru", "naivasha"],
     "eldoret": ["eldoret", "uasin gishu"],
-    "thika": ["thika", "kiambu"],
+    "thika": ["thika"],
+    "kiambu": ["kiambu"],
     "machakos": ["machakos"],
     "remote": ["remote", "work from home", "anywhere"],
 }
@@ -25,6 +26,38 @@ KENYA_LOCATIONS = {
 GLOBAL_LOCATION_PATTERNS = {
     "Global": ["global", "worldwide"],
     "International": ["international", "multiple countries", "multinational"],
+}
+
+
+# Towns in KENYA_TOWNS map to the county that contains them, so a town keeps
+# its county in `region` instead of repeating itself ("Thika", "Thika").
+TOWN_COUNTY = {
+    "eldoret": "Uasin Gishu",
+    "thika": "Kiambu",
+    "naivasha": "Nakuru",
+    "malindi": "Kilifi",
+    "kitale": "Trans Nzoia",
+    "nanyuki": "Laikipia",
+    "kakuma": "Turkana",
+    "dadaab": "Garissa",
+    "lodwar": "Turkana",
+    "moyale": "Marsabit",
+    "voi": "Taita Taveta",
+    "ruiru": "Kiambu",
+    "athi river": "Machakos",
+    "kerugoya": "Kirinyaga",
+    "watamu": "Kilifi",
+    "diani": "Kwale",
+    "ukunda": "Kwale",
+    "kilimani": "Nairobi",
+    "westlands": "Nairobi",
+    "upper hill": "Nairobi",
+    "karen": "Nairobi",
+    "mlolongo": "Machakos",
+    "syokimau": "Machakos",
+    "kitengela": "Kajiado",
+    "juja": "Kiambu",
+    "limuru": "Kiambu",
 }
 
 
@@ -40,11 +73,26 @@ def normalize_location(raw: str) -> tuple[str, str, str]:
     r = re.sub(r"\bstate\b", "", r).strip()
     r = re.sub(r"\s+", " ", r)
 
-    # Fast match for known Kenya cities/regions
+    if re.search(r"\b(?:remote|work\s+from\s+home|anywhere)\b", r):
+        return ("Remote", "Remote", "Kenya")
+
+    # Counties and towns are canonicalised before the legacy alias table, so
+    # "Kiambu" stays Kiambu and "Thika" records Kiambu as its region.
+    place = extract_place_mention(raw)
+    if place:
+        county = TOWN_COUNTY.get(place.lower())
+        if county:
+            return (place, county, "Kenya")
+        return (place, place, "Kenya")
+
+    # Alias table for spellings and neighbourhoods outside the gazetteer.
     for canon, patterns in KENYA_LOCATIONS.items():
         if any(p in r for p in patterns):
             if canon == "remote":
                 return ("Remote", "Remote", "Kenya")
+            county = TOWN_COUNTY.get(canon.lower())
+            if county:
+                return (canon.title(), county, "Kenya")
             return (canon.title(), canon.title(), "Kenya")
 
     for canon, patterns in GLOBAL_LOCATION_PATTERNS.items():
