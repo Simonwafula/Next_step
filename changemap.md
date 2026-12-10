@@ -68,6 +68,12 @@ Status: IN_PROGRESS (containment pushed on `feat/AUD-08-paid-access-containment`
 
 Tests run: ruff clean; pytest backend/tests 435 passed (an ordinary user gets 403 with the tier unchanged; an admin grants a target user)
 
+## AUD-11 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-11-beta-signup`; not yet merged or deployed). The hybrid DB session (now module-level _HybridSession) makes refresh/get/flush awaitable. Beta signup awaited session.refresh() after a successful commit, so participants were saved but got a 500, and /beta/track's session.get() failed the same way. Signup and beta.html confirmation copy no longer promise an email/WhatsApp that is never sent.
+
+Tests run: ruff clean; pytest backend/tests 437 passed (2 new in test_beta_signup.py: first signup + retry gives one row and a clear response each time; hybrid await of refresh/get/flush)
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 

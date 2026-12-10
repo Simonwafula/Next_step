@@ -88,8 +88,10 @@ async def beta_signup(
     spots_remaining = 50 - (current_count + 1)
 
     return BetaSignupResponse(
+        # No confirmation email or WhatsApp message is sent yet, so the copy
+        # must not promise one (AUD-11).
         message=(
-            "Successfully registered for beta program! Check your email for next steps."
+            "You're registered for the beta program. We'll contact you with next steps."
         ),
         beta_id=beta_user.id,
         spots_remaining=spots_remaining,

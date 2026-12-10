@@ -44,6 +44,51 @@ def init_db():
     Base.metadata.create_all(bind=engine)
 
 
+class _HybridResult:
+    def __init__(self, result):
+        self._result = result
+
+    def __await__(self):
+        async def _wrap():
+            return self._result
+
+        return _wrap().__await__()
+
+    def __getattr__(self, item):
+        return getattr(self._result, item)
+
+
+class _HybridSession:
+    def __init__(self, sync_session):
+        self._session = sync_session
+
+    def execute(self, *args, **kwargs):
+        return _HybridResult(self._session.execute(*args, **kwargs))
+
+    def commit(self):
+        return _HybridResult(self._session.commit())
+
+    def rollback(self):
+        return _HybridResult(self._session.rollback())
+
+    def close(self):
+        return _HybridResult(self._session.close())
+
+    # refresh/get/flush are awaited by async-style routes (e.g. beta signup);
+    # without these wrappers the await raised after the commit had succeeded.
+    def refresh(self, *args, **kwargs):
+        return _HybridResult(self._session.refresh(*args, **kwargs))
+
+    def get(self, *args, **kwargs):
+        return _HybridResult(self._session.get(*args, **kwargs))
+
+    def flush(self, *args, **kwargs):
+        return _HybridResult(self._session.flush(*args, **kwargs))
+
+    def __getattr__(self, item):
+        return getattr(self._session, item)
+
+
 async def get_db():
     """Async generator that yields a Session compatible with sync + async usage.
 
@@ -51,38 +96,6 @@ async def get_db():
     while the API code expects sync-style `db.execute(...)`. The hybrid wrapper
     supports both without forcing async engines.
     """
-
-    class _HybridResult:
-        def __init__(self, result):
-            self._result = result
-
-        def __await__(self):
-            async def _wrap():
-                return self._result
-
-            return _wrap().__await__()
-
-        def __getattr__(self, item):
-            return getattr(self._result, item)
-
-    class _HybridSession:
-        def __init__(self, sync_session):
-            self._session = sync_session
-
-        def execute(self, *args, **kwargs):
-            return _HybridResult(self._session.execute(*args, **kwargs))
-
-        def commit(self):
-            return _HybridResult(self._session.commit())
-
-        def rollback(self):
-            return _HybridResult(self._session.rollback())
-
-        def close(self):
-            return _HybridResult(self._session.close())
-
-        def __getattr__(self, item):
-            return getattr(self._session, item)
 
     # Ensure tables exist for SQLite in this process before yielding session
     if DATABASE_URL.startswith("sqlite"):
