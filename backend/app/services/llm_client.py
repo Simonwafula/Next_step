@@ -1,13 +1,19 @@
-"""Provider-agnostic chat client (Google AI Studio Gemini or OpenAI).
+"""Provider-agnostic chat client (Gemini, Groq, or OpenAI).
 
-Gemini is reached through Google's OpenAI-compatible endpoint, so a single
-``openai`` (v1) client serves both providers.
+Gemini and Groq are reached through their OpenAI-compatible endpoints, so a
+single ``openai`` (v1) client serves every provider.
+
+Every provider with a key is used, in order: the primary first, then the
+others as fallbacks (Gemini, Groq, OpenAI).  A failed call (network, auth,
+quota, region block, empty answer) moves on to the next provider.
 
 Configuration (service environment file):
-- ``GEMINI_API_KEY``: Google AI Studio key. When set, Gemini is the default.
-- ``OPENAI_API_KEY``: used when no Gemini key is set (or LLM_PROVIDER=openai).
-- ``LLM_PROVIDER``: optional override, ``gemini`` or ``openai``.
-- ``LLM_MODEL``: optional model override (default per provider below).
+- ``GEMINI_API_KEY``: Google AI Studio key.
+- ``GROQ_API_KEY``: Groq key (https://console.groq.com).
+- ``OPENAI_API_KEY``: OpenAI key.
+- ``LLM_PROVIDER``: optional primary, ``gemini``, ``groq`` or ``openai``.
+- ``LLM_MODEL``: optional model override for the primary provider.
+- ``GROQ_MODEL``: Groq model, default ``openai/gpt-oss-120b``.
 - ``LLM_TIMEOUT_SECONDS``: request timeout, default 30.
 """
 
@@ -21,12 +27,25 @@ from functools import lru_cache
 logger = logging.getLogger(__name__)
 
 GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
 _DEFAULT_MODELS = {
     # Alias that tracks Google's current Flash model (free tier available).
     "gemini": "gemini-flash-latest",
+    "groq": "openai/gpt-oss-120b",
     "openai": "gpt-4o-mini",
 }
-_KEY_ENV = {"gemini": "GEMINI_API_KEY", "openai": "OPENAI_API_KEY"}
+_KEY_ENV = {
+    "gemini": "GEMINI_API_KEY",
+    "groq": "GROQ_API_KEY",
+    "openai": "OPENAI_API_KEY",
+}
+_MODEL_ENV = {"groq": "GROQ_MODEL"}
+_BASE_URLS = {"gemini": GEMINI_BASE_URL, "groq": GROQ_BASE_URL, "openai": None}
+# Order used for the default primary and for fallbacks.
+_PROVIDER_ORDER = ("gemini", "groq", "openai")
+# Reasoning models spend part of max_tokens on hidden reasoning; give them
+# headroom so answers are not empty or truncated.
+_REASONING_HEADROOM = {"gemini": 4, "groq": 4}
 
 
 class LLMUnavailable(RuntimeError):
@@ -42,26 +61,38 @@ class LLMConfig:
     timeout: float
 
 
+def llm_configs() -> list[LLMConfig]:
+    """All providers with a key: the primary first, then fallbacks."""
+    available = [p for p in _PROVIDER_ORDER if os.getenv(_KEY_ENV[p])]
+    if not available:
+        return []
+    preferred = (os.getenv("LLM_PROVIDER") or "").strip().lower()
+    primary = preferred if preferred in available else available[0]
+    ordered = [primary] + [p for p in available if p != primary]
+    timeout = float(os.getenv("LLM_TIMEOUT_SECONDS", "30"))
+    configs = []
+    for provider in ordered:
+        model = None
+        if provider == primary:
+            model = os.getenv("LLM_MODEL")
+        if not model and provider in _MODEL_ENV:
+            model = os.getenv(_MODEL_ENV[provider])
+        configs.append(
+            LLMConfig(
+                provider=provider,
+                model=model or _DEFAULT_MODELS[provider],
+                api_key=os.getenv(_KEY_ENV[provider]) or "",
+                base_url=_BASE_URLS[provider],
+                timeout=timeout,
+            )
+        )
+    return configs
+
+
 def llm_config() -> LLMConfig | None:
-    """Resolve the active provider from the environment, or None."""
-    provider = (os.getenv("LLM_PROVIDER") or "").strip().lower()
-    if provider not in _KEY_ENV:
-        if os.getenv("GEMINI_API_KEY"):
-            provider = "gemini"
-        elif os.getenv("OPENAI_API_KEY"):
-            provider = "openai"
-        else:
-            return None
-    api_key = os.getenv(_KEY_ENV[provider]) or ""
-    if not api_key:
-        return None
-    return LLMConfig(
-        provider=provider,
-        model=os.getenv("LLM_MODEL") or _DEFAULT_MODELS[provider],
-        api_key=api_key,
-        base_url=GEMINI_BASE_URL if provider == "gemini" else None,
-        timeout=float(os.getenv("LLM_TIMEOUT_SECONDS", "30")),
-    )
+    """The primary provider, or None when no key is configured."""
+    configs = llm_configs()
+    return configs[0] if configs else None
 
 
 def llm_configured() -> bool:
@@ -82,13 +113,24 @@ async def chat(
     max_tokens: int = 800,
     temperature: float = 0.7,
 ) -> str:
-    """Return the assistant's text for a single-turn chat."""
-    cfg = llm_config()
-    if cfg is None:
+    """Return the assistant's text, falling back across providers."""
+    configs = llm_configs()
+    if not configs:
         raise LLMUnavailable("No LLM provider configured")
-    # Gemini Flash models spend part of the token budget on internal
-    # reasoning, so give them headroom to avoid empty/truncated answers.
-    budget = max_tokens * 4 if cfg.provider == "gemini" else max_tokens
+    last_error: LLMUnavailable | None = None
+    for cfg in configs:
+        try:
+            return await _chat_once(cfg, system, user, max_tokens, temperature)
+        except LLMUnavailable as exc:
+            last_error = exc
+    assert last_error is not None
+    raise last_error
+
+
+async def _chat_once(
+    cfg: LLMConfig, system: str, user: str, max_tokens: int, temperature: float
+) -> str:
+    budget = max_tokens * _REASONING_HEADROOM.get(cfg.provider, 1)
     try:
         response = await _client(
             cfg.api_key, cfg.base_url, cfg.timeout
@@ -110,5 +152,6 @@ async def chat(
         (response.choices[0].message.content or "").strip() if response.choices else ""
     )
     if not content:
+        logger.error("LLM returned empty content (%s/%s)", cfg.provider, cfg.model)
         raise LLMUnavailable("Empty response")
     return content

@@ -28,7 +28,7 @@ class AIService:
             max_features=5000, stop_words="english", ngram_range=(1, 2)
         )
 
-        # LLM provider (Gemini or OpenAI) is resolved per call in llm_client.
+        # LLM providers (Gemini, Groq, OpenAI, with fallback) resolve per call in llm_client.
 
         # Skills extraction patterns
         self.skill_patterns = {
