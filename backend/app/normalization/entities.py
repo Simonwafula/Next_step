@@ -81,6 +81,12 @@ _LOCATION_PHRASE = re.compile(
 
 _SENTENCE_SUFFIXES = re.compile(r"\b(?:ltd|limited|inc|plc|co)\.$", re.IGNORECASE)
 
+# "10 Government Agencies ...", "Multiple Vacancies ...": a roundup that names
+# several employers rather than one.
+_MULTI_EMPLOYER_TITLE = re.compile(
+    r"^\s*(?:\d{2,}|multiple|several|various)\b", flags=re.IGNORECASE
+)
+
 # A short line that names an employer or a field, not a duty station, even if it
 # contains a place word ("Company: Machakos County Public Service Board").
 _ORG_LINE = re.compile(
@@ -246,6 +252,12 @@ def extract_company_detailed(
                 title,
                 description,
             )
+
+    # A count-led roundup aggregates many employers ("10 Government Agencies
+    # with Open Job ... Opportunities"); its description names the publisher
+    # and a list, so one description line would be an arbitrary guess (AUD-30).
+    if is_roundup_title(title) and _MULTI_EMPLOYER_TITLE.match(title or ""):
+        return None
 
     labelled = _company_from_labelled_lines(description or "")
     if labelled:

@@ -251,3 +251,46 @@ def test_location_without_supporting_text_is_dropped():
     entity = extract_location_detailed("Accountant at X", description)
 
     assert entity is None or "nairobi" in entity["evidence"].lower()
+
+
+@pytest.mark.parametrize(
+    ("title", "expected"),
+    [
+        ("Logistics Clerk Job at Metrotrans Investment Limited Kenya 2026",
+         "Metrotrans Investment Limited"),
+        ("Manager at Equity Bank Kenya - 2026", "Equity Bank Kenya"),
+        ("Driver at Safaricom Kenya", "Safaricom Kenya"),
+    ],
+)  # fmt: skip
+def test_title_company_drops_listing_metadata(title, expected):
+    """AUD-30: the posting year and country are not part of the employer."""
+    entity = extract_company_detailed(title)
+
+    assert entity is not None
+    assert entity["value"] == expected
+
+
+def test_multi_employer_roundup_has_no_single_employer():
+    """AUD-30: a count-led roundup must not pick one of its employers."""
+    title = (
+        "10 Government Agencies with Open Job and Internship Opportunities "
+        "in Kenya – December 2026"
+    )
+    description = (
+        "The Government Advertising Agency (GAA) has published a collection "
+        "of announcements.\nCompany: Public Service Commission"
+    )
+
+    assert extract_company_detailed(title, description) is None
+
+
+def test_single_employer_roundup_still_resolves():
+    """AUD-30: the multi-employer guard must not hide a real roundup employer."""
+    title = (
+        "Kenya Revenue Authority (KRA) Industrial Attachment and Internship "
+        "Programme 2026"
+    )
+    entity = extract_company_detailed(title, "", known_orgs=["Kenya Revenue Authority"])
+
+    assert entity is not None
+    assert entity["value"] == "Kenya Revenue Authority"

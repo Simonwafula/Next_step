@@ -123,6 +123,13 @@ def normalize_company_name(raw: str) -> str:
 # trailing country marker, e.g. "Assistant Finance Officer Job at X – Kenya".
 _TITLE_AT_SPLIT = re.compile(r"\s+at\s+", flags=re.IGNORECASE)
 _TRAILING_COUNTRY = re.compile(r"\s*[-–—|,(]\s*kenya\s*\)?\s*$", flags=re.IGNORECASE)
+_TRAILING_YEAR = re.compile(r"\s*[-–—|,(]?\s*(?:19|20)\d{2}\s*$")
+# "... Limited Kenya" is a suffix plus a country marker, unlike the company
+# name "Safaricom Kenya".
+_TRAILING_COUNTRY_AFTER_SUFFIX = re.compile(
+    r"\b(limited|ltd|plc|llc|inc|incorporated)\s+kenya\s*\)?\s*$",
+    flags=re.IGNORECASE,
+)
 _GENERIC_COMPANY = re.compile(
     r"^(a|an|the)\s+(leading|reputable|well[- ]established|growing|reputed|"
     r"top|large|fast[- ]growing|renowned|client|company|organi[sz]ation)\b|"
@@ -146,7 +153,11 @@ def extract_company_from_title(title: str | None) -> str | None:
     if len(parts) < 2:
         return None
     candidate = parts[-1]
+    # Listing metadata clings to the tail: "Metrotrans Investment Limited Kenya
+    # 2026". Strip the year first so the country marker becomes trailing again.
+    candidate = _TRAILING_YEAR.sub("", candidate)
     candidate = _TRAILING_COUNTRY.sub("", candidate)
+    candidate = _TRAILING_COUNTRY_AFTER_SUFFIX.sub(r"\1", candidate)
     candidate = candidate.strip(" .,:;-–—|\"'?!")
     if not (2 <= len(candidate) <= 120):
         return None
