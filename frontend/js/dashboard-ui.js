@@ -753,8 +753,17 @@ const boot = async () => {
         }
 
         if (dashboardSignOut) {
-            dashboardSignOut.addEventListener('click', () => {
-                clearAuth();
+            dashboardSignOut.addEventListener('click', async () => {
+                dashboardSignOut.disabled = true;
+                const result = await window.NEXTSTEP_SESSION.createSession({
+                    apiBase,
+                    storageKey: authStorageKey,
+                }).signOut();
+                dashboardSignOut.disabled = false;
+                if (!result.ok) {
+                    window.alert(result.message);
+                    return;
+                }
                 window.location.href = 'index.html';
             });
         }

@@ -1,4 +1,4 @@
-// Shared session helper. Access tokens last 30 minutes; when an
+// Shared session helper (renewal and sign-out). Access tokens last 30 minutes; when an
 // authenticated (Bearer) request gets 401, renew the access token once with
 // the stored refresh token (or the httponly refresh cookie) and retry.
 (function (global) {
@@ -85,7 +85,39 @@
             return payload;
         };
 
-        return { getAuth, refresh, requestJson };
+        // Ask the backend to clear the httponly session cookies, then drop
+        // the stored tokens. If the server cannot be reached, keep the local
+        // session so the page does not claim a sign-out that did not happen.
+        const signOut = async () => {
+            const auth = getAuth();
+            const headers = {};
+            if (auth && auth.access_token) {
+                headers.Authorization = `Bearer ${auth.access_token}`;
+            }
+            let response;
+            try {
+                response = await doFetch(`${apiBase}/auth/logout`, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    headers,
+                });
+            } catch (error) {
+                return {
+                    ok: false,
+                    message: 'Could not reach the server, so you are still signed in. Please try again.',
+                };
+            }
+            if (!response.ok) {
+                return {
+                    ok: false,
+                    message: `Sign-out failed (${response.status}), so you are still signed in. Please try again.`,
+                };
+            }
+            store.removeItem(storageKey);
+            return { ok: true };
+        };
+
+        return { getAuth, refresh, requestJson, signOut };
     };
 
     global.NEXTSTEP_SESSION = { createSession };

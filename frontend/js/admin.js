@@ -1477,8 +1477,17 @@ const boot = async () => {
         }
 
         if (adminSignOut) {
-            adminSignOut.addEventListener('click', () => {
-                clearAuth();
+            adminSignOut.addEventListener('click', async () => {
+                adminSignOut.disabled = true;
+                const result = await window.NEXTSTEP_SESSION.createSession({
+                    apiBase,
+                    storageKey: authStorageKey,
+                }).signOut();
+                adminSignOut.disabled = false;
+                if (!result.ok) {
+                    window.alert(result.message);
+                    return;
+                }
                 window.location.href = 'index.html';
             });
         }

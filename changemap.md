@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## AUD-10 (2026-12-10)
+
+Status: DONE (branch `feat/AUD-10-browser-sign-out`). Sign-out on all three pages calls the backend logout and reports failures; logout clears cookies without needing a valid access token. Tests: `backend/tests/test_browser_sign_out.py` (Node harness for signOut success/offline/500, button wiring on each page, logout-then-reload 401, logout after access-token expiry). Checks: ruff clean; pytest 501 passed; `node --check` on all four scripts.
+
 ## AUD-23 (2026-12-10)
 
 Status: DONE (branch `feat/AUD-23-admin-session-refresh`). The admin page now renews its 30-minute access token through `frontend/js/session.js` instead of dropping to the "Session expired" gate. Frontend only; no backend restart needed. Checks: ruff check and format clean; pytest 493 passed; `node --check` on session.js and admin.js.

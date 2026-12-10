@@ -1369,7 +1369,17 @@ googleButtons.forEach((button) => {
     });
 });
 
-logoutBtn.addEventListener('click', () => {
+logoutBtn.addEventListener('click', async () => {
+    logoutBtn.disabled = true;
+    const result = await window.NEXTSTEP_SESSION.createSession({
+        apiBase,
+        storageKey: authStorageKey,
+    }).signOut();
+    logoutBtn.disabled = false;
+    if (!result.ok) {
+        window.alert(result.message);
+        return;
+    }
     resetAuthState();
     userDropdown.classList.remove('active');
 });

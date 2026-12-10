@@ -564,8 +564,13 @@ async def update_user_profile(
 
 
 @router.post("/logout")
-async def logout(response: Response, current_user: User = Depends(get_current_user)):
-    """Logout user (client should discard tokens)."""
+async def logout(response: Response):
+    """Clear the session cookies.
+
+    No valid access token is required: a browser whose 30-minute access
+    token has lapsed must still be able to drop its 7-day refresh cookie.
+    Clearing cookies reveals nothing and changes no server data.
+    """
     _clear_auth_cookies(response)
     return {"message": "Successfully logged out"}
 
