@@ -86,6 +86,46 @@ def _get_employer_account(current_user: User, db: Session) -> EmployerAccount:
     return employer
 
 
+def _require_owned_job(
+    job_post_id: int, employer: EmployerAccount, db: Session
+) -> JobPost:
+    """Return the job only if it belongs to the employer's organization.
+
+    Unknown jobs and other organizations' jobs both return 404 so callers
+    cannot probe which postings exist elsewhere.
+    """
+    job = db.execute(
+        select(JobPost).where(JobPost.id == job_post_id)
+    ).scalar_one_or_none()
+    if not job or job.org_id is None or job.org_id != employer.org_id:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Job post not found."
+        )
+    return job
+
+
+def _require_applicants(job_post_id: int, user_ids: list[int], db: Session) -> None:
+    """Reject the request unless every candidate applied to this job."""
+    wanted = set(user_ids)
+    if not wanted:
+        return
+    applied = set(
+        db.execute(
+            select(JobApplication.user_id).where(
+                JobApplication.job_post_id == job_post_id,
+                JobApplication.user_id.in_(wanted),
+            )
+        )
+        .scalars()
+        .all()
+    )
+    if wanted - applied:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Candidates must have applied to this job.",
+        )
+
+
 def _resolve_role_family(job_post_id: int, db: Session) -> str | None:
     job = db.execute(
         select(JobPost).where(JobPost.id == job_post_id)
@@ -136,7 +176,8 @@ def score_candidates_for_job(
     Also includes an intelligence sidecar with required skills, demand,
     and salary data from the LMI layer (T-DS-954).
     """
-    _get_employer_account(current_user, db)
+    employer = _get_employer_account(current_user, db)
+    _require_owned_job(job_post_id, employer, db)
 
     # Collect applicants
     applications = (
@@ -188,15 +229,8 @@ def create_shortlist(
     Scores each listed candidate and stores the result + intelligence sidecar.
     """
     employer = _get_employer_account(current_user, db)
-
-    # Verify job exists
-    job = db.execute(
-        select(JobPost).where(JobPost.id == job_post_id)
-    ).scalar_one_or_none()
-    if not job:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Job post not found."
-        )
+    _require_owned_job(job_post_id, employer, db)
+    _require_applicants(job_post_id, body.candidate_user_ids, db)
 
     role_family = _resolve_role_family(job_post_id, db)
     sidecar = build_intelligence_sidecar(role_family, db)
@@ -353,6 +387,8 @@ def submit_rating(
     reason (optional) must be one of EMPLOYER_RATING_REASONS.
     """
     employer = _get_employer_account(current_user, db)
+    _require_owned_job(body.job_post_id, employer, db)
+    _require_applicants(body.job_post_id, [body.candidate_user_id], db)
 
     if body.sentiment not in EMPLOYER_RATING_SENTIMENTS:
         raise HTTPException(

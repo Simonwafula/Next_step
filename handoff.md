@@ -1745,3 +1745,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Admin guard added to /api/scrapers/status, run/{site}, run-all, migrate, and recent-jobs. Before this they needed no login and were publicly reachable through the /api proxy (public GET /api/scrapers/status returned 200 on 2026-12-10). The whole /api/workflow router is now admin-only (it previously accepted any signed-in user). No frontend page calls these routes.
 - Checks: ruff clean; pytest backend/tests 430 passed (15 new in test_maintenance_authorization.py: anonymous 401 / ordinary 403 with no job queued, and admin queues once); 13 of the new tests fail with the fix reverted
 - Next: AUD-06 employer and candidate access
+
+## 2026-12-10 17:44 — AUD-06
+
+- Branch: `feat/AUD-06-employer-access`
+- Employer scoring, shortlisting, and rating now require that the job belongs to the employer's organization (404 otherwise, so other organizations' postings cannot be probed). Shortlists and ratings also require every candidate to have applied to that job (403). Denied requests return no candidate data and write no records. Existing shortlist and rating tests now use real applicants.
+- Checks: ruff clean; pytest backend/tests 434 passed (4 new in test_employer_access.py: two employers, an applicant, and a nonapplicant); 3 of the new tests fail with the fix reverted
+- Next: AUD-07 beta administration UI

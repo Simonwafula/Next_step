@@ -174,6 +174,22 @@ def job_with_entities(db_session_factory, org):
 # ---------------------------------------------------------------------------
 
 
+@pytest.fixture()
+def applicant(db_session_factory, candidate_user, job_with_entities):
+    """candidate_user has applied to job_with_entities (AUD-06 precondition)."""
+    db = db_session_factory()
+    db.add(
+        JobApplication(
+            user_id=candidate_user.id,
+            job_post_id=job_with_entities.id,
+            status="applied",
+        )
+    )
+    db.commit()
+    db.close()
+    return candidate_user
+
+
 class TestScoringService:
     def test_score_returns_required_shape(
         self, db_session_factory, candidate_user, job_with_entities
@@ -344,7 +360,12 @@ class TestEmployerAPI:
         assert "overall_score" in data["results"][0]
 
     def test_create_shortlist(
-        self, db_session_factory, employer_user, candidate_user, job_with_entities
+        self,
+        db_session_factory,
+        employer_user,
+        candidate_user,
+        job_with_entities,
+        applicant,
     ):
         app = _make_app(db_session_factory, employer_user.id)
         client = TestClient(app)
@@ -359,7 +380,12 @@ class TestEmployerAPI:
         assert "intelligence_sidecar" in data
 
     def test_get_shortlist(
-        self, db_session_factory, employer_user, candidate_user, job_with_entities
+        self,
+        db_session_factory,
+        employer_user,
+        candidate_user,
+        job_with_entities,
+        applicant,
     ):
         app = _make_app(db_session_factory, employer_user.id)
         client = TestClient(app)
@@ -379,7 +405,12 @@ class TestEmployerAPI:
         assert data["entries"][0]["rank"] == 1
 
     def test_list_shortlists(
-        self, db_session_factory, employer_user, candidate_user, job_with_entities
+        self,
+        db_session_factory,
+        employer_user,
+        candidate_user,
+        job_with_entities,
+        applicant,
     ):
         app = _make_app(db_session_factory, employer_user.id)
         client = TestClient(app)

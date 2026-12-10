@@ -208,7 +208,7 @@ def application(db_session_factory, candidate_user, job):
 
 class TestEmployerRating:
     def test_submit_rating_success(
-        self, db_session_factory, employer_user, candidate_user, job
+        self, db_session_factory, employer_user, candidate_user, job, application
     ):
         app = _employer_app(db_session_factory, employer_user.id)
         client = TestClient(app)
@@ -228,7 +228,7 @@ class TestEmployerRating:
         assert data["reason"] == "strong_technical_fit"
 
     def test_invalid_sentiment_rejected(
-        self, db_session_factory, employer_user, candidate_user, job
+        self, db_session_factory, employer_user, candidate_user, job, application
     ):
         app = _employer_app(db_session_factory, employer_user.id)
         client = TestClient(app)

@@ -56,6 +56,12 @@ Status: DONE (pushed on `feat/AUD-05-maintenance-auth`; not yet merged or deploy
 
 Tests run: ruff clean; pytest backend/tests 430 passed (15 new in test_maintenance_authorization.py: anonymous 401 / ordinary 403 with no job queued, and admin queues once); 13 of the new tests fail with the fix reverted
 
+## AUD-06 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-06-employer-access`; not yet merged or deployed). Employer scoring, shortlisting, and rating now require that the job belongs to the employer's organization (404 otherwise, so other organizations' postings cannot be probed). Shortlists and ratings also require every candidate to have applied to that job (403). Denied requests return no candidate data and write no records. Existing shortlist and rating tests now use real applicants.
+
+Tests run: ruff clean; pytest backend/tests 434 passed (4 new in test_employer_access.py: two employers, an applicant, and a nonapplicant); 3 of the new tests fail with the fix reverted
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 
