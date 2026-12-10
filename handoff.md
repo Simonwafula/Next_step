@@ -1738,3 +1738,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - get_current_user now accepts only type=access JWTs. Refresh and password-reset tokens can no longer authorize API requests; refresh and reset remain confined to their own endpoints.
 - Checks: ruff clean; pytest backend/tests 415 passed (3 new in test_session_purpose.py covering access/refresh/reset/expired); the new test fails with the fix reverted
 - Next: AUD-05 maintenance authorization
+
+## 2026-12-10 17:42 — AUD-05
+
+- Branch: `feat/AUD-05-maintenance-auth`
+- Admin guard added to /api/scrapers/status, run/{site}, run-all, migrate, and recent-jobs. Before this they needed no login and were publicly reachable through the /api proxy (public GET /api/scrapers/status returned 200 on 2026-12-10). The whole /api/workflow router is now admin-only (it previously accepted any signed-in user). No frontend page calls these routes.
+- Checks: ruff clean; pytest backend/tests 430 passed (15 new in test_maintenance_authorization.py: anonymous 401 / ordinary 403 with no job queued, and admin queues once); 13 of the new tests fail with the fix reverted
+- Next: AUD-06 employer and candidate access

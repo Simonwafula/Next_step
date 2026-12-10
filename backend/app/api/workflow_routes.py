@@ -7,7 +7,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db.database import get_db, SessionLocal
 from ..services.automated_workflow_service import automated_workflow_service
-from ..services.auth_service import get_current_user
+from ..services.auth_service import get_current_user, require_admin
 from ..services.processing_log_service import (
     log_processing_event_async,
     update_processing_event,
@@ -16,7 +16,13 @@ from ..db.models import User
 
 logger = logging.getLogger(__name__)
 
-router = APIRouter(prefix="/api/workflow", tags=["workflow"])
+# Every workflow control starts scrapers, processing, or training jobs, so the
+# whole router is restricted to administrators (AUD-05).
+router = APIRouter(
+    prefix="/api/workflow",
+    tags=["workflow"],
+    dependencies=[Depends(require_admin())],
+)
 
 
 async def _run_insights_async() -> Dict[str, Any]:

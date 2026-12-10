@@ -539,7 +539,7 @@ def graduate_programs(
 
 
 @api_router.get("/scrapers/status")
-async def scraper_status():
+async def scraper_status(_admin=Depends(require_admin())):
     """Get status of scrapers and database."""
     return await scraper_service.get_scraper_status()
 
@@ -547,6 +547,7 @@ async def scraper_status():
 @api_router.post("/scrapers/run/{site_name}")
 async def run_scraper(
     site_name: str,
+    _admin=Depends(require_admin()),
     process_jobs: bool = Query(
         True, description="Process scraper output into job processor"
     ),
@@ -571,6 +572,7 @@ async def run_scraper(
 
 @api_router.post("/scrapers/run-all")
 async def run_all_scrapers(
+    _admin=Depends(require_admin()),
     process_jobs: bool = Query(
         True, description="Process scraper output into job processor"
     ),
@@ -593,13 +595,14 @@ async def run_all_scrapers(
 
 
 @api_router.post("/scrapers/migrate")
-async def migrate_sqlite_to_postgres():
+async def migrate_sqlite_to_postgres(_admin=Depends(require_admin())):
     """Migrate data from SQLite to PostgreSQL."""
     return await scraper_service.migrate_sqlite_to_postgres()
 
 
 @api_router.get("/scrapers/recent-jobs")
 async def get_recent_jobs(
+    _admin=Depends(require_admin()),
     limit: int = Query(10, description="Number of recent jobs to return"),
 ):
     """Get recent jobs from the database."""

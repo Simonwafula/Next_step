@@ -50,6 +50,12 @@ Status: DONE (pushed on `feat/AUD-04-session-purpose`; not yet merged or deploye
 
 Tests run: ruff clean; pytest backend/tests 415 passed (3 new in test_session_purpose.py covering access/refresh/reset/expired); the new test fails with the fix reverted
 
+## AUD-05 (2026-12-10)
+
+Status: DONE (pushed on `feat/AUD-05-maintenance-auth`; not yet merged or deployed). Admin guard added to /api/scrapers/status, run/{site}, run-all, migrate, and recent-jobs. Before this they needed no login and were publicly reachable through the /api proxy (public GET /api/scrapers/status returned 200 on 2026-12-10). The whole /api/workflow router is now admin-only (it previously accepted any signed-in user). No frontend page calls these routes.
+
+Tests run: ruff clean; pytest backend/tests 430 passed (15 new in test_maintenance_authorization.py: anonymous 401 / ordinary 403 with no job queued, and admin queues once); 13 of the new tests fail with the fix reverted
+
 ## Legend
 - TODO, IN_PROGRESS, BLOCKED, DONE
 
