@@ -31,9 +31,9 @@ The `nextstep.co.ke` vhost should:
 
 - serve `/` from the frontend docroot
 - proxy `/api/` to `127.0.0.1:8010` (live: works)
-- proxy `/r/` to `127.0.0.1:8010` (live: **not routed**, the public URL returns 404)
-- proxy `/health` to `127.0.0.1:8010` (live: **not routed**, the public URL returns 404; tracked as AUD-13)
-- do not route `/health/detailed` publicly, because it contains internal diagnostics
+- proxy `/r/apply/` to `127.0.0.1:8010` for employer apply redirects (live: works; other `/r/` paths are not routed)
+- public status is `https://nextstep.co.ke/api/health`, served through the existing `/api/` proxy (AUD-13). It returns `{"status", "database", "timestamp"}` only: 200 when the API and database are up, 503 `degraded` when the database is unreachable, and LiteSpeed's 503 when the backend is down. It is sent with `Cache-Control: no-store`.
+- `/health` and `/health/detailed` stay local-only (`127.0.0.1:8010`); do not route them publicly. `/health/detailed` reports the database type and error class for operators.
 
 ## Standard Deploy Procedure
 
@@ -53,7 +53,7 @@ The `nextstep.co.ke` vhost should:
 6. Verify:
    - `curl http://127.0.0.1:8010/health`
    - `curl http://127.0.0.1:8010/api/search?limit=1`
-   - `curl https://nextstep.co.ke/health`
+   - `curl https://nextstep.co.ke/api/health`
    - `curl https://nextstep.co.ke/api/search?limit=1`
 
 ## Source of Truth Files

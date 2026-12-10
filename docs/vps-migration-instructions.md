@@ -87,8 +87,8 @@ sudo systemctl restart nextstep-backend
 # Test search endpoint
 curl https://nextstep.co.ke/api/search?q=data%20analyst
 
-# Test health endpoint
-curl https://nextstep.co.ke/health
+# Test health endpoint (public status; /health is local-only)
+curl https://nextstep.co.ke/api/health
 ```
 
 ---

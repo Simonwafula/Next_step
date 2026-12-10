@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from sqlalchemy import func, select, text
@@ -84,10 +84,49 @@ def health_detailed():
         }
         db.close()
     except Exception as e:
+        # Log the details; never echo driver messages (hosts, users, SQL).
+        logger.error("Health check database error: %s", type(e).__name__)
         health_status["status"] = "unhealthy"
-        health_status["checks"]["database"] = {"status": "unhealthy", "error": str(e)}
+        health_status["checks"]["database"] = {
+            "status": "unhealthy",
+            "error": type(e).__name__,
+        }
 
     return health_status
+
+
+def _database_reachable() -> bool:
+    db = None
+    try:
+        db = SessionLocal()
+        db.execute(text("SELECT 1"))
+        return True
+    except Exception as e:
+        logger.error("Public health check database error: %s", type(e).__name__)
+        return False
+    finally:
+        if db is not None:
+            db.close()
+
+
+@app.get("/api/health")
+def public_health(response: Response):
+    """Public status behind the existing /api/ proxy.
+
+    Reports only whether the API is serving and can reach its database:
+    200 when healthy, 503 when the database is unreachable.  If the backend
+    itself is down, LiteSpeed answers 503 for this URL.  Diagnostics stay on
+    the local-only /health/detailed.
+    """
+    response.headers["Cache-Control"] = "no-store"
+    database_ok = _database_reachable()
+    if not database_ok:
+        response.status_code = 503
+    return {
+        "status": "ok" if database_ok else "degraded",
+        "database": "ok" if database_ok else "unavailable",
+        "timestamp": datetime.utcnow().isoformat(),
+    }
 
 
 @app.get("/api/ingestion/status")

@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## AUD-13 (2026-12-10)
+
+Status: DONE (branch `feat/AUD-13-health-reporting`). Public `GET /api/health` (status, database, timestamp; 503 degraded; no-store). `/health/detailed` stops echoing driver error text. Docs aligned. Tests: `backend/tests/test_public_health.py`. Checks: ruff clean; full pytest passed.
+
 ## AI-02 (2026-12-10)
 
 Status: DONE (branch `feat/AI-02-groq-fallback`, stacked on AUD-10). Groq provider plus ordered fallback across Gemini, Groq, and OpenAI in `backend/app/services/llm_client.py`. Tests in `backend/tests/test_llm_client.py`: ordering, overrides, region-blocked Gemini falling back to Groq, empty-answer fallback, all-fail raises. Checks: ruff clean; full pytest passed.

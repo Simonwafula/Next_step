@@ -431,8 +431,8 @@ python test_processors.py
 
 #### Health Checks
 ```bash
-## Check system health
-GET /health
+## Check system health (public: /api/health; local-only: /health, /health/detailed)
+GET /api/health
 
 ## Check scraper status
 GET /api/scrapers/status

@@ -448,7 +448,7 @@ sudo ufw allow 22    # SSH
    - Review nginx/OpenLiteSpeed logs
 
 ##### Health Check Endpoints
-- Backend Health: `https://nextstep.co.ke/api/health`
+- Backend Health: `https://nextstep.co.ke/api/health` (public: status and database only; 503 when degraded or down)
 - Workflow Status: `https://nextstep.co.ke/api/workflow/workflow-status`
 
 #### 13. Next Steps
