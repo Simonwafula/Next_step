@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## AUD-14 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-14-homepage-trending`, stacked on AUD-13). Removed the homepage `loadTrendingChips` loader: it requested the nonexistent `/api/trending` on every load and targeted a missing `#trendingChips` element. Trending skills and hiring companies stay in the market-pulse panel. Tests: `backend/tests/test_homepage_api_routes.py` (every `${apiBase}` path in the homepage scripts must be a registered OpenAPI route; fails on the old script with `['/trending']`). Checks: ruff clean; full pytest 512 passed.
+
 ## AUD-13 (2026-12-10)
 
 Status: DONE (branch `feat/AUD-13-health-reporting`). Public `GET /api/health` (status, database, timestamp; 503 degraded; no-store). `/health/detailed` stops echoing driver error text. Docs aligned. Tests: `backend/tests/test_public_health.py`. Checks: ruff clean; full pytest passed.
