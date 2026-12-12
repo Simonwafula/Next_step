@@ -146,7 +146,7 @@ Work rules for this queue:
 
 | Open | Issue | Change and acceptance check |
 | --- | --- | --- |
-| [ ] | DS-01 e5 prefixes | Search embeds queries as `query: {q}` (`services/search.py:700`), but job text is embedded with no prefix (`services/ai_service.py:139`, `tasks/processing_tasks.py:632`). The e5 model needs `passage: ` for documents. Add one helper in `ml/embeddings.py` for both prefixes, use it for every call, and re-embed the corpus. Check: a fixed query scores its matching job above an unrelated job; a test asserts both prefixes are present. |
+| [x] | DS-01 e5 prefixes | Search embeds queries as `query: {q}` (`services/search.py:700`), but job text is embedded with no prefix (`services/ai_service.py:139`, `tasks/processing_tasks.py:632`). The e5 model needs `passage: ` for documents. Add one helper in `ml/embeddings.py` for both prefixes, use it for every call, and re-embed the corpus. Check: a fixed query scores its matching job above an unrelated job; a test asserts both prefixes are present. |
 | [ ] | DS-02 Salary from data | `services/salary_service.py` uses hand-set bands and multipliers, and its `confidence` is a fixed add-up (0.45/0.65/0.85/0.95), so it shows precision the data does not support. Estimate from the stored salary rows: percentile bands per role family and seniority (`lmi.get_salary_insights` already does `percentile_cont`), shrink to the global median when the sample is small, and return the sample size. Check: the response includes n and an interval; a small-sample role is marked low confidence; numbers move when test rows change. |
 | [ ] | DS-03 Ranker features and gate | `services/ranking_trainer.py` trains the similarity feature at `0.0` for every example, so it has no variance in training and is ignored at serving. Funnel examples have the same problem. Add a time-based holdout over the last served sessions, compute precision@10, NDCG@10, and AUC, and store them with `ml.model_registry.record_ranking_train`. Refuse to save a model that is worse than the current model or the similarity sort. When serve-time features are absent, train on a named feature subset and record it. Check: a fixture run logs metrics; a deliberately bad model is rejected and the old file stays. |
 | [ ] | DS-04 Retraining loop | Add a scheduled retrain (weekly timer) that uses only data after the last training date, so the model improves as new applies, hires, and rejections arrive. Promote only if the DS-03 gate passes and the label rate and feature distributions are inside set bounds (drift check). Keep the model file and the feature-contract version together, and keep the last good model for rollback. Check: a dry run prints the data window, sample counts, gate result, and drift result; a failed gate leaves production unchanged. |
@@ -173,7 +173,8 @@ These rules apply to every model that is trained from platform data:
 
 ### Plan log
 
-- 2026-12-12 Reviewed the models and recorded 12 ranked items. No code changed. Next open item: DS-01. This plan is docs only and is not committed yet.
+- 2026-12-12 Reviewed the models and recorded 12 ranked items. No code changed at that time.
+- 2026-12-12 DS-01 DONE on `feat/DS-01-e5-prefixes` (not pushed or deployed). One helper pair in `ml/embeddings.py` now adds `query: ` and `passage: ` at every call site; `cli embed --force` rebuilds the stored vectors. Old vectors are unprefixed, so run the backfill with owner approval. Next open item: DS-02.
 
 <!-- pilot-core:begin -->
 ## pilot-core

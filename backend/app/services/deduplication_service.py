@@ -19,7 +19,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..db.models import JobPost, Organization
-from ..ml.embeddings import generate_embeddings
+from ..ml.embeddings import embed_passages
 from ..normalization.companies import normalize_company_name
 from ..normalization.dedupe import build_title_company_date_key, normalize_title_key
 
@@ -178,8 +178,8 @@ class DeduplicationService:
             return 0.0
 
         try:
-            # Generate embeddings for both texts
-            embeddings = generate_embeddings([content1, content2])
+            # Generate embeddings for both texts (DS-01: passage prefix on both)
+            embeddings = embed_passages([content1, content2])
 
             if len(embeddings) != 2:
                 return 0.0
@@ -327,8 +327,8 @@ class DeduplicationService:
             return []
 
         try:
-            # Generate embedding for input content
-            embeddings = generate_embeddings([content])
+            # Generate embedding for input content (DS-01: passage prefix)
+            embeddings = embed_passages([content])
             if not embeddings or len(embeddings) == 0:
                 return []
 

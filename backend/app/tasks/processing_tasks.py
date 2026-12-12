@@ -612,7 +612,7 @@ async def _update_job_embeddings_async(
         try:
             from sqlalchemy import select
             from ..db.models import JobPost
-            from ..ml.embeddings import generate_embeddings
+            from ..ml.embeddings import embed_passages
 
             # Get jobs to process
             query = select(JobPost).where(JobPost.embedding.is_(None))
@@ -629,7 +629,8 @@ async def _update_job_embeddings_async(
                     # Generate embedding
                     text = f"{job.title_raw or ''} {job.description_raw or ''}"
                     if text.strip():
-                        embedding = generate_embeddings([text])[0]
+                        # DS-01: job text needs the e5 "passage: " prefix.
+                        embedding = embed_passages([text])[0]
                         job.embedding = embedding
                         updated_count += 1
 

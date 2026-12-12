@@ -1,7 +1,7 @@
 from sqlalchemy.orm import Session
 from sqlalchemy import select, func, desc
 from ..db.models import TitleNorm, JobPost, Skill, JobSkill
-from ..ml.embeddings import embed_text
+from ..ml.embeddings import embed_passage
 from ..normalization.titles import normalize_title
 from ..normalization.skills import extract_skills
 import numpy as np
@@ -92,8 +92,8 @@ def transitions_for(db: Session, current: str):
     # Extract skills from current role description if available
     current_skills = extract_skills_from_text(current)
 
-    # Get embeddings for semantic similarity
-    current_embedding = embed_text(current)
+    # Get embeddings for semantic similarity (DS-01: both sides are passages)
+    current_embedding = embed_passage(current)
 
     # Get all available career paths
     titles = db.execute(select(TitleNorm)).scalars().all()
@@ -107,7 +107,7 @@ def transitions_for(db: Session, current: str):
             continue
 
         # Calculate semantic similarity
-        target_embedding = embed_text(
+        target_embedding = embed_passage(
             f"{title_norm.family} {title_norm.canonical_title}"
         )
         semantic_similarity = cosine_similarity(current_embedding, target_embedding)

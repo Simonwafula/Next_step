@@ -1,5 +1,19 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## DS-01 (2026-12-12)
+
+Status: DONE (branch `feat/DS-01-e5-prefixes`; not merged or deployed). Added `QUERY_PREFIX`/`PASSAGE_PREFIX` and `query_text`, `passage_text`, `embed_query`, `embed_passage`, `embed_passages` to `backend/app/ml/embeddings.py`. Every embedding call now uses them: search query, job embeddings in `ai_service` and `processing_tasks`, career transitions in `recommend.py`, and dedupe in `deduplication_service.py`. `run_incremental_embeddings(force=True)` deletes the stored vectors for the model and rebuilds them; it now embeds title plus description as one passage. New `cli embed --force`. Old stored vectors have no prefix, so they must be rebuilt. Order: run the backfill, then merge and restart the backend.
+
+Tests run: `backend/tests/test_embedding_prefixes.py` 7 passed, plus the search, dedupe, and LLM tests: 31 passed in total; `ruff check` and `ruff format --check` clean. Checked in a new dev venv at `/tmp/ns-dev` (the runtime venv has no pytest). The first `force=True` version looped forever because every job stayed pending; it now pages by id, and the new force test covers it.
+
+Backfill (operator-approved, service env): `systemd-run --quiet --wait --pipe --collect -p User=nexts6451 -p WorkingDirectory=/home/nextstep.co.ke/public_html/backend -p EnvironmentFile=/home/nextstep.co.ke/.env /home/nextstep.co.ke/.venv/bin/python -m cli embed --force`
+
+## T-ML-PLAN — Statistics and model quality plan (2026-12-12)
+
+Status: DONE (docs only; not committed). Reviewed the notebook model, the ranker, salary estimates, LMI numbers, matching, embeddings, and the dbt models. Recorded 12 ranked items (DS-01 to DS-12) with acceptance checks and seven continual-improvement rules in `AGENTS.md`. Main findings: the e5 document prefix is missing, the seniority label is circular with the title feature, the ranker trains its similarity feature at zero, salary confidence is hand-set, and LMI growth uses tiny counts. Next open item: DS-01.
+
+Tests run: docs-only change; no code or test files changed; no checks run.
+
 ## T-AUDIT-PLAN — December 2026 audit remediation
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.

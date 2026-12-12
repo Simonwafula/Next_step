@@ -226,12 +226,23 @@ def dedupe(batch_size: int = 500):
 
 
 @app.command()
-def embed(batch_size: int = 100):
-    """Generate vector embeddings for unembedded jobs."""
+def embed(
+    batch_size: int = 100,
+    force: bool = typer.Option(
+        False,
+        "--force",
+        help="Delete stored vectors for this model and rebuild the whole corpus.",
+    ),
+):
+    """Generate vector embeddings for unembedded jobs.
+
+    Use --force once after an embedding-text change (for example the DS-01 e5
+    passage prefix), because old vectors do not match new query vectors.
+    """
     typer.echo("Running incremental embedding generation...")
     db = SessionLocal()
     try:
-        result = run_incremental_embeddings(db, batch_size=batch_size)
+        result = run_incremental_embeddings(db, batch_size=batch_size, force=force)
         log_processing_event(
             db,
             process_type="embedding",

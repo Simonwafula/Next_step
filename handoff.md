@@ -1,5 +1,13 @@
 # Handoff
 
+## 2026-12-12 (DS-01 e5 prefixes)
+
+Branch `feat/DS-01-e5-prefixes`, stacked on `feat/AUD-08-order-model`, not pushed. Query and document text now both carry the e5 instruction prefix through one helper pair in `backend/app/ml/embeddings.py`. Stored job vectors are old and unprefixed: after deploy, run `python -m cli embed --force` in the service environment, then restart `nextstep-backend.service` (operator-approved). The old backend already sends `query: `, so the backfill is safe to run before the restart. Next open item: DS-02 salary from data.
+
+## 2026-12-12 (T-ML-PLAN model quality plan)
+
+Docs only, not committed. Added a ranked 12-item queue (DS-01 to DS-12) and seven continual-improvement rules to `AGENTS.md`, with acceptance checks. Highest items: the missing e5 `passage:` prefix, hand-set salary confidence, and the ranker gate. Do not retrain the production ranker until DS-03 and DS-04 are done. Next open item: DS-01. Branch not created; suggested branch `feat/DS-01-e5-prefixes` for the first fix.
+
 ## 2026-12-10 20:45 (AUD-12 Google sign-in)
 
 Branch `feat/AUD-12-google-sign-in`, pushed and not merged. The code is fixed and tested (see changemap). Next: the owner adds the three `GOOGLE_OAUTH_*` keys to `/home/nextstep.co.ke/.env`; then merge to `main`, `git pull` in the live tree, restart `nextstep-backend.service` (operator-approved), and run a real browser sign-in. Next open issue: AUD-10.

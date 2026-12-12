@@ -18,7 +18,7 @@ from ..db.models import (
     TitleNorm,
 )
 from ..normalization.companies import normalize_company_name
-from ..ml.embeddings import embed_text
+from ..ml.embeddings import embed_query
 from ..ml.model_registry import is_hash_fallback_active
 from ..normalization.titles import get_careers_for_degree, normalize_title
 from .ranking import rank_results
@@ -697,7 +697,8 @@ def search_jobs(
     # Hash vectors are not semantically meaningful; using them for cosine similarity
     # would randomise ranking. Only embed when the real model is active.
     _degraded = is_hash_fallback_active()
-    query_embedding = embed_text(f"query: {q}") if (q and not _degraded) else None
+    # DS-01: query text needs the e5 "query: " prefix; embed_query adds it.
+    query_embedding = embed_query(q) if (q and not _degraded) else None
     # T-DS-981: canonical model name from registry
     from ..ml.model_registry import CANONICAL_EMBEDDING_MODEL_SHORT
 
