@@ -101,6 +101,26 @@ class TestIncrementalDedup:
         assert result["baseline_size"] == 1
         db.close()
 
+    def test_every_new_job_processed_across_batches(self, db_session_factory):
+        """AUD-35: each committed batch shrinks the pending set, so an
+        OFFSET-based loop skipped a batch after every commit."""
+        db = db_session_factory()
+        topics = ["nursing", "accounting", "welding", "teaching", "farming"]
+        for i in range(7):
+            _add_job(
+                db,
+                i,
+                f"Vacancy {i}: {topics[i % 5]} role number {i} in county {i * 7}",
+            )
+        db.commit()
+
+        result = run_incremental_dedup(db, batch_size=2)
+
+        assert result["processed"] == 7
+        assert db.query(JobDedupeMap).count() == 7
+        assert run_incremental_dedup(db, batch_size=2)["processed"] == 0
+        db.close()
+
 
 # ---------------------------------------------------------------------------
 # Incremental Embeddings

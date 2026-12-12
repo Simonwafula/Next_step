@@ -7,6 +7,9 @@ Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verifie
 ## AUD-34 (2026-12-12)
 
 Status: DONE (branch `feat/AUD-34-secret-key-guard`, from `main` `e86decd`; not merged or deployed). `SECRET_KEY` no longer defaults to a public placeholder: production refuses to start with a missing, placeholder, or short key; dev/test use a random per-process key. Found by an external code review (Antigravity). The production env file passes the guard, so deploying needs no env change. Tests: `backend/tests/test_secret_key_guard.py` (24). Checks: ruff check and format clean; full pytest 553 passed (529 before).
+## AUD-35 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-35-dedupe-pagination`, from `main` `e86decd`; not merged or deployed). Incremental dedup used OFFSET over a set that shrinks on each commit, skipping a batch after every batch; now keyset pagination on job id. Found by an external code review (Antigravity). Test: `backend/tests/test_incremental_processing.py::TestIncrementalDedup::test_every_new_job_processed_across_batches` (failed 4/7 before the fix). Checks: ruff check and format clean; full pytest 530 passed.
 
 ## AUD-01 independent check and AUD-26..31 review (2026-12-12)
 
