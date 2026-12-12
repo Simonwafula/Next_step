@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## AUD-35 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-35-dedupe-pagination`, from `main` `e86decd`; not merged or deployed). Incremental dedup used OFFSET over a set that shrinks on each commit, skipping a batch after every batch; now keyset pagination on job id. Found by an external code review (Antigravity). Test: `backend/tests/test_incremental_processing.py::TestIncrementalDedup::test_every_new_job_processed_across_batches` (failed 4/7 before the fix). Checks: ruff check and format clean; full pytest 530 passed.
+
 ## AUD-01 independent check and AUD-26..31 review (2026-12-12)
 
 Status: AUD-01 independent-client check passed (6 public URLs 200, 11 repository paths 404); AUD-01 stays open for the owner's `analysis_outputs` decision. Reviewed the unpushed Codebuff branch `feat/AUD-27-text-segmentation`: no merge conflicts, ruff clean, 103 entity tests pass, but two blockers (case-insensitive glued-label splitting corrupts ordinary words in `description_clean`; whole-page apply-link fallback can store another job's link). Details in the `AGENTS.md` operational log. No code changed.
