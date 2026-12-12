@@ -10,6 +10,9 @@ Status: DONE (branch `feat/AUD-34-secret-key-guard`, from `main` `e86decd`; not 
 ## AUD-35 (2026-12-12)
 
 Status: DONE (branch `feat/AUD-35-dedupe-pagination`, from `main` `e86decd`; not merged or deployed). Incremental dedup used OFFSET over a set that shrinks on each commit, skipping a batch after every batch; now keyset pagination on job id. Found by an external code review (Antigravity). Test: `backend/tests/test_incremental_processing.py::TestIncrementalDedup::test_every_new_job_processed_across_batches` (failed 4/7 before the fix). Checks: ruff check and format clean; full pytest 530 passed.
+## AUD-36 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-36-match-score`, from `main` `e86decd`; not merged or deployed). Match score now weights every evaluated component (salary-only no longer gives 100%); fixed salaries match; skill extraction uses whole tokens (no more `r`/`go`/`java` substring hits). Found by an external code review (Antigravity). Users will see lower, more honest match percentages after deploy. Tests: `backend/tests/test_match_score_weights.py` (13). Checks: ruff check and format clean; full pytest 542 passed. May need a small rebase against `feat/DS-01-e5-prefixes`, which edits the imports and embedding calls in the same file.
 
 ## AUD-01 independent check and AUD-26..31 review (2026-12-12)
 
