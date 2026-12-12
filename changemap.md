@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## AUD-36 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-36-match-score`, from `main` `e86decd`; not merged or deployed). Match score now weights every evaluated component (salary-only no longer gives 100%); fixed salaries match; skill extraction uses whole tokens (no more `r`/`go`/`java` substring hits). Found by an external code review (Antigravity). Users will see lower, more honest match percentages after deploy. Tests: `backend/tests/test_match_score_weights.py` (13). Checks: ruff check and format clean; full pytest 542 passed. May need a small rebase against `feat/DS-01-e5-prefixes`, which edits the imports and embedding calls in the same file.
+
 ## AUD-01 independent check and AUD-26..31 review (2026-12-12)
 
 Status: AUD-01 independent-client check passed (6 public URLs 200, 11 repository paths 404); AUD-01 stays open for the owner's `analysis_outputs` decision. Reviewed the unpushed Codebuff branch `feat/AUD-27-text-segmentation`: no merge conflicts, ruff clean, 103 entity tests pass, but two blockers (case-insensitive glued-label splitting corrupts ordinary words in `description_clean`; whole-page apply-link fallback can store another job's link). Details in the `AGENTS.md` operational log. No code changed.
