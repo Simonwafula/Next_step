@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## AUD-34 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-34-secret-key-guard`, from `main` `e86decd`; not merged or deployed). `SECRET_KEY` no longer defaults to a public placeholder: production refuses to start with a missing, placeholder, or short key; dev/test use a random per-process key. Found by an external code review (Antigravity). The production env file passes the guard, so deploying needs no env change. Tests: `backend/tests/test_secret_key_guard.py` (24). Checks: ruff check and format clean; full pytest 553 passed (529 before).
+
 ## AUD-01 independent check and AUD-26..31 review (2026-12-12)
 
 Status: AUD-01 independent-client check passed (6 public URLs 200, 11 repository paths 404); AUD-01 stays open for the owner's `analysis_outputs` decision. Reviewed the unpushed Codebuff branch `feat/AUD-27-text-segmentation`: no merge conflicts, ruff clean, 103 entity tests pass, but two blockers (case-insensitive glued-label splitting corrupts ordinary words in `description_clean`; whole-page apply-link fallback can store another job's link). Details in the `AGENTS.md` operational log. No code changed.
