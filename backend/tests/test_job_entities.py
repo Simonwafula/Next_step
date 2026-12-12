@@ -294,3 +294,39 @@ def test_single_employer_roundup_still_resolves():
 
     assert entity is not None
     assert entity["value"] == "Kenya Revenue Authority"
+
+
+RELATED_JOB_SIDEBAR = (
+    '<aside class="related"><a href="https://other.example.org/jobs/2">'
+    "Apply for Accountant Job at Other Ltd</a></aside>"
+)
+
+
+def test_application_url_ignores_other_jobs_outside_content():
+    html = f'<article class="job">Send your CV to hr</article>{RELATED_JOB_SIDEBAR}'
+
+    assert (
+        extract_application_url(html, "https://example.com/jobs/1", "article.job")
+        is None
+    )
+
+
+def test_application_url_accepts_bare_apply_button_outside_content():
+    html = (
+        f'<article class="job">Details</article>{RELATED_JOB_SIDEBAR}'
+        '<div class="cta"><a href="https://ats.example.com/j/1">Apply Now</a></div>'
+    )
+
+    assert (
+        extract_application_url(html, "https://example.com/jobs/1", "article.job")
+        == "https://ats.example.com/j/1"
+    )
+
+
+def test_application_url_is_bare_only_when_content_block_is_missing():
+    html = f'<div class="other">x</div>{RELATED_JOB_SIDEBAR}'
+
+    assert (
+        extract_application_url(html, "https://example.com/jobs/1", "article.job")
+        is None
+    )

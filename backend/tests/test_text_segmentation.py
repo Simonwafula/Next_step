@@ -1,5 +1,7 @@
 """AUD-27: recover field boundaries in glued scraped descriptions."""
 
+import pytest
+
 from app.normalization.entities import extract_location_detailed
 from app.normalization.locations import extract_location_raw
 from app.normalization.text_segmentation import (
@@ -73,3 +75,38 @@ def test_glued_company_line_is_not_read_as_a_location():
     assert entity is not None
     assert entity["value"] == "Machakos"
     assert "Company" not in entity["evidence"]
+
+
+# Ordinary words that contain a field label ("capa|city", "re|location").
+PROSE_WITH_EMBEDDED_LABELS = [
+    "We need capacity building and relocation to Mombasa is possible.",
+    "Allocation of resources across the Real Estate Company portfolio.",
+    "Inexperienced candidates may accompany the team downtown.",
+    "Strong composition skills and electricity knowledge.",
+    "Experience in sales is required.\nPosition Summary",
+    "Ethnicity, publicity and simplicity matter; interstate travel applies.",
+]
+
+
+@pytest.mark.parametrize("prose", PROSE_WITH_EMBEDDED_LABELS)
+def test_labels_inside_words_are_not_split(prose):
+    assert segment_glued_fields(prose) == prose
+    assert clean_description(prose) == prose
+
+
+def test_embedded_label_does_not_invent_a_location():
+    # Before the fix "relocation to Mombasa" became "re" + "location: to
+    # Mombasa", a labelled location line.
+    description = (
+        "We offer relocation to Mombasa after probation, together with a "
+        "generous package and medical cover for all permanent staff."
+    )
+
+    assert extract_location_detailed("Sales Officer", description) is None
+
+
+def test_label_glued_after_capitals_is_split():
+    segmented = segment_glued_fields("Diploma,KCSEExperience1 yearLocationNairobi")
+
+    assert "\nExperience: 1 year" in segmented
+    assert "\nLocation: Nairobi" in segmented

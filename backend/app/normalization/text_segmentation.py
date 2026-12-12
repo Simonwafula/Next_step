@@ -64,7 +64,26 @@ _FIELD_LABELS = (
     "company",
 )
 
-_LABEL = "(?:" + "|".join(re.escape(label) for label in _FIELD_LABELS) + ")"
+
+def _label_pattern(label: str) -> str:
+    """Case-sensitive pattern for a label as it is printed on job pages.
+
+    The first word must start with a capital ("Location", "Job type", "Job
+    Type"); later words may start either way. Matching case-insensitively let
+    labels be cut out of ordinary words ("capacity" -> "capa" + "city",
+    "relocation" -> "re" + "location"), so case is part of the evidence.
+    """
+    words = label.split(" ")
+    parts = [re.escape(words[0][0].upper()) + re.escape(words[0][1:])]
+    for word in words[1:]:
+        if word[0].isalpha():
+            parts.append(f"[{word[0].upper()}{word[0]}]" + re.escape(word[1:]))
+        else:
+            parts.append(re.escape(word))
+    return " ".join(parts)
+
+
+_LABEL = "(?:" + "|".join(_label_pattern(label) for label in _FIELD_LABELS) + ")"
 
 # Section headings are split onto their own line but never given a colon: the
 # text after them is another label, not their value.
@@ -76,24 +95,24 @@ _HEADINGS = {
 }
 _VALUE_LABEL = (
     "(?:"
-    + "|".join(re.escape(label) for label in _FIELD_LABELS if label not in _HEADINGS)
+    + "|".join(
+        _label_pattern(label) for label in _FIELD_LABELS if label not in _HEADINGS
+    )
     + ")"
 )
 
-# A label glued to the end of a value: "yearsLocationNairobi" or
-# "TimeWorking Hours:8". Requires the label to be immediately followed by a
-# colon or a value that starts with a capital/digit, so prose such as
-# "our location remains" is left alone.
-_GLUED_LABEL = re.compile(
-    rf"(?<![\s\n])({_LABEL})(?=\s*(?::|[A-Z0-9]))",
-    flags=re.IGNORECASE,
-)
+# A capitalised label glued to the end of a value: "yearsLocationNairobi",
+# "KCSEExperience1" or "TimeWorking Hours:8". The label must be followed by a
+# colon or by a value glued on with a capital or digit, so prose such as
+# "our location remains" or "capacity building" is left alone.
+_GLUED_LABEL = re.compile(rf"(?<=[A-Za-z0-9)\]])({_LABEL})(?=\s*:|[A-Z0-9])")
 
-# A label that starts a line and is glued to its value: "LocationNairobi".
-# Normalising to "Location: Nairobi" lets the labelled-line parsers work.
+# A label that starts a line, followed by a colon or glued to its value:
+# "LocationNairobi" or "Location :Nairobi" becomes "Location: Nairobi" so the
+# labelled-line parsers work. "Experience in sales" is prose and stays.
 _LINE_LABEL = re.compile(
-    rf"^[ \t]*({_VALUE_LABEL})\s*:?\s*(?=[A-Z0-9])",
-    flags=re.IGNORECASE | re.MULTILINE,
+    rf"^[^\S\n]*({_VALUE_LABEL})(?:[^\S\n]*:[^\S\n]*|(?=[A-Z0-9]))",
+    flags=re.MULTILINE,
 )
 
 _INVISIBLE = re.compile(r"[\u200b\u200c\u200d\ufeff]")

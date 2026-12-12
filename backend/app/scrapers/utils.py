@@ -19,6 +19,14 @@ _APPLY_SKIP_TEXT = re.compile(
     flags=re.IGNORECASE,
 )
 _APPLY_TEXT = re.compile(r"\bapply\b|\bapplication\b", flags=re.IGNORECASE)
+# Outside the job's own content block (sidebars, "related jobs" lists) only a
+# bare apply button can refer to this job; "Apply for Accountant Job at X" is
+# a link to a different post.
+_BARE_APPLY_TEXT = re.compile(
+    r"^(?:click\s+here\s+to\s+)?apply(?:\s+(?:now|here|online|today))?"
+    r"(?:\s+for\s+this\s+(?:job|position|role|vacancy))?[\s.!:>»→]*$",
+    flags=re.IGNORECASE,
+)
 _APPLY_SKIP_HOSTS = (
     "facebook.com",
     "twitter.com",
@@ -38,28 +46,35 @@ def extract_application_url(
 ) -> str | None:
     """Return the destination of an "Apply" link on a job detail page.
 
-    Only real http(s) destinations are returned, and sharing links are skipped.
+    Links inside ``content_selector`` win. Elsewhere on the page only a bare
+    "Apply now"-style button counts, so a sidebar link to another job is never
+    taken. Only real http(s) destinations are returned, and sharing links are
+    skipped.
     The link is not followed; the API redirects to it later.
     """
     if not html:
         return None
 
     soup = BeautifulSoup(html, "html.parser")
-    scopes = []
+    # (scope, bare_only): the content block accepts any apply link; the rest
+    # of the page only bare apply buttons.
+    scopes: list[tuple[object, bool]] = []
     if content_selector:
         node = soup.select_one(content_selector)
         if node is not None:
-            scopes.append(node)
-    scopes.append(soup)
+            scopes.append((node, False))
+    scopes.append((soup, bool(content_selector)))
 
     page_key = page_url.split("#")[0].rstrip("/")
     page_host = urlparse(page_url).netloc.lower().removeprefix("www.")
     best: tuple[int, str] | None = None
 
-    for scope in scopes:
+    for scope, bare_only in scopes:
         for anchor in scope.find_all("a", href=True):
             text = " ".join(anchor.get_text(" ", strip=True).split())
             if not text or not _APPLY_TEXT.search(text):
+                continue
+            if bare_only and not _BARE_APPLY_TEXT.match(text):
                 continue
             if _APPLY_SKIP_TEXT.search(text):
                 continue
