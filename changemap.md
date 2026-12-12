@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## AUD-01 independent check and AUD-26..31 review (2026-12-12)
+
+Status: AUD-01 independent-client check passed (6 public URLs 200, 11 repository paths 404); AUD-01 stays open for the owner's `analysis_outputs` decision. Reviewed the unpushed Codebuff branch `feat/AUD-27-text-segmentation`: no merge conflicts, ruff clean, 103 entity tests pass, but two blockers (case-insensitive glued-label splitting corrupts ordinary words in `description_clean`; whole-page apply-link fallback can store another job's link). Details in the `AGENTS.md` operational log. No code changed.
+
 ## AUD-08 (2026-12-12)
 
 Status: DONE (branch `feat/AUD-08-order-model`). `PaymentOrder` model plus idempotent migration `f6a7b8c9d0e1`; checkout persists a pending order; `subscription_service.fulfil_order` grants only a settled notification matching the order's user, plan, amount, and currency, with atomic and idempotent fulfilment; webhooks are thin adapters; manual admin grants lock the user row. Tests: `backend/tests/test_payment_webhooks.py` (unpaid, seven mismatch cases, rejected-stays-rejected, forged pre-AUD-08 payload, wrong provider, duplicate notification, reused provider reference, 6-thread concurrent delivery); 19 of them fail on the old code. Checks: ruff clean; full pytest 529 passed; migration and create_all schemas identical in SQLite.
