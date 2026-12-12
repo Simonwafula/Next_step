@@ -132,6 +132,49 @@ On resuming the NextStep audit, start with the first open item below. AUD-01 nee
 - Confirm the remote branch head matches the local commit. Record the branch, verification result, and next open issue in the handoff. If a push fails, record the local commit and leave the issue pending push. Resume by verifying or completing that push.
 - Mark an item complete only when its acceptance check and remote verification pass. Track merge, release, and operator verification separately so a pushed fix is never mistaken for a deployed fix.
 
+## Statistics and model quality plan (2026-12-12)
+
+A review of the models in the pipeline found the gaps listed below. They are separate from the audit queue. The coursework model is the notebook in `notebooks/`; the production models are in `backend/app/services/` and `backend/app/ml/`.
+
+Work rules for this queue:
+- One branch per item: `feat/DS-<id>-short-name`. Commit message: `[DS-<id>] <imperative summary>`. Push and confirm the remote head before you start the next item.
+- Each item needs a test that fails before the fix and passes after it. Record the branch, checks, and next item in `changemap.md` and the handoff.
+- Do not retrain the production ranker before DS-03 and DS-04 are done. A retrain without the gate can make results worse and the system will not notice.
+- Start with DS-01 when you resume this queue. Do not start DS-04 before DS-03.
+
+### Issue queue (ranked, highest first)
+
+| Open | Issue | Change and acceptance check |
+| --- | --- | --- |
+| [ ] | DS-01 e5 prefixes | Search embeds queries as `query: {q}` (`services/search.py:700`), but job text is embedded with no prefix (`services/ai_service.py:139`, `tasks/processing_tasks.py:632`). The e5 model needs `passage: ` for documents. Add one helper in `ml/embeddings.py` for both prefixes, use it for every call, and re-embed the corpus. Check: a fixed query scores its matching job above an unrelated job; a test asserts both prefixes are present. |
+| [ ] | DS-02 Salary from data | `services/salary_service.py` uses hand-set bands and multipliers, and its `confidence` is a fixed add-up (0.45/0.65/0.85/0.95), so it shows precision the data does not support. Estimate from the stored salary rows: percentile bands per role family and seniority (`lmi.get_salary_insights` already does `percentile_cont`), shrink to the global median when the sample is small, and return the sample size. Check: the response includes n and an interval; a small-sample role is marked low confidence; numbers move when test rows change. |
+| [ ] | DS-03 Ranker features and gate | `services/ranking_trainer.py` trains the similarity feature at `0.0` for every example, so it has no variance in training and is ignored at serving. Funnel examples have the same problem. Add a time-based holdout over the last served sessions, compute precision@10, NDCG@10, and AUC, and store them with `ml.model_registry.record_ranking_train`. Refuse to save a model that is worse than the current model or the similarity sort. When serve-time features are absent, train on a named feature subset and record it. Check: a fixture run logs metrics; a deliberately bad model is rejected and the old file stays. |
+| [ ] | DS-04 Retraining loop | Add a scheduled retrain (weekly timer) that uses only data after the last training date, so the model improves as new applies, hires, and rejections arrive. Promote only if the DS-03 gate passes and the label rate and feature distributions are inside set bounds (drift check). Keep the model file and the feature-contract version together, and keep the last good model for rollback. Check: a dry run prints the data window, sample counts, gate result, and drift result; a failed gate leaves production unchanged. |
+| [ ] | DS-05 LMI small samples | `services/lmi.py` reports growth from tiny counts (only `prev == 0` is guarded), takes the median of `salary_min` only, and calls any change over 5% a trend. Add a minimum sample rule that returns `insufficient_data`, use the salary midpoint when both bounds exist, and compare with the same period one month earlier. Check: counts of 1 to 5 give `insufficient_data`; a series with a max present uses the midpoint; tests cover both. |
+| [ ] | DS-06 Circular seniority label | `normalization/extractors.py:125` builds `seniority` from title keywords, and the notebook predicts `seniority` from the title, so the model learns the label rule. Build an independent label (reviewed sample, employer-stated level, or experience years only) or drop the title features. Report the keyword rule's own accuracy as the floor to beat. Check: labels no longer derive from a model feature; the report shows the rule baseline next to the model. |
+| [ ] | DS-07 Notebook split leakage | `train_test_split` is random, but reposts and duplicates exist (`repost_count` is a feature), so near-duplicate posts sit in train and test. Split by group (organisation plus normalised title) or by time, and move the `description_length` clipping inside the pipeline. Check: a duplicate pair never appears on both sides; clipping no longer reads the test distribution. |
+| [ ] | DS-08 Match score wording | `services/ai_service.py` uses fixed weights (0.4/0.2/0.15/0.15/0.1) and a fixed experience ladder, then shows the result as `match_percentage`. Either calibrate it against apply rates or label it as a fit score and show its parts. Check: the API field name and the UI wording agree; the score is reproducible from the stated parts. |
+| [ ] | DS-09 Notebook evaluation hygiene | Pick the best model by CV score, not by the test table. Add majority-class and keyword-rule baselines. Report macro-F1 and per-class recall next to the weighted scores. Use `log1p` instead of `MinMaxScaler` on skewed counts, and fit `LabelBinarizer` on train. Check: a rerun shows both baselines and the macro scores; the chosen model comes from `best_score_`. |
+| [ ] | DS-10 Negative sampling | `ranking_trainer` treats every shown job as a negative, but most were never seen by the user. Use clicked-not-applied as the negative set, or apply a simple position correction. Check: the trainer reports how negatives were formed; a fixture with shown-but-never-clicked rows does not add negatives. |
+| [ ] | DS-11 dbt models | `dbt/models/postings_daily.sql` and `weekly_metrics.sql` are passthrough examples with no grain, tests, or incremental logic. Define the grain, add `unique` and `not_null` tests on the keys, and document which reported numbers come from which model. Check: `dbt test` passes; each dashboard number names its model. |
+| [ ] | DS-12 One label set and a model report | The notebook uses Entry/Mid/Senior/Executive, while production uses entry/junior/mid/senior/lead/executive/director. Set one list. Expose the registry (`ml/model_registry.get_metric_registry`) through an admin-only read so trained date, metrics, and drift are visible. Check: both code paths use the same list; the report needs admin rights and shows the stored metrics. |
+
+### Continual improvement rules (the model must improve with new data)
+
+These rules apply to every model that is trained from platform data:
+
+1. Train on the past and test on the future. A random split is not enough. Use a time-based holdout, and keep a fixed holdout window so runs are comparable.
+2. Log the inputs at serve time (already started by `SearchServingLog`). Training must use those logged values, not values rebuilt after the fact. If a feature is missing in training, exclude it by name and say so in the registry.
+3. Save the model together with the feature-contract version (`ml/model_registry.py`) and the training window. Reject a model whose contract does not match the serving code.
+4. Keep the last good model. Promotion needs a better score on the holdout, and a rollback needs one command.
+5. Retrain on a schedule, and also when enough new labels arrive (start with 200 new applies or hires). Record sample counts and label rate each run.
+6. Watch drift: query mix, result counts, label rate, and feature ranges. Alert when a metric moves past a set bound.
+7. Prefer a refittable model with few parameters until the data volume supports more. Keep NDCG@10 as the main ranking metric.
+
+### Plan log
+
+- 2026-12-12 Reviewed the models and recorded 12 ranked items. No code changed. Next open item: DS-01. This plan is docs only and is not committed yet.
+
 <!-- pilot-core:begin -->
 ## pilot-core
 - Load and follow `.pilot/templates/agent-rules.md`.
