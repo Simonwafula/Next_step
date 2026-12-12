@@ -4,6 +4,10 @@
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
 
+## AUD-08 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-08-order-model`). `PaymentOrder` model plus idempotent migration `f6a7b8c9d0e1`; checkout persists a pending order; `subscription_service.fulfil_order` grants only a settled notification matching the order's user, plan, amount, and currency, with atomic and idempotent fulfilment; webhooks are thin adapters; manual admin grants lock the user row. Tests: `backend/tests/test_payment_webhooks.py` (unpaid, seven mismatch cases, rejected-stays-rejected, forged pre-AUD-08 payload, wrong provider, duplicate notification, reused provider reference, 6-thread concurrent delivery); 19 of them fail on the old code. Checks: ruff clean; full pytest 529 passed; migration and create_all schemas identical in SQLite.
+
 ## AUD-14 (2026-12-12)
 
 Status: DONE (branch `feat/AUD-14-homepage-trending`, stacked on AUD-13). Removed the homepage `loadTrendingChips` loader: it requested the nonexistent `/api/trending` on every load and targeted a missing `#trendingChips` element. Trending skills and hiring companies stay in the market-pulse panel. Tests: `backend/tests/test_homepage_api_routes.py` (every `${apiBase}` path in the homepage scripts must be a registered OpenAPI route; fails on the old script with `['/trending']`). Checks: ruff clean; full pytest 512 passed.

@@ -159,9 +159,11 @@ async def get_subscription_plans(
 async def create_subscription_checkout(
     request: SubscriptionCheckoutRequest,
     current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
-    """Create a checkout session for subscription upgrade."""
+    """Create a pending order and checkout for a subscription upgrade."""
     return subscription_service.create_checkout(
+        db,
         user=current_user,
         plan_code=request.plan_code,
         provider=request.provider,

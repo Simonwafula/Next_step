@@ -489,6 +489,46 @@ class UserNotification(Base):
     user: Mapped["User"] = relationship("User", back_populates="notifications")
 
 
+class PaymentOrder(Base):
+    """A checkout for a paid plan (AUD-08).
+
+    Paid access is granted only by fulfilling a pending order whose stored
+    user, plan, amount, and currency match the provider's settlement. The
+    pending -> fulfilled transition and the entitlement change share one
+    transaction, so a duplicate or concurrent notification grants once.
+    """
+
+    __tablename__ = "payment_orders"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    order_ref: Mapped[str] = mapped_column(
+        String(64), unique=True, index=True, default=lambda: uuid.uuid4().hex
+    )
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    plan_code: Mapped[str] = mapped_column(String(50))
+    provider: Mapped[str] = mapped_column(String(20))
+    # Whole currency units, as in the plan catalog (e.g. 300 KES).
+    amount: Mapped[int] = mapped_column(Integer)
+    currency: Mapped[str] = mapped_column(String(3))
+    # pending | fulfilled | failed | rejected
+    status: Mapped[str] = mapped_column(String(20), default="pending", index=True)
+    provider_ref: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    failure_reason: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+    )
+    fulfilled_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+    __table_args__ = (
+        Index(
+            "uq_payment_orders_provider_ref",
+            "provider",
+            "provider_ref",
+            unique=True,
+        ),
+    )
+
+
 class UserJobRecommendation(Base):
     __tablename__ = "user_job_recommendations"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

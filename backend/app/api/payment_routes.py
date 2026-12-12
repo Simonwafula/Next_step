@@ -50,7 +50,9 @@ def _parse_json_payload(payload: bytes) -> dict:
         ) from exc
 
 
-def _parse_user_id(value) -> int:
+def _optional_user_id(value) -> int | None:
+    if value is None or value == "":
+        return None
     try:
         return int(value)
     except (TypeError, ValueError) as exc:
@@ -58,6 +60,32 @@ def _parse_user_id(value) -> int:
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Invalid user_id in payment reference",
         ) from exc
+
+
+def _stripe_whole_amount(amount_total) -> int | None:
+    """Stripe reports KES in minor units (cents); plans use whole shillings."""
+    if isinstance(amount_total, bool) or not isinstance(amount_total, int):
+        return None
+    if amount_total % 100:
+        return None
+    return amount_total // 100
+
+
+def _whole_amount(value) -> int | None:
+    """Accept whole-unit amounts such as 300, "300", or 300.0 only."""
+    try:
+        number = float(value)
+    except (TypeError, ValueError):
+        return None
+    if not number.is_integer():
+        return None
+    return int(number)
+
+
+STRIPE_SETTLEMENT_EVENTS = {
+    "checkout.session.completed",
+    "checkout.session.async_payment_succeeded",
+}
 
 
 @router.post("/webhooks/stripe")
@@ -70,19 +98,22 @@ async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
     )
 
     event = _parse_json_payload(payload)
-    if event.get("type") != "checkout.session.completed":
+    if event.get("type") not in STRIPE_SETTLEMENT_EVENTS:
         return {"status": "ignored"}
 
-    metadata = ((event.get("data") or {}).get("object") or {}).get("metadata") or {}
-    user_id = _parse_user_id(metadata.get("user_id"))
-    plan_code = metadata.get("plan_code") or "professional_monthly"
-
-    result = subscription_service.activate_plan_by_user_id(
+    session = (event.get("data") or {}).get("object") or {}
+    metadata = session.get("metadata") or {}
+    return subscription_service.fulfil_order(
         db,
-        user_id,
-        plan_code,
+        provider="stripe",
+        order_ref=session.get("client_reference_id") or metadata.get("order_ref"),
+        provider_ref=session.get("id"),
+        paid=session.get("payment_status") == "paid",
+        amount=_stripe_whole_amount(session.get("amount_total")),
+        currency=session.get("currency"),
+        user_id=_optional_user_id(metadata.get("user_id")),
+        plan_code=metadata.get("plan_code"),
     )
-    return {"status": "processed", **result}
 
 
 @router.post("/webhooks/mpesa")
@@ -95,16 +126,15 @@ async def mpesa_webhook(request: Request, db: Session = Depends(get_db)):
     )
 
     event = _parse_json_payload(payload)
-    if str(event.get("status", "")).upper() != "SUCCESS":
-        return {"status": "ignored"}
-
     reference = event.get("reference") or {}
-    user_id = _parse_user_id(reference.get("user_id"))
-    plan_code = reference.get("plan_code") or "professional_monthly"
-
-    result = subscription_service.activate_plan_by_user_id(
+    return subscription_service.fulfil_order(
         db,
-        user_id,
-        plan_code,
+        provider="mpesa",
+        order_ref=reference.get("order_ref"),
+        provider_ref=event.get("receipt"),
+        paid=str(event.get("status", "")).upper() == "SUCCESS",
+        amount=_whole_amount(event.get("amount")),
+        currency=event.get("currency") or "KES",
+        user_id=_optional_user_id(reference.get("user_id")),
+        plan_code=reference.get("plan_code"),
     )
-    return {"status": "processed", **result}
