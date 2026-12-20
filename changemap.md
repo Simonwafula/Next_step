@@ -1382,3 +1382,20 @@ Added to `main.css`:
 ### Notes
 - Merge work was performed in `/tmp/nextstep-main-clean` to avoid touching the dirty `/home/nextstep.co.ke/public_html` feature worktree.
 - `.pilot/tasks/` is absent in this checkout, so status was recorded in `changemap.md` and handoff files.
+
+## PIPE-01 — Pipeline locking, audit run IDs, and unique embeddings (2026-12-20)
+
+- Branch: `feat/PIPE-01-pipeline-lock-idempotency`
+- Status: DONE (tests pass, committed and pushed on feature branch; not deployed)
+- `run_incremental_pipeline()` now takes a non-blocking `fcntl.flock` lock on `/tmp/nextstep-pipeline.lock` (override with `NEXTSTEP_PIPELINE_LOCK_PATH`). A concurrent CLI/systemd invocation returns `status=skipped`, `reason=skipped_lock_held`, and the CLI exits 0. `PipelineOptions.lock_path` allows isolated tests.
+- Pipeline `processing_log` rows are created at start and updated after every stage with a top-level `run_id`, per-stage `run_id`/`stage`/`status`, and final status. `processing_log_service` now accepts an optional `run_id` on sync and async log/update helpers.
+- `job_embeddings` has a model-level unique index on `(job_id, model_name)` plus a `model_name` index. Migration `a8b9c0d1e2f3` merges Alembic heads `f6a7b8c9d0e1` and `7e3a2b1c8d5f`, deduplicates existing rows keeping the highest id, creates both indexes, and reverses cleanly. Incremental embedding writes use dialect upsert/on-conflict-do-nothing so concurrent refreshes cannot create duplicates or fail a batch.
+- Docs updated: `docs/deployment.md` notes the pipeline lock; `docs/runbook.md` documents the lock and run/stage audit fields.
+- Verification:
+  - `ruff check backend` -> All checks passed
+  - `ruff format --check backend` -> 252 files already formatted
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 535 passed
+  - Migration round-trip on SQLite via `backend/tests/test_job_embedding_migration.py` -> pass (dedupe, unique index rejection, downgrade, re-upgrade)
+  - Migration round-trip on a temporary PostgreSQL 16 cluster simulating production (`alembic_version` at `e5f6a7b8c9d0` + `7e3a2b1c8d5f` with existing `payment_orders`): upgrade ran `f6a7b8c9d0e1` skip then merge `a8b9c0d1e2f3`, deduplicated duplicate rows, rejected duplicate insert, downgrade/re-upgrade -> pass
+- Deployment note: production venv still lacks `alembic` (AUD-21); install/migration remains an owner-approved deploy step (PIPE-05). After merge/pull run `alembic -c alembic.ini upgrade head` before restarting timers.
+- Next: PIPE-02 (fix incremental dedupe pagination and scalability).

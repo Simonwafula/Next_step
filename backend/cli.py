@@ -182,8 +182,15 @@ def pipeline(
             strict=strict,
         )
         result = run_incremental_pipeline(db, opts=opts)
+        if (
+            result.get("status") == "skipped"
+            and result.get("reason") == "skipped_lock_held"
+        ):
+            typer.echo("Pipeline skipped: skipped_lock_held")
+            return
         typer.echo(
             f"Pipeline complete (status={result.get('status')}, "
+            f"run_id={result.get('run_id')}, "
             f"duration={result.get('duration_seconds')}s)."
         )
     except Exception as exc:

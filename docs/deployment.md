@@ -19,7 +19,7 @@ If this file disagrees with older deployment notes in the repo, follow this file
 ## Live Services
 
 - `nextstep-backend.service`: the FastAPI app on `127.0.0.1:8010`, working directory `public_html/backend`
-- `nextstep-pipeline.timer` → `nextstep-pipeline.service`: runs every 6 hours as `python -m cli pipeline --scrape --no-ingest --process --dedupe --no-embed --analytics`
+- `nextstep-pipeline.timer` → `nextstep-pipeline.service`: runs every 6 hours as `python -m cli pipeline --scrape --no-ingest --process --dedupe --no-embed --analytics`. Pipeline runs are serialized by a non-blocking file lock (default `/tmp/nextstep-pipeline.lock`, override with `NEXTSTEP_PIPELINE_LOCK_PATH`); a run that overlaps another exits cleanly with `skipped_lock_held`.
 
 No Celery worker or beat units are installed on the live server (checked 2026-12-10). The Celery units in `deploy/systemd/` and `docs/operations.md` are not in use.
 

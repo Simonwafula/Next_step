@@ -31,6 +31,12 @@ cd backend
 # Full incremental production pipeline (recommended for scheduled runs)
 python -m cli pipeline --strict
 
+# Concurrent pipeline runs are rejected by a non-blocking lock
+# (default /tmp/nextstep-pipeline.lock, override with
+# NEXTSTEP_PIPELINE_LOCK_PATH) and exit cleanly with skipped_lock_held.
+# Each acquired run writes a processing_log row with a run_id and per-stage
+# statuses.
+
 # Individual stages
 python -m cli ingest-incremental
 python -m cli scrape-sites --max-pages 5
