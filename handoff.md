@@ -1820,3 +1820,11 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Implemented non-blocking pipeline file lock (`skipped_lock_held`), per-run `run_id` + per-stage status persistence in `processing_log`, unique `(job_id, model_name)` index on `job_embeddings`, and Alembic merge migration `a8b9c0d1e2f3` (dedupes rows, creates indexes, reversible).
 - Checks: ruff check + format pass; backend tests 535 passed; SQLite migration test passes; PostgreSQL 16 temp-cluster migration round-trip passes.
 - Next: PIPE-02 dedupe pagination/scalability. Production deploy of PIPE-01 needs owner approval and `alembic upgrade head` (runtime venv currently lacks alembic, AUD-21/PIPE-05).
+
+## 2026-12-20 — PIPE-02
+
+- Branch: `feat/PIPE-02-dedupe-scalability` (stacked on PIPE-01)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe02-wt`
+- Implemented keyset pagination for incremental dedupe (no skipped backlog), persisted MinHash signatures in `job_dedupe_map.minhash_signature` with backfill (migration `b9c0d1e2f3a4`), and `flag`/`auto_merge` duplicate policy with pending-row resolution; optional baseline LSH cap.
+- Checks: ruff check + format pass; backend tests 544 passed; SQLite migration round-trip pass; benchmark 2,988 baseline + 1,000 backlog (200 dupes, batch 200) = 16.34s, signatures reused 2,988.
+- Next: PIPE-03 stage/source failure semantics. Deploy still needs owner approval + `alembic upgrade head`.

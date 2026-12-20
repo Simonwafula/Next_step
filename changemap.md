@@ -1399,3 +1399,20 @@ Added to `main.css`:
   - Migration round-trip on a temporary PostgreSQL 16 cluster simulating production (`alembic_version` at `e5f6a7b8c9d0` + `7e3a2b1c8d5f` with existing `payment_orders`): upgrade ran `f6a7b8c9d0e1` skip then merge `a8b9c0d1e2f3`, deduplicated duplicate rows, rejected duplicate insert, downgrade/re-upgrade -> pass
 - Deployment note: production venv still lacks `alembic` (AUD-21); install/migration remains an owner-approved deploy step (PIPE-05). After merge/pull run `alembic -c alembic.ini upgrade head` before restarting timers.
 - Next: PIPE-02 (fix incremental dedupe pagination and scalability).
+
+## PIPE-02 — Incremental dedupe pagination, persisted signatures, duplicate policy (2026-12-20)
+
+- Branch: `feat/PIPE-02-dedupe-scalability` (stacked on `feat/PIPE-01-pipeline-lock-idempotency`)
+- Status: DONE (tests pass, committed and pushed on feature branch; not deployed)
+- `run_incremental_dedup()` now processes pending jobs with keyset pagination on `JobPost.id` bounded by a snapshot max id, so a backlog larger than `batch_size` is never skipped (1000 jobs / batch 200 -> 1000 processed; rerun processes 0).
+- MinHash signatures (128 permutations, little-endian uint64 bytes) are persisted in `job_dedupe_map.minhash_signature`; baseline runs load stored signatures without re-reading/re-hashing descriptions and backfill legacy rows once. Migration `b9c0d1e2f3a4` adds the nullable column (idempotent upgrade, reversible downgrade, SQLite round-trip tested).
+- Duplicate resolution policy added: `flag` (default, duplicates recorded `pending` for admin review) and `auto_merge` (`NEXTSTEP_DEDUPE_POLICY=auto_merge`; exact/high-confidence duplicates at or above `NEXTSTEP_DEDUPE_AUTO_MERGE_THRESHOLD`, default 0.95, are recorded `merged` and the duplicate job is deactivated; weaker matches stay pending). Eligible pre-existing `pending` rows are resolved on each run under `auto_merge`. Optional `NEXTSTEP_DEDUPE_BASELINE_LIMIT` caps recent baseline jobs in LSH. Pipeline options pass policy/threshold/limit through.
+- Benchmark on a temporary SQLite corpus (2,988 baseline jobs + 1,000-job backlog including 200 duplicates, batch 200): backlog run 16.34s with 2,988 signatures reused (0 recomputed), rerun 0.02s, 3,988 rows -> within the 5-minute budget.
+- Docs updated: `docs/deployment.md`, `docs/runbook.md`, `.env.example`.
+- Verification:
+  - `ruff check backend` -> All checks passed
+  - `ruff format --check backend` -> 254 files already formatted
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 544 passed
+  - Targeted dedupe/migration/pipeline tests -> 34 passed
+  - Benchmark above -> 16.34s backlog run, 0 skipped
+- Next: PIPE-03 (correct stage/source failure semantics).

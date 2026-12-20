@@ -33,6 +33,9 @@ class PipelineOptions:
     post_process_source: str | None = None
     dedupe: bool = True
     dedupe_batch_size: int = 500
+    dedupe_policy: str | None = None
+    dedupe_auto_merge_threshold: float | None = None
+    dedupe_baseline_limit: int | None = None
     embed: bool = True
     embed_batch_size: int = 100
     analytics: bool = True
@@ -174,7 +177,11 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
     if opts.dedupe:
         try:
             dedupe_result = run_incremental_dedup(
-                db, batch_size=int(opts.dedupe_batch_size)
+                db,
+                batch_size=int(opts.dedupe_batch_size),
+                duplicate_policy=opts.dedupe_policy,
+                auto_merge_threshold=opts.dedupe_auto_merge_threshold,
+                baseline_limit=opts.dedupe_baseline_limit,
             )
             _record("dedupe", {"status": "success", "result": dedupe_result})
         except Exception as exc:

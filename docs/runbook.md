@@ -46,6 +46,26 @@ python -m cli embed
 python -m cli analytics
 ```
 
+### Incremental dedupe (PIPE-02)
+
+`run_incremental_dedup()` pages new jobs by `JobPost.id` (keyset batches, so a
+backlog larger than `batch_size` is never skipped) and persists each job's
+128-permutation MinHash signature in `job_dedupe_map.minhash_signature`.
+Later runs load stored signatures instead of re-reading and re-hashing
+baseline descriptions; legacy rows are backfilled once on the next run.
+
+- `NEXTSTEP_DEDUPE_POLICY=flag` (default): duplicate pairs are written with
+  `status=pending` for admin review (`/api/admin/dedup/candidates`).
+- `NEXTSTEP_DEDUPE_POLICY=auto_merge`: duplicates at or above
+  `NEXTSTEP_DEDUPE_AUTO_MERGE_THRESHOLD` (default `0.95`) are written as
+  `merged` and the duplicate job is deactivated (`is_active=false`); weaker
+  matches remain `pending`. Eligible existing `pending` rows are resolved the
+  same way on each run.
+- `NEXTSTEP_DEDUPE_BASELINE_LIMIT`: optional cap on how many recent baseline
+  jobs are loaded into the in-memory LSH index (`0` or unset = all history).
+- Invalid policy, threshold, or `batch_size <= 0` raises `ValueError` and is
+  recorded as a failed `dedupe` stage by the pipeline.
+
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).
 - Database lock timeouts during batch writes.

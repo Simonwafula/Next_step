@@ -104,6 +104,195 @@ class TestIncrementalDedup:
         assert result["baseline_size"] == 1
         db.close()
 
+    def test_1000_new_jobs_with_batch_200_process_all_once(self, db_session_factory):
+        """PIPE-02: keyset batching must not skip jobs as the pending set shrinks."""
+        db = db_session_factory()
+        for i in range(1000):
+            _add_job(
+                db,
+                i,
+                f"vacancy{i} role{i} task{i} duty{i} skill{i} place{i} "
+                f"team{i} county{i * 7} grade{i * 13}",
+            )
+        db.commit()
+
+        result = run_incremental_dedup(db, batch_size=200)
+        assert result["processed"] == 1000
+        assert db.query(JobDedupeMap).count() == 1000
+
+        rerun = run_incremental_dedup(db, batch_size=200)
+        assert rerun["processed"] == 0
+        assert rerun["duplicates_found"] == 0
+        db.close()
+
+    def test_signatures_are_persisted_and_reused_across_runs(self, db_session_factory):
+        db = db_session_factory()
+        text = (
+            "Senior accountant role preparing statutory returns, reconciling "
+            "ledgers and supporting county audits with strong Excel skills."
+        )
+        _add_job(db, 1, text)
+        db.commit()
+
+        first = run_incremental_dedup(db)
+        assert first["processed"] == 1
+        assert first["baseline_signatures_computed"] == 0
+        row = db.query(JobDedupeMap).filter_by(job_id=1).one()
+        assert row.minhash_signature is not None
+        assert len(row.minhash_signature) == 128 * 8
+        saved = bytes(row.minhash_signature)
+
+        # A later run loads the stored signature without re-hashing baseline text.
+        _add_job(db, 2, text)
+        db.commit()
+        second = run_incremental_dedup(db)
+        assert second["baseline_signatures_reused"] == 1
+        assert second["baseline_signatures_computed"] == 0
+        assert second["duplicates_found"] == 1
+        row = db.query(JobDedupeMap).filter_by(job_id=1).one()
+        assert bytes(row.minhash_signature) == saved
+        duplicate = db.query(JobDedupeMap).filter_by(job_id=2).one()
+        assert duplicate.canonical_job_id == 1
+        assert duplicate.minhash_signature is not None
+        db.close()
+
+    def test_legacy_baseline_without_signature_is_backfilled(self, db_session_factory):
+        db = db_session_factory()
+        job = _add_job(db, 1, "Nurse position at county referral hospital")
+        db.commit()
+        db.add(
+            JobDedupeMap(
+                job_id=job.id,
+                canonical_job_id=job.id,
+                similarity_score=1.0,
+                status="pending",
+            )
+        )
+        db.commit()
+        _add_job(db, 2, "Nurse position at county referral hospital")
+        db.commit()
+
+        result = run_incremental_dedup(db)
+        assert result["baseline_signatures_computed"] == 1
+        legacy = db.query(JobDedupeMap).filter_by(job_id=job.id).one()
+        assert legacy.minhash_signature is not None
+        assert result["duplicates_found"] == 1
+        db.close()
+
+    def test_baseline_limit_caps_lsh_history(self, db_session_factory):
+        db = db_session_factory()
+        text = "Warehouse supervisor managing stock, dispatch and safety checks."
+        _add_job(db, 1, text)
+        db.commit()
+        run_incremental_dedup(db)
+
+        _add_job(db, 2, text)
+        db.commit()
+        result = run_incremental_dedup(db, baseline_limit=0)
+        assert result["processed"] == 1
+        assert result["baseline_size"] == 1
+        assert "baseline_size" in result
+        db.close()
+
+
+class TestDedupePolicyPIPE02:
+    def test_auto_merge_merges_exact_and_keeps_near_duplicate_pending(
+        self, db_session_factory
+    ):
+        db = db_session_factory()
+        exact = (
+            "Field officer role coordinating farmer training, input "
+            "distribution, record keeping and monthly county reporting."
+        )
+        near = exact + " extra"
+        _add_job(db, 1, exact)
+        _add_job(db, 2, exact)
+        _add_job(db, 3, exact + " unique tail one")
+        _add_job(db, 4, near)
+        db.commit()
+
+        result = run_incremental_dedup(
+            db,
+            batch_size=2,
+            duplicate_policy="auto_merge",
+            auto_merge_threshold=1.0,
+        )
+        assert result["policy"] == "auto_merge"
+        assert result["auto_merged"] >= 1
+
+        maps = {row.job_id: row for row in db.query(JobDedupeMap).all()}
+        assert maps[2].status == "merged"
+        assert db.get(JobPost, 2).is_active is False
+        # The near-duplicate pair is detected but below threshold -> pending.
+        assert maps[4].canonical_job_id != 4
+        assert maps[4].similarity_score < 1.0
+        assert maps[4].status == "pending"
+        assert db.get(JobPost, 4).is_active is True
+        db.close()
+
+    def test_auto_merge_resolves_existing_pending_rows(self, db_session_factory):
+        db = db_session_factory()
+        _add_job(db, 1, "Driver job")
+        _add_job(db, 2, "Driver job")
+        db.commit()
+        db.add_all(
+            [
+                JobDedupeMap(
+                    job_id=1,
+                    canonical_job_id=1,
+                    similarity_score=1.0,
+                    status="pending",
+                ),
+                JobDedupeMap(
+                    job_id=2,
+                    canonical_job_id=1,
+                    similarity_score=1.0,
+                    status="pending",
+                ),
+            ]
+        )
+        db.commit()
+
+        flagged = run_incremental_dedup(db, duplicate_policy="flag")
+        assert flagged["resolved_pending"] == 0
+        assert db.get(JobDedupeMap, 2).status == "pending"
+
+        resolved = run_incremental_dedup(db, duplicate_policy="auto_merge")
+        assert resolved["processed"] == 0
+        assert resolved["resolved_pending"] == 1
+        entry = db.get(JobDedupeMap, 2)
+        assert entry.status == "merged"
+        assert entry.reviewed_at is not None
+        assert db.get(JobPost, 2).is_active is False
+
+        again = run_incremental_dedup(db, duplicate_policy="auto_merge")
+        assert again["resolved_pending"] == 0
+        db.close()
+
+    def test_default_flag_policy_leaves_duplicates_pending(self, db_session_factory):
+        db = db_session_factory()
+        text = "Cashier role handling payments and daily reconciliation."
+        _add_job(db, 1, text)
+        _add_job(db, 2, text)
+        db.commit()
+
+        result = run_incremental_dedup(db, batch_size=1)
+        assert result["policy"] == "flag"
+        assert result["duplicates_found"] == 1
+        assert db.get(JobDedupeMap, 2).status == "pending"
+        assert db.get(JobPost, 2).is_active is True
+        db.close()
+
+    def test_invalid_policy_and_batch_size_are_rejected(self, db_session_factory):
+        db = db_session_factory()
+        with pytest.raises(ValueError):
+            run_incremental_dedup(db, duplicate_policy="surprise")
+        with pytest.raises(ValueError):
+            run_incremental_dedup(db, batch_size=0)
+        with pytest.raises(ValueError):
+            run_incremental_dedup(db, auto_merge_threshold=1.5)
+        db.close()
+
 
 # ---------------------------------------------------------------------------
 # Incremental Embeddings
