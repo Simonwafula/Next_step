@@ -683,9 +683,7 @@ def search_jobs(
 
     # Pagination: fetch limit+1 to compute has_more without an extra COUNT.
     page_rows = db.execute(
-        stmt_jobs.order_by(*recent_order)
-        .limit(int(limit) + 1)
-        .offset(int(offset))
+        stmt_jobs.order_by(*recent_order).limit(int(limit) + 1).offset(int(offset))
     ).all()
     has_more = len(page_rows) > int(limit)
     rows = page_rows[: int(limit)]
@@ -956,7 +954,9 @@ def log_search_serving(
         db.rollback()
 
 
-def search_by_degree(db: Session, degree: str, stmt, seniority, limit: int, offset: int):
+def search_by_degree(
+    db: Session, degree: str, stmt, seniority, limit: int, offset: int
+):
     """Apply career terms to the same filtered query as ordinary searches."""
     career_suggestions = get_careers_for_degree(degree)
     if not career_suggestions:

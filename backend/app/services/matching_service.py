@@ -33,7 +33,7 @@ class MatchingService:
             select(JobPost, Location)
             .outerjoin(Location, Location.id == JobPost.location_id)
             .where(JobPost.id.in_(job_ids))
-        )
+        ).all()
         return [self._score(profile, job, location) for job, location in rows]
 
     def _score(self, profile, job_post: JobPost, location: Location | None):

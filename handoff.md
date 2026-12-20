@@ -1,5 +1,11 @@
 # Handoff
 
+## SEEK-02 verification · 2026-12-20
+
+The combined branch `feat/SEEK-02-seeker-accounts` includes SEEK-01. Closed the missing dashboard grid element so Profile opens independently of Plan, and materialized job match rows through the application database adapter. Ruff lint and format passed. The full backend suite passed with 521 tests passing and 12 skipped. Node regressions and the Playwright test with Chrome at 390 × 650 passed. CI used temporary SQLite, disabled transformer downloads and simulated the Google provider. No deployment or real payment, Google provider, or outbound mail tests. Local commands still fail before startup while bwrap tries to create the protected .git path. [CI logs](https://github.com/Simonwafula/Next_step/actions/runs/50653329573).
+
+Run `node backend/tests/seeker_flows.cjs` for the request and UI regressions. In a test environment with Playwright and Chrome, run `PYTHONPATH=backend python backend/tests/seeker_browser.py` for signup, profile editing, re-login, renewal, search, saving, tracking, alert creation and logout against a temporary SQLite database.
+
 ## SEEK-02 · 2026-12-20
 
 Branch `feat/SEEK-02-seeker-accounts`. Stacks on verified SEEK-01 branch head 898a94b. Signup and profile now commit together. Edits preserve skill scores and secondary locations. Shared session renewal covers seeker pages. V8 simulations passed for search, registration, login failure and success, logout, session renewal and profile edits. Google provider round trip pending. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
