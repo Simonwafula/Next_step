@@ -1,5 +1,13 @@
 # Handoff
 
+## REPO-01 · 2026-12-20
+
+Combined the seeker interface and account work with the audit fixes for signing keys, deduplication and scoring, plus pipeline locking, logging and the embedding migration. The merge includes all 40 reviewed feature branch tips. The four guest search follow-ups use GUEST-01 through GUEST-04 because their original audit numbers overlap existing work.
+
+Ruff, Node and Chrome passed. The complete backend suite had 565 passes and 12 skips. [Combined checks](https://github.com/Simonwafula/Next_step/actions/runs/50657217427). The temporary CI workflow stays outside main.
+
+This change covers GitHub only. No server changes or production migrations were run. Before deploying, verify the production SECRET_KEY meets the new startup requirements and review the embedding migration with a database backup. Payments remain deferred.
+
 ## 2026-12-10 (T-SEARCH-QUEUE)
 
 The guest search findings and four open tasks are in `AGENTS.md` and `changemap.md`. Start the search work with the ten-query baseline (GUEST-01), then implement GUEST-02 through GUEST-04. Repeat the review on the same inputs. Follow the existing per-issue push and remote verification rule.
