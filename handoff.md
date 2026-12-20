@@ -1,5 +1,15 @@
 # Handoff
 
+## UI-01 · 2026-12-20
+
+Branch `feat/UI-01-seeker-experience` builds on `feat/SEEK-02-seeker-accounts`. Frontend work and isolated checks are complete.
+
+Updated the homepage, account forms, dashboard, skills scan and career pathways on top of SEEK-02. Show recent openings on arrival, keep location optional, and place jobs before hiring trends. Added compact navigation, keyboard controls, dashboard tab labels, profile links and a stage selector for the application tracker. No payment changes.
+
+Ruff, Node and Chrome passed. The backend suite had 521 passes and 12 skips. Chrome checked widths of 320, 390, 768, 1024 and 1440 pixels with temporary SQLite and exercised signup, profile edits, sign-in, renewal, filters, saved jobs, alerts, moving a tracked application to Interview and logout. Screenshots use sample data. Google tests used a simulated provider. [Checks](https://github.com/Simonwafula/Next_step/actions/runs/50655509017) and [temporary screenshot archive](https://github.com/Simonwafula/Next_step/actions/runs/50655776455/artifacts/17377933607).
+
+Deployment is BLOCKED. Even pwd fails before startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Changes are on a GitHub feature branch. After workspace access is restored, review the combined branch, follow the production runbook and smoke-test on the deployed origin.
+
 ## SEEK-02 verification · 2026-12-20
 
 The combined branch `feat/SEEK-02-seeker-accounts` includes SEEK-01. Closed the missing dashboard grid element so Profile opens independently of Plan, and materialized job match rows through the application database adapter. Ruff lint and format passed. The full backend suite passed with 521 tests passing and 12 skipped. Node regressions and the Playwright test with Chrome at 390 × 650 passed. CI used temporary SQLite, disabled transformer downloads and simulated the Google provider. No deployment or real payment, Google provider, or outbound mail tests. Local commands still fail before startup while bwrap tries to create the protected .git path. [CI logs](https://github.com/Simonwafula/Next_step/actions/runs/50653329573).

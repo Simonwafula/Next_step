@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 840 400">
+  <title>Nairobi at sunrise</title>
+  <defs>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffb967"/><stop offset="1" stop-color="#ffe094"/>
+    </linearGradient>
+    <linearGradient id="haze">
+      <stop stop-color="#f7f8ee"/><stop offset="1" stop-color="#f7f8ee" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="windows" width="7" height="9" patternUnits="userSpaceOnUse">
+      <path fill="#f1f6cd" opacity=".55" d="M1 2h3v4H1z"/>
+    </pattern>
+    <pattern id="ribs" width="5" height="6" patternUnits="userSpaceOnUse">
+      <path stroke="#ffefbf" opacity=".6" stroke-width="2" d="M0 0h5"/>
+    </pattern>
+    <g id="canopy">
+      <path d="M-80 5Q-88 1-75-3Q-80-8-63-9Q-60-17-47-14Q-42-20-32-18Q-14-27-3-21Q5-26 17-21Q33-23 40-16Q52-18 57-11Q70-13 70-7Q92-3 79 1Q79 6 61 6Q57 11 46 8Q27 14 16 10Q7 13-4 9Q-15 16-24 12Q-42 15-54 10Q-67 12-68 8Z"/>
+    </g>
+    <g id="acacia">
+      <path d="M-8 2Q-3-19-6-38L-18-59-54-80-49-81-29-72-46-90-43-91-22-72-10-67-20-91-16-90-3-63 1-94H5L3-65 21-80 23-93 26-80 44-94 46-92 17-65 44-70 69-90 73-88 54-70 94-77 93-74 54-66 21-57 4-45Q0-19 8 2ZM-5-46-3-60-15-64ZM3-53 15-60 5-59Z" fill-rule="evenodd"/>
+      <use xlink:href="#canopy" transform="translate(-54 -85) scale(.65 .67)"/>
+      <use xlink:href="#canopy" transform="translate(60 -83) scale(.71 .69)"/>
+      <use xlink:href="#canopy" transform="translate(0 -99) scale(.89 .84)"/>
+    </g>
+    <g id="block">
+      <path fill="currentColor" d="M0 0h35v92H0z"/>
+      <path fill="url(#windows)" d="M3 4h29v85H3z"/>
+      <path fill="#083e42" opacity=".25" d="M27 0l10 5v87H27z"/>
+    </g>
+    <g id="bird"><path d="M0 0q9-2 14 6Q19-3 31-4Q19 0 14 10Q8 3 0 0" fill="#154d49"/></g>
+  </defs>
+  <circle fill="url(#sun)" cx="511" cy="143" r="105"/>
+  <path fill="#fffdf3" d="M252 113q15-5 26-6 9-15 27-9 12-26 41-22 28-1 42 23 23-10 35 6l55 8Zm316-16 54-9q17-26 44-13 8-7 17-4 16-36 58-32 37 3 47 38 22-2 30 12l22 5ZM91 172l100-15q22-33 54-15 28-4 38 18l72 12Z"/>
+  <use xlink:href="#bird" transform="translate(339 53) scale(.7)"/>
+  <use xlink:href="#bird" transform="translate(363 39) scale(.53)"/>
+  <use xlink:href="#bird" transform="translate(304 38) scale(.9)"/>
+  <path fill="#c1dbcd" d="M0 289 110 245 158 232 221 205 264 211 350 182 395 184 445 163 498 175 532 163 605 135 687 147 738 129 840 104V400H0Z"/>
+  <path fill="#91c3b1" d="M0 300Q138 289 239 236L328 226 405 206 476 208 580 180 647 197 755 146 840 158V400H0Z"/>
+  <!-- Distant rooftops -->
+  <g color="#7eafa4">
+    <use xlink:href="#block" x="248" y="202"/><use xlink:href="#block" x="286" y="219"/>
+    <use xlink:href="#block" x="322" y="169"/><use xlink:href="#block" x="365" y="198"/>
+    <use xlink:href="#block" x="411" y="158"/><use xlink:href="#block" x="452" y="192"/>
+    <use xlink:href="#block" x="507" y="180"/><use xlink:href="#block" x="600" y="191"/>
+    <use xlink:href="#block" x="643" y="173"/><use xlink:href="#block" x="682" y="211"/>
+  </g>
+  <!-- Towers and the cylindrical conference centre -->
+  <path d="M355 269V138l17-22 19 22v131" fill="#54978b"/>
+  <path d="M373 116l17 21v136h-17" fill="#276864"/>
+  <path d="M361 145v108m6-110v110m14-110v110" stroke="#e0ecc5" opacity=".58" stroke-width="2"/>
+  <path fill="#377976" d="M436 267V98h12V80h3v18h16v169Z"/>
+  <path fill="#91c6b8" d="M434 99h19v168h-19Z"/>
+  <path fill="url(#ribs)" d="M435 102h31v140h-31Z"/>
+  <path fill="#19595b" d="M533 274V118h39v156Z"/>
+  <path fill="#68a496" d="M533 116h23v148h-23Z"/>
+  <path fill="url(#ribs)" d="M533 122h39v144h-39Z"/>
+  <path fill="#155757" d="M545 103V92h15v11h24l-5 9h-4v7h-46v-7h-4l-5-9Z"/>
+  <path d="M521 106h62m-54 7h46m-22-9V62" fill="none" stroke="#226361" stroke-width="2"/>
+  <path d="M511 221q-18-9-14-59l-28 48v61h43" fill="#256562"/>
+  <path d="M494 178 476 211m19-21-13 22m16-10-7 11" stroke="#8fc3b0" stroke-width="3"/>
+  <g color="#488e83">
+    <use xlink:href="#block" x="215" y="241"/><use xlink:href="#block" x="304" y="204"/>
+    <use xlink:href="#block" x="391" y="221"/><use xlink:href="#block" x="582" y="150"/>
+    <use xlink:href="#block" x="620" y="205"/>
+  </g>
+  <path d="M0 295Q161 250 306 264T564 237T840 211V400H0Z" fill="#568f73"/>
+  <path d="M0 267q100-23 221 5t226 26q48-2 133-30t260-41v173H0Z" fill="#a3c46c"/>
+  <path d="M0 284q197-50 370 16L189 359H0" fill="#649e69"/>
+  <path d="M0 320Q159 281 278 297T518 325L333 400H0" fill="#367b61"/>
+  <path d="M259 282q130-8 195 21t270-23l116-6v126H396q130-35 48-71t-185-47" fill="#f4c660"/>
+  <path d="M0 324q164-25 368-4t472-55v135H0" fill="#135f51"/>
+  <use xlink:href="#acacia" fill="#266450" transform="translate(231 292) scale(.56)"/>
+  <use xlink:href="#acacia" fill="#164d44" transform="translate(133 322) scale(.34)"/>
+  <use xlink:href="#acacia" fill="#18584b" transform="translate(618 292) scale(.44)"/>
+  <use xlink:href="#acacia" fill="#103f39" transform="translate(767 299) scale(1.48)"/>
+  <path fill="#103f39" d="M474 342Q668 279 840 277v123H401Z"/>
+  <path fill="#103f39" d="M698 308q-8-26-26-31 20 1 32 18l-9-26 16 23 17-26-8 28 28-15-28 32ZM791 300l-8-43 16 27 16-32-6 36 26-24-13 37Z"/>
+  <path fill="url(#haze)" d="M0 0h214v400H0z"/>
+</svg>

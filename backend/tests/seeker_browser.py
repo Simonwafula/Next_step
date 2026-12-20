@@ -24,6 +24,26 @@ def check_browser(origin):
         page.route("https://**", lambda route: route.abort())
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(origin)
+        expect(page.get_by_text("Data Analyst", exact=True).first).to_be_visible()
+
+        def check_widths():
+            for width in (320, 768, 1024, 1440, 390):
+                page.set_viewport_size({"width": width, "height": 650})
+                assert page.evaluate("document.documentElement.scrollWidth") <= width
+
+        check_widths()
+        page.click(".menu-toggle")
+        expect(page.locator("#siteNav")).to_be_visible()
+        page.keyboard.press("Escape")
+        expect(page.locator("#siteNav")).to_be_hidden()
+        page.click("#filterToggle")
+        expect(page.locator("#resultsFilters")).to_be_visible()
+        page.click("#filterToggle")
+        expect(page.locator("#resultsFilters")).to_be_hidden()
+        page.click('[data-auth-open="signin"]')
+        expect(page.locator("#signinEmail")).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(page.locator("#authModal")).to_be_hidden()
         page.click('[data-auth-open="signup"]')
         page.fill("#signupName", "Test Seeker")
         page.fill("#signupEmail", "Seeker@example.org")
@@ -35,6 +55,10 @@ def check_browser(origin):
         page.click('[data-tab="profile"]')
         expect(page.locator("#profileLocation")).to_have_value("Nakuru")
         expect(page.locator("#profileSkillsInput")).to_have_value("SQL, Excel")
+        expect(page.locator(".tab-label")).to_have_count(5)
+        for label in page.locator(".tab-label").all():
+            expect(label).to_be_visible()
+        check_widths()
         page.fill("#profileFullName", "Updated Seeker")
         page.fill("#profileCurrentRole", "Analyst")
         page.click("#profileSaveBtn")
@@ -60,6 +84,7 @@ def check_browser(origin):
             page.goto(origin)
         assert renewed.value.ok
         expect(page.locator("#logoutBtn")).to_be_visible()
+        check_widths()
         page.fill("#searchInput", "Analyst")
         page.click('#searchForm button[type="submit"]')
         expect(page.locator(".result-match")).to_be_visible()
@@ -70,6 +95,15 @@ def check_browser(origin):
         page.click("#saveSearchAlertBtn")
         page.click('#jobAlertForm button[type="submit"]')
         expect(page.locator("#jobAlertStatus")).to_have_text("Job alert created.")
+        page.goto(origin + "/dashboard.html#applications")
+        page.locator("#appliedStage select").select_option("interview")
+        expect(page.locator("#interviewStage select")).to_have_value("interview")
+        check_widths()
+        page.goto(origin + "/?q=Analyst")
+        expect(page.locator("#searchInput")).to_have_value("Analyst")
+        page.click("#clearSearch")
+        expect(page.locator("#searchInput")).to_have_value("")
+        expect(page.get_by_text("Latest openings", exact=True)).to_be_visible()
         page.click("#logoutBtn")
         expect(page.locator("#logoutBtn")).to_be_hidden()
         assert page.request.get(origin + "/api/auth/profile").status == 401

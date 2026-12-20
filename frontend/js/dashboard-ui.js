@@ -75,12 +75,7 @@ function editProfile() {
 }
 
 function setupAlerts() {
-    // Switch to Profile tab and scroll to notifications panel
-    switchDashboardTab('profile');
-    const notifPanel = document.getElementById('notificationsList');
-    if (notifPanel) {
-        notifPanel.closest('article')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+    window.location.href = 'index.html#alerts';
 }
 
 function viewActivity() {
@@ -179,15 +174,10 @@ const renderProfileChecklist = (profile, me) => {
     if (pctEl) pctEl.textContent = `${percentage}% complete`;
 
     const html = checklist.map(item => `
-        <div class="data-row" style="cursor: pointer;" onclick="editProfile()">
-            <div style="display: flex; align-items: center; gap: 12px;">
-                <div style="font-size: 20px;">${item.completed ? '✅' : '⭕'}</div>
-                <div>
-                    <strong>${escapeHtml(item.label)}</strong>
-                    <span style="font-size: 12px; color: #718096;">${item.completed ? 'Completed' : 'Click to add'}</span>
-                </div>
-            </div>
-        </div>
+        <button type="button" class="checklist-row" onclick="editProfile()">
+            <strong>${escapeHtml(item.label)}</strong>
+            <span>${item.completed ? 'Completed' : 'Add details'}</span>
+        </button>
     `).join('');
 
     checklistContainer.innerHTML = html;
@@ -279,6 +269,7 @@ const renderMomentumChart = async (token) => {
 const switchDashboardTab = (tabName) => {
     // Update tab buttons
     dashboardTabs.forEach(tab => {
+        tab.setAttribute('aria-pressed', String(tab.dataset.tab === tabName));
         if (tab.dataset.tab === tabName) {
             tab.classList.add('active');
         } else {
@@ -303,13 +294,16 @@ const switchDashboardTab = (tabName) => {
 dashboardTabs.forEach(tab => {
     tab.addEventListener('click', () => {
         switchDashboardTab(tab.dataset.tab);
+        history.replaceState(null, '', '#' + tab.dataset.tab);
     });
 });
 
 // Restore last active tab on page load
 const restoreActiveTab = () => {
     const lastTab = localStorage.getItem('dashboard_active_tab') || 'smart-feed';
-    switchDashboardTab(lastTab);
+    const requested = window.location.hash?.slice(1);
+    const valid = name => Array.from(dashboardTabs).some(tab => tab.dataset.tab === name);
+    switchDashboardTab(valid(requested) ? requested : valid(lastTab) ? lastTab : 'smart-feed');
 };
 
 // Render enhanced job recommendations with badges
@@ -321,11 +315,13 @@ const renderEnhancedRecommendations = (container, recommendations) => {
 
     container.innerHTML = recommendations.map((rec) => {
         const title = escapeHtml(rec.title || 'Job opportunity');
-        const company = escapeHtml(rec.company || 'Company');
-        const matchScore = Math.round((rec.match_score || 0) * 100);
-        const qualityScore = Math.round((rec.quality_score || 0) * 100);
+        const company = escapeHtml(rec.company || rec.organization || 'Employer not listed');
+        const scores = [[rec.match_score, 'match'], [rec.quality_score, 'quality']]
+            .filter(([score]) => Number.isFinite(score))
+            .map(([score, label]) => `<span class="score-chip">${Math.round(score * 100)}% ${label}</span>`)
+            .join('');
         const badges = rec.badges || [];
-        const url = safeUrl(rec.url);
+        const url = escapeHtml(safeUrl(rec.url));
 
         const badgeHtml = badges.map(badge => {
             let badgeClass = 'badge-default';
@@ -348,8 +344,7 @@ const renderEnhancedRecommendations = (container, recommendations) => {
                         <span class="job-company">${company}</span>
                     </div>
                     <div class="job-scores">
-                        <span class="score-chip" title="Match score">🎯 ${matchScore}%</span>
-                        <span class="score-chip" title="Quality score">⭐ ${qualityScore}%</span>
+                        ${scores}
                     </div>
                 </div>
                 ${badges.length > 0 ? `<div class="job-badges">${badgeHtml}</div>` : ''}
@@ -570,7 +565,7 @@ const initProfileEditForm = (profile, me, token) => {
             if (payload.full_name) {
                 me.full_name = payload.full_name;
                 dashboardGreeting.textContent = `Welcome back, ${me.full_name}.`;
-                dashboardUserChip.textContent = `Signed in as ${me.full_name}`;
+                dashboardUserChip.textContent = me.full_name;
                 dashboardUserChip.title = me.full_name;
             }
             profileCompleteness.textContent = `${Math.round(result.profile_completeness || 0)}%`;
@@ -613,8 +608,8 @@ const boot = async () => {
         }
         const displayName = me.full_name || me.email || 'Account';
         dashboardGreeting.textContent = `Welcome back, ${me.full_name || 'there'}.`;
-        dashboardPlan.textContent = `Plan: ${me.subscription_tier || 'basic'}`;
-        dashboardUserChip.textContent = `Signed in as ${displayName}`;
+        dashboardPlan.textContent = `${(me.subscription_tier || 'basic').replace(/^./, c => c.toUpperCase())} plan`;
+        dashboardUserChip.textContent = displayName;
         dashboardUserChip.title = displayName;
 
         const isPaid = me.subscription_tier && me.subscription_tier !== 'basic';
@@ -911,12 +906,27 @@ const createKanbanCard = (app) => {
     card.addEventListener('dragstart', handleDragStart);
     card.addEventListener('dragend', handleDragEnd);
 
-    // Click to view job
-    card.addEventListener('click', (e) => {
-        if (!e.target.closest('.kanban-card-actions')) {
-            window.open(app.job_url, '_blank');
-        }
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', `Stage for ${app.job_title}`);
+    for (const stage of ['saved', 'applied', 'interview', 'offer', 'rejected']) {
+        select.add(new Option(stage[0].toUpperCase() + stage.slice(1), stage));
+    }
+    select.value = app.stage;
+    select.addEventListener('change', async () => {
+        select.disabled = true;
+        if (!await changeStage(app.id, select.value)) select.value = app.stage;
+        select.disabled = false;
     });
+    card.appendChild(select);
+    if (app.job_url && safeUrl(app.job_url) !== '#') {
+        const link = document.createElement('a');
+        link.href = safeUrl(app.job_url);
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.className = 'link-btn';
+        link.textContent = 'View job';
+        card.appendChild(link);
+    }
 
     return card;
 };
@@ -958,9 +968,17 @@ const handleDrop = async (e) => {
 
     if (newStage === oldStage) return;
 
-    // Update stage via API
+    await changeStage(appId, newStage);
+};
+
+const changeStage = async (appId, newStage) => {
+    const status = document.getElementById('stageStatus');
     const auth = getAuth();
-    if (!auth) return;
+    if (!auth) {
+        status.textContent = 'Sign in again to update the stage.';
+        return false;
+    }
+    status.textContent = 'Updating application…';
 
     try {
         await requestJson(`${apiBase}/users/applications/${appId}`, {
@@ -972,15 +990,13 @@ const handleDrop = async (e) => {
             body: JSON.stringify({ stage: newStage }),
         });
 
-        // Reload Kanban
         await loadApplicationsKanban(auth.access_token);
-
-    } catch (error) {
-        console.error('Failed to update application stage:', error);
-        alert('Failed to update application stage. Please try again.');
+        status.textContent = 'Application updated.';
+        return true;
+    } catch {
+        status.textContent = 'Could not update the stage. Please try again.';
+        return false;
     }
-
-    return false;
 };
 
 // Initialize drag-drop zones

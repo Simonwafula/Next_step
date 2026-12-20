@@ -5,39 +5,40 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Career Pathways - NextStep Careers</title>
     <link rel="stylesheet" href="styles/main.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/seeker.css">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <script defer src="js/navigation.js"></script>
 </head>
-<body data-api-base="/api">
+<body class="seeker career-tool" data-api-base="/api">
+    <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container header-inner">
-            <div class="brand">
-                <img class="brand-logo" src="assets/nextstep-logo.png" alt="NextStep logo">
-                <div>
-                    <p class="brand-name">NextStep Careers</p>
-                    <p class="brand-tag">Career Roadmaps</p>
-                </div>
-            </div>
-            <nav class="nav-links">
-                <a href="index.html">Search</a>
-                <a href="dashboard.html">Dashboard</a>
+            <a class="brand" href="index.html" aria-label="NextStep home">
+                <img src="assets/mark.svg" width="38" height="38" alt="">
+                <span>Next<span>Step</span></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg></button>
+            <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+                <a href="index.html#jobs">Find jobs</a>
                 <a href="skills-gap-scan.html">Skills gap scan</a>
+                <a href="career-pathways.html" aria-current="page">Career pathways</a>
+                <a href="index.html#how">How it works</a>
+                <a href="dashboard.html">Dashboard</a>
             </nav>
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="hero">
             <div class="container" style="max-width: 920px;">
-                <p class="eyebrow">Career pathway products</p>
-                <h1>Explore role roadmaps you can execute.</h1>
+                <p class="eyebrow">Professional plan</p>
+                <h1>Explore a career path</h1>
                 <p class="hero-subtitle">
                     See required skills, certifications, salary ladder,
                     employers hiring, and practical project ideas.
                 </p>
 
-                <form class="search-card" id="pathwayForm">
+                <form class="search-card tool-search" id="pathwayForm">
                     <label class="search-label" for="roleSlug">Select a role</label>
                     <div class="search-row">
                         <select id="roleSlug" required>
@@ -45,9 +46,10 @@
                             <option value="data-analyst">Data Analyst</option>
                             <option value="software-engineer">Software Engineer</option>
                         </select>
-                        <button type="submit" class="solid-btn">Load Roadmap</button>
+                        <button type="submit" class="solid-btn">View pathway</button>
                     </div>
-                    <p class="auth-message" id="pathwayMessage"></p>
+                    <p class="auth-message" role="status" id="pathwayMessage"></p>
+                <a class="tool-signin" href="index.html?next=career-pathways.html" hidden>Sign in to continue <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></a>
                 </form>
 
                 <section id="pathwayResults" class="dashboard" hidden>

@@ -3,33 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NextStep Careers - Skill to Opportunity</title>
+    <title>Jobs in Kenya by skill, role and location | NextStep Careers</title>
+    <meta name="description" content="Find jobs across Kenya by skill, course or job title. Filter by location and experience, save openings and track applications with NextStep.">
     <link rel="stylesheet" href="styles/main.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/seeker.css">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <script defer src="js/navigation.js"></script>
 </head>
-<body data-api-base="/api">
-    <div class="ambient">
-        <span class="orb orb-1"></span>
-        <span class="orb orb-2"></span>
-        <span class="orb orb-3"></span>
-    </div>
-
+<body class="seeker jobs-home" data-api-base="/api">
+    <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container header-inner">
-            <div class="brand">
-                <img class="brand-logo" src="assets/nextstep-logo.png" alt="NextStep logo">
-                <div>
-                    <p class="brand-name">NextStep Careers</p>
-                    <p class="brand-tag">Opportunity intelligence</p>
-                </div>
-            </div>
-            <nav class="nav-links">
-                <a href="#how">How it works</a>
-                <a href="#results">Live search</a>
+            <a class="brand" href="index.html" aria-label="NextStep home">
+                <img src="assets/mark.svg" width="38" height="38" alt="">
+                <span>Next<span>Step</span></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg></button>
+            <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+                <a href="#jobs" aria-current="page">Find jobs</a>
                 <a href="skills-gap-scan.html">Skills gap scan</a>
                 <a href="career-pathways.html">Career pathways</a>
+                <a href="#how">How it works</a>
                 <a href="dashboard.html" id="dashboardNav" hidden>Dashboard</a>
             </nav>
             <div class="header-actions" id="authActions">
@@ -38,9 +32,9 @@
             </div>
             <div class="header-actions" id="userActions" hidden>
                 <div class="user-menu">
-                    <button class="ghost-btn" id="userMenuBtn" type="button">
+                    <button class="ghost-btn" id="userMenuBtn" aria-expanded="false" aria-controls="userDropdown" type="button">
                         <span class="user-chip" id="userGreeting"></span>
-                        <span class="chevron">▾</span>
+                        <span class="chevron" aria-hidden="true">▾</span>
                     </button>
                     <div class="user-dropdown" id="userDropdown">
                         <button type="button" data-account-tab="profile">Profile</button>
@@ -57,49 +51,35 @@
         </div>
     </header>
 
-    <main>
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-content">
-                    <p class="eyebrow">Search by skills, courses, or career goals</p>
-                    <h1>Turn your skills into real openings that match you.</h1>
-                    <p class="hero-subtitle">
-                        NextStep translates what you studied and what you can do into matching roles,
-                        then shows verified openings you can act on immediately.
-                    </p>
-
-                    <form class="search-card" id="searchForm">
-                        <label class="search-label" for="searchInput">What do you want to do?</label>
-                        <div class="search-row">
-                            <input
-                                id="searchInput"
-                                type="text"
-                                placeholder="Try: Data analysis, Diploma in HR, I studied economics"
-                                autocomplete="off"
-                                required
-                            >
-                            <button class="solid-btn" type="submit">Search</button>
-                        </div>
-                        <div class="search-filters">
-                            <input id="locationFilter" list="locationList" placeholder="Location">
-                            <select id="seniorityFilter">
-                                <option value="">Any seniority</option>
-                                <option value="entry">Entry</option>
-                                <option value="mid">Mid-level</option>
-                                <option value="senior">Senior</option>
-                                <option value="executive">Executive</option>
-                            </select>
-                        </div>
-                        <div class="guided-mode" id="guidedModeWrap" hidden>
-                            <span class="guided-mode-label">Guided mode</span>
-                            <div class="guided-mode-tabs" role="tablist" aria-label="Guided search modes">
-                                <button type="button" class="guided-mode-btn" data-guided-mode="explore" aria-pressed="false">🎓 Explore</button>
-                                <button type="button" class="guided-mode-btn" data-guided-mode="match" aria-pressed="false">🎯 Match</button>
-                                <button type="button" class="guided-mode-btn" data-guided-mode="advance" aria-pressed="false">📈 Advance</button>
-                                <button type="button" class="guided-mode-btn" data-guided-mode="jobs" aria-pressed="true">📋 Jobs</button>
-                            </div>
-                        </div>
-                        <datalist id="locationList">
+    <main id="main">
+        <section class="hero" id="jobs" aria-labelledby="headline">
+            <div class="container">
+                <div class="intro">
+                    <p class="eyebrow">Jobs across Kenya</p>
+                    <h1 id="headline">Find work that fits<br><em>your skills.</em></h1>
+                    <p class="hero-subtitle">Search by job title, skill or course to discover roles that match your experience.</p>
+                </div>
+                <form class="search-card" id="searchForm" role="search">
+                    <label class="query-field"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg>
+                        <span class="sr-only">Job title, skill or course</span>
+                        <input id="searchInput" type="search" placeholder="Job title, skill or course" autocomplete="off">
+                    </label>
+                    <label><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"></use></svg>
+                        <span class="sr-only">Location</span>
+                        <input id="locationFilter" list="locationList" placeholder="Location">
+                    </label>
+                    <label><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>
+                        <span class="sr-only">Experience level</span>
+                        <select id="seniorityFilter">
+                            <option value="">All levels</option>
+                            <option value="entry">Entry level</option>
+                            <option value="mid">Mid-level</option>
+                            <option value="senior">Senior</option>
+                            <option value="executive">Executive</option>
+                        </select>
+                    </label>
+                    <button class="solid-btn" type="submit">Search jobs <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></button>
+                    <datalist id="locationList">
                             <option value="Nairobi"></option>
                             <option value="Mombasa"></option>
                             <option value="Kisumu"></option>
@@ -107,72 +87,43 @@
                             <option value="Remote"></option>
                             <option value="Global"></option>
                         </datalist>
-                        <div class="hint">Tip: include skills, courses, or certifications. Example: "CPA + payroll".</div>
-                    </form>
-
-                    <div class="chips">
-                        <button type="button" class="chip" data-query="Remote jobs">Remote</button>
-                        <button type="button" class="chip" data-query="Internship opportunities">Internships</button>
-                        <button type="button" class="chip" data-query="Entry level jobs">Entry-level</button>
-                        <button type="button" class="chip" data-query="Government jobs">Govt</button>
-                        <button type="button" class="chip" data-query="NGO jobs">NGO</button>
-                        <button type="button" class="chip" data-query="Tech jobs">Tech</button>
-                        <button type="button" class="chip" data-query="Sales jobs">Sales</button>
-                    </div>
+                </form>
+                <div class="chips suggestions" aria-label="Suggested searches">
+                    <span>Try</span>
+                    <button type="button" class="chip" data-query="Remote">Remote</button>
+                    <button type="button" class="chip" data-query="Internship">Internships</button>
+                    <button type="button" class="chip" data-query="Data analyst">Data analyst</button>
+                    <button type="button" class="chip" data-query="Accounting">Accounting</button>
+                    <button type="button" class="chip" data-query="NGO">NGO</button>
+                    <button type="button" class="chip" data-query="Sales">Sales</button>
                 </div>
-
-                <aside class="hero-panel">
-                    <div class="panel-card reveal" style="--delay: 0s">
-                        <p class="panel-title">Coverage</p>
-                        <p class="panel-metric">120+ sources</p>
-                        <p class="panel-detail">Verified openings from trusted employers and institutions.</p>
-                    </div>
-                    <div class="panel-card reveal" style="--delay: 0.1s">
-                        <p class="panel-title">Explain the match</p>
-                        <p class="panel-detail">We show why a role fits your skills and coursework.</p>
-                    </div>
-                    <div class="panel-card reveal" style="--delay: 0.2s">
-                        <p class="panel-title">Weekly insights</p>
-                        <p class="panel-detail">Trending skills, hiring agencies, and hot county sectors.</p>
-                    </div>
-                </aside>
+                <div class="guided-mode" id="guidedModeWrap" hidden>
+                            <span class="guided-mode-label">Search mode</span>
+                            <div class="guided-mode-tabs" role="group" aria-label="Guided search modes">
+                                <button type="button" class="guided-mode-btn" data-guided-mode="explore" aria-pressed="false">Explore</button>
+                                <button type="button" class="guided-mode-btn" data-guided-mode="match" aria-pressed="false">Match</button>
+                                <button type="button" class="guided-mode-btn" data-guided-mode="advance" aria-pressed="false">Advance</button>
+                                <button type="button" class="guided-mode-btn" data-guided-mode="jobs" aria-pressed="true">Jobs</button>
+                            </div>
+                        </div>
             </div>
         </section>
 
-        <section class="results" id="results">
-            <div class="container">
-                <div class="results-header">
-                    <div>
-                        <p class="eyebrow">Search results</p>
-                        <h2 id="resultsTitle">Ready when you are</h2>
-                    </div>
-                    <div class="results-header-actions">
-                        <button type="button" class="ghost-btn" id="saveSearchAlertBtn" hidden>Save this search</button>
-                        <div class="results-meta" id="resultsMeta" aria-live="polite">Enter a query to see matches.</div>
-                    </div>
-                </div>
-                <div class="market-pulse" id="marketPulse">
-                    <div class="market-pulse-head">
+        <section class="results" id="results" aria-labelledby="resultsTitle">
+            <div class="container browse">
+                <div class="job-list">
+                    <div class="results-header">
                         <div>
-                            <p class="eyebrow">Market pulse</p>
-                            <h3 id="marketPulseTitle">Latest hiring signal</h3>
+                            <h2 id="resultsTitle" tabindex="-1">Latest openings</h2>
+                            <p class="results-meta" id="resultsMeta" role="status">Loading jobs…</p>
                         </div>
-                        <span class="panel-note" id="marketPulseWindow">Loading</span>
-                    </div>
-                    <div class="market-pulse-grid">
-                        <div class="market-pulse-summary" id="marketPulseSummary"></div>
-                        <div class="market-pulse-chart" id="marketPulseChart"></div>
-                        <div class="market-pulse-list">
-                            <p class="filter-title">Top skills</p>
-                            <div id="marketPulseSkills"></div>
-                        </div>
-                        <div class="market-pulse-list">
-                            <p class="filter-title">Hiring companies</p>
-                            <div id="marketPulseCompanies"></div>
+                        <div class="results-header-actions">
+                            <button type="button" class="ghost-btn" id="saveSearchAlertBtn" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bell"></use></svg> Save search</button>
+                            <button type="button" class="ghost-btn" id="filterToggle" aria-expanded="false" aria-controls="resultsFilters" hidden><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#filter"></use></svg> <span id="filterCount">Filters</span></button>
+                            <button type="button" class="link-btn" id="clearSearch" hidden>Clear all</button>
                         </div>
                     </div>
-                </div>
-                <div class="guided-results" id="guidedResults" hidden>
+                    <div class="guided-results" id="guidedResults" hidden>
                     <p class="guided-mode-error" id="guidedModeError" hidden></p>
                     <div class="results-grid" id="guidedResultsGrid"></div>
                 </div>
@@ -203,6 +154,44 @@
                 <button type="button" class="ghost-btn" id="previousPage">Previous</button>
                 <button type="button" class="ghost-btn" id="nextPage">Next</button>
             </div>
+                </div>
+                <aside class="resources" aria-label="Career resources">
+                    <div class="career-links">
+                        <h2>Career tools</h2>
+                        <a href="skills-gap-scan.html">
+                            <span class="tool-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#target"></use></svg></span>
+                            <span><strong>Skills gap scan</strong><small>See which skills you need for a role.</small></span>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg>
+                        </a>
+                        <a href="career-pathways.html">
+                            <span class="tool-icon"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#map"></use></svg></span>
+                            <span><strong>Career pathways</strong><small>Explore roles, salaries and training.</small></span>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg>
+                        </a>
+                        <p>Included in the Professional plan</p>
+                    </div>
+                    <div class="market-pulse" id="marketPulse">
+                    <div class="market-pulse-head">
+                        <div>
+                            <p class="eyebrow">Hiring trends</p>
+                            <h3 id="marketPulseTitle">Recent hiring</h3>
+                        </div>
+                        <span class="panel-note" id="marketPulseWindow">Loading</span>
+                    </div>
+                    <div class="market-pulse-grid">
+                        <div class="market-pulse-summary" id="marketPulseSummary"></div>
+                        <div class="market-pulse-chart" id="marketPulseChart"></div>
+                        <div class="market-pulse-list">
+                            <p class="filter-title">Top skills</p>
+                            <div id="marketPulseSkills"></div>
+                        </div>
+                        <div class="market-pulse-list">
+                            <p class="filter-title">Hiring companies</p>
+                            <div id="marketPulseCompanies"></div>
+                        </div>
+                    </div>
+                </div>
+                </aside>
             </div>
         </section>
 
@@ -219,7 +208,7 @@
                 </div>
                 <div class="account-view active" id="accountProfile">
                     <div class="account-card">
-                        <h3>Profile snapshot</h3>
+                        <h3>Profile <a class="link-btn" href="dashboard.html#profile">Edit profile <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#arrow"></use></svg></a></h3>
                         <div class="profile-grid">
                             <div>
                                 <span class="label">Name</span>
@@ -252,15 +241,15 @@
                         <h3>Job alerts</h3>
                         <p class="panel-note">Save your current search and get notified when matching roles appear.</p>
                         <form class="auth-form alert-form" id="jobAlertForm">
-                            <input type="text" id="jobAlertName" placeholder="Alert name" required>
-                            <input type="text" id="jobAlertQuery" placeholder="Search query" required>
-                            <select id="jobAlertFrequency">
+                            <label class="form-label">Alert name<input type="text" id="jobAlertName" placeholder="Alert name" required></label>
+                            <label class="form-label">Search query<input type="text" id="jobAlertQuery" placeholder="Search query" required></label>
+                            <select id="jobAlertFrequency" aria-label="Alert frequency">
                                 <option value="daily">Daily</option>
                                 <option value="weekly">Weekly</option>
                             </select>
                             <button class="solid-btn" type="submit">Create alert</button>
                         </form>
-                        <p class="auth-message" id="jobAlertStatus"></p>
+                        <p class="auth-message" id="jobAlertStatus" role="status"></p>
                         <div class="alert-list" id="jobAlertsList"></div>
                         <p class="auth-message" id="jobAlertsEmpty">No job alerts yet.</p>
                     </div>
@@ -272,20 +261,20 @@
             <div class="container">
                 <div class="section-head">
                     <p class="eyebrow">How it works</p>
-                    <h2>Search, translate, and recommend.</h2>
+                    <h2>From search to application</h2>
                 </div>
                 <div class="steps-grid">
                     <div class="step-card reveal" style="--delay: 0s">
-                        <h3>1. Tell us your skills</h3>
-                        <p>Courses, certifications, tools, or a full sentence are all accepted.</p>
+                        <h3>1. Start with what you know</h3>
+                        <p>Enter a skill, job title or course. You can also start with a location.</p>
                     </div>
                     <div class="step-card reveal" style="--delay: 0.1s">
-                        <h3>2. We map to careers</h3>
-                        <p>We normalize your input and match to real job families hiring now.</p>
+                        <h3>2. Narrow your choices</h3>
+                        <p>Filter by county, experience level or sector. Sign in to compare your skills with job requirements.</p>
                     </div>
                     <div class="step-card reveal" style="--delay: 0.2s">
-                        <h3>3. Get real openings</h3>
-                        <p>Results include public sector opportunities and verified source links.</p>
+                        <h3>3. Apply and keep track</h3>
+                        <p>Open the source listing to apply. Save a role or track an application from your account.</p>
                     </div>
                 </div>
             </div>
@@ -294,15 +283,15 @@
         <section class="cta">
             <div class="container cta-inner">
                 <div>
-                    <h2>Start with your skills. Leave with a plan.</h2>
-                    <p>Ask in plain English and let NextStep reveal the next move.</p>
+                    <h2>Ready to explore?</h2>
+                    
                 </div>
                 <button class="solid-btn" id="focusSearch">Search now</button>
             </div>
         </section>
     </main>
 
-    <section class="auth-modal" id="authModal" aria-hidden="true">
+    <dialog class="auth-modal" id="authModal" aria-label="Your NextStep account">
         <div class="auth-backdrop" data-auth-close></div>
         <div class="auth-card">
             <button class="auth-close" type="button" data-auth-close aria-label="Close">×</button>
@@ -318,8 +307,8 @@
                 <button class="solid-btn auth-google" type="button" data-google-auth>Continue with Google</button>
                 <div class="auth-divider">or</div>
                 <form id="signinForm" class="auth-form">
-                    <input type="email" id="signinEmail" autocomplete="username" placeholder="Email address" required>
-                    <input type="password" id="signinPassword" autocomplete="current-password" placeholder="Password" required>
+                    <label class="form-label">Email address<input type="email" id="signinEmail" autocomplete="username" placeholder="Email address" required></label>
+                    <label class="form-label">Password<input type="password" id="signinPassword" autocomplete="current-password" placeholder="Password" required></label>
                     <button class="solid-btn" type="submit">Sign in</button>
                 </form>
                 <p class="auth-error" id="signinError" role="alert"></p>
@@ -332,11 +321,11 @@
                 <button class="solid-btn auth-google" type="button" data-google-auth>Continue with Google</button>
                 <div class="auth-divider">or</div>
                 <form id="signupForm" class="auth-form">
-                    <input type="text" id="signupName" autocomplete="name" maxlength="255" placeholder="Full name" required>
-                    <input type="email" id="signupEmail" autocomplete="email" placeholder="Email address" required>
-                    <input type="password" id="signupPassword" autocomplete="new-password" minlength="8" placeholder="Password (at least 8 characters)" required>
-                    <input type="text" id="signupSkills" placeholder="Top skills (comma separated)">
-                    <input type="text" id="signupLocation" list="locationList" placeholder="Location (optional)">
+                    <label class="form-label">Full name<input type="text" id="signupName" autocomplete="name" maxlength="255" placeholder="Full name" required></label>
+                    <label class="form-label">Email address<input type="email" id="signupEmail" autocomplete="email" placeholder="Email address" required></label>
+                    <label class="form-label">Password (at least 8 characters)<input type="password" id="signupPassword" autocomplete="new-password" minlength="8" placeholder="Password (at least 8 characters)" required></label>
+                    <label class="form-label">Top skills (optional, separate with commas)<input type="text" id="signupSkills" placeholder="Top skills (comma separated)"></label>
+                    <label class="form-label">Location (optional)<input type="text" id="signupLocation" list="locationList" placeholder="Location (optional)"></label>
                     <button class="solid-btn" type="submit">Create account</button>
                 </form>
                 <p class="auth-error" id="signupError" role="alert"></p>
@@ -346,24 +335,24 @@
                 <h3>Reset your password</h3>
                 <p class="auth-subtext">We will email you a reset link.</p>
                 <form id="resetRequestForm" class="auth-form">
-                    <input type="email" id="resetEmail" placeholder="Email address" required>
+                    <label class="form-label">Email address<input type="email" id="resetEmail" autocomplete="email" placeholder="Email address" required></label>
                     <button class="solid-btn" type="submit">Send reset link</button>
                 </form>
                 <div class="auth-divider">Have a token?</div>
                 <form id="resetConfirmForm" class="auth-form">
-                    <input type="text" id="resetToken" placeholder="Paste reset token" required>
-                    <input type="password" id="resetNewPassword" placeholder="New password" required>
+                    <label class="form-label">Paste reset token<input type="text" id="resetToken" placeholder="Paste reset token" required></label>
+                    <label class="form-label">New password (at least 8 characters)<input type="password" id="resetNewPassword" autocomplete="new-password" minlength="8" placeholder="New password" required></label>
                     <button class="solid-btn" type="submit">Update password</button>
                 </form>
-                <p class="auth-message" id="resetMessage"></p>
+                <p class="auth-message" id="resetMessage" role="status"></p>
             </div>
         </div>
-    </section>
+    </dialog>
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p>NextStep Careers - built for ambitious talent.</p>
-            <p class="footer-note">Questions? hello@nextstep.co.ke</p>
+            <p>NextStep Careers · Kenya</p>
+            <p class="footer-note"><a href="mailto:hello@nextstep.co.ke">hello@nextstep.co.ke</a></p>
         </div>
     </footer>
 

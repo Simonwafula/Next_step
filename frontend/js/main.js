@@ -11,6 +11,9 @@ const saveSearchAlertBtn = document.getElementById('saveSearchAlertBtn');
 const guidedResults = document.getElementById('guidedResults');
 const guidedResultsGrid = document.getElementById('guidedResultsGrid');
 const guidedModeError = document.getElementById('guidedModeError');
+const filterToggle = document.getElementById('filterToggle');
+const filterCount = document.getElementById('filterCount');
+const clearSearch = document.getElementById('clearSearch');
 const resultsFilters = document.getElementById('resultsFilters');
 const marketPulse = document.getElementById('marketPulse');
 const marketPulseTitle = document.getElementById('marketPulseTitle');
@@ -220,19 +223,19 @@ const redirectAfterAuth = (user) => {
 };
 
 const openAuthModal = (view) => {
-    authModal.classList.add('active');
-    authModal.setAttribute('aria-hidden', 'false');
     setAuthView(view);
+    if (!authModal.open) authModal.showModal();
+    authViews[view].querySelector('input')?.focus({ preventScroll: true });
 };
 
 const closeAuthModal = () => {
-    authModal.classList.remove('active');
-    authModal.setAttribute('aria-hidden', 'true');
+    authModal.close?.();
 };
 
 const setAuthView = (view) => {
     authTabs.forEach((tab) => {
         tab.classList.toggle('active', tab.dataset.authTab === view);
+        tab.setAttribute('aria-pressed', String(tab.dataset.authTab === view));
     });
     Object.entries(authViews).forEach(([key, element]) => {
         element.classList.toggle('active', key === view);
@@ -240,6 +243,10 @@ const setAuthView = (view) => {
     setAuthError(signinError, '');
     setAuthError(signupError, '');
     setResetMessage('');
+    if (authModal.open) {
+        authModal.querySelector('.auth-card').scrollTop = 0;
+        authViews[view].querySelector('input')?.focus({ preventScroll: true });
+    }
 };
 
 const session = window.NEXTSTEP_SESSION.createSession({ apiBase });
@@ -271,6 +278,7 @@ const startGoogleAuth = async (context) => {
 
 const setAuthError = (element, message) => {
     if (!element) return;
+    element.classList.remove('success');
     element.textContent = message || '';
 };
 
@@ -609,9 +617,6 @@ const loadAccountData = async (token) => {
         currentUserProfile = profile;
         const location = (profile.preferred_locations || [])[0];
         profileLocation.textContent = location || 'Not set';
-        if (location && !locationFilter.value) {
-            locationFilter.value = location;
-        }
         renderSkills(profile.skills || {});
     } catch (error) {
         currentUserProfile = null;
@@ -754,7 +759,7 @@ const renderMarketPulseList = (target, items = [], keyName, emptyMessage) => {
 const renderMarketPulseChart = (series = []) => {
     if (!marketPulseChart) return;
     if (!series.length) {
-        marketPulseChart.innerHTML = '<p class="panel-note">No signal yet.</p>';
+        marketPulseChart.innerHTML = '<p class="panel-note">No trend data yet.</p>';
         return;
     }
     const maxCount = Math.max(...series.map((item) => Number(item.job_count || 0)), 1);
@@ -782,12 +787,12 @@ const renderMarketPulse = (payload) => {
     const queryLabel = payload?.query || 'all active jobs';
     if (marketPulseTitle) {
         marketPulseTitle.textContent = payload?.query
-            ? `Hiring signal for ${payload.query}`
-            : 'Latest hiring signal';
+            ? `Hiring for ${payload.query}`
+            : 'Jobs by month';
     }
     if (marketPulseWindow) {
         marketPulseWindow.textContent = payload
-            ? `${payload.period} · ${payload.window_days} days`
+            ? `Last ${payload.window_days} days`
             : 'Unavailable';
     }
     if (marketPulseSummary) {
@@ -858,7 +863,7 @@ const renderResults = async (items, version, offset, hasMore) => {
     resultsMeta.textContent = offset || hasMore
         ? `Showing openings ${offset + 1}–${offset + items.length}`
         : `${items.length} opening${items.length === 1 ? '' : 's'} found.`;
-    resultsTitle.textContent = 'Openings you can act on';
+    resultsTitle.textContent = activeQuery ? `Jobs for “${activeQuery}”` : 'Latest openings';
 
     const auth = getAuth();
     const token = auth?.access_token;
@@ -876,7 +881,12 @@ const renderResults = async (items, version, offset, hasMore) => {
         card.className = 'result-card';
         const jobId = item.id || item.job_id;
         const matchData = jobId ? matchByJobId.get(jobId) : null;
-        const org = escapeHtml(item.organization || item.org || 'Unknown organization');
+        const company = item.organization || item.org || '';
+        const hasName = company && !/^unknown/i.test(company);
+        const org = escapeHtml(hasName ? company : 'Employer not listed');
+        const initials = hasName
+            ? escapeHtml(company.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase())
+            : '<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>';
         const location = escapeHtml(
             item.location || item.location_raw || 'Location unspecified'
         );
@@ -884,7 +894,7 @@ const renderResults = async (items, version, offset, hasMore) => {
             ? `${item.salary_estimated ? 'Estimated: ' : ''}${item.salary_range}`
             : 'Salary not provided';
         const applyLink = escapeHtml(safeUrl(item.apply_url || item.url));
-        const hasApplyLink = Boolean(item.apply_url || item.url);
+        const hasApplyLink = applyLink !== '#';
         const matchLabel = matchData
             ? `${matchData.match_percentage}% match`
             : '';
@@ -919,19 +929,16 @@ const renderResults = async (items, version, offset, hasMore) => {
         const contractLabel = item.contract_type
             ? escapeHtml(item.contract_type)
             : '';
-        const postedLabel = item.posted_at
-            ? escapeHtml(new Date(item.posted_at).toLocaleDateString())
-            : '';
-        const roleFamilyLabel = item.role_family
-            ? escapeHtml(item.role_family)
-            : '';
-        const metaExtra = [contractLabel, roleFamilyLabel, postedLabel].filter(Boolean).join(' · ');
+        const date = new Date(item.posted_at || item.first_seen || '');
+        const postedLabel = Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-KE', {
+            day: 'numeric', month: 'short', year: 'numeric',
+        });
         const canPersist = Boolean(token && Number.isInteger(jobId) && jobId > 0);
         const isSaved = canPersist && savedJobIds.has(jobId);
         const isTracked = canPersist && trackedJobIds.has(jobId);
         const actionsHtml = [
             hasApplyLink
-                ? `<a class="solid-btn btn-sm" href="${applyLink}" target="_blank" rel="noopener">Apply</a>`
+                ? `<a class="solid-btn btn-sm" href="${applyLink}" target="_blank" rel="noopener">Apply <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg><span class="sr-only"> in a new tab</span></a>`
                 : '',
             canPersist
                 ? `<button type="button" class="ghost-btn btn-sm js-save-job ${isSaved ? 'btn-saved' : ''}" ${isSaved ? 'disabled' : ''}>${isSaved ? 'Saved' : 'Save'}</button>`
@@ -941,21 +948,26 @@ const renderResults = async (items, version, offset, hasMore) => {
                 : '',
         ].filter(Boolean).join('');
 
+        const matchReason = item.why_match && activeQuery
+            ? `<p class="reason">${escapeHtml(item.why_match)}</p>` : '';
         card.innerHTML = `
-            <div class="result-card-header">
+            <div class="monogram" aria-hidden="true">${initials}</div>
+            <div class="job-info">
                 <h3 class="result-title">${escapeHtml(item.title || 'Untitled role')}</h3>
-                ${qualityTag}
+                <p class="employer">${org}</p>
+                <div class="result-meta">
+                    <span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"></use></svg>${location}</span>
+                    ${contractLabel ? `<span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>${contractLabel}</span>` : ''}
+                    ${postedLabel ? `<span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg>${item.posted_at ? 'Posted' : 'Listed'} ${postedLabel}</span>` : ''}
+                </div>
+                ${item.salary_range ? `<p class="salary">${escapeHtml(salaryText)}</p>` : ''}
+                ${matchLabel ? `<p class="result-match">${escapeHtml(matchLabel + missingLabel)}</p>` : ''}
+                ${qualityTag || skillTags ? `<div class="result-skills">${qualityTag}${skillTags}</div>` : ''}
+                ${matchReason}
+                ${qualityNotes.length ? `<p class="quality-notes">${escapeHtml(qualityNotes.join(' · '))}</p>` : ''}
             </div>
-            <div class="result-meta">${org} · ${location}</div>
-            ${metaExtra ? `<div class="result-meta">${metaExtra}</div>` : ''}
-            <div class="result-meta">${escapeHtml(salaryText)}</div>
-            ${qualityNotes.length ? `<div class="result-meta">${escapeHtml(qualityNotes.join(' · '))}</div>` : ''}
-            ${skillTags ? `<div class="result-skills">${skillTags}</div>` : ''}
-            ${matchLabel
-                ? `<div class="result-match">${escapeHtml(`${matchLabel}${missingLabel}`)}</div>`
-                : ''}
             ${actionsHtml ? `<div class="result-actions">${actionsHtml}</div>` : ''}
-            ${canPersist ? '<p class="result-action-status"></p>' : ''}
+            ${canPersist ? '<p class="result-action-status" role="status"></p>' : ''}
         `;
 
         if (canPersist) {
@@ -987,14 +999,10 @@ const renderAggregates = (payload) => {
     const counties = Array.isArray(payload.counties_hiring) ? payload.counties_hiring : [];
     const sectors = Array.isArray(payload.sectors_hiring) ? payload.sectors_hiring : [];
 
-    const hasFacets = roleFamilies.length || seniorityBuckets.length || counties.length || sectors.length
-        || selectedRoleFamily || seniorityFilter.value || selectedCounty || selectedSector || highConfidenceOnly;
-    if (!hasFacets) {
-        resultsFilters.hidden = true;
-        return;
-    }
-
-    resultsFilters.hidden = false;
+    const count = Object.keys(currentSearchFilters()).length;
+    filterCount.textContent = count ? `Filters (${count})` : 'Filters';
+    filterToggle.hidden = false;
+    resultsFilters.hidden = filterToggle.getAttribute?.('aria-expanded') !== 'true';
 
     const makeChip = ({ label, pressed, onClick }) => {
         const btn = document.createElement('button');
@@ -1063,9 +1071,8 @@ const renderAggregates = (payload) => {
     }
 };
 
-const fetchResults = async (offset = 0) => {
+const fetchResults = async (offset = 0, initial = false) => {
     const query = searchInput.value.trim();
-    if (!query) return;
 
     const version = ++searchVersion;
     if (query !== activeQuery) {
@@ -1079,12 +1086,14 @@ const fetchResults = async (offset = 0) => {
     resultsMeta.textContent = 'Searching...';
     resultsTitle.textContent = 'Finding matches';
     updateSearchAlertButtonVisibility();
+    clearSearch.hidden = !(query || Object.keys(currentSearchFilters()).length);
+    resultsGrid.setAttribute('aria-busy', 'true');
     fetchMarketPulse(query, version);
 
     const params = new URLSearchParams({
         q: query, limit: pageSize, offset, ...currentSearchFilters(),
     });
-    if (currentGuidedMode !== 'jobs') {
+    if (currentGuidedMode !== 'jobs' && query) {
         params.append('mode', currentGuidedMode);
         if (currentUserProfile?.skills && !params.get('skills')) {
             const profileSkills = Object.keys(currentUserProfile.skills);
@@ -1117,7 +1126,10 @@ const fetchResults = async (offset = 0) => {
         nextPage.disabled = !payload.has_more;
         searchPages.hidden = !offset && !payload.has_more;
         updateSearchAlertButtonVisibility();
-        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        if (!initial && resultsFilters.hidden) {
+            resultsTitle.focus?.({ preventScroll: true });
+            document.getElementById('results').scrollIntoView({ block: 'start' });
+        }
     } catch (error) {
         if (version !== searchVersion) return;
         resultsMeta.textContent = 'We could not load jobs. Please retry your search.';
@@ -1126,14 +1138,34 @@ const fetchResults = async (offset = 0) => {
         renderGuidedResults({ guided_results: null, mode_error: null }, 'jobs');
         if (resultsFilters) resultsFilters.hidden = true;
         updateSearchAlertButtonVisibility();
-        console.error(error);
+        filterToggle.hidden = true;
+        const retry = document.createElement('button');
+        retry.className = 'ghost-btn';
+        retry.textContent = 'Try again';
+        retry.addEventListener('click', () => fetchResults(offset));
+        resultsGrid.appendChild(retry);
+    } finally {
+        if (version === searchVersion) resultsGrid.setAttribute('aria-busy', 'false');
     }
 };
+
+filterToggle.addEventListener('click', () => {
+    resultsFilters.hidden = !resultsFilters.hidden;
+    filterToggle.setAttribute('aria-expanded', String(!resultsFilters.hidden));
+});
+clearSearch.addEventListener('click', () => {
+    searchInput.value = locationFilter.value = seniorityFilter.value = '';
+    selectedRoleFamily = selectedCounty = selectedSector = null;
+    highConfidenceOnly = false;
+    setGuidedMode('jobs', { refresh: false });
+    filterToggle.setAttribute('aria-expanded', 'false');
+    fetchResults();
+});
 
 previousPage.addEventListener('click', () => fetchResults(Math.max(0, pageOffset - pageSize)));
 nextPage.addEventListener('click', () => fetchResults(pageOffset + pageSize));
 seniorityFilter.addEventListener('change', () => {
-    if (searchInput.value.trim()) fetchResults();
+    fetchResults();
 });
 locationFilter.addEventListener('input', () => { searchPages.hidden = true; });
 
@@ -1146,18 +1178,14 @@ focusSearchBtn.addEventListener('click', () => {
     searchInput.focus();
 });
 
-// High-confidence toggle
-const highConfidenceToggle = document.getElementById('highConfidenceToggle');
-if (highConfidenceToggle) {
-    highConfidenceToggle.addEventListener('change', () => {
-        highConfidenceOnly = highConfidenceToggle.checked;
-        if (searchInput.value.trim()) {
-            fetchResults();
-        }
-    });
-}
-
-fetchMarketPulse();
+document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    searchInput.value = params.get('q') || searchInput.value;
+    activeQuery = searchInput.value.trim();
+    selectedCounty = params.get('county');
+    selectedSector = params.get('sector');
+    fetchResults(0, !(selectedCounty || selectedSector || activeQuery));
+});
 
 const chips = document.querySelectorAll('.chips .chip');
 chips.forEach((chip) => {
@@ -1289,8 +1317,9 @@ resetConfirmForm.addEventListener('submit', async (event) => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ token, new_password: newPassword }),
         });
-        setResetMessage('Password updated. You can sign in now.');
         setAuthView('signin');
+        signinError.classList.add('success');
+        signinError.textContent = 'Password updated. You can sign in now.';
     } catch (error) {
         setResetMessage(error.message, true);
     }
@@ -1328,7 +1357,7 @@ logoutBtn.addEventListener('click', async () => {
     searchPages.hidden = true;
     resultsMeta.textContent = 'Search again to see public results.';
     resultsTitle.textContent = 'Signed out';
-    userDropdown.classList.remove('active');
+    closeUserMenu();
 });
 
 const bootstrapAuth = async () => {
@@ -1363,23 +1392,39 @@ const bootstrapAuth = async () => {
 bootstrapAuth().then(() => {
     const next = new URLSearchParams(window.location.search).get('next');
     if (safeLocalDestination(next) && !getAuth()?.access_token) openAuthModal('signin');
-});
-
-userMenuBtn.addEventListener('click', () => {
-    userDropdown.classList.toggle('active');
-});
-
-document.addEventListener('click', (event) => {
-    if (!userDropdown.contains(event.target) && !userMenuBtn.contains(event.target)) {
-        userDropdown.classList.remove('active');
+    if (window.location.hash === '#alerts' && getAuth()?.access_token) {
+        setAccountTab('alerts');
+        accountSection.scrollIntoView();
     }
 });
+
+const closeUserMenu = () => {
+    userMenuBtn.setAttribute('aria-expanded', 'false');
+    userDropdown.classList.remove('active');
+};
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && userDropdown.classList.contains('active')) {
+        closeUserMenu();
+        userMenuBtn.focus();
+    }
+});
+userMenuBtn.addEventListener('click', () => {
+    userMenuBtn.setAttribute('aria-expanded', String(userDropdown.classList.toggle('active')));
+});
+
+const closeMenuOutside = (event) => {
+    if (!userDropdown.contains(event.target) && !userMenuBtn.contains(event.target)) {
+        closeUserMenu();
+    }
+};
+document.addEventListener('click', closeMenuOutside);
+document.addEventListener('focusin', closeMenuOutside);
 
 accountTabs.forEach((button) => {
     button.addEventListener('click', () => {
         setAccountTab(button.dataset.accountTab);
         accountSection.scrollIntoView({ behavior: 'smooth' });
-        userDropdown.classList.remove('active');
+        closeUserMenu();
     });
 });
 
@@ -1387,7 +1432,7 @@ dropdownTabs.forEach((button) => {
     button.addEventListener('click', () => {
         setAccountTab(button.dataset.accountTab);
         accountSection.scrollIntoView({ behavior: 'smooth' });
-        userDropdown.classList.remove('active');
+        closeUserMenu();
     });
 });
 

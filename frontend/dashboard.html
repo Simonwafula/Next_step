@@ -5,31 +5,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Dashboard - NextStep Careers</title>
     <link rel="stylesheet" href="styles/main.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,600;6..72,700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/seeker.css">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <script defer src="js/navigation.js"></script>
 </head>
-<body data-api-base="/api">
-    <div class="ambient">
-        <span class="orb orb-1"></span>
-        <span class="orb orb-2"></span>
-        <span class="orb orb-3"></span>
-    </div>
-
+<body class="seeker workspace" data-api-base="/api">
+    <a href="#main" class="skip-link">Skip to content</a>
     <header class="site-header">
         <div class="container header-inner">
-            <div class="brand">
-                <img class="brand-logo" src="assets/nextstep-logo.png" alt="NextStep logo">
-                <div>
-                    <p class="brand-name">NextStep Careers</p>
-                    <p class="brand-tag">Your dashboard</p>
-                </div>
-            </div>
-            <nav class="nav-links">
-                <a href="index.html">Search</a>
-                <a href="dashboard.html" class="active">Dashboard</a>
+            <a class="brand" href="index.html" aria-label="NextStep home">
+                <img src="assets/mark.svg" width="38" height="38" alt="">
+                <span>Next<span>Step</span></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg></button>
+            <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+                <a href="index.html#jobs">Find jobs</a>
                 <a href="skills-gap-scan.html">Skills gap scan</a>
                 <a href="career-pathways.html">Career pathways</a>
+                <a href="index.html#how">How it works</a>
+                <a href="dashboard.html" aria-current="page">Dashboard</a>
             </nav>
             <div class="header-actions">
                 <span class="user-chip" id="dashboardUserChip">Hello</span>
@@ -38,7 +32,7 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="dashboard-hero">
             <div class="container">
                 <p class="eyebrow">Your workspace</p>
@@ -51,25 +45,25 @@
             <div class="container">
 
                 <!-- Dashboard Tab Navigation -->
-                <nav class="dashboard-tabs" id="dashboardTabs">
+                <nav class="dashboard-tabs" id="dashboardTabs" aria-label="Dashboard sections">
                     <button class="dashboard-tab active" data-tab="market-fit">
-                        <span class="tab-icon">📊</span>
-                        <span class="tab-label">Market Fit</span>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chart"></use></svg>
+                        <span class="tab-label">Market</span>
                     </button>
                     <button class="dashboard-tab" data-tab="smart-feed">
-                        <span class="tab-icon">🎯</span>
-                        <span class="tab-label">Smart Feed</span>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#target"></use></svg>
+                        <span class="tab-label">Matches</span>
                     </button>
                     <button class="dashboard-tab" data-tab="applications">
-                        <span class="tab-icon">📋</span>
-                        <span class="tab-label">Applications</span>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file"></use></svg>
+                        <span class="tab-label">Tracker</span>
                     </button>
                     <button class="dashboard-tab" data-tab="plan">
-                        <span class="tab-icon">🗺️</span>
-                        <span class="tab-label">Plan & Pathways</span>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#map"></use></svg>
+                        <span class="tab-label">Plan</span>
                     </button>
                     <button class="dashboard-tab" data-tab="profile">
-                        <span class="tab-icon">👤</span>
+                        <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#person"></use></svg>
                         <span class="tab-label">Profile</span>
                     </button>
                 </nav>
@@ -109,8 +103,8 @@
 
                 <!-- ========== MARKET FIT TAB ========== -->
                 <div class="dashboard-tab-content" data-tab-content="market-fit">
-                    <h2 class="section-heading">Your Market Position</h2>
-                    <p class="section-subtitle">Understand your competitive standing and opportunities</p>
+                    <h2 class="section-heading">Market overview</h2>
+                    <p class="section-subtitle">See how your profile compares with job requirements.</p>
 
                     <!-- Target Role Selector -->
                     <article class="panel">
@@ -192,19 +186,19 @@
 
                 <!-- ========== SMART FEED TAB ========== -->
                 <div class="dashboard-tab-content" data-tab-content="smart-feed" hidden>
-                    <h2 class="section-heading">Your Opportunities</h2>
-                    <p class="section-subtitle">Ranked by match quality and relevance</p>
+                    <h2 class="section-heading">Recommended jobs</h2>
+                    <p class="section-subtitle">Based on your skills and preferences.</p>
 
                     <!-- Quick Actions for this tab -->
                     <div class="quick-actions-grid">
                         <button class="quick-action-card" onclick="window.location.href='index.html'">
-                            <span class="quick-action-icon">&#128269;</span>
-                            <span class="quick-action-title">Search More</span>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg>
+                            <span class="quick-action-title">Find jobs</span>
                             <span class="quick-action-desc">Find opportunities</span>
                         </button>
                         <button class="quick-action-card" onclick="refreshRecommendations()">
-                            <span class="quick-action-icon">🔄</span>
-                            <span class="quick-action-title">Refresh Feed</span>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#refresh"></use></svg>
+                            <span class="quick-action-title">Refresh</span>
                             <span class="quick-action-desc">Get latest matches</span>
                         </button>
                     </div>
@@ -244,8 +238,8 @@
 
                 <!-- ========== APPLICATIONS TAB ========== -->
                 <div class="dashboard-tab-content" data-tab-content="applications" hidden>
-                    <h2 class="section-heading">Application Tracker</h2>
-                    <p class="section-subtitle">Track your job applications across stages</p>
+                    <h2 class="section-heading">Application tracker</h2>
+                    <p class="section-subtitle">Move applications as you hear back from employers.</p>
 
                     <!-- Application Stats -->
                     <div class="kpi-grid">
@@ -257,15 +251,15 @@
                         <article class="kpi-card">
                             <p class="kpi-label">Interview Rate</p>
                             <p class="kpi-value" id="interviewRate">--%</p>
-                            <p class="kpi-note">vs market avg: --</p>
+                            <p class="kpi-note">Share reaching interview</p>
                         </article>
                     </div>
 
-                    <!-- Kanban Board (Placeholder for Phase 2 Task 5) -->
+                    <p id="stageStatus" role="status"></p>
                     <article class="panel">
                         <div class="panel-header">
                             <h3>Application Stages</h3>
-                            <span class="panel-note">Drag to update status</span>
+                            <span class="panel-note">Choose a stage or drag a card</span>
                         </div>
                         <div class="panel-body">
                             <div class="kanban-board" id="applicationsKanban">
@@ -305,18 +299,18 @@
 
                 <!-- ========== PLAN & PATHWAYS TAB ========== -->
                 <div class="dashboard-tab-content" data-tab-content="plan" hidden>
-                    <h2 class="section-heading">Career Development</h2>
-                    <p class="section-subtitle">Your roadmap to success</p>
+                    <h2 class="section-heading">Career development</h2>
+                    <p class="section-subtitle">Choose a role to explore the skills and qualifications it needs.</p>
 
                     <!-- Quick Actions -->
                     <div class="quick-actions-grid">
                         <button class="quick-action-card" onclick="window.location.href='skills-gap-scan.html'">
-                            <span class="quick-action-icon">&#129504;</span>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#target"></use></svg>
                             <span class="quick-action-title">Skills Gap Scan</span>
                             <span class="quick-action-desc">Get a 30/60/90-day plan</span>
                         </button>
                         <button class="quick-action-card" onclick="window.location.href='career-pathways.html'">
-                            <span class="quick-action-icon">&#128506;</span>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#map"></use></svg>
                             <span class="quick-action-title">Career Pathways</span>
                             <span class="quick-action-desc">View role roadmaps</span>
                         </button>
@@ -326,7 +320,7 @@
                 <div class="dashboard-grid">
                     <article class="panel">
                         <div class="panel-header">
-                            <h3>✅ Complete Your Profile</h3>
+                            <h3>Profile checklist</h3>
                             <span class="panel-note" id="profileCompletionPctPlan">--% complete</span>
                         </div>
                         <div class="data-list" id="profileChecklistList">
@@ -372,7 +366,7 @@
 
                 <!-- ========== PROFILE TAB ========== -->
                 <div class="dashboard-tab-content" data-tab-content="profile" hidden>
-                    <h2 class="section-heading">Your Profile</h2>
+                    <h2 class="section-heading">Your profile</h2>
                     <p class="section-subtitle">Manage your account and preferences</p>
 
                     <!-- Profile Stats -->
@@ -392,29 +386,29 @@
                         </div>
                         <div class="panel-body">
                             <form id="profileEditForm" class="auth-form">
-                                <label class="field-label" for="profileFullName">Full name</label>
-                                <input type="text" id="profileFullName" required maxlength="255" autocomplete="name" placeholder="Your full name">
+                                <div class="form-field"><label class="field-label" for="profileFullName">Full name</label>
+                                <input type="text" id="profileFullName" required maxlength="255" autocomplete="name" placeholder="Your full name"></div>
 
-                                <label class="field-label" for="profileCurrentRole">Current or target role</label>
-                                <input type="text" id="profileCurrentRole" placeholder="e.g. Data Analyst">
+                                <div class="form-field"><label class="field-label" for="profileCurrentRole">Current or target role</label>
+                                <input type="text" id="profileCurrentRole" placeholder="e.g. Data Analyst"></div>
 
-                                <label class="field-label" for="profileExperience">Experience level</label>
+                                <div class="form-field"><label class="field-label" for="profileExperience">Experience level</label>
                                 <select id="profileExperience">
                                     <option value="">Select level</option>
                                     <option value="entry">Entry level</option>
                                     <option value="mid">Mid-level</option>
                                     <option value="senior">Senior</option>
                                     <option value="executive">Executive</option>
-                                </select>
+                                </select></div>
 
-                                <label class="field-label" for="profileEducation">Education</label>
-                                <input type="text" id="profileEducation" placeholder="e.g. BSc Computer Science">
+                                <div class="form-field"><label class="field-label" for="profileEducation">Education</label>
+                                <input type="text" id="profileEducation" placeholder="e.g. BSc Computer Science"></div>
 
-                                <label class="field-label" for="profileSkillsInput">Top skills (comma separated)</label>
-                                <input type="text" id="profileSkillsInput" placeholder="e.g. Python, Excel, Communication">
+                                <div class="form-field"><label class="field-label" for="profileSkillsInput">Top skills (comma separated)</label>
+                                <input type="text" id="profileSkillsInput" placeholder="e.g. Python, Excel, Communication"></div>
 
-                                <label class="field-label" for="profileLocation">Primary preferred location</label>
-                                <input type="text" id="profileLocation" list="profileLocationList" placeholder="e.g. Nairobi">
+                                <div class="form-field"><label class="field-label" for="profileLocation">Primary preferred location</label>
+                                <input type="text" id="profileLocation" list="profileLocationList" placeholder="e.g. Nairobi"></div>
                                 <datalist id="profileLocationList">
                                     <option value="Nairobi"></option>
                                     <option value="Mombasa"></option>
@@ -424,11 +418,11 @@
                                     <option value="Global"></option>
                                 </datalist>
 
-                                <label class="field-label" for="profileCareerGoals">Career goals</label>
-                                <input type="text" id="profileCareerGoals" placeholder="e.g. Move into management in 2 years">
+                                <div class="form-field"><label class="field-label" for="profileCareerGoals">Career goals</label>
+                                <input type="text" id="profileCareerGoals" placeholder="e.g. Move into management in 2 years"></div>
 
-                                <label class="field-label" for="profileLinkedin">LinkedIn URL</label>
-                                <input type="url" id="profileLinkedin" placeholder="https://linkedin.com/in/yourname">
+                                <div class="form-field"><label class="field-label" for="profileLinkedin">LinkedIn URL</label>
+                                <input type="url" id="profileLinkedin" placeholder="https://linkedin.com/in/yourname"></div>
 
                                 <button class="solid-btn" type="submit" id="profileSaveBtn">Save profile</button>
                             </form>
@@ -438,12 +432,12 @@
                     <!-- Quick Actions -->
                     <div class="quick-actions-grid">
                         <button class="quick-action-card" onclick="setupAlerts()">
-                            <span class="quick-action-icon">&#128276;</span>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bell"></use></svg>
                             <span class="quick-action-title">Job Alerts</span>
-                            <span class="quick-action-desc">Jump to notifications</span>
+                            <span class="quick-action-desc">Create or review alerts</span>
                         </button>
                         <button class="quick-action-card" onclick="viewActivity()">
-                            <span class="quick-action-icon">&#128200;</span>
+                            <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg>
                             <span class="quick-action-title">My Activity</span>
                             <span class="quick-action-desc">Track progress</span>
                         </button>
@@ -453,7 +447,7 @@
                     <div class="dashboard-grid">
                         <article class="panel">
                             <div class="panel-header">
-                                <h3>📈 Recent Activity</h3>
+                                <h3>Recent activity</h3>
                                 <span class="panel-note">Last 7 days</span>
                             </div>
                             <div class="data-list" id="activityFeedList">
@@ -490,7 +484,7 @@
                         </div>
                         <div class="panel-body">
                             <p class="panel-note">Upgrade to access AI career advice, deeper salary insights, and priority alerts.</p>
-                            <button class="solid-btn" type="button" id="upgradeBtn">See plans</button>
+                            <button class="solid-btn" type="button" id="upgradeBtn">Browse jobs</button>
                         </div>
                     </article>
                 </div>
