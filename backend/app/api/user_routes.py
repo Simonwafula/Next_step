@@ -217,6 +217,19 @@ async def skills_gap_scan(
     )
 
 
+@router.get("/job-matches")
+def get_job_matches(
+    job_ids: list[int] = Query(..., min_length=1, max_length=50),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Score one page of jobs against the signed-in seeker's profile."""
+    try:
+        return {"matches": matching_service.get_job_matches(db, current_user, job_ids)}
+    except ProfileNotCompleteError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
 @router.get("/job-match/{job_id}")
 async def get_job_match(
     job_id: int,

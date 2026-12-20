@@ -148,7 +148,7 @@
                     </div>
                     <div class="results-header-actions">
                         <button type="button" class="ghost-btn" id="saveSearchAlertBtn" hidden>Save this search</button>
-                        <div class="results-meta" id="resultsMeta">Enter a query to see matches.</div>
+                        <div class="results-meta" id="resultsMeta" aria-live="polite">Enter a query to see matches.</div>
                     </div>
                 </div>
                 <div class="market-pulse" id="marketPulse">
@@ -199,6 +199,10 @@
                     </div>
                 </div>
                 <div class="results-grid" id="resultsGrid"></div>
+            <div class="results-header-actions" id="searchPages" hidden>
+                <button type="button" class="ghost-btn" id="previousPage">Previous</button>
+                <button type="button" class="ghost-btn" id="nextPage">Next</button>
+            </div>
             </div>
         </section>
 

@@ -504,3 +504,24 @@ def test_delete_job_alert_removes_record(db_session_factory):
     ).scalar_one_or_none()
     assert deleted is None
     db.close()
+
+
+def test_batch_matches_agree_with_single_job(db_session_factory, monkeypatch):
+    user_id = _create_user(db_session_factory, with_profile=True)
+    app = _create_test_app(db_session_factory, user_id)
+    monkeypatch.setattr(
+        "app.services.matching_service.ai_service.calculate_job_match_score",
+        lambda *args, **kwargs: {"overall_score": 0.81},
+    )
+    with db_session_factory() as db:
+        job = JobPost(source="test", url="https://example.org/1", title_raw="Analyst")
+        db.add(job)
+        db.commit()
+        job_id = job.id
+    with TestClient(app) as client:
+        single = client.get(f"/api/users/job-match/{job_id}")
+        batch = client.get("/api/users/job-matches", params={"job_ids": [job_id, -1]})
+        assert single.status_code == batch.status_code == 200
+        assert batch.json()["matches"] == [single.json()]
+        too_many = client.get("/api/users/job-matches", params={"job_ids": [1] * 51})
+        assert too_many.status_code == 422

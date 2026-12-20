@@ -1,5 +1,9 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## SEEK-01 · 2026-12-20
+
+Branch `feat/SEEK-01-search-alerts`. Search and alerts share refinements. Added paging, batch matches and stale-response checks. Simulated empty, overlapping and paginated searches passed in V8. Run `node backend/tests/seeker_flows.cjs` to repeat. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+
 ## T-AUDIT-PLAN — December 2026 audit remediation
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.

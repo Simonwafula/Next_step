@@ -17,20 +17,26 @@ class ProfileNotCompleteError(Exception):
 
 class MatchingService:
     def get_job_match(self, db: Session, user: User, job_id: int) -> dict[str, Any]:
+        matches = self.get_job_matches(db, user, [job_id])
+        if not matches:
+            raise JobNotFoundError("Job not found")
+        return matches[0]
+
+    def get_job_matches(
+        self, db: Session, user: User, job_ids: list[int]
+    ) -> list[dict[str, Any]]:
         profile = user.profile
         if not profile:
             raise ProfileNotCompleteError("Please complete your profile first")
 
-        result = db.execute(
+        rows = db.execute(
             select(JobPost, Location)
             .outerjoin(Location, Location.id == JobPost.location_id)
-            .where(JobPost.id == job_id)
-        ).first()
+            .where(JobPost.id.in_(job_ids))
+        )
+        return [self._score(profile, job, location) for job, location in rows]
 
-        if not result:
-            raise JobNotFoundError("Job not found")
-
-        job_post, location = result
+    def _score(self, profile, job_post: JobPost, location: Location | None):
         location_text = self._build_location_text(location)
         scores = ai_service.calculate_job_match_score(
             profile,

@@ -1,5 +1,9 @@
 # Handoff
 
+## SEEK-01 · 2026-12-20
+
+Branch `feat/SEEK-01-search-alerts`. Search and alerts share refinements. Added paging, batch matches and stale-response checks. Simulated empty, overlapping and paginated searches passed in V8. Run `node backend/tests/seeker_flows.cjs` to repeat. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+
 ## 2026-12-10 20:45 (AUD-12 Google sign-in)
 
 Branch `feat/AUD-12-google-sign-in`, pushed and not merged. The code is fixed and tested (see changemap). Next: the owner adds the three `GOOGLE_OAUTH_*` keys to `/home/nextstep.co.ke/.env`; then merge to `main`, `git pull` in the live tree, restart `nextstep-backend.service` (operator-approved), and run a real browser sign-in. Next open issue: AUD-10.

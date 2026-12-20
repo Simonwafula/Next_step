@@ -97,7 +97,13 @@ const pendingProfileKey = 'nextstep_pending_profile';
 let selectedTitleCluster = null;
 let selectedCompany = null;
 let selectedRoleFamily = null;
-let selectedSeniority = null;
+const searchPages = document.getElementById('searchPages');
+const previousPage = document.getElementById('previousPage');
+const nextPage = document.getElementById('nextPage');
+const pageSize = 20;
+let pageOffset = 0;
+let searchVersion = 0;
+let activeQuery = '';
 let selectedCounty = null;
 let selectedSector = null;
 let highConfidenceOnly = false;
@@ -458,6 +464,7 @@ const syncUserActionState = async (token, options = {}) => {
         }).catch(() => ({ applications: [] })),
     ]);
 
+    if (options.version !== undefined && options.version !== searchVersion) return;
     const savedItems = Array.isArray(savedPayload.saved_jobs)
         ? savedPayload.saved_jobs
         : [];
@@ -836,7 +843,7 @@ const renderMarketPulse = (payload) => {
     renderMarketPulseList(marketPulseCompanies, payload?.top_companies || [], 'company', 'No company data yet.');
 };
 
-const fetchMarketPulse = async (query = '') => {
+const fetchMarketPulse = async (query = '', version = searchVersion) => {
     if (!marketPulse) return;
     const params = new URLSearchParams({
         period: 'monthly',
@@ -847,54 +854,53 @@ const fetchMarketPulse = async (query = '') => {
     if (cleanedQuery) params.set('query', cleanedQuery);
     try {
         const payload = await requestJson(`${apiBase}/analytics/market-pulse?${params.toString()}`);
-        renderMarketPulse(payload);
+        if (version === searchVersion) renderMarketPulse(payload);
     } catch (error) {
+        if (version !== searchVersion) return;
         renderMarketPulse(null);
         console.error('Failed to load market pulse:', error);
     }
 };
 
-const fetchJobMatch = async (token, jobId) => {
+const fetchJobMatches = async (token, items) => {
+    const params = new URLSearchParams();
+    for (const item of items) {
+        const id = item.id || item.job_id;
+        if (id) params.append('job_ids', id);
+    }
     try {
-        return await requestJson(`${apiBase}/users/job-match/${jobId}`, {
+        const data = await requestJson(`${apiBase}/users/job-matches?${params}`, {
             headers: { Authorization: `Bearer ${token}` },
         });
-    } catch (error) {
-        return null;
+        return new Map(data.matches.map((match) => [match.job_id, match]));
+    } catch {
+        return new Map();
     }
 };
 
-const renderResults = async (items) => {
+const renderResults = async (items, version, offset, hasMore) => {
     resultsGrid.innerHTML = '';
 
     if (!items.length) {
         resultsMeta.textContent = 'No matches yet. Try another skill or course.';
         resultsTitle.textContent = 'No results';
-        if (resultsFilters) resultsFilters.hidden = true;
         return;
     }
 
-    resultsMeta.textContent = `${items.length} openings found.`;
+    resultsMeta.textContent = offset || hasMore
+        ? `Showing openings ${offset + 1}–${offset + items.length}`
+        : `${items.length} opening${items.length === 1 ? '' : 's'} found.`;
     resultsTitle.textContent = 'Openings you can act on';
 
     const auth = getAuth();
     const token = auth?.access_token;
-    const matchByJobId = new Map();
-
+    let matchByJobId = new Map();
     if (token) {
-        const matchRequests = items.map(async (item) => {
-            const jobId = item.id || item.job_id;
-            if (!jobId) return;
-
-            const matchData = await fetchJobMatch(token, jobId);
-            if (matchData && typeof matchData.match_percentage === 'number') {
-                matchByJobId.set(jobId, matchData);
-            }
-        });
-        await Promise.all([
-            syncUserActionState(token),
-            Promise.all(matchRequests),
+        [matchByJobId] = await Promise.all([
+            fetchJobMatches(token, items),
+            syncUserActionState(token, { version }),
         ]);
+        if (version !== searchVersion) return;
     }
 
     items.forEach((item) => {
@@ -1013,7 +1019,8 @@ const renderAggregates = (payload) => {
     const counties = Array.isArray(payload.counties_hiring) ? payload.counties_hiring : [];
     const sectors = Array.isArray(payload.sectors_hiring) ? payload.sectors_hiring : [];
 
-    const hasFacets = roleFamilies.length || seniorityBuckets.length || counties.length || sectors.length;
+    const hasFacets = roleFamilies.length || seniorityBuckets.length || counties.length || sectors.length
+        || selectedRoleFamily || seniorityFilter.value || selectedCounty || selectedSector || highConfidenceOnly;
     if (!hasFacets) {
         resultsFilters.hidden = true;
         return;
@@ -1034,9 +1041,12 @@ const renderAggregates = (payload) => {
     const renderFacet = (el, items, labelKey, selected, onSelect, onClear) => {
         if (!el) return;
         el.innerHTML = '';
-        if (!items.length) { el.closest('.filter-block')?.classList.add('empty'); return; }
+        if (!items.length && !selected) { el.closest('.filter-block')?.classList.add('empty'); return; }
         el.closest('.filter-block')?.classList.remove('empty');
         el.appendChild(makeChip({ label: 'All', pressed: !selected, onClick: onClear }));
+        if (selected && !items.some((row) => row[labelKey] === selected)) {
+            el.appendChild(makeChip({ label: selected, pressed: true, onClick: onClear }));
+        }
         items.slice(0, 20).forEach((row) => {
             const value = row[labelKey];
             el.appendChild(makeChip({
@@ -1051,9 +1061,15 @@ const renderAggregates = (payload) => {
         (v) => { selectedRoleFamily = v; fetchResults(); },
         () => { selectedRoleFamily = null; fetchResults(); }
     );
-    renderFacet(seniorityClustersEl, seniorityBuckets, 'seniority', selectedSeniority,
-        (v) => { selectedSeniority = v; fetchResults(); },
-        () => { selectedSeniority = null; fetchResults(); }
+    const setSeniority = (value) => {
+        if (value && !Array.from(seniorityFilter.options).some((opt) => opt.value === value)) {
+            seniorityFilter.add(new Option(value, value));
+        }
+        seniorityFilter.value = value;
+        fetchResults();
+    };
+    renderFacet(seniorityClustersEl, seniorityBuckets, 'seniority', seniorityFilter.value,
+        setSeniority, () => setSeniority('')
     );
     renderFacet(countyClustersEl, counties, 'county', selectedCounty,
         (v) => { selectedCounty = v; fetchResults(); },
@@ -1079,26 +1095,27 @@ const renderAggregates = (payload) => {
     }
 };
 
-const fetchResults = async () => {
+const fetchResults = async (offset = 0) => {
     const query = searchInput.value.trim();
     if (!query) return;
 
+    const version = ++searchVersion;
+    if (query !== activeQuery) {
+        selectedRoleFamily = selectedCounty = selectedSector = null;
+        highConfidenceOnly = false;
+        activeQuery = query;
+        offset = 0;
+    }
+    searchPages.hidden = true;
+    resultsGrid.innerHTML = '';
     resultsMeta.textContent = 'Searching...';
     resultsTitle.textContent = 'Finding matches';
     updateSearchAlertButtonVisibility();
-    fetchMarketPulse(query);
+    fetchMarketPulse(query, version);
 
     const params = new URLSearchParams({
-        q: query,
+        q: query, limit: pageSize, offset, ...currentSearchFilters(),
     });
-    if (locationFilter.value) params.append('location', locationFilter.value);
-    if (seniorityFilter.value) params.append('seniority', seniorityFilter.value);
-    if (selectedTitleCluster) params.append('title', selectedTitleCluster);
-    if (selectedCompany) params.append('company', selectedCompany);
-    if (selectedRoleFamily) params.append('role_family', selectedRoleFamily);
-    if (selectedCounty) params.append('county', selectedCounty);
-    if (selectedSector) params.append('sector', selectedSector);
-    if (highConfidenceOnly) params.append('high_confidence_only', 'true');
     if (currentGuidedMode !== 'jobs') {
         params.append('mode', currentGuidedMode);
         if (currentUserProfile?.skills && !params.get('skills')) {
@@ -1120,14 +1137,23 @@ const fetchResults = async () => {
         }
 
         const payload = await response.json();
-        const rawItems = Array.isArray(payload?.results) ? payload.results : [];
+        if (version !== searchVersion) return;
+        const rawItems = Array.isArray(payload?.results)
+            ? payload.results.filter((item) => item.id || item.job_id)
+            : [];
         renderGuidedResults(payload, currentGuidedMode);
         renderAggregates(payload);
-        await renderResults(rawItems);
+        await renderResults(rawItems, version, offset, payload.has_more);
+        if (version !== searchVersion) return;
+        pageOffset = offset;
+        previousPage.disabled = offset === 0;
+        nextPage.disabled = !payload.has_more;
+        searchPages.hidden = !offset && !payload.has_more;
         updateSearchAlertButtonVisibility();
         document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
     } catch (error) {
-        resultsMeta.textContent = 'We could not reach the API. Is the backend running?';
+        if (version !== searchVersion) return;
+        resultsMeta.textContent = 'We could not load jobs. Please retry your search.';
         resultsTitle.textContent = 'Search unavailable';
         resultsGrid.innerHTML = '';
         renderGuidedResults({ guided_results: null, mode_error: null }, 'jobs');
@@ -1136,6 +1162,13 @@ const fetchResults = async () => {
         console.error(error);
     }
 };
+
+previousPage.addEventListener('click', () => fetchResults(Math.max(0, pageOffset - pageSize)));
+nextPage.addEventListener('click', () => fetchResults(pageOffset + pageSize));
+seniorityFilter.addEventListener('change', () => {
+    if (searchInput.value.trim()) fetchResults();
+});
+locationFilter.addEventListener('input', () => { searchPages.hidden = true; });
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();

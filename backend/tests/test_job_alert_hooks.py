@@ -22,7 +22,15 @@ def test_job_alert_hooks_send_email_and_whatsapp(db_session_factory, monkeypatch
         user_id=user.id,
         name="Backend Jobs",
         query="backend",
-        filters={"location": "nairobi"},
+        filters={
+            "location": "nairobi",
+            "county": "Nairobi",
+            "sector": "tech",
+            "role_family": "engineering",
+            "seniority": "mid",
+            "high_confidence_only": True,
+            "limit": 5000,
+        },
         frequency="daily",
         delivery_methods=["email", "whatsapp"],
         is_active=True,
@@ -40,7 +48,10 @@ def test_job_alert_hooks_send_email_and_whatsapp(db_session_factory, monkeypatch
         "first_seen": (now - timedelta(hours=1)).isoformat(),
     }
 
+    observed = {}
+
     def fake_search_jobs(*_args, **_kwargs):
+        observed.update(_kwargs)
         return [job_payload]
 
     async def fake_whatsapp_send(_to, _message):
@@ -64,6 +75,15 @@ def test_job_alert_hooks_send_email_and_whatsapp(db_session_factory, monkeypatch
     )
 
     result = _process_job_alerts_sync("daily")
+    assert observed == {
+        "q": "backend",
+        "location": "nairobi",
+        "county": "Nairobi",
+        "sector": "tech",
+        "role_family": "engineering",
+        "seniority": "mid",
+        "high_confidence_only": True,
+    }
     assert result["notifications_sent"] >= 1
 
     notification = (
