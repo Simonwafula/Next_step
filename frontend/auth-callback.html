@@ -11,7 +11,8 @@
         <div class="container">
             <div class="auth-card" style="margin: 0 auto;">
                 <h2>Signing you in</h2>
-                <p class="auth-subtext" id="status">Completing Google sign-in...</p>
+                <p class="auth-subtext" id="status" role="status">Completing Google sign-in...</p>
+                <a href="/index.html" class="ghost-btn">Return to NextStep</a>
             </div>
         </div>
     </main>
@@ -43,7 +44,8 @@
                     }
                     localStorage.setItem('nextstep_auth', JSON.stringify(data));
                     const isAdmin = Boolean(data.user && data.user.is_admin);
-                    const pendingRaw = localStorage.getItem(pendingKey);
+                    const pendingRaw = sessionStorage.getItem(pendingKey);
+                    sessionStorage.removeItem(pendingKey);
                     let pending = null;
                     if (pendingRaw) {
                         try {
@@ -52,7 +54,9 @@
                             pending = null;
                         }
                     }
-                    if (pending) {
+                    // A returning user may have clicked Google on the signup tab.
+                    // Never overwrite an existing profile with a signup draft.
+                    if (data.new_account && (pending?.location || Object.keys(pending?.skills || {}).length)) {
                         fetch(`${apiBase}/auth/profile`, {
                             method: 'PUT',
                             headers: {
@@ -63,10 +67,14 @@
                                 preferred_locations: pending.location ? [pending.location] : undefined,
                                 skills: pending.skills || undefined,
                             }),
-                        }).finally(() => {
-                            localStorage.removeItem(pendingKey);
-                            statusEl.textContent = 'Signed in. Redirecting...';
-                            setTimeout(() => goHome(isAdmin), 800);
+                        }).then(response => {
+                            if (!response.ok) throw new Error('Profile setup failed');
+                            goHome(isAdmin);
+                        }).catch(() => {
+                            statusEl.textContent = 'Signed in. Add your skills and location on your profile.';
+                            const link = document.querySelector('.auth-card a');
+                            link.href = '/dashboard.html';
+                            link.textContent = 'Open dashboard';
                         });
                     } else {
                         statusEl.textContent = 'Signed in. Redirecting...';

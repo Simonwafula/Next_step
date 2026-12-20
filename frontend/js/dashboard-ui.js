@@ -37,26 +37,13 @@ const getApiBaseUrl = () => {
 };
 
 const apiBase = getApiBaseUrl();
-const authStorageKey = 'nextstep_auth';
 
 const { escapeHtml, safeUrl } = window.NEXTSTEP_SANITIZE || {
     escapeHtml: (value) => String(value ?? ''),
     safeUrl: (value) => (value ? String(value) : '#'),
 };
 
-const getAuth = () => {
-    const raw = localStorage.getItem(authStorageKey);
-    if (!raw) return null;
-    try {
-        return JSON.parse(raw);
-    } catch (error) {
-        return null;
-    }
-};
-
-const clearAuth = () => {
-    localStorage.removeItem(authStorageKey);
-};
+const getAuth = () => session.getAuth();
 
 const setPaidVisibility = (isPaid) => {
     document.querySelectorAll('[data-paid-only]').forEach((el) => {
@@ -67,16 +54,8 @@ const setPaidVisibility = (isPaid) => {
     });
 };
 
-const requestJson = async (url, options = {}) => {
-    const response = await fetch(url, options);
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) {
-        const error = new Error(payload.detail || `Request failed (${response.status})`);
-        error.status = response.status;
-        throw error;
-    }
-    return payload;
-};
+const session = window.NEXTSTEP_SESSION.createSession({ apiBase });
+const { requestJson } = session;
 
 const showGate = (message) => {
     dashboardGate.hidden = false;
@@ -181,23 +160,21 @@ const loadBetaProgress = async (token, email) => {
     }
 };
 
-const renderProfileChecklist = (profile) => {
+const renderProfileChecklist = (profile, me) => {
     const checklistContainer = document.getElementById('profileChecklistList');
     if (!checklistContainer) return;
 
     const checklist = [
-        { label: 'Basic Info', completed: profile?.full_name && profile?.email },
-        { label: 'Phone Number', completed: profile?.phone },
+        { label: 'Basic Info', completed: me?.full_name && me?.email },
+        { label: 'Current or target role', completed: profile?.current_role },
+        { label: 'Career goals', completed: profile?.career_goals },
         { label: 'Location', completed: profile?.preferred_locations?.length > 0 },
-        { label: 'Skills', completed: profile?.skills?.length > 0 },
+        { label: 'Skills', completed: Object.keys(profile?.skills || {}).length > 0 },
         { label: 'Education', completed: profile?.education?.length > 0 },
-        { label: 'Work Experience', completed: profile?.experience?.length > 0 },
+        { label: 'Work Experience', completed: profile?.experience_level },
     ];
 
-    const completedCount = checklist.filter(item => item.completed).length;
-    const totalCount = checklist.length;
-    const percentage = Math.round((completedCount / totalCount) * 100);
-
+    const percentage = Math.round(profile?.profile_completeness || 0);
     const pctEl = document.getElementById('profileCompletionPctPlan');
     if (pctEl) pctEl.textContent = `${percentage}% complete`;
 
@@ -515,6 +492,12 @@ const loadMarketFit = async (token) => {
 const initProfileEditForm = (profile, me, token) => {
     const form = document.getElementById('profileEditForm');
     if (!form) return;
+    if (!profile) {
+        document.getElementById('profileSaveBtn').disabled = true;
+        document.getElementById('profileSaveStatus').textContent =
+            'Could not load your profile. Reload the dashboard before editing.';
+        return;
+    }
 
     // Pre-fill from existing data
     const nameEl = document.getElementById('profileFullName');
@@ -528,18 +511,23 @@ const initProfileEditForm = (profile, me, token) => {
     const statusEl = document.getElementById('profileSaveStatus');
 
     if (nameEl) nameEl.value = me?.full_name || '';
-    if (profile) {
-        if (roleEl) roleEl.value = profile.current_role || '';
-        if (expEl) expEl.value = profile.experience_level || '';
-        if (eduEl) eduEl.value = profile.education || '';
-        if (skillsEl) {
-            const skills = Object.keys(profile.skills || {});
-            skillsEl.value = skills.join(', ');
-        }
-        if (locationEl) locationEl.value = (profile.preferred_locations || [])[0] || '';
-        if (goalsEl) goalsEl.value = profile.career_goals || '';
-        if (linkedinEl) linkedinEl.value = profile.linkedin_url || '';
-    }
+    roleEl.value = profile.current_role || '';
+    expEl.value = profile.experience_level || '';
+    eduEl.value = profile.education || '';
+    skillsEl.value = Object.keys(profile.skills || {}).join(', ');
+    locationEl.value = profile.preferred_locations?.[0] || '';
+    goalsEl.value = profile.career_goals || '';
+    linkedinEl.value = profile.linkedin_url || '';
+
+    const fields = {
+        full_name: nameEl, current_role: roleEl, experience_level: expEl,
+        education: eduEl, career_goals: goalsEl, linkedin_url: linkedinEl,
+        skills: skillsEl, preferred_locations: locationEl,
+    };
+    const readFields = () => Object.fromEntries(
+        Object.entries(fields).map(([key, field]) => [key, field.value.trim()])
+    );
+    let saved = readFields();
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -547,23 +535,28 @@ const initProfileEditForm = (profile, me, token) => {
         if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
         if (statusEl) { statusEl.textContent = ''; statusEl.className = 'panel-note'; }
 
-        const skillsRaw = skillsEl ? skillsEl.value : '';
-        const skillsMap = skillsRaw
-            ? Object.fromEntries(skillsRaw.split(',').map(s => s.trim()).filter(Boolean).map(s => [s, 0.7]))
-            : undefined;
-
-        const location = locationEl ? locationEl.value.trim() : '';
-
+        const current = readFields();
         const payload = {};
-        if (roleEl && roleEl.value.trim()) payload.current_role = roleEl.value.trim();
-        if (expEl && expEl.value) payload.experience_level = expEl.value;
-        if (eduEl && eduEl.value.trim()) payload.education = eduEl.value.trim();
-        if (skillsMap && Object.keys(skillsMap).length) payload.skills = skillsMap;
-        if (location) payload.preferred_locations = [location];
-        if (goalsEl && goalsEl.value.trim()) payload.career_goals = goalsEl.value.trim();
-        if (linkedinEl && linkedinEl.value.trim()) payload.linkedin_url = linkedinEl.value.trim();
+        for (const [key, value] of Object.entries(current)) {
+            if (value !== saved[key]) payload[key] = value;
+        }
+        if ('skills' in payload) {
+            const names = current.skills.split(',').map(name => name.trim()).filter(Boolean);
+            payload.skills = Object.fromEntries(names.map(name => [
+                name, Object.hasOwn(profile.skills || {}, name) ? profile.skills[name] : 0.7,
+            ]));
+        }
+        if ('preferred_locations' in payload) {
+            const otherLocations = (profile.preferred_locations || []).slice(1);
+            payload.preferred_locations = [...new Set([current.preferred_locations, ...otherLocations].filter(Boolean))];
+        }
 
         try {
+            if (!current.full_name) throw new Error('Please enter your full name.');
+            if (!Object.keys(payload).length) {
+                statusEl.textContent = 'No changes to save.';
+                return;
+            }
             const result = await requestJson(`${apiBase}/auth/profile`, {
                 method: 'PUT',
                 headers: {
@@ -572,12 +565,22 @@ const initProfileEditForm = (profile, me, token) => {
                 },
                 body: JSON.stringify(payload),
             });
-            if (profileCompleteness) {
-                profileCompleteness.textContent = `${Math.round(result.profile_completeness || 0)}%`;
+            saved = current;
+            Object.assign(profile, payload, { profile_completeness: result.profile_completeness });
+            if (payload.full_name) {
+                me.full_name = payload.full_name;
+                dashboardGreeting.textContent = `Welcome back, ${me.full_name}.`;
+                dashboardUserChip.textContent = `Signed in as ${me.full_name}`;
+                dashboardUserChip.title = me.full_name;
             }
-            if (profileLocationHint && location) {
-                profileLocationHint.textContent = `Location: ${location}`;
+            profileCompleteness.textContent = `${Math.round(result.profile_completeness || 0)}%`;
+            const primary = profile.preferred_locations?.[0] || '';
+            if (locationEl.value.trim() === current.preferred_locations) {
+                locationEl.value = primary;
+                saved.preferred_locations = primary;
             }
+            profileLocationHint.textContent = `Location: ${primary || 'Not set'}`;
+            renderProfileChecklist(profile, me);
             if (statusEl) { statusEl.textContent = 'Saved'; statusEl.className = 'panel-note text-success'; }
         } catch (err) {
             if (statusEl) { statusEl.textContent = err.message || 'Save failed'; statusEl.className = 'panel-note auth-error'; }
@@ -588,7 +591,7 @@ const initProfileEditForm = (profile, me, token) => {
 };
 
 const boot = async () => {
-    const auth = getAuth();
+    let auth = getAuth();
     if (!auth || !auth.access_token) {
         if (window.location.hostname === '::') {
             showGate('You are on [::]. Use http://127.0.0.1:5173 so your login persists.');
@@ -603,6 +606,11 @@ const boot = async () => {
             headers: { Authorization: `Bearer ${auth.access_token}` },
         });
 
+        auth = getAuth();
+        if (!auth || (auth.user?.id && auth.user.id !== me.id)) {
+            showGate('Your session changed. Reload the dashboard.');
+            return;
+        }
         const displayName = me.full_name || me.email || 'Account';
         dashboardGreeting.textContent = `Welcome back, ${me.full_name || 'there'}.`;
         dashboardPlan.textContent = `Plan: ${me.subscription_tier || 'basic'}`;
@@ -612,10 +620,37 @@ const boot = async () => {
         const isPaid = me.subscription_tier && me.subscription_tier !== 'basic';
         setPaidVisibility(isPaid);
 
-        const [profile, recommendations, savedJobs, applications, notifications] = await Promise.all([
-            requestJson(`${apiBase}/auth/profile`, {
-                headers: { Authorization: `Bearer ${auth.access_token}` },
-            }).catch(() => null),
+        const profile = await requestJson(`${apiBase}/auth/profile`, {
+            headers: { Authorization: `Bearer ${auth.access_token}` },
+        }).catch(() => null);
+        renderProfileChecklist(profile, me);
+        initProfileEditForm(profile, me, auth.access_token);
+        if (profile) {
+            profileCompleteness.textContent = `${Math.round(profile.profile_completeness || 0)}%`;
+            const location = (profile.preferred_locations || [])[0];
+            profileLocationHint.textContent = `Location: ${location || 'Not set'}`;
+        } else {
+            profileCompleteness.textContent = '0%';
+            profileLocationHint.textContent = 'Location: Not set';
+        }
+
+        if (dashboardSignOut) {
+            dashboardSignOut.addEventListener('click', async () => {
+                dashboardSignOut.disabled = true;
+                const result = await session.signOut();
+                dashboardSignOut.disabled = false;
+                if (!result.ok) {
+                    window.alert(result.message);
+                    return;
+                }
+                window.location.href = 'index.html';
+            });
+        }
+
+        restoreActiveTab();
+        dashboardApp.hidden = false;
+
+        const [recommendations, savedJobs, applications, notifications] = await Promise.all([
             requestJson(`${apiBase}/users/recommendations?limit=5`, {
                 headers: { Authorization: `Bearer ${auth.access_token}` },
             }).catch(() => ({ recommendations: [] })),
@@ -629,15 +664,6 @@ const boot = async () => {
                 headers: { Authorization: `Bearer ${auth.access_token}` },
             }).catch(() => ({ notifications: [] })),
         ]);
-
-        if (profile) {
-            profileCompleteness.textContent = `${Math.round(profile.profile_completeness || 0)}%`;
-            const location = (profile.preferred_locations || [])[0];
-            profileLocationHint.textContent = `Location: ${location || 'Not set'}`;
-        } else {
-            profileCompleteness.textContent = '0%';
-            profileLocationHint.textContent = 'Location: Not set';
-        }
 
         const recs = recommendations.recommendations || [];
         const saved = savedJobs.saved_jobs || [];
@@ -752,26 +778,7 @@ const boot = async () => {
             });
         }
 
-        if (dashboardSignOut) {
-            dashboardSignOut.addEventListener('click', async () => {
-                dashboardSignOut.disabled = true;
-                const result = await window.NEXTSTEP_SESSION.createSession({
-                    apiBase,
-                    storageKey: authStorageKey,
-                }).signOut();
-                dashboardSignOut.disabled = false;
-                if (!result.ok) {
-                    window.alert(result.message);
-                    return;
-                }
-                window.location.href = 'index.html';
-            });
-        }
-
         await loadBetaProgress(auth.access_token, me.email);
-
-        renderProfileChecklist(profile);
-        initProfileEditForm(profile, me, auth.access_token);
 
         await loadActivityFeed(auth.access_token);
 
@@ -781,7 +788,7 @@ const boot = async () => {
         await loadMarketFit(auth.access_token);
 
         // Load enhanced recommendations
-        await refreshRecommendations();
+        await window.refreshRecommendations();
 
         // Load applications Kanban
         await loadApplicationsKanban(auth.access_token);
@@ -789,15 +796,15 @@ const boot = async () => {
         // Initialize Kanban drag-drop
         initKanbanDragDrop();
 
-        // Restore last active tab
-        restoreActiveTab();
-
-        dashboardApp.hidden = false;
     } catch (error) {
+        if (!dashboardApp.hidden) {
+            console.error('Optional dashboard data unavailable', error);
+            return;
+        }
         if (error.status === 401 || error.status === 403) {
             showGate('Session expired. Sign in again to continue.');
         } else {
-            showGate('Backend not reachable. Make sure the API is running.');
+            showGate('Could not load your account. Please reload and try again.');
         }
     }
 };

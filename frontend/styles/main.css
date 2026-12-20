@@ -1300,6 +1300,10 @@ a {
 
 .auth-card {
     position: relative;
+    max-height: calc(100vh - 2rem);
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: #fff;
     width: min(480px, 90vw);
     border-radius: 22px;

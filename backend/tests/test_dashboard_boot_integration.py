@@ -246,11 +246,12 @@ def test_dashboard_boot_contract_matches_shipped_html_and_js():
     assert "requestJson(`${apiBase}/users/applications/by-stage`" in dashboard_js
 
     boot_sequence = [
-        "await loadMarketFit(auth.access_token);",
-        "await refreshRecommendations();",
-        "await loadApplicationsKanban(auth.access_token);",
+        "initProfileEditForm(profile, me, auth.access_token);",
         "restoreActiveTab();",
         "dashboardApp.hidden = false;",
+        "await loadMarketFit(auth.access_token);",
+        "await window.refreshRecommendations();",
+        "await loadApplicationsKanban(auth.access_token);",
     ]
     boot_indexes = [dashboard_js.index(step) for step in boot_sequence]
     assert boot_indexes == sorted(boot_indexes)

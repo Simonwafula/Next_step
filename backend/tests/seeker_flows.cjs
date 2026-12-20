@@ -11,6 +11,7 @@ class Element {
     constructor() {
         this.value = '';
         this.dataset = {};
+        this.style = {};
         this.children = [];
         this.options = [];
         this.classList = { add() {}, remove() {}, toggle() {}, contains() { return false; } };
@@ -20,7 +21,10 @@ class Element {
     setAttribute(key, value) { this[key] = value; }
     appendChild(child) { this.children.push(child); }
     closest() { return this; }
-    querySelector() { return null; }
+    querySelector(selector) {
+        if (selector === 'button[type="submit"]') return this.button ??= new Element();
+        return null;
+    }
     querySelectorAll() { return []; }
     scrollIntoView() {}
     set innerHTML(value) { this.children = []; this.html = value; }
@@ -43,11 +47,12 @@ function setup(script, api, exposed) {
         setItem: (key, value) => { items[key] = value; },
         removeItem: key => { delete items[key]; },
     };
-    const window = {location: {search: '', origin: 'https://example.org'}, localStorage: storage, fetch: api};
+    const window = {location: {search: '', origin: 'https://example.org'}, localStorage: storage, sessionStorage: storage, fetch: api};
     function Option(label, value) { this.value = value; }
-    const run = new Function('window', 'document', 'localStorage', 'fetch', 'Option', 'URLSearchParams',
+    const logger = {error: (...args) => { throw args.at(-1); }, log() {}, warn() {}};
+    const run = new Function('console', 'window', 'document', 'localStorage', 'fetch', 'Option', 'URLSearchParams',
         read('sanitize.js') + '\n' + read('session.js') + '\n' + read(script) + '\nreturn {' + exposed + '};');
-    const page = run(window, document, storage, api, Option, URLSearchParams);
+    const page = run(logger, window, document, storage, api, Option, URLSearchParams);
     return {get, storage, window, page};
 }
 
@@ -102,5 +107,87 @@ async function search() {
     check(!page.currentSearchFilters().seniority, 'clear seniority');
 }
 
+async function accounts() {
+    const event = {preventDefault() {}};
+    const user = {id: 5, email: 'example@example.org', full_name: 'Example User'};
+    const auth = {access_token: 'fresh', refresh_token: 'renew', user};
+    let profile = {
+        skills: {Excel: 0.95}, preferred_locations: ['Nakuru', 'Kisumu'],
+        career_goals: 'Lead', experience_level: 'mid', profile_completeness: 80,
+    };
+    let registration, edits;
+    let renewals = 0;
+    let registrations = 0;
+    const api = async (url, options = {}) => {
+        if (url === '/api/auth/register') {
+            registrations++;
+            registration = JSON.parse(options.body);
+            return response(auth);
+        }
+        if (url === '/api/auth/login') {
+            return options.body.get('username') === user.email && options.body.get('password') === 'example-password'
+                ? response(auth) : response({detail: 'Incorrect email or password'}, 401);
+        }
+        if (url === '/api/auth/refresh') {
+            renewals++;
+            return response(auth);
+        }
+        if (options.headers?.Authorization === 'Bearer expired') return response({}, 401);
+        if (url === '/api/auth/me') return response(user);
+        if (url === '/api/auth/profile') {
+            if (options.method === 'PUT') {
+                edits = JSON.parse(options.body);
+                profile = {...profile, ...edits};
+            }
+            return response({...profile});
+        }
+        if (url === '/api/beta/me') return response(null);
+        if (url.includes('/applications/by-stage')) return response({analytics: {}, stages: {}});
+        if (url.includes('/users/market-fit')) return response({match_distribution: {}});
+        return response({});
+    };
+    const home = setup('main.js', api, 'bootstrapAuth, requestJson');
+    const {get, storage, window} = home;
+    get('signupName').value = user.full_name;
+    get('signupEmail').value = user.email;
+    get('signupPassword').value = 'example-password';
+    get('signupLocation').value = ' Nakuru ';
+    get('signupSkills').value = 'Excel, SQL';
+    await Promise.all([get('signupForm').submit(event), get('signupForm').submit(event)]);
+    check(registrations === 1 && registration.skills.SQL === 0.7, 'one registration with skills');
+    check(registration.preferred_locations[0] === 'Nakuru' && !edits, 'location saved during registration');
+    check(window.location.href === 'dashboard.html', 'signup redirect');
+    await get('logoutBtn').click();
+    check(!storage.getItem('nextstep_auth'), 'logout clears stored session');
+    get('signinEmail').value = user.email;
+    get('signinPassword').value = 'incorrect';
+    await get('signinForm').submit(event);
+    check(get('signinError').textContent === 'Incorrect email or password' && !renewals, 'failed login');
+    get('signinPassword').value = 'example-password';
+    await get('signinForm').submit(event);
+    check(JSON.parse(storage.getItem('nextstep_auth')).access_token === 'fresh', 'login persists');
+    const expired = JSON.stringify({...auth, access_token: 'expired'});
+    storage.setItem('nextstep_auth', expired);
+    await home.page.bootstrapAuth();
+    check(renewals === 1 && JSON.parse(storage.getItem('nextstep_auth')).access_token === 'fresh',
+        'bootstrap preserves renewed token');
+    const dashboard = setup('dashboard-ui.js', api, 'boot');
+    dashboard.storage.setItem('nextstep_auth', expired);
+    dashboard.get('dashboardApp').hidden = true;
+    await dashboard.page.boot();
+    check(renewals === 2 && !dashboard.get('dashboardApp').hidden, 'dashboard renews');
+    const field = dashboard.get;
+    check(field('profileCompletionPctPlan').textContent === '80% complete', 'server completeness');
+    field('profileFullName').value = 'Updated Name';
+    field('profileCareerGoals').value = '';
+    await field('profileEditForm').submit(event);
+    check(edits.full_name === 'Updated Name' && edits.career_goals === '', 'name and clear changes');
+    check(!('skills' in edits || 'preferred_locations' in edits), 'unrelated fields untouched');
+    field('profileSkillsInput').value = 'Excel, SQL';
+    field('profileLocation').value = 'Nairobi';
+    await field('profileEditForm').submit(event);
+    check(edits.skills.Excel === 0.95 && edits.skills.SQL === 0.7, 'skill ratings');
+    check(edits.preferred_locations.join() === 'Nairobi,Kisumu', 'additional locations');
+}
 
-search().catch(error => { console.error(error); process.exitCode = 1; });
+search().then(accounts).catch(error => { console.error(error); process.exitCode = 1; });

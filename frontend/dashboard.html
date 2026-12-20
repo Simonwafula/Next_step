@@ -387,12 +387,12 @@
                     <article class="panel" id="profileEditPanel">
                         <div class="panel-header">
                             <h3>Edit your profile</h3>
-                            <span class="panel-note" id="profileSaveStatus"></span>
+                            <span class="panel-note" id="profileSaveStatus" role="status"></span>
                         </div>
                         <div class="panel-body">
                             <form id="profileEditForm" class="auth-form">
                                 <label class="field-label" for="profileFullName">Full name</label>
-                                <input type="text" id="profileFullName" placeholder="Your full name">
+                                <input type="text" id="profileFullName" required maxlength="255" autocomplete="name" placeholder="Your full name">
 
                                 <label class="field-label" for="profileCurrentRole">Current or target role</label>
                                 <input type="text" id="profileCurrentRole" placeholder="e.g. Data Analyst">
@@ -412,7 +412,7 @@
                                 <label class="field-label" for="profileSkillsInput">Top skills (comma separated)</label>
                                 <input type="text" id="profileSkillsInput" placeholder="e.g. Python, Excel, Communication">
 
-                                <label class="field-label" for="profileLocation">Preferred location</label>
+                                <label class="field-label" for="profileLocation">Primary preferred location</label>
                                 <input type="text" id="profileLocation" list="profileLocationList" placeholder="e.g. Nairobi">
                                 <datalist id="profileLocationList">
                                     <option value="Nairobi"></option>

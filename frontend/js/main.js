@@ -117,26 +117,18 @@ const saveAuth = (payload) => {
     localStorage.setItem(authStorageKey, JSON.stringify(payload));
 };
 
-const getAuth = () => {
-    const raw = localStorage.getItem(authStorageKey);
-    if (!raw) return null;
-    try {
-        return JSON.parse(raw);
-    } catch (error) {
-        return null;
-    }
-};
+const getAuth = () => session.getAuth();
 
 const clearAuth = () => {
     localStorage.removeItem(authStorageKey);
 };
 
 const savePendingProfile = (payload) => {
-    localStorage.setItem(pendingProfileKey, JSON.stringify(payload));
+    window.sessionStorage.setItem(pendingProfileKey, JSON.stringify(payload));
 };
 
 const clearPendingProfile = () => {
-    localStorage.removeItem(pendingProfileKey);
+    window.sessionStorage.removeItem(pendingProfileKey);
 };
 
 const resetAuthState = () => {
@@ -250,32 +242,8 @@ const setAuthView = (view) => {
     setResetMessage('');
 };
 
-const requestJson = async (url, options = {}) => {
-    const response = await fetch(url, options);
-    if (!response.ok) {
-        const errorPayload = await response.json().catch(() => ({}));
-        const message = errorPayload.detail || `Request failed (${response.status})`;
-        const error = new Error(message);
-        error.status = response.status;
-        throw error;
-    }
-    return response.json();
-};
-
-const ensureProfileData = async (token, location, skillsMap) => {
-    if (!location && (!skillsMap || !Object.keys(skillsMap).length)) return;
-    const payload = {};
-    if (location) payload.preferred_locations = [location];
-    if (skillsMap && Object.keys(skillsMap).length) payload.skills = skillsMap;
-    await requestJson(`${apiBase}/auth/profile`, {
-        method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
-    });
-};
+const session = window.NEXTSTEP_SESSION.createSession({ apiBase });
+const { requestJson } = session;
 
 const parseSkills = (value) => {
     if (!value) return {};
@@ -1131,12 +1099,11 @@ const fetchResults = async (offset = 0) => {
     }
 
     try {
-        const response = await fetch(`${apiBase}/search?${params.toString()}`);
-        if (!response.ok) {
-            throw new Error(`Server responded ${response.status}`);
-        }
-
-        const payload = await response.json();
+        const token = getAuth()?.access_token;
+        const options = currentGuidedMode !== 'jobs' && token
+            ? { headers: { Authorization: `Bearer ${token}` } }
+            : {};
+        const payload = await requestJson(`${apiBase}/search?${params}`, options);
         if (version !== searchVersion) return;
         const rawItems = Array.isArray(payload?.results)
             ? payload.results.filter((item) => item.id || item.job_id)
@@ -1235,6 +1202,9 @@ authTabs.forEach((tab) => {
 
 signinForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submit = signinForm.querySelector('button[type="submit"]');
+    if (submit.disabled) return;
+    submit.disabled = true;
     setAuthError(signinError, '');
     const email = document.getElementById('signinEmail').value.trim();
     const password = document.getElementById('signinPassword').value;
@@ -1250,25 +1220,29 @@ signinForm.addEventListener('submit', async (event) => {
             body,
         });
         saveAuth(data);
-        setAuthState(data.user);
-        await loadAccountData(data.access_token);
         closeAuthModal();
         redirectAfterAuth(data.user);
     } catch (error) {
         setAuthError(signinError, error.message);
+    } finally {
+        submit.disabled = false;
     }
 });
 
 signupForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submit = signupForm.querySelector('button[type="submit"]');
+    if (submit.disabled) return;
+    submit.disabled = true;
     setAuthError(signupError, '');
     const payload = {
         full_name: document.getElementById('signupName').value.trim(),
         email: document.getElementById('signupEmail').value.trim(),
         password: document.getElementById('signupPassword').value,
     };
-    const location = document.getElementById('signupLocation').value;
-    const skills = parseSkills(document.getElementById('signupSkills').value);
+    const location = document.getElementById('signupLocation').value.trim();
+    payload.preferred_locations = location ? [location] : [];
+    payload.skills = parseSkills(document.getElementById('signupSkills').value);
 
     try {
         const data = await requestJson(`${apiBase}/auth/register`, {
@@ -1277,13 +1251,12 @@ signupForm.addEventListener('submit', async (event) => {
             body: JSON.stringify(payload),
         });
         saveAuth(data);
-        await ensureProfileData(data.access_token, location, skills);
-        setAuthState(data.user);
-        await loadAccountData(data.access_token);
         closeAuthModal();
         redirectAfterAuth(data.user);
     } catch (error) {
         setAuthError(signupError, error.message);
+    } finally {
+        submit.disabled = false;
     }
 });
 
@@ -1343,16 +1316,18 @@ googleButtons.forEach((button) => {
 
 logoutBtn.addEventListener('click', async () => {
     logoutBtn.disabled = true;
-    const result = await window.NEXTSTEP_SESSION.createSession({
-        apiBase,
-        storageKey: authStorageKey,
-    }).signOut();
+    const result = await session.signOut();
     logoutBtn.disabled = false;
     if (!result.ok) {
         window.alert(result.message);
         return;
     }
+    ++searchVersion;
     resetAuthState();
+    resultsGrid.innerHTML = '';
+    searchPages.hidden = true;
+    resultsMeta.textContent = 'Search again to see public results.';
+    resultsTitle.textContent = 'Signed out';
     userDropdown.classList.remove('active');
 });
 
@@ -1367,9 +1342,11 @@ const bootstrapAuth = async () => {
         const me = await requestJson(`${apiBase}/auth/me`, {
             headers: { Authorization: `Bearer ${existingAuth.access_token}` },
         });
-        saveAuth({ ...existingAuth, user: me });
+        const current = getAuth();
+        if (!current || (current.user?.id && current.user.id !== me.id)) return;
+        saveAuth({ ...current, user: me });
         setAuthState(me);
-        await loadAccountData(existingAuth.access_token);
+        await loadAccountData(current.access_token);
     } catch (error) {
         if (error.status === 401 || error.status === 403) {
             resetAuthState();
@@ -1383,7 +1360,10 @@ const bootstrapAuth = async () => {
     }
 };
 
-bootstrapAuth();
+bootstrapAuth().then(() => {
+    const next = new URLSearchParams(window.location.search).get('next');
+    if (safeLocalDestination(next) && !getAuth()?.access_token) openAuthModal('signin');
+});
 
 userMenuBtn.addEventListener('click', () => {
     userDropdown.classList.toggle('active');

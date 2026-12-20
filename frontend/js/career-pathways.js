@@ -17,26 +17,10 @@ const { escapeHtml } = window.NEXTSTEP_SANITIZE || {
     escapeHtml: (value) => String(value ?? ''),
 };
 
-const getAuth = () => {
-    const raw = localStorage.getItem('nextstep_auth');
-    if (!raw) return null;
-    try {
-        return JSON.parse(raw);
-    } catch (error) {
-        return null;
-    }
-};
+const getAuth = () => session.getAuth();
 
-const requestJson = async (url, options = {}) => {
-    const response = await fetch(url, options);
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok) {
-        const error = new Error(payload.detail || `Request failed (${response.status})`);
-        error.status = response.status;
-        throw error;
-    }
-    return payload;
-};
+const session = window.NEXTSTEP_SESSION.createSession({ apiBase });
+const { requestJson } = session;
 
 const startUpgradeCheckout = async (authToken, planCode = 'professional_monthly', provider = 'stripe') => {
     const checkout = await requestJson(`${apiBase}/users/subscription/checkout`, {

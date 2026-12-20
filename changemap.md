@@ -1,5 +1,9 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## SEEK-02 · 2026-12-20
+
+Branch `feat/SEEK-02-seeker-accounts`. Stacks on verified SEEK-01 branch head 898a94b. Signup and profile now commit together. Edits preserve skill scores and secondary locations. Shared session renewal covers seeker pages. V8 simulations passed for search, registration, login failure and success, logout, session renewal and profile edits. Google provider round trip pending. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+
 ## SEEK-01 · 2026-12-20
 
 Branch `feat/SEEK-01-search-alerts`. Search and alerts share refinements. Added paging, batch matches and stale-response checks. Simulated empty, overlapping and paginated searches passed in V8. Run `node backend/tests/seeker_flows.cjs` to repeat. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.

@@ -94,3 +94,77 @@ def test_bearer_token_still_supported(db_session_factory):
         )
         assert me.status_code == 200, me.text
         assert me.json()["email"] == payload["email"]
+
+
+def test_registration_login_and_profile_edits(db_session_factory, monkeypatch):
+    monkeypatch.setattr(settings, "AUTH_COOKIE_SECURE", False)
+    app = FastAPI()
+    app.include_router(auth_router, prefix="/seeker")
+
+    def override_get_db():
+        with db_session_factory() as db:
+            yield db
+
+    app.dependency_overrides[get_db] = override_get_db
+    signup = {
+        "email": "Example.User@example.org",
+        "full_name": "  Test Seeker  ",
+        "password": "sample-password-1",
+        "skills": {"SQL": 0.95},
+        "preferred_locations": ["Nairobi", "Kisumu"],
+    }
+    with TestClient(app) as client:
+        bad = client.post("/seeker/register", json={**signup, "full_name": " "})
+        assert bad.status_code == 422
+        created = client.post("/seeker/register", json=signup)
+        assert created.status_code == 200, created.text
+        assert created.json()["new_account"]
+        assert created.json()["user"]["full_name"] == "Test Seeker"
+        assert client.get("/seeker/profile").json()["skills"] == signup["skills"]
+        assert client.post("/seeker/logout").status_code == 200
+        duplicate = {**signup, "email": signup["email"].lower()}
+        assert client.post("/seeker/register", json=duplicate).status_code == 400
+        login = {"username": signup["email"].upper(), "password": signup["password"]}
+        wrong = client.post("/seeker/login", data={**login, "password": "wrong"})
+        assert wrong.status_code == 401
+        assert client.get("/seeker/profile").status_code == 401
+        signed_in = client.post("/seeker/login", data=login)
+        assert signed_in.status_code == 200, signed_in.text
+        assert not signed_in.json()["new_account"]
+        assert signed_in.json()["user"]["id"] == created.json()["user"]["id"]
+        edited = client.put(
+            "/seeker/profile", json={"full_name": "Updated Name", "education": "BSc"}
+        )
+        assert edited.status_code == 200, edited.text
+        assert client.post("/seeker/refresh").status_code == 200
+        assert client.get("/seeker/me").json()["full_name"] == "Updated Name"
+        profile = client.get("/seeker/profile").json()
+        assert profile["skills"] == signup["skills"]
+        assert profile["preferred_locations"] == signup["preferred_locations"]
+        assert profile["education"] == "BSc"
+        assert profile["profile_completeness"] == 50
+        assert client.post("/seeker/logout").status_code == 200
+        assert client.get("/seeker/profile").status_code == 401
+
+
+def test_profile_failure_rolls_back_signup(db_session_factory):
+    import pytest
+    from sqlalchemy import event, select
+    from sqlalchemy.exc import IntegrityError
+
+    from app.db.models import User, UserProfile
+    from app.services.auth_service import auth_service
+
+    def reject_profile(mapper, connection, target):
+        raise IntegrityError("synthetic profile failure", {}, ValueError())
+
+    event.listen(UserProfile, "before_insert", reject_profile)
+    try:
+        with db_session_factory() as db:
+            with pytest.raises(IntegrityError):
+                auth_service.create_user(
+                    db, "rollback@example.org", "sample-password", "Test"
+                )
+            assert db.scalar(select(User)) is None
+    finally:
+        event.remove(UserProfile, "before_insert", reject_profile)

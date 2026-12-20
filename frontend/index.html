@@ -318,11 +318,11 @@
                 <button class="solid-btn auth-google" type="button" data-google-auth>Continue with Google</button>
                 <div class="auth-divider">or</div>
                 <form id="signinForm" class="auth-form">
-                    <input type="email" id="signinEmail" placeholder="Email address" required>
-                    <input type="password" id="signinPassword" placeholder="Password" required>
+                    <input type="email" id="signinEmail" autocomplete="username" placeholder="Email address" required>
+                    <input type="password" id="signinPassword" autocomplete="current-password" placeholder="Password" required>
                     <button class="solid-btn" type="submit">Sign in</button>
                 </form>
-                <p class="auth-error" id="signinError"></p>
+                <p class="auth-error" id="signinError" role="alert"></p>
                 <button class="link-btn" type="button" data-auth-tab="reset">Forgot password?</button>
             </div>
 
@@ -332,14 +332,14 @@
                 <button class="solid-btn auth-google" type="button" data-google-auth>Continue with Google</button>
                 <div class="auth-divider">or</div>
                 <form id="signupForm" class="auth-form">
-                    <input type="text" id="signupName" placeholder="Full name" required>
-                    <input type="email" id="signupEmail" placeholder="Email address" required>
-                    <input type="password" id="signupPassword" placeholder="Create password" required>
+                    <input type="text" id="signupName" autocomplete="name" maxlength="255" placeholder="Full name" required>
+                    <input type="email" id="signupEmail" autocomplete="email" placeholder="Email address" required>
+                    <input type="password" id="signupPassword" autocomplete="new-password" minlength="8" placeholder="Password (at least 8 characters)" required>
                     <input type="text" id="signupSkills" placeholder="Top skills (comma separated)">
                     <input type="text" id="signupLocation" list="locationList" placeholder="Location (optional)">
                     <button class="solid-btn" type="submit">Create account</button>
                 </form>
-                <p class="auth-error" id="signupError"></p>
+                <p class="auth-error" id="signupError" role="alert"></p>
             </div>
 
             <div class="auth-view" id="authReset">
