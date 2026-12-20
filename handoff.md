@@ -1,5 +1,9 @@
 # Handoff
 
+## 2026-12-10 (T-SEARCH-QUEUE)
+
+The guest search findings and four open tasks are in `AGENTS.md` and `changemap.md`. Start the search work with the ten-query baseline (GUEST-01), then implement GUEST-02 through GUEST-04. Repeat the review on the same inputs. Follow the existing per-issue push and remote verification rule.
+
 ## UI-01 · 2026-12-20
 
 Branch `feat/UI-01-seeker-experience` builds on `feat/SEEK-02-seeker-accounts`. Frontend work and isolated checks are complete.
@@ -1836,3 +1840,11 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Branch: `feat/AUD-03b-verify-admin`
 - Added the `python -m cli verify-admin <email>` command (auth_service.verify_provisioned_admin). It marks an existing, active account verified only if its email is in ADMIN_EMAILS; it never creates accounts or sets passwords. Removed scripts/create_admin_user.py, which created a pre-verified owner account with the hard-coded password 'Password123!'. A read-only check showed production has 0 users, so that script was never run there.
 - 2026-12-10 19:04 Operations (owner-approved): applied the AUD-22 backfill (38 orgs linked). Set NEXTSTEP_DISABLE_TRANSFORMERS=0 in /home/nextstep.co.ke/.env (that line only; file still nexts6451:600) and restarted the backend. Search now reports degraded_mode false (semantic e5-small-v2, 611 job embeddings written by the ML setup agent). The ML agent installed torch 2.3.1+cpu, transformers, sentence-transformers, and skillNer as additions only (freeze files in private-backups). SkillNER stays off (mode=patterns) until canonicalization is fixed. The pipeline still runs --no-embed; the owner must add a systemd drop-in to schedule embeddings. GEMINI_API_KEY was added by the owner, but Google rejects calls from this server: 400 FAILED_PRECONDITION 'User location is not supported for the API use'. AI career features return 'not configured'-style fallbacks until the owner enables a supported plan/region or sets OPENAI_API_KEY with LLM_PROVIDER=openai. ADMIN_EMAILS is not set in .env, so there are no admins until the owner adds it, registers, runs verify-admin, and restarts the backend.
+
+## 2026-12-20 — PIPE-01
+
+- Branch: `feat/PIPE-01-pipeline-lock-idempotency`
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe01-wt`
+- Implemented non-blocking pipeline file lock (`skipped_lock_held`), per-run `run_id` + per-stage status persistence in `processing_log`, unique `(job_id, model_name)` index on `job_embeddings`, and Alembic merge migration `a8b9c0d1e2f3` (dedupes rows, creates indexes, reversible).
+- Checks: ruff check + format pass; backend tests 535 passed; SQLite migration test passes; PostgreSQL 16 temp-cluster migration round-trip passes.
+- Next: PIPE-02 dedupe pagination/scalability. Production deploy of PIPE-01 needs owner approval and `alembic upgrade head` (runtime venv currently lacks alembic, AUD-21/PIPE-05).

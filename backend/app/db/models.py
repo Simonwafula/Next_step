@@ -145,6 +145,15 @@ class JobEntities(Base):
 
 class JobEmbedding(Base):
     __tablename__ = "job_embeddings"
+    __table_args__ = (
+        Index(
+            "uq_job_embeddings_job_model",
+            "job_id",
+            "model_name",
+            unique=True,
+        ),
+        Index("ix_job_embeddings_model_name", "model_name"),
+    )
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     job_id: Mapped[int] = mapped_column(ForeignKey("job_post.id"))
     model_name: Mapped[str] = mapped_column(String(100))

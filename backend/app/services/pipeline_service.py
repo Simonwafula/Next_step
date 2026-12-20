@@ -2,18 +2,24 @@ from __future__ import annotations
 
 import logging
 import time
+import uuid
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Dict
 
 from sqlalchemy.orm import Session
 
+from ..core.locks import file_lock, pipeline_lock_path
 from ..ingestion.runner import run_incremental_sources
 from ..ml.embeddings import run_incremental_embeddings
 from ..normalization.dedupe import run_incremental_dedup
 from ..scrapers.main import scrape_all_sites
 from ..services.analytics import refresh_analytics_baseline
 from ..services.post_ingestion_processing_service import process_job_posts
-from ..services.processing_log_service import log_processing_event
+from ..services.processing_log_service import (
+    log_processing_event,
+    update_processing_event,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -33,22 +39,88 @@ class PipelineOptions:
     scraper_max_pages: int | None = 5
     scraper_use_postgres: bool | None = True
     strict: bool = True
+    lock_path: str | None = None
+
+
+def _skipped_lock_result() -> Dict[str, Any]:
+    return {
+        "status": "skipped",
+        "reason": "skipped_lock_held",
+        "duration_seconds": 0.0,
+        "steps": {},
+    }
 
 
 def run_incremental_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any]:
     """Run the production incremental pipeline (scrape/ingest -> process -> dedupe -> embed -> analytics).
 
-    Designed to be runnable from both CLI and Celery/systemd.
+    Designed to be runnable from both CLI and Celery/systemd. A non-blocking
+    cross-process file lock prevents overlapping runs from mutating the same
+    tables; the second caller receives ``status=skipped`` with reason
+    ``skipped_lock_held``.
     """
+    lock_path = Path(opts.lock_path) if opts.lock_path else pipeline_lock_path()
+    with file_lock(lock_path, blocking=False) as acquired:
+        if not acquired:
+            logger.info("Pipeline skipped: lock held at %s", lock_path)
+            return _skipped_lock_result()
+        return _run_locked_pipeline(db, opts=opts)
+
+
+def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any]:
     started = time.time()
+    run_id = uuid.uuid4().hex
     steps: Dict[str, Dict[str, Any]] = {}
     status = "success"
+    log_id: int | None = None
+
+    # Create the audit row before touching pipeline data so a crash mid-run
+    # still leaves a trace with a stable run_id and the last completed stage.
+    try:
+        initial_log = log_processing_event(
+            db,
+            process_type="pipeline_incremental",
+            status="running",
+            message=f"Pipeline started (run_id={run_id})",
+            details={"run_id": run_id, "steps": steps},
+            run_id=run_id,
+        )
+        log_id = initial_log.id
+    except Exception as exc:
+        logger.warning("Failed to start pipeline processing log: %s", exc)
+        try:
+            db.rollback()
+        except Exception:
+            pass
+
+    def _persist_progress(last_step: str) -> None:
+        if log_id is None:
+            return
+        progress_status = "error" if status == "error" else "running"
+        try:
+            update_processing_event(
+                db,
+                log_id,
+                status=progress_status,
+                message=f"Pipeline {progress_status} after {last_step}",
+                details={"run_id": run_id, "steps": steps},
+                run_id=run_id,
+            )
+        except Exception as exc:
+            logger.warning("Failed to update pipeline processing log: %s", exc)
+            try:
+                db.rollback()
+            except Exception:
+                pass
 
     def _record(step: str, payload: Dict[str, Any]) -> None:
         nonlocal status
+        payload["run_id"] = run_id
+        payload["stage"] = step
         steps[step] = payload
         if payload.get("status") == "error":
             status = "error"
+        _persist_progress(step)
 
     # Step 1: Incremental ingestion from configured sources.yaml.
     if opts.ingest_incremental:
@@ -147,21 +219,40 @@ def run_incremental_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str,
     duration_s = round(time.time() - started, 2)
     result: Dict[str, Any] = {
         "status": status,
+        "run_id": run_id,
         "duration_seconds": duration_s,
         "steps": steps,
     }
 
-    # Always attempt to record an audit log in the DB (best effort).
-    try:
-        log_processing_event(
-            db,
-            process_type="pipeline_incremental",
-            status=status,
-            message=f"Pipeline completed with status={status}",
-            details=result,
-        )
-    except Exception as exc:
-        logger.warning("Failed to write processing log for pipeline: %s", exc)
+    # Finalize the single audit row for this run (best effort).
+    if log_id is not None:
+        try:
+            update_processing_event(
+                db,
+                log_id,
+                status=status,
+                message=f"Pipeline completed with status={status}",
+                details=result,
+                run_id=run_id,
+            )
+        except Exception as exc:
+            logger.warning("Failed to finalize pipeline processing log: %s", exc)
+            try:
+                db.rollback()
+            except Exception:
+                pass
+    else:
+        try:
+            log_processing_event(
+                db,
+                process_type="pipeline_incremental",
+                status=status,
+                message=f"Pipeline completed with status={status}",
+                details=result,
+                run_id=run_id,
+            )
+        except Exception as exc:
+            logger.warning("Failed to write processing log for pipeline: %s", exc)
 
     if status != "success" and opts.strict:
         # Keep the summary for debugging in callers, but fail fast in strict mode.

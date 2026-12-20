@@ -177,12 +177,17 @@ def run_incremental_dedup(db, batch_size: int = 500) -> dict:
     # Process new jobs in batches
     processed = 0
     duplicates_found = 0
-    offset = 0
+    # Keyset pagination (AUD-35): each commit removes the batch from the
+    # NOT IN set, so an OFFSET would skip the next batch_size pending jobs.
+    last_id = 0
 
-    while offset < total_new:
-        rows = db.execute(new_jobs_q.offset(offset).limit(batch_size)).all()
+    while True:
+        rows = db.execute(
+            new_jobs_q.where(JobPost.id > last_id).limit(batch_size)
+        ).all()
         if not rows:
             break
+        last_id = rows[-1][0]
 
         for job_id, text, title_raw, first_seen, org_name in rows:
             composite_key = build_title_company_date_key(
@@ -229,7 +234,6 @@ def run_incremental_dedup(db, batch_size: int = 500) -> dict:
             processed += 1
 
         db.commit()
-        offset += batch_size
         logger.info("Incremental dedup: %d / %d processed.", processed, total_new)
 
     summary = {

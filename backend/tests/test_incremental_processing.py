@@ -2,8 +2,11 @@
 
 import json
 
+import pytest
+from sqlalchemy.exc import IntegrityError
+
 from app.db.models import JobDedupeMap, JobEmbedding, JobPost
-from app.ml.embeddings import run_incremental_embeddings
+from app.ml.embeddings import _insert_embeddings, run_incremental_embeddings
 from app.normalization.dedupe import run_incremental_dedup
 
 
@@ -101,6 +104,26 @@ class TestIncrementalDedup:
         assert result["baseline_size"] == 1
         db.close()
 
+    def test_every_new_job_processed_across_batches(self, db_session_factory):
+        """AUD-35: each committed batch shrinks the pending set, so an
+        OFFSET-based loop skipped a batch after every commit."""
+        db = db_session_factory()
+        topics = ["nursing", "accounting", "welding", "teaching", "farming"]
+        for i in range(7):
+            _add_job(
+                db,
+                i,
+                f"Vacancy {i}: {topics[i % 5]} role number {i} in county {i * 7}",
+            )
+        db.commit()
+
+        result = run_incremental_dedup(db, batch_size=2)
+
+        assert result["processed"] == 7
+        assert db.query(JobDedupeMap).count() == 7
+        assert run_incremental_dedup(db, batch_size=2)["processed"] == 0
+        db.close()
+
 
 # ---------------------------------------------------------------------------
 # Incremental Embeddings
@@ -192,4 +215,58 @@ class TestIncrementalEmbeddings:
 
         result = run_incremental_embeddings(db)
         assert result["processed"] == 0
+        db.close()
+
+    def test_duplicate_job_model_embedding_is_rejected(self, db_session_factory):
+        db = db_session_factory()
+        job = _add_job(db, 1, "Data analyst role with SQL and Python")
+        db.commit()
+        db.add(
+            JobEmbedding(
+                job_id=job.id,
+                model_name="e5-small-v2",
+                vector_json=[0.1, 0.2],
+            )
+        )
+        db.commit()
+
+        db.add(
+            JobEmbedding(
+                job_id=job.id,
+                model_name="e5-small-v2",
+                vector_json=[0.3, 0.4],
+            )
+        )
+        with pytest.raises(IntegrityError):
+            db.commit()
+        db.rollback()
+        assert db.query(JobEmbedding).count() == 1
+        db.close()
+
+    def test_duplicate_embedding_insert_is_ignored(self, db_session_factory):
+        db = db_session_factory()
+        job = _add_job(db, 1, "Data analyst role with SQL and Python")
+        db.commit()
+        existing = JobEmbedding(
+            job_id=job.id,
+            model_name="e5-small-v2",
+            vector_json=[0.1, 0.2],
+        )
+        db.add(existing)
+        db.commit()
+
+        _insert_embeddings(
+            db,
+            [
+                {
+                    "job_id": job.id,
+                    "model_name": "e5-small-v2",
+                    "vector_json": [0.9, 0.8],
+                }
+            ],
+        )
+        db.commit()
+        rows = db.query(JobEmbedding).all()
+        assert len(rows) == 1
+        assert rows[0].id == existing.id
         db.close()
