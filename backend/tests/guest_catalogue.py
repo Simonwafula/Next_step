@@ -19,8 +19,18 @@ CASES = [
     ("economics degree, Excel, Nairobi", "Data Analyst", "Excel", "Nairobi"),
     ("statistics graduate, SQL, Kisumu", "Data Scientist", "SQL", "Kisumu"),
     ("degree in finance, CPA, Mombasa", "Accountant", "CPA", "Mombasa"),
-    ("computer science degree, Python, Nakuru", "Software Developer", "Python", "Nakuru"),
-    ("public health degree, DHIS2, Eldoret", "Health Program Officer", "DHIS2", "Eldoret"),
+    (
+        "computer science degree, Python, Nakuru",
+        "Software Developer",
+        "Python",
+        "Nakuru",
+    ),
+    (
+        "public health degree, DHIS2, Eldoret",
+        "Health Program Officer",
+        "DHIS2",
+        "Eldoret",
+    ),
     ("marketing graduate, SEO, Nairobi", "Marketing Coordinator", "SEO", "Nairobi"),
     ("education degree, Moodle, Thika", "Training Specialist", "Moodle", "Thika"),
     ("psychology graduate, HRIS, Machakos", "Recruiter", "HRIS", "Machakos"),
@@ -83,7 +93,9 @@ def measure():
                 reached += int(link in destinations[job["id"]])
             print(
                 "GUEST_RESULT",
-                json.dumps([query, ids, len(relevant.intersection(ids)), reached, checked]),
+                json.dumps(
+                    [query, ids, len(relevant.intersection(ids)), reached, checked]
+                ),
             )
 
 

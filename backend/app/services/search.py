@@ -21,6 +21,7 @@ from ..normalization.companies import normalize_company_name
 from ..ml.embeddings import embed_text
 from ..ml.model_registry import is_hash_fallback_active
 from ..normalization.titles import get_careers_for_degree, normalize_title
+from .guest_search import Preferences, preferences
 from .ranking import rank_results
 from .salary_service import salary_service
 
@@ -422,6 +423,7 @@ def search_jobs(
 
     # Check if query contains degree information
     degree = extract_degree_from_query(q)
+    intent = preferences(q, degree, location or county)
     if degree:
         degree_query = stmt_jobs.where(*filters) if filters else stmt_jobs
         if title:
@@ -430,7 +432,9 @@ def search_jobs(
             )
         if company:
             degree_query = degree_query.where(Organization.name.ilike(f"%{company}%"))
-        jobs = search_by_degree(db, degree, degree_query, seniority, limit + 1, offset)
+        jobs = search_by_degree(
+            db, degree, degree_query, seniority, limit + 1, offset, intent
+        )
         has_more = len(jobs) > limit
         jobs = jobs[:limit]
         clusters = Counter()
@@ -468,15 +472,17 @@ def search_jobs(
     job_text = None
     ids_subq = None
 
-    if q:
-        normalized_family, normalized_title = normalize_title(q)
-        like = f"%{q.lower()}%"
+    keyword = intent.keyword
+    order = intent.ordering()
+    if keyword:
+        normalized_family, normalized_title = normalize_title(keyword)
+        like = f"%{keyword.lower()}%"
         like_norm = f"%{normalized_title.lower()}%"
 
         # Postgres query planning for large ORs across multiple joined tables is
         # extremely expensive (it can devolve into full table scans + hash joins).
         # Prefer a title-focused predicate that keeps queries index-friendly.
-        if is_postgres:
+        if is_postgres and not order:
             title_norm_stmt = select(TitleNorm.id)
             title_norm_clauses = [TitleNorm.canonical_title.ilike(like_norm)]
             if normalized_family and normalized_family != "other":
@@ -500,11 +506,23 @@ def search_jobs(
                 clauses.append(TitleNorm.family.ilike(f"%{normalized_family}%"))
             job_text = or_(*clauses)
 
+    elif intent.skills:
+        job_text = intent.skill_filter()
+    elif intent.place:
+        # A place-only query has no role to fall back to.
+        filters.append(
+            or_(
+                Location.city.ilike(intent.place),
+                Location.region.ilike(intent.place),
+                Location.raw.ilike(f"%{intent.place}%"),
+            )
+        )
+
     if filters:
         stmt_jobs = stmt_jobs.where(*filters)
 
     if q and job_text is not None:
-        if is_postgres:
+        if is_postgres and not order:
             # Fast probe to detect broad queries and pick a safer plan.
             probe_limit = 200
             stmt_probe = (
@@ -683,7 +701,9 @@ def search_jobs(
 
     # Pagination: fetch limit+1 to compute has_more without an extra COUNT.
     page_rows = db.execute(
-        stmt_jobs.order_by(*recent_order).limit(int(limit) + 1).offset(int(offset))
+        stmt_jobs.order_by(*order, *recent_order)
+        .limit(int(limit) + 1)
+        .offset(int(offset))
     ).all()
     has_more = len(page_rows) > int(limit)
     rows = page_rows[: int(limit)]
@@ -867,7 +887,8 @@ def search_jobs(
         user_context["location"] = location
     if seniority:
         user_context["seniority"] = seniority
-    results = rank_results(results, q, user_context)
+    if not order:
+        results = rank_results(results, q, user_context)
 
     return build_search_response(
         results,
@@ -955,7 +976,13 @@ def log_search_serving(
 
 
 def search_by_degree(
-    db: Session, degree: str, stmt, seniority, limit: int, offset: int
+    db: Session,
+    degree: str,
+    stmt,
+    seniority,
+    limit: int,
+    offset: int,
+    intent: Preferences | None = None,
 ):
     """Apply career terms to the same filtered query as ordinary searches."""
     career_suggestions = get_careers_for_degree(degree)
@@ -982,8 +1009,9 @@ def search_by_degree(
         )
 
     stmt = stmt.where(*conditions)
+    order = intent.ordering() if intent else []
     rows = db.execute(
-        stmt.order_by(JobPost.first_seen.desc(), JobPost.id.desc())
+        stmt.order_by(*order, JobPost.first_seen.desc(), JobPost.id.desc())
         .limit(limit)
         .offset(offset)
     ).all()
