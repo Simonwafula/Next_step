@@ -1,0 +1,48 @@
+name: Management checks
+on:
+  push:
+    branches: ['checks/management-20261221-*']
+permissions:
+  contents: read
+env:
+  DATABASE_URL: 'sqlite://'
+  APP_ENV: dev
+  NEXTSTEP_DISABLE_TRANSFORMERS: '1'
+  PYTHONPATH: backend
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dependencies for isolated search tests
+        run: |
+          grep -Ev '^(torch|sentence-transformers|transformers|spacy|en_core_web_sm|typer-slim|skillner|fastapi-mail|linkedin-api|exchangelib|google-|wordcloud|seaborn)' backend/requirements.txt > /tmp/test-requirements.txt
+          pip install -q -r /tmp/test-requirements.txt -r backend/requirements-dev.txt
+      - run: MANAGEMENT_PREVIEW_DIR=/tmp/preview python backend/tests/management_browser.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: management-preview
+          path: /tmp/preview/*.png
+          retention-days: 14
+          if-no-files-found: error
+      - name: Backend suite
+        if: always()
+        run: |
+          ruff check backend
+          python -m pytest -q backend/tests --disable-warnings --tb=short
+      - name: Guest and account browser journey
+        if: always()
+        run: |
+          node --check frontend/js/main.js
+          node backend/tests/seeker_flows.cjs
+          python backend/tests/seeker_browser.py
+          node --check frontend/js/admin/management.js
+      - name: Formatting
+        if: always()
+        run: ruff format --diff backend
