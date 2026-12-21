@@ -1,0 +1,51 @@
+name: Management checks
+on:
+  push:
+    branches: ['checks/management-20261221-*']
+permissions:
+  contents: read
+env:
+  DATABASE_URL: 'sqlite://'
+  APP_ENV: dev
+  NEXTSTEP_DISABLE_TRANSFORMERS: '1'
+  PYTHONPATH: backend
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q ruff==0.14.14 SQLAlchemy==2.0.31
+      - run: ruff check backend && ruff format --diff backend
+      - name: Verify read-only preflight on 100000 synthetic vacancies
+        if: always()
+        run: |
+          python - <<'PY'
+          import json, sqlite3, subprocess, time
+          db = sqlite3.connect('/tmp/jobs.sqlite')
+          db.executescript("""
+          CREATE TABLE organization(id INTEGER PRIMARY KEY, name TEXT);
+          INSERT INTO organization VALUES(1,'Example');
+          CREATE TABLE employer_account(id INTEGER PRIMARY KEY, org_id INTEGER);
+          CREATE TABLE location(id INTEGER PRIMARY KEY, city TEXT, region TEXT);
+          CREATE TABLE title_norm(id INTEGER PRIMARY KEY, canonical_title TEXT);
+          CREATE TABLE job_dedupe_map(job_id INTEGER PRIMARY KEY, canonical_job_id INTEGER, status TEXT);
+          CREATE TABLE job_post(id INTEGER PRIMARY KEY, org_id INTEGER, title_norm_id INTEGER, location_id INTEGER, is_active BOOLEAN, salary_min FLOAT, salary_max FLOAT, last_seen DATETIME);
+          WITH RECURSIVE sample(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM sample WHERE n<100000)
+          INSERT INTO job_post SELECT n, 1, NULL, NULL, n%2, NULL, NULL, '2026-01-01 00:00:00' FROM sample;
+          """)
+          db.close()
+          start = time.perf_counter()
+          row = json.loads(subprocess.check_output(['python','-m','app.management_audit','/tmp/jobs.sqlite']))
+          print("Synthetic preflight seconds",round(time.perf_counter()-start,3))
+          assert row["metrics"]["active"]["count"] == 50000
+          assert row["metrics"]["inactive"]["count"] == 50000
+          assert row["metrics"]["hiring"]["count"] == 1
+          assert row["coverage"]["company"]["percent"] == 100
+          assert row["coverage"]["role"]["missing"] == 50000
+          PY
