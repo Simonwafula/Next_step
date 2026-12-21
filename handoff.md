@@ -1849,3 +1849,13 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Checks: ruff check + format pass; bash -n pass.
 - Deployment note: owner-approved live install pending (`sudo scripts/install_systemd_units.sh` then verify `systemctl list-timers --all 'nextstep-*'`). Live host still only had `nextstep-pipeline.timer` with `PrivateTmp=yes` as of PIPE-04. PIPE-01/PIPE-02 migrations remain pending owner-approved deploy.
 - Next: PIPE-05 migration/runtime hygiene.
+## 2026-12-21 — PIPE-06
+
+- Branch: `feat/PIPE-06-observability` (stacked on PIPE-04)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe06-wt`
+- Implemented pipeline audit fields (`results.details.audit` on `pipeline_incremental` `ProcessingLog` rows): per-stage counts in/out, durations, failures/degraded, duplicate counts, confidence distributions, embedding model/dim/degraded/coverage, and model registry versions; progress updates persist the audit snapshot with step durations.
+- Added admin-only `GET /api/admin/pipeline/status` for coverage, last successful runs, latest audit, and model state with no secrets/env/driver errors; public `/api/health` unchanged.
+- Tests: backend/tests/test_pipeline_observability.py added (6 tests); full backend suite 559 passed.
+- Checks: ruff check + format pass.
+- Rebased onto PIPE-04; audit/observability now builds on scheduled stages and shared write locking.
+- Next: EMB-01 canonical embedding identity (Phase 1); deploy needs owner approval + `alembic upgrade head`.

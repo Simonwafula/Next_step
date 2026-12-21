@@ -1452,3 +1452,18 @@ Added to `main.css`:
   - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` (isolated `NEXTSTEP_LOCK_DIR`) -> 561 passed
 - Deployment note (owner approval required, not performed): install/refresh live units and enable the six timers with `sudo scripts/install_systemd_units.sh`, verify with `systemctl list-timers --all 'nextstep-*'`, then smoke-check `systemctl status`/journal for each job. Live host still had only `nextstep-pipeline.timer` (with `PrivateTmp=yes`) as of PIPE-04. PIPE-01/PIPE-02 migrations remain pending owner-approved deploy.
 - Next: PIPE-05 (migration and runtime hygiene).
+## PIPE-06 — Observability and audit fields (2026-12-21)
+
+- Branch: `feat/PIPE-06-observability` (stacked on `feat/PIPE-04-scheduling-coverage`)
+- Status: DONE (tests pass, committed and pushed on feature branch; not deployed)
+- Added `app/services/pipeline_observability.py`: builds a structured `audit` block persisted on each pipeline `ProcessingLog` row (`results.details.audit`): per-stage `status`, `duration_seconds`, `counts_in`, `counts_out`, `failures`, `degraded` and stage details; total failures; duplicate counts by status plus run found/merged counts; quality-score and skill-confidence distributions (`count`/`avg`/`min`/`max`/`p50`/`p90`); embedding model/HF id/384 dimension/mode/degraded state plus active-job coverage, rows by model, incompatible rows, and run pending/processed; model registry versions for ranking, embeddings, and feature contract. Pipeline stages now record durations and refresh the audit snapshot on progress updates and finalization.
+- Added admin endpoint `GET /api/admin/pipeline/status` (administrator-only, `get_pipeline_status()`): overall `ok`/`degraded`, latest and last successful pipeline runs, latest available audit, last successful runs by process type, latest runs, embedding coverage/state, dedupe/confidence summaries, and model versions. Whitelisted fields only; log messages, raw errors, env values, credentials, and model artifact paths are excluded. Public `/api/health` stays status/database only.
+- Tests added in `backend/tests/test_pipeline_observability.py`: audit fields after a pipeline run, degraded source failure counts, status/coverage/last-success reporting, hash-fallback degraded flag, admin endpoint secret redaction, and admin auth requirement.
+- Docs updated: `docs/runbook.md`, `docs/deployment.md`, `docs/operations.md`.
+- Verification:
+  - `ruff check backend` -> All checks passed
+  - `ruff format --check backend` -> 258 files already formatted
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 559 passed
+  - `backend/tests/test_pipeline_observability.py` -> 6 passed
+- Rebased onto PIPE-04 so audit/observability builds on the scheduled-stage and shared-write-lock implementation.
+- Next: EMB-01 canonical embedding identity (Phase 1); deploy still needs owner approval + `alembic upgrade head`.
