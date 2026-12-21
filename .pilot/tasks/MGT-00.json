@@ -1,0 +1,11 @@
+{
+  "id": "MGT-00",
+  "title": "Management dashboard foundation and catalogue audit",
+  "status": "in_progress",
+  "branch": "feat/MGT-00-management-foundation",
+  "implementation": "390764dfe57056a19c909c064a2c0bd3127d811b",
+  "verification": "https://github.com/Simonwafula/Next_step/actions/runs/50857525339",
+  "remaining": [
+    "Confirm production application database and validate aggregate counts on a consistent snapshot"
+  ]
+}

@@ -1531,3 +1531,11 @@ Added to `main.css`:
 The runtime declares ratelimit, requests, urllib3 and email-validator. Matplotlib uses 3.9.4. Pytest, pytest-asyncio, Ruff and Playwright belong to the development environment. [CI](https://github.com/Simonwafula/Next_step/actions/runs/50808168815) used Python 3.11, a clean virtual environment and CPU Torch 2.3.1. All 637 backend tests passed with 25 warnings. Both pip checks, Ruff, Node and Chrome passed. Embedding downloads were disabled for these isolated tests.
 
 VPS deployment remains BLOCKED. Running git status and pip check failed before shell startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. No production changes. After access is restored, inspect local edits and follow the migration runbook before switching the live checkout. Verify the runtime separately for AUD-21, then check public guest results and employer links under AUD-15.
+
+## MGT-00 · Management foundation · 2026-12-21
+
+Branch `feat/MGT-00-management-foundation` at `390764dfe57056a19c909c064a2c0bd3127d811b` adds the read-only [management workspace](docs/management.md), the aggregate overview and the offline SQLite preflight. The code is ready for review. No production accounts, configuration or schema were changed.
+
+The [full CPU suite](https://github.com/Simonwafula/Next_step/actions/runs/50856957418) passed 646 tests and both browser journeys. Its formatting step flagged two files. The [recheck](https://github.com/Simonwafula/Next_step/actions/runs/50857314568) confirmed formatting and reconciled 100,000 synthetic postings. The [final isolated checks](https://github.com/Simonwafula/Next_step/actions/runs/50857525339) cover Chrome at widths from 320 to 1440 pixels, the API permission boundary, session recovery, tests and Ruff. The workflow is confined to the checks branch.
+
+Production audit BLOCKED. Both the workspace and public_html failed before shell startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Pilot CLI commands could not run. Once access returns, identify the actual application database, evaluate an existing consistent snapshot, and record the reconciliation and timings separately from fixture results. MGT-01 (company directory) follows. Deployment and production validation remain separate.
