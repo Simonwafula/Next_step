@@ -41,6 +41,24 @@ def check_browser(origin):
             expect(page.locator(".result-meta")).to_contain_text(
                 "First seen by NextStep"
             )
+        for query in ("accounting degree", "Auditor"):
+            page.fill("#searchInput", query)
+            page.click('#searchForm button[type="submit"]')
+            cards = page.locator("#resultsGrid > *")
+            expect(cards).to_have_count(3)
+            for title, label, target in (
+                ("Auditor A", "Apply", "https://example.org/form"),
+                ("Auditor B", "View listing", "https://example.org/b"),
+            ):
+                card = cards.filter(has_text=title)
+                link = card.locator(".result-actions a")
+                expect(link).to_contain_text(label)
+                response = page.request.get(link.evaluate("el => el.href"), max_redirects=0)
+                assert response.status == 307
+                assert response.headers["location"] == target
+            expect(cards.filter(has_text="Auditor C").locator("a")).to_have_count(0)
+            expect(cards.filter(has_text="Auditor A").locator(".result-meta")).to_contain_text("Posted ")
+            check_widths()
         page.click("#clearSearch")
         expect(page.get_by_text("Latest openings", exact=True)).to_be_visible()
         page.click(".menu-toggle")
@@ -124,7 +142,7 @@ def check_browser(origin):
 
 def run():
     from app.db.database import SessionLocal
-    from app.db.models import JobPost, Location
+    from app.db.models import JobEntities, JobPost, Location
     from app.main import app
 
     with SessionLocal() as db:
@@ -142,6 +160,21 @@ def run():
                 is_active=True,
             )
         )
+        for name, url, application in (
+            ("A", "https://example.org/a", "https://example.org/form"),
+            ("B", "https://example.org/b", "https://example.org/b"),
+            ("C", "unavailable", None),
+        ):
+            job = JobPost(
+                title_raw=f"Auditor {name}",
+                source="test",
+                url=url,
+                application_url=application,
+            )
+            db.add(job)
+            db.flush()
+            if name == "A":
+                db.add(JobEntities(job_id=job.id, entities={"posted_date": "2026-02-12"}))
         db.commit()
 
     frontend = Path(__file__).resolve().parents[2] / "frontend"
