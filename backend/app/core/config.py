@@ -113,6 +113,7 @@ class Settings(BaseModel):
         == "true"
     )
     ADMIN_EMAILS: str = os.getenv("ADMIN_EMAILS", "")
+    MANAGEMENT_ROLES: str = os.getenv("MANAGEMENT_ROLES", "{}")
     ADMIN_API_KEY: Optional[str] = os.getenv(
         "ADMIN_API_KEY"
     )  # For server-to-server admin access

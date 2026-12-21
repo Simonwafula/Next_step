@@ -19,6 +19,7 @@ import httpx
 import uuid
 
 from ..db.database import get_db
+from ..services.management_access import management_role
 from ..services.auth_service import (
     auth_service,
     calculate_profile_completeness,
@@ -64,6 +65,7 @@ class UserResponse(BaseModel):
     created_at: str
     last_login: str | None = None
     is_admin: bool = False
+    can_view_management: bool = False
 
 
 class Token(BaseModel):
@@ -169,6 +171,7 @@ def build_token_response(db: Session, user: User) -> Dict[str, Any]:
             created_at=user.created_at.isoformat(),
             last_login=user.last_login.isoformat() if user.last_login else None,
             is_admin=is_admin_user(user),
+            can_view_management=management_role(user) is not None,
         ),
     }
 
@@ -522,6 +525,7 @@ async def get_current_user_info(current_user: User = Depends(get_current_user)):
         if current_user.last_login
         else None,
         is_admin=is_admin_user(current_user),
+        can_view_management=management_role(current_user) is not None,
     )
 
 

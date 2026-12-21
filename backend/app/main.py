@@ -6,6 +6,7 @@ from fastapi.responses import HTMLResponse, JSONResponse
 from sqlalchemy import func, select, text
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from .api.management_routes import router as management_router
 from .api.admin_routes import router as admin_router
 from .api.employer_routes import router as employer_router
 from .api.intelligence_routes import router as intelligence_router
@@ -313,6 +314,7 @@ app.include_router(redirect_router)
 app.include_router(api_router, prefix="/api")
 app.include_router(beta_router, prefix="/api")
 app.include_router(admin_router)
+app.include_router(management_router)
 app.include_router(admin_audit_router)
 app.include_router(admin_dedup_router)
 app.include_router(admin_moderation_router)
