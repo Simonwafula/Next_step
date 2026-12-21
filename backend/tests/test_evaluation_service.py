@@ -10,10 +10,12 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta
 
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.intelligence_routes import router as intelligence_router
+from app.core.config import settings
 from app.db.database import get_db
 from app.db.models import (
     JobApplication,
@@ -29,12 +31,38 @@ from app.db.models import (
     UserAnalytics,
     UserJobRecommendation,
 )
+from app.services.auth_service import auth_service
 from app.services.evaluation_service import (
     build_intelligence_quality_dashboard,
     evaluate_ranking_quality,
     evaluate_recommendations_offline,
     evaluate_search_offline,
 )
+
+ADMIN_EMAIL = "ds-eval-admin@test.local"
+
+
+@pytest.fixture()
+def admin_headers(db_session_factory, monkeypatch):
+    monkeypatch.setattr(settings, "ADMIN_EMAILS", ADMIN_EMAIL)
+    db = db_session_factory()
+    user = User(
+        uuid="ds-eval-admin",
+        email=ADMIN_EMAIL,
+        hashed_password="x",
+        full_name="admin",
+        is_active=True,
+        is_verified=True,
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    headers = {
+        "Authorization": "Bearer "
+        + auth_service.create_access_token({"sub": str(user.id)})
+    }
+    db.close()
+    return headers
 
 
 def _build_app(db_session_factory):
@@ -306,7 +334,7 @@ def test_intelligence_quality_dashboard_surfaces_metadata(db_session_factory):
     assert result["role_family_quality"][0]["confidence_tier"] == "medium"
 
 
-def test_intelligence_evaluation_routes(db_session_factory):
+def test_intelligence_evaluation_routes(db_session_factory, admin_headers):
     db = db_session_factory()
     title_norm, location, organization, user = _seed_common_entities(db)
     jobs = _seed_jobs(db, title_norm, location, organization, count=4)
@@ -363,23 +391,31 @@ def test_intelligence_evaluation_routes(db_session_factory):
 
     client = TestClient(_build_app(db_session_factory))
 
-    search_resp = client.get("/api/intelligence/evaluation/search?days_back=30&k=3")
+    search_resp = client.get(
+        "/api/intelligence/evaluation/search?days_back=30&k=3",
+        headers=admin_headers,
+    )
     assert search_resp.status_code == 200
     assert search_resp.json()["metrics"]["hit_rate_at_k"] == 1.0
 
     rec_resp = client.get(
-        "/api/intelligence/evaluation/recommendations?days_back=30&k=3"
+        "/api/intelligence/evaluation/recommendations?days_back=30&k=3",
+        headers=admin_headers,
     )
     assert rec_resp.status_code == 200
     assert rec_resp.json()["users_with_positive_feedback"] == 1
 
     ranking_resp = client.get(
-        "/api/intelligence/evaluation/ranking-quality?days_back=30&k=3"
+        "/api/intelligence/evaluation/ranking-quality?days_back=30&k=3",
+        headers=admin_headers,
     )
     assert ranking_resp.status_code == 200
     assert "holdout" in ranking_resp.json()["metrics"]
 
-    dashboard_resp = client.get("/api/intelligence/quality-dashboard?window_days=180")
+    dashboard_resp = client.get(
+        "/api/intelligence/quality-dashboard?window_days=180",
+        headers=admin_headers,
+    )
     assert dashboard_resp.status_code == 200
     payload = dashboard_resp.json()
     assert "baseline_health" in payload

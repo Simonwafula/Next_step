@@ -1,5 +1,9 @@
 # Handoff
 
+## 2026-12-21 (DS-14 admin-only model reports)
+
+Branch `feat/DS-14-admin-model-reports`, stacked on `feat/DS-13-search-session-id`, not merged or deployed. The algorithm registry, feature contract, metric registry, embedding mode, quality dashboard, and evaluation routes now need an administrator (401 anonymous, 403 ordinary, 200 admin). Next open item: DS-15 live metric report.
+
 ## 2026-12-21 (DS-13 search session id join)
 
 Pushed to `origin/feat/DS-13-search-session-id` (head `15b7e17`).

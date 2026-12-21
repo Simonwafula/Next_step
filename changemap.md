@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## DS-14 (2026-12-21)
+
+Status: DONE (branch `feat/DS-14-admin-model-reports`, stacked on `feat/DS-13-search-session-id`; not merged or deployed). The registry, embedding-mode, quality-dashboard, and evaluation routes in `backend/app/api/intelligence_routes.py` answered anonymously on live (200 on 2026-12-21). They now require an administrator via `Depends(require_admin())`. Updated `test_model_stack.py` and `test_evaluation_service.py` to authenticate as an admin.
+
+Tests run: new `backend/tests/test_intelligence_admin_reports.py` (8 routes x anonymous 401, ordinary 403, admin 200 = 24 tests; fails on the old code with anonymous 200). Also `test_model_stack`, `test_evaluation_service`, `test_intelligence_products`: 72 passed. `ruff check` and `ruff format --check` clean.
+
 ## DS-13 (2026-12-21)
 
 Status: DONE (branch `feat/DS-13-search-session-id`, stacked on `feat/DS-02-salary-from-data`; not merged or deployed). The model review showed that live evaluation returned zero examples because `SearchServingLog.session_id` was always `NULL`: the search route passed `session_id=None`, while apply events used the `ns_session` cookie id from the redirect route. New `backend/app/api/session_cookie.py` holds the cookie name, age, `resolve_session_id`, and `set_session_cookie`. The search route reads the cookie (and sets it when missing) and logs that id; the apply redirect uses the same helper.
