@@ -41,7 +41,9 @@ def audit(path: Path) -> dict:
                     missing.append(table)
                     continue
                 existing = {col["name"] for col in schema.get_columns(table)}
-                missing.extend(f"{table}.{name}" for name in sorted(required - existing))
+                missing.extend(
+                    f"{table}.{name}" for name in sorted(required - existing)
+                )
             if missing:
                 return {"missing_schema": missing}
             return catalogue_snapshot(db, include_audit=True)

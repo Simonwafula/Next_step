@@ -55,7 +55,9 @@ def check(origin, tokens):
         expect(page.locator("#metric-hiring p")).to_be_visible()
         page.click("#auditLink")
         expect(page.locator("#auditLink")).to_have_attribute("aria-current", "location")
-        page.route("**/api/management/overview", lambda r: r.fulfill(status=503, json={}))
+        page.route(
+            "**/api/management/overview", lambda r: r.fulfill(status=503, json={})
+        )
         page.click("#refresh")
         expect(page.locator("#notice")).to_contain_text("could not be loaded")
         expect(page.locator("#inventory .metric")).to_have_count(0)
