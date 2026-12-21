@@ -1896,3 +1896,7 @@ Baseline verified on the isolated catalogue. See [search evidence](docs/guest-se
 ## GUEST-02 · 2026-12-21
 
 Ranked the full query before pagination. [Ranking checks](https://github.com/Simonwafula/Next_step/actions/runs/50806589119) passed for both paths including explicit overrides. Ruff formatting corrected and [verified](https://github.com/Simonwafula/Next_step/actions/runs/50806882812). [Clean CPU environment](https://github.com/Simonwafula/Next_step/actions/runs/50806341856) passed pip check before and after dev tools. Production dependency drift still needs VPS access. Next is GUEST-03.
+
+## GUEST-03 · 2026-12-21
+
+Chrome verified degree and keyword reasons and discovery dates in [the guest journey](https://github.com/Simonwafula/Next_step/actions/runs/50807217353). RSS publication dates persist across enrichment. [Formatting and Node date cases](https://github.com/Simonwafula/Next_step/actions/runs/50807573401) passed. GUEST-04 link handling is next.
