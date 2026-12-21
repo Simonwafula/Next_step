@@ -2,3 +2,4 @@
 ruff==0.14.14
 pytest==8.2.2
 pytest-asyncio==0.23.7
+playwright==1.56.0
