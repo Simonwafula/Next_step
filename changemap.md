@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## DS-13 (2026-12-21)
+
+Status: DONE (branch `feat/DS-13-search-session-id`, stacked on `feat/DS-02-salary-from-data`; not merged or deployed). The model review showed that live evaluation returned zero examples because `SearchServingLog.session_id` was always `NULL`: the search route passed `session_id=None`, while apply events used the `ns_session` cookie id from the redirect route. New `backend/app/api/session_cookie.py` holds the cookie name, age, `resolve_session_id`, and `set_session_cookie`. The search route reads the cookie (and sets it when missing) and logs that id; the apply redirect uses the same helper.
+
+Tests run: new `backend/tests/test_search_session_id.py` (2 tests: search then apply with one cookie logs the same id and `evaluate_search_offline` returns one example; an existing cookie is reused); both fail on the old code. Also `test_public_apply_redirect`, `test_search_modes`, `test_evaluation_service`, `test_search_response_shape`: 14 passed. `ruff check` and `ruff format --check` clean.
+
 ## DS-02 (2026-12-12)
 
 Status: DONE (branch `feat/DS-02-salary-from-data`; not merged or deployed). `backend/app/services/salary_service.py` now estimates from stored salary rows: `load_market_sample` loads one currency's rows per request (`MarketSalarySample`), `estimate_salary_range` resolves the role family and seniority, uses p25/p75 of the posted salary midpoints, shrinks a group with fewer than 8 rows toward the global median (prior weight 8), and returns `min`, `max`, `median`, `sample_size`, `method`, `low_confidence`, `confidence`. Confidence comes from the sample size (`0.35 + 0.6 * min(n, 30)/30`, cap 0.95). The hand-set bands stay only as a fallback when the corpus has no salary rows (`method="heuristic"`, confidence 0.25). Search loads the sample once per request and adds `salary_sample_size` to each card. Skills gap, career pathways (per-level ladder) and intelligence products now pass `db`.

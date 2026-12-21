@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from sqlalchemy.orm import Session
 
 from ..db.database import get_db
@@ -38,6 +38,7 @@ from ..services.career_pathways_service import (
     career_pathways_service,
 )
 from .analytics_routes import router as analytics_router
+from .session_cookie import resolve_session_id, set_session_cookie
 from .assessment_routes import router as assessment_router
 from .auth_routes import router as auth_router
 from .payment_routes import router as payment_router
@@ -74,6 +75,8 @@ def _normalize_search_response(payload: object) -> dict:
 
 @api_router.get("/search")
 def search(
+    request: Request,
+    response: Response,
     q: str = Query("", description="Search query, job title, or 'I studied [degree]'"),
     location: str | None = Query(None, description="Location filter"),
     seniority: str | None = Query(None, description="Seniority level"),
@@ -125,6 +128,11 @@ def search(
     search_results = response_payload["results"]
     current_user_id = getattr(current_user, "id", None) if current_user else None
 
+    # DS-13: share one visitor session id between search logs and apply events.
+    session_id, is_new_session = resolve_session_id(request)
+    if is_new_session:
+        set_session_cookie(response, session_id)
+
     # T-DS-911: log serve-time features for ranking trainer
     log_search_serving(
         db,
@@ -141,7 +149,7 @@ def search(
         results=search_results,
         mode=mode or "standard",
         user_id=current_user_id,
-        session_id=None,  # populated by session middleware when available
+        session_id=session_id,
     )
 
     if current_user and personalized:

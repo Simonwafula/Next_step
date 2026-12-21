@@ -1,5 +1,9 @@
 # Handoff
 
+## 2026-12-21 (DS-13 search session id join)
+
+Branch `feat/DS-13-search-session-id`, stacked on `feat/DS-02-salary-from-data`, not merged or deployed. Search logs now store the visitor `ns_session` cookie id (set on first search, reused on apply), so offline evaluation can join searches to applies. Next open item: DS-14 admin-only model reports.
+
 ## 2026-12-12 (DS-02 salary from data)
 
 Branch `feat/DS-02-salary-from-data`, stacked on `feat/DS-01-e5-prefixes`, not merged or deployed. Salary estimates now come from stored salary rows: percentile bands (p25/p75 of posted midpoints) per role family and seniority, shrunk to the global median when the group has fewer than 8 rows, with `sample_size`, `method`, and `low_confidence` in the result. Confidence is a function of the sample size, not a fixed add-up. Search cards now include `salary_sample_size`. The old hand-set bands remain only as a fallback when the database has no salary rows (`method="heuristic"`, confidence 0.25). Next open item: DS-03 ranker features and gate.
