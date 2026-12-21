@@ -57,7 +57,7 @@ def check(origin, tokens):
                 output = Path(folder)
                 output.mkdir(parents=True, exist_ok=True)
                 page.screenshot(path=output / f"manager-{width}.png", full_page=True)
-        page.get_by_text("Companies hiring", exact=True).first.click()
+        page.get_by_role("link", name="Companies hiring", exact=True).click()
         expect(page.locator("#metric-hiring p")).to_be_visible()
         company_journey(page)
         page.click("#auditLink")
