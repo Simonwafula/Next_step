@@ -51,6 +51,11 @@ def check(origin, tokens):
         for width in (320, 390, 768, 1024, 1440):
             page.set_viewport_size({"width": width, "height": 800})
             assert page.evaluate("document.documentElement.scrollWidth") <= width
+            folder = os.getenv("MANAGEMENT_PREVIEW_DIR")
+            if folder and width in (390, 1440):
+                output = Path(folder)
+                output.mkdir(parents=True, exist_ok=True)
+                page.screenshot(path=output / f"manager-{width}.png", full_page=True)
         page.get_by_text("Companies hiring", exact=True).first.click()
         expect(page.locator("#metric-hiring p")).to_be_visible()
         page.click("#auditLink")
