@@ -513,6 +513,12 @@ def _find_application_url(
     return fallback
 
 
+def _validate_request_target(request: httpx.Request) -> None:
+    """Check every outbound target, including redirects handled by HTTPX."""
+    if not is_safe_public_url(str(request.url), resolve=True):
+        raise ValueError("Blocked non-public government source URL")
+
+
 def ingest_gov_careers(db: Session, **src) -> int:
     list_urls = _coerce_list(src.get("list_urls") or src.get("url"))
     if not list_urls:
@@ -580,6 +586,7 @@ def ingest_gov_careers(db: Session, **src) -> int:
     client = httpx.Client(
         timeout=timeout_s,
         follow_redirects=True,
+        event_hooks={"request": [_validate_request_target]},
         headers={"User-Agent": user_agent},
     )
 
