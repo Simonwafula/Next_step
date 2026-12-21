@@ -1,0 +1,43 @@
+name: Guest search checks
+on:
+  push:
+    branches: ['checks/guest-20261221-*']
+permissions:
+  contents: read
+env:
+  DATABASE_URL: 'sqlite://'
+  APP_ENV: dev
+  NEXTSTEP_DISABLE_TRANSFORMERS: '1'
+  PYTHONPATH: backend
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - name: Dependencies for isolated search tests
+        run: |
+          grep -Ev '^(torch|sentence-transformers|transformers|spacy|en_core_web_sm|typer-slim|skillner|fastapi-mail|linkedin-api|exchangelib|google-|wordcloud|seaborn)' backend/requirements.txt > /tmp/test-requirements.txt
+          pip install -q -r /tmp/test-requirements.txt -r backend/requirements-dev.txt
+      - run: python backend/tests/guest_catalogue.py
+      - name: Guest checks
+        if: always()
+        run: |
+          ruff check backend
+          python -m pytest -q backend/tests/test_guest_search.py backend/tests/test_public_apply_redirect.py --tb=short
+      - name: Guest and account browser journey
+        if: always()
+        run: |
+          node --check frontend/js/main.js
+          node backend/tests/seeker_flows.cjs
+          python backend/tests/seeker_browser.py
+      - name: Formatting
+        if: always()
+        run: ruff format --diff backend
