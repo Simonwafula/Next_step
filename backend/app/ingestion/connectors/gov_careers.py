@@ -18,6 +18,7 @@ from ...db.models import JobPost, Organization, Location
 from ...normalization.companies import normalize_company_name
 from ...normalization.locations import normalize_location
 from ...services.deduplication_service import DeduplicationService
+from ..telemetry import record_http_error, record_response
 
 try:
     from pypdf import PdfReader
@@ -193,6 +194,7 @@ def _extract_document_text(url: str, client: httpx.Client) -> str:
         return ""
     try:
         resp = client.get(url)
+        record_response(resp, url=url, check=False)
         if resp.status_code >= 400:
             return ""
         if len(resp.content) > MAX_DOCUMENT_BYTES:
@@ -201,7 +203,8 @@ def _extract_document_text(url: str, client: httpx.Client) -> str:
         text = " ".join(page.extract_text() or "" for page in reader.pages)
         text = _clean_text(text)
         return text[:MAX_DESCRIPTION_CHARS]
-    except Exception:
+    except Exception as exc:
+        record_http_error(url, str(exc))
         return ""
 
 
@@ -431,14 +434,17 @@ def ingest_gov_careers(db: Session, **src) -> int:
 
     try:
 
-        def _get(url: str) -> httpx.Response:
+        def _get(url: str, *, page: bool = False) -> httpx.Response:
             last_exc: Exception | None = None
             for attempt in range(max(0, retries) + 1):
                 try:
-                    return client.get(url)
+                    resp = client.get(url)
+                    record_response(resp, page=page, url=url, check=False)
+                    return resp
                 except Exception as exc:  # pragma: no cover - network dependent
                     last_exc = exc
                     if attempt >= max(0, retries):
+                        record_http_error(url, str(exc))
                         raise
                     time.sleep(max(0.0, retry_backoff_s) * (2**attempt))
             # Defensive: loop always returns or raises.
@@ -446,6 +452,8 @@ def ingest_gov_careers(db: Session, **src) -> int:
             raise last_exc
 
         detail_fetches = 0
+        list_attempts = 0
+        list_succeeded = 0
         for list_url in list_urls:
             if not list_url:
                 continue
@@ -455,12 +463,14 @@ def ingest_gov_careers(db: Session, **src) -> int:
             page_title = ""
             page_text = ""
             is_list_doc = list_url.lower().endswith(DOCUMENT_EXTENSIONS)
+            list_attempts += 1
 
             try:
                 if is_list_doc:
                     link_candidates.append((list_url, ""))
+                    list_succeeded += 1
                 else:
-                    resp = _get(list_url)
+                    resp = _get(list_url, page=True)
                     if resp.status_code >= 400:
                         logger.warning(
                             "Gov source fetch failed: %s (%s)",
@@ -481,6 +491,7 @@ def ingest_gov_careers(db: Session, **src) -> int:
                             continue
                         text = _best_anchor_text(anchor)
                         link_candidates.append((full_url, text))
+                    list_succeeded += 1
             except Exception as exc:
                 logger.warning("Gov source fetch error: %s (%s)", list_url, exc)
                 continue
@@ -606,6 +617,10 @@ def ingest_gov_careers(db: Session, **src) -> int:
                         db.add(jp)
                         added += 1
 
+        if list_attempts and not list_succeeded:
+            raise RuntimeError(
+                f"All {list_attempts} government source list URL(s) failed"
+            )
         db.commit()
     finally:
         client.close()

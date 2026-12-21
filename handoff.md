@@ -1828,3 +1828,12 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Implemented keyset pagination for incremental dedupe (no skipped backlog), persisted MinHash signatures in `job_dedupe_map.minhash_signature` with backfill (migration `b9c0d1e2f3a4`), and `flag`/`auto_merge` duplicate policy with pending-row resolution; optional baseline LSH cap.
 - Checks: ruff check + format pass; backend tests 544 passed; SQLite migration round-trip pass; benchmark 2,988 baseline + 1,000 backlog (200 dupes, batch 200) = 16.34s, signatures reused 2,988.
 - Next: PIPE-03 stage/source failure semantics. Deploy still needs owner approval + `alembic upgrade head`.
+
+## 2026-12-20 — PIPE-03
+
+- Branch: `feat/PIPE-03-failure-semantics` (stacked on PIPE-02)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe03-wt`
+- Implemented per-source ingestion telemetry/reports (status, counts, duration, pages, HTTP status, error), HTTP error propagation in connectors, per-site scraper degraded/error reporting, pipeline `error`/`degraded` status propagation into `ProcessingLog`, and per-job savepoints in `process_job_posts` (one malformed row no longer rolls back the batch). Later stages run after a failed/degraded stage; strict fails on `error`, optional `strict_degraded` fails on `degraded`.
+- Tests: backend/tests/test_source_failure_semantics.py added (9 tests); targeted suite 9 passed; full backend suite 553 passed.
+- Checks: ruff check + format pass.
+- Next: PIPE-04 scheduling/stage coverage.

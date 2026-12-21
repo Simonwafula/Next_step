@@ -48,7 +48,8 @@ def run_government_sources_task(self):
 async def _run_government_sources_async():
     async for db in get_db():
         try:
-            ingested = run_government_sources(db)
+            report = run_government_sources(db, detailed=True)
+            ingested = int(report.get("ingested") or 0)
             processed = process_job_posts(
                 db,
                 source="gov_careers",
@@ -56,6 +57,10 @@ async def _run_government_sources_async():
                 only_unprocessed=True,
                 dry_run=False,
             )
-            return {"ingested": ingested, "post_process": processed}
+            return {
+                "ingested": ingested,
+                "ingestion": report,
+                "post_process": processed,
+            }
         finally:
             await db.close()

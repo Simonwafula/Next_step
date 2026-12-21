@@ -89,7 +89,8 @@ def main() -> int:
 
     db = SessionLocal()
     try:
-        ingested = run_all_sources(db, config_paths=config_paths)
+        ingest_report = run_all_sources(db, config_paths=config_paths, detailed=True)
+        ingested = int(ingest_report.get("ingested") or 0)
         post_process_results = []
         if not args.no_process:
             process_sources = (
@@ -123,6 +124,7 @@ def main() -> int:
             json.dumps(
                 {
                     "ingested": ingested,
+                    "ingestion": ingest_report,
                     "config_paths": config_paths,
                     "post_process": post_process_results,
                 },

@@ -1416,3 +1416,20 @@ Added to `main.css`:
   - Targeted dedupe/migration/pipeline tests -> 34 passed
   - Benchmark above -> 16.34s backlog run, 0 skipped
 - Next: PIPE-03 (correct stage/source failure semantics).
+
+## PIPE-03 — Stage and source failure semantics (2026-12-20)
+
+- Branch: `feat/PIPE-03-failure-semantics` (stacked on `feat/PIPE-02-dedupe-scalability`)
+- Status: DONE (tests pass, committed and pushed on feature branch; not deployed)
+- Added ingestion telemetry (`app/ingestion/telemetry.py`) and rewrote `run_sources()`/`run_incremental_sources()` to return a structured report with per-source status, inserted count, duration, pages, requests, HTTP status/errors, and error message. Connectors (Greenhouse, Lever, RSS, tender RSS, gov_careers, document fetch) now check/record HTTP statuses and fail on HTTP errors instead of silently returning empty results. Failed sources roll back and update `IngestionState` without stopping later sources.
+- `scrape_site()`/`SiteSpider.run()`/`scrape_all_sites()` now report per-site/page/detail failures, duration, pages, and HTTP status. Partial detail/page failures (e.g. 429) mark the site `degraded` and are visible in results; all-site failure is `error`; aggregate status is `success`/`degraded`/`error`.
+- Pipeline stages mirror source/scraper status; overall status becomes `error` on any error and `degraded` on partial failures. Later stages still run after a failed/degraded stage for auditability; strict mode fails on `error` and optional `strict_degraded=True` fails on `degraded`. Source/scraper reports are stored in `ProcessingLog` step details. Admin ingestion routes, CLI ingestion commands, Celery gov task, and ingestion script now log/return detailed reports.
+- `process_job_posts()` processes each job inside a savepoint with `upsert_skill(..., commit=False)` (default `commit=True` preserved), flushes per job, records `failed`/`failures`, clears caches after rollback, and returns `degraded` on partial failure or `error` when all rows fail, without discarding healthy rows.
+- Tests added in `backend/tests/test_source_failure_semantics.py`: partial/all source failure reports, HTTP 429 capture, scraper detail/listing 429 degradation, pipeline strict logging, later-stage execution on degraded failures, `strict_degraded`, 2,000-job malformed-row isolation (1,999 committed), and all-failed process status.
+- Docs updated: `docs/deployment.md`, `docs/runbook.md`.
+- Verification:
+  - `ruff check backend` -> All checks passed
+  - `ruff format --check backend` -> formatted
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 553 passed
+  - `backend/tests/test_source_failure_semantics.py` -> 9 passed
+- Next: PIPE-04 (complete scheduling and stage coverage).

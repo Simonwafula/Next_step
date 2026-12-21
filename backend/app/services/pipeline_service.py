@@ -42,6 +42,7 @@ class PipelineOptions:
     scraper_max_pages: int | None = 5
     scraper_use_postgres: bool | None = True
     strict: bool = True
+    strict_degraded: bool = False
     lock_path: str | None = None
 
 
@@ -99,7 +100,12 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
     def _persist_progress(last_step: str) -> None:
         if log_id is None:
             return
-        progress_status = "error" if status == "error" else "running"
+        if status == "error":
+            progress_status = "error"
+        elif status == "degraded":
+            progress_status = "degraded"
+        else:
+            progress_status = "running"
         try:
             update_processing_event(
                 db,
@@ -121,15 +127,47 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
         payload["run_id"] = run_id
         payload["stage"] = step
         steps[step] = payload
-        if payload.get("status") == "error":
+        step_status = payload.get("status")
+        if step_status == "error":
             status = "error"
+        elif step_status == "degraded" and status != "error":
+            status = "degraded"
         _persist_progress(step)
 
+    def _normalize_status(raw_status: Any) -> str:
+        value = str(raw_status or "success").lower()
+        if value in {"success", "degraded", "error", "skipped"}:
+            return value
+        if value in {"completed", "ok"}:
+            return "success"
+        return "error"
+
     # Step 1: Incremental ingestion from configured sources.yaml.
+    # Later stages still run after a failed/degraded source step so each stage
+    # is auditable in the log; strict mode fails the run at completion.
     if opts.ingest_incremental:
         try:
-            count = int(run_incremental_sources(db) or 0)
-            _record("ingest_incremental", {"status": "success", "ingested": count})
+            ingest_report = run_incremental_sources(db)
+            if isinstance(ingest_report, dict):
+                ingest_status = _normalize_status(ingest_report.get("status"))
+                ingested = int(ingest_report.get("ingested") or 0)
+                ingest_payload = {
+                    "status": ingest_status,
+                    "ingested": ingested,
+                    "result": ingest_report,
+                }
+                if ingest_status != "success":
+                    ingest_payload["error"] = (
+                        ingest_report.get("error")
+                        or f"ingestion {ingest_status}: "
+                        f"failed={ingest_report.get('failed_sources', [])}"
+                    )
+                _record("ingest_incremental", ingest_payload)
+            else:
+                _record(
+                    "ingest_incremental",
+                    {"status": "success", "ingested": int(ingest_report or 0)},
+                )
         except Exception as exc:
             try:
                 db.rollback()
@@ -147,7 +185,27 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
                 use_postgres=opts.scraper_use_postgres,
                 max_pages=opts.scraper_max_pages,
             )
-            _record("scrape_sites", {"status": "success", "result": scrape_result})
+            scrape_status = _normalize_status(
+                scrape_result.get("status")
+                if isinstance(scrape_result, dict)
+                else "success"
+            )
+            scrape_payload = {
+                "status": scrape_status,
+                "inserted": int(
+                    (scrape_result or {}).get("inserted_total") or 0
+                    if isinstance(scrape_result, dict)
+                    else 0
+                ),
+                "result": scrape_result,
+            }
+            if scrape_status != "success":
+                scrape_payload["error"] = (
+                    f"scrape failed: failed={scrape_result.get('failed_sites', [])}"
+                    if isinstance(scrape_result, dict)
+                    else "scrape failed"
+                )
+            _record("scrape_sites", scrape_payload)
         except Exception as exc:
             _record("scrape_sites", {"status": "error", "error": str(exc)})
     else:
@@ -163,7 +221,33 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
                 only_unprocessed=True,
                 dry_run=False,
             )
-            _record("post_process", {"status": "success", "result": process_result})
+            process_status = _normalize_status(
+                process_result.get("status")
+                if isinstance(process_result, dict)
+                else "success"
+            )
+            process_payload = {
+                "status": process_status,
+                "processed": int(
+                    process_result.get("processed") or 0
+                    if isinstance(process_result, dict)
+                    else 0
+                ),
+                "failed": int(
+                    process_result.get("failed") or 0
+                    if isinstance(process_result, dict)
+                    else 0
+                ),
+                "result": process_result,
+            }
+            if process_status != "success":
+                process_payload["error"] = (
+                    f"post-process {process_status}: "
+                    f"failed={process_result.get('failed', 0)}"
+                    if isinstance(process_result, dict)
+                    else "post-process failed"
+                )
+            _record("post_process", process_payload)
         except Exception as exc:
             try:
                 db.rollback()
@@ -261,8 +345,14 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
         except Exception as exc:
             logger.warning("Failed to write processing log for pipeline: %s", exc)
 
-    if status != "success" and opts.strict:
-        # Keep the summary for debugging in callers, but fail fast in strict mode.
+    # Strict mode fails on hard errors. Partial source failures (``degraded``)
+    # remain visible in the log and returned summary without aborting the run;
+    # set ``strict_degraded=True`` to fail on those as well.
+    should_fail = status == "error" or (
+        status == "degraded" and getattr(opts, "strict_degraded", False)
+    )
+    if opts.strict and should_fail:
+        # Keep the summary for debugging in callers, but fail at completion.
         raise RuntimeError(f"pipeline_incremental failed: {result}")
 
     return result

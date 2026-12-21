@@ -6,6 +6,7 @@ import re
 from sqlalchemy.orm import Session
 
 from ...db.models import JobPost, Organization
+from ..telemetry import record_response
 from ...normalization.companies import normalize_company_name
 
 
@@ -15,7 +16,9 @@ def ingest_rss(db: Session, **src) -> int:
     if not url:
         return 0
 
-    xml = httpx.get(url, timeout=30).text
+    resp = httpx.get(url, timeout=30)
+    record_response(resp, page=True, url=url)
+    xml = resp.text
 
     # super-simple parse (you should switch to feedparser later)
     items = re.findall(r"<item>(.*?)</item>", xml, flags=re.DOTALL | re.IGNORECASE)
