@@ -1,6 +1,7 @@
+'use strict';
+
 // Use hash navigation so back/forward retains the search and page.
 window.createCompanyDirectory = ({ byId, element, count, request, refresh }) => {
-    'use strict';
     const form = byId('companyFilters');
     const list = byId('companyList');
     const details = byId('companyDetails');
