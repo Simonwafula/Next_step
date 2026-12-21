@@ -95,6 +95,43 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 - Admin ingestion endpoints and `python -m cli ingest` / `ingest-incremental`
   log the detailed report status rather than unconditional success.
 
+### Observability and audit fields (PIPE-06)
+
+Every acquired pipeline run writes an `audit` block into the same
+`ProcessingLog` row at `processing_log.results.details.audit` (and returns it
+as `result["audit"]`). Progress updates rewrite the row after each stage so a
+crash still leaves the last completed stage and its audit snapshot.
+
+- `stages`: one entry per pipeline stage (`ingest_incremental`, `scrape_sites`,
+  `post_process`, `dedupe`, `embed`, `analytics`) with `status`,
+  `duration_seconds`, `counts_in`, `counts_out`, `failures`, `degraded`, and
+  stage-specific `details` (for example `duplicates_found`/`auto_merged` for
+  dedupe, `pages` for scraping, `skills_created`/`quality` for post-process).
+  Skipped stages have `counts_in`/`counts_out` as `null` and duration `0.0`.
+- `failures`: total failed items/sources across stages (an errored stage with
+  no per-item counter counts as one).
+- `duplicates`: duplicate map counts by status (`by_status`, `pending`,
+  `merged`, `duplicate_links`) plus `found_this_run`/`merged_this_run`.
+- `confidence`: `quality_score` and `skills` confidence distributions
+  (`count`, `avg`, `min`, `max`, `p50`, `p90`).
+- `embeddings`: canonical model (`e5-small-v2`, `intfloat/e5-small-v2`, 384
+  dims), `mode` (`semantic`/`hash_fallback`), `degraded`, active-job coverage
+  counts (`jobs_with_text`, `embedded_active_jobs`, `missing_embedded_jobs`,
+  `coverage_pct`), `rows_by_model`, `incompatible_rows`, and `run_pending` /
+  `run_processed` when the embed stage ran.
+- `models`: algorithm registry versions for ranking, embeddings, and the
+  feature contract (`version`, `trained_at`, `artifact_present`,
+  `eval_metrics`; artifact paths and environment values are not stored).
+
+`GET /api/admin/pipeline/status` (administrator-only, via
+`get_pipeline_status()`) reports the last pipeline run, last successful run by
+process type, latest available pipeline audit, latest runs, embedding coverage,
+dedupe/confidence summaries, and model versions. It returns only whitelisted
+fields: log messages, raw errors, environment values, and credentials are never
+included. `status` is `degraded` when the latest pipeline run is missing or not
+`success`, or when embeddings are in hash-fallback/degraded mode. Public
+`/api/health` remains status and database only (AUD-13).
+
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).
 - Database lock timeouts during batch writes.

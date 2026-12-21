@@ -4,6 +4,7 @@ import logging
 import time
 import uuid
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict
 
@@ -15,6 +16,7 @@ from ..ml.embeddings import run_incremental_embeddings
 from ..normalization.dedupe import run_incremental_dedup
 from ..scrapers.main import scrape_all_sites
 from ..services.analytics import refresh_analytics_baseline
+from ..services.pipeline_observability import build_pipeline_audit
 from ..services.post_ingestion_processing_service import process_job_posts
 from ..services.processing_log_service import (
     log_processing_event,
@@ -73,10 +75,29 @@ def run_incremental_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str,
 
 def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any]:
     started = time.time()
+    started_iso = datetime.utcnow().isoformat()
     run_id = uuid.uuid4().hex
     steps: Dict[str, Dict[str, Any]] = {}
     status = "success"
     log_id: int | None = None
+
+    def _audit_snapshot() -> Dict[str, Any]:
+        try:
+            return build_pipeline_audit(
+                db,
+                run_id=run_id,
+                status=status,
+                started_at=started_iso,
+                finished_at=datetime.utcnow().isoformat(),
+                duration_seconds=time.time() - started,
+                steps=steps,
+            )
+        except Exception as exc:  # pragma: no cover - defensive
+            logger.warning("Failed to build pipeline audit snapshot: %s", exc)
+            return {"run_id": run_id, "status": status}
+
+    def _details() -> Dict[str, Any]:
+        return {"run_id": run_id, "steps": steps, "audit": _audit_snapshot()}
 
     # Create the audit row before touching pipeline data so a crash mid-run
     # still leaves a trace with a stable run_id and the last completed stage.
@@ -112,7 +133,7 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
                 log_id,
                 status=progress_status,
                 message=f"Pipeline {progress_status} after {last_step}",
-                details={"run_id": run_id, "steps": steps},
+                details=_details(),
                 run_id=run_id,
             )
         except Exception as exc:
@@ -146,6 +167,7 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
     # Later stages still run after a failed/degraded source step so each stage
     # is auditable in the log; strict mode fails the run at completion.
     if opts.ingest_incremental:
+        step_started = time.time()
         try:
             ingest_report = run_incremental_sources(db)
             if isinstance(ingest_report, dict):
@@ -162,24 +184,39 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
                         or f"ingestion {ingest_status}: "
                         f"failed={ingest_report.get('failed_sources', [])}"
                     )
+                ingest_payload["duration_seconds"] = round(
+                    time.time() - step_started, 2
+                )
                 _record("ingest_incremental", ingest_payload)
             else:
                 _record(
                     "ingest_incremental",
-                    {"status": "success", "ingested": int(ingest_report or 0)},
+                    {
+                        "status": "success",
+                        "ingested": int(ingest_report or 0),
+                        "duration_seconds": round(time.time() - step_started, 2),
+                    },
                 )
         except Exception as exc:
             try:
                 db.rollback()
             except Exception:
                 pass
-            _record("ingest_incremental", {"status": "error", "error": str(exc)})
+            _record(
+                "ingest_incremental",
+                {
+                    "status": "error",
+                    "error": str(exc),
+                    "duration_seconds": round(time.time() - step_started, 2),
+                },
+            )
     else:
-        _record("ingest_incremental", {"status": "skipped"})
+        _record("ingest_incremental", {"status": "skipped", "duration_seconds": 0.0})
 
     # Step 2: Scrape configured HTML sites (SiteSpider). This step writes directly to app DB
     # when scraper_use_postgres is True.
     if opts.scrape_sites:
+        step_started = time.time()
         try:
             scrape_result = scrape_all_sites(
                 use_postgres=opts.scraper_use_postgres,
@@ -205,14 +242,23 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
                     if isinstance(scrape_result, dict)
                     else "scrape failed"
                 )
+            scrape_payload["duration_seconds"] = round(time.time() - step_started, 2)
             _record("scrape_sites", scrape_payload)
         except Exception as exc:
-            _record("scrape_sites", {"status": "error", "error": str(exc)})
+            _record(
+                "scrape_sites",
+                {
+                    "status": "error",
+                    "error": str(exc),
+                    "duration_seconds": round(time.time() - step_started, 2),
+                },
+            )
     else:
-        _record("scrape_sites", {"status": "skipped"})
+        _record("scrape_sites", {"status": "skipped", "duration_seconds": 0.0})
 
     # Step 3: Deterministic post-ingestion processing (title_norm, skills, entities, quality_score).
     if opts.post_process:
+        step_started = time.time()
         try:
             process_result = process_job_posts(
                 db,
@@ -247,18 +293,27 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
                     if isinstance(process_result, dict)
                     else "post-process failed"
                 )
+            process_payload["duration_seconds"] = round(time.time() - step_started, 2)
             _record("post_process", process_payload)
         except Exception as exc:
             try:
                 db.rollback()
             except Exception:
                 pass
-            _record("post_process", {"status": "error", "error": str(exc)})
+            _record(
+                "post_process",
+                {
+                    "status": "error",
+                    "error": str(exc),
+                    "duration_seconds": round(time.time() - step_started, 2),
+                },
+            )
     else:
-        _record("post_process", {"status": "skipped"})
+        _record("post_process", {"status": "skipped", "duration_seconds": 0.0})
 
     # Step 4: Incremental deduplication.
     if opts.dedupe:
+        step_started = time.time()
         try:
             dedupe_result = run_incremental_dedup(
                 db,
@@ -267,52 +322,101 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
                 auto_merge_threshold=opts.dedupe_auto_merge_threshold,
                 baseline_limit=opts.dedupe_baseline_limit,
             )
-            _record("dedupe", {"status": "success", "result": dedupe_result})
+            _record(
+                "dedupe",
+                {
+                    "status": "success",
+                    "result": dedupe_result,
+                    "duration_seconds": round(time.time() - step_started, 2),
+                },
+            )
         except Exception as exc:
             try:
                 db.rollback()
             except Exception:
                 pass
-            _record("dedupe", {"status": "error", "error": str(exc)})
+            _record(
+                "dedupe",
+                {
+                    "status": "error",
+                    "error": str(exc),
+                    "duration_seconds": round(time.time() - step_started, 2),
+                },
+            )
     else:
-        _record("dedupe", {"status": "skipped"})
+        _record("dedupe", {"status": "skipped", "duration_seconds": 0.0})
 
     # Step 5: Incremental embeddings.
     if opts.embed:
+        step_started = time.time()
         try:
             embed_result = run_incremental_embeddings(
                 db, batch_size=int(opts.embed_batch_size)
             )
-            _record("embed", {"status": "success", "result": embed_result})
+            _record(
+                "embed",
+                {
+                    "status": "success",
+                    "result": embed_result,
+                    "duration_seconds": round(time.time() - step_started, 2),
+                },
+            )
         except Exception as exc:
             try:
                 db.rollback()
             except Exception:
                 pass
-            _record("embed", {"status": "error", "error": str(exc)})
+            _record(
+                "embed",
+                {
+                    "status": "error",
+                    "error": str(exc),
+                    "duration_seconds": round(time.time() - step_started, 2),
+                },
+            )
     else:
-        _record("embed", {"status": "skipped"})
+        _record("embed", {"status": "skipped", "duration_seconds": 0.0})
 
     # Step 6: Refresh analytics baselines.
     if opts.analytics:
+        step_started = time.time()
         try:
             analytics_result = refresh_analytics_baseline(db)
-            _record("analytics", {"status": "success", "result": analytics_result})
+            _record(
+                "analytics",
+                {
+                    "status": "success",
+                    "result": analytics_result,
+                    "duration_seconds": round(time.time() - step_started, 2),
+                },
+            )
         except Exception as exc:
             try:
                 db.rollback()
             except Exception:
                 pass
-            _record("analytics", {"status": "error", "error": str(exc)})
+            _record(
+                "analytics",
+                {
+                    "status": "error",
+                    "error": str(exc),
+                    "duration_seconds": round(time.time() - step_started, 2),
+                },
+            )
     else:
-        _record("analytics", {"status": "skipped"})
+        _record("analytics", {"status": "skipped", "duration_seconds": 0.0})
 
     duration_s = round(time.time() - started, 2)
+    finished_iso = datetime.utcnow().isoformat()
+    audit = _audit_snapshot()
     result: Dict[str, Any] = {
         "status": status,
         "run_id": run_id,
+        "started_at": started_iso,
+        "finished_at": finished_iso,
         "duration_seconds": duration_s,
         "steps": steps,
+        "audit": audit,
     }
 
     # Finalize the single audit row for this run (best effort).

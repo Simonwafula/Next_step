@@ -1837,3 +1837,13 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Tests: backend/tests/test_source_failure_semantics.py added (9 tests); targeted suite 9 passed; full backend suite 553 passed.
 - Checks: ruff check + format pass.
 - Next: PIPE-04 scheduling/stage coverage.
+
+## 2026-12-21 — PIPE-06
+
+- Branch: `feat/PIPE-06-observability` (stacked on PIPE-03)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe06-wt`
+- Implemented pipeline audit fields (`results.details.audit` on `pipeline_incremental` `ProcessingLog` rows): per-stage counts in/out, durations, failures/degraded, duplicate counts, confidence distributions, embedding model/dim/degraded/coverage, and model registry versions; progress updates persist the audit snapshot with step durations.
+- Added admin-only `GET /api/admin/pipeline/status` for coverage, last successful runs, latest audit, and model state with no secrets/env/driver errors; public `/api/health` unchanged.
+- Tests: backend/tests/test_pipeline_observability.py added (6 tests); full backend suite 559 passed.
+- Checks: ruff check + format pass.
+- Next: PIPE-04 scheduling/stage coverage (other worktree); deploy needs owner approval + `alembic upgrade head`.
