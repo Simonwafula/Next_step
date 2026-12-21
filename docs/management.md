@@ -19,7 +19,7 @@ Verify the account identity and UUID against the intended database before granti
 | viewer, finance | Yes | No | No |
 | Ordinary or unverified user | No | No | No |
 
-These are read-only permissions. No new role grants exports, access to candidate or payment records, user management or permission to run ingestion. Employer-specific roles are separate. No new roles are assigned by default. No schema migration is introduced by this feature.
+These are read-only permissions. No new role grants exports, access to candidate or payment records, user management or permission to run ingestion. Employer-specific roles are separate. No new roles are assigned by default. The company directory has separate read permissions, described in Sprint 2 below. No schema migration is introduced by this feature.
 
 ## Architecture
 
@@ -73,12 +73,47 @@ python backend/tests/seeker_browser.py
 
 The reconciliation fixture has six postings, one confirmed merge, one pending duplicate, one inactive vacancy and four active vacancies. It expects three recorded organizations, one named hiring organization, one employer account and one normalized active role. These are test data only.
 
-## Next increment
-
-MGT-01 adds a paginated company directory and profiles. Preserve organizations with zero postings, distinguish captured companies from registered employers, and reconcile filtered vacancy counts with this report. Profile editing, merges and exports need dedicated permissions and an audit trail before release.
-
-## Sprint evidence
+## Sprint 1 evidence
 
 [Browser and API checks](https://github.com/Simonwafula/Next_step/actions/runs/50857525339) include [temporary desktop and mobile screenshots](https://github.com/Simonwafula/Next_step/actions/runs/50857525339/artifacts/17460714253) with a synthetic manager and one synthetic vacancy. Set `MANAGEMENT_PREVIEW_DIR` to a local output directory when running the browser check to regenerate these images.
 
 [SQLite preflight](https://github.com/Simonwafula/Next_step/actions/runs/50857314568) reconciled 100,000 synthetic records split evenly between active and inactive postings. The test uses narrow rows and a single company. Its runtime is not an estimate for production. No live counts have been collected.
+
+## Company directory · Sprint 2 (MGT-01)
+
+Choose **Companies** in the management navigation, or **Browse** under Companies recorded, Companies hiring or Registered employers. Opening a profile preserves the directory filters and page in the URL fragment. The company name, industry and location boxes use literal substring searches. The company verification filter checks the organization record. Employer account verification is shown separately on the profile.
+
+### Access
+
+The API checks each request against the verified account. Administrators, managers, data analysts and data quality officers may read the directory. Finance and viewer accounts keep overview-only access. Only administrators see the employer plan. No change to editing, merging, verification, billing or export permissions. The responses contain no recruiter contacts, account users, payment records or applicant data.
+
+### Counting rules
+
+- **All companies** includes every organization record, even placeholders and records without vacancies. **Companies hiring** requires a known name and an active retained vacancy. **Registered employers** requires a linked employer account. A registered employer can also be hiring.
+- Retain all postings except confirmed duplicate rows pointing to a different posting. A named organization can have more than one record in the catalogue. The directory preserves those IDs. Records without a linked organization appear in the overview reconciliation only.
+- With filters cleared, directory active totals plus unlinked active postings equal the overview active total. Directory all-time totals plus unlinked retained postings equal indexed postings minus merged duplicates. Counts come from the current database, so use a stable snapshot for reconciliation.
+- A location filter finds organizations with at least one matching retained vacancy, including historical postings. The result still shows all locations in company totals. Job location is not inferred to be the employer's headquarters.
+- First and last observations use retained job posting timestamps. The 12-month chart counts postings by month first seen, in UTC. Months without matching records display zero. The current month is partial. This does not measure hires or historical open inventory.
+- Each breakdown counts distinct retained postings by recorded label, limited to five labels per category. Roles use the normalized title if available and the advertised title otherwise. Multiple skills can appear on a single posting.
+- The vacancy list separates active and inactive records, newest discovery first. A validated posting URL opens the original listing without creating an application event. Pay is shown per advert with the supplied currency when available. No annualization or conversion is performed.
+
+### API
+
+All paths below are relative to `/api/management` and return private, non-cacheable data.
+
+| Request | Behavior |
+| --- | --- |
+| `GET /overview` | Provides `can_view_companies`. Audit readers also receive `unlinked.total` and `unlinked.active`. |
+| `GET /companies` | Accepts `q`, `sector`, `location`, `verified`, `group` (all, hiring, registered, captured, no_active) and `sort` (active, total, name, recent). |
+| `GET /companies/{id}` | Returns a single organization, employer status, summary counts, observation dates, history and five breakdowns. |
+| `GET /companies/{id}/vacancies` | Accepts `state` (all, active, inactive). Unknown organization IDs return 404. |
+
+Both lists accept `limit` from 1 to 100 and nonnegative `offset`. Results include `items`, `total`, `offset` and `limit`. A final ID tie-breaker stabilizes pagination. No migration or additional package is required.
+
+### Sprint 2 verification
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50860038111) exercised Chrome at 320, 390, 768, 1024 and 1440 pixels with 18 synthetic organizations, including one with no postings. [Temporary previews](https://github.com/Simonwafula/Next_step/actions/runs/50860041408/artifacts/17462343443) show the overview, a filtered directory and a company profile at desktop and mobile widths. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50859932707) used SQLite, 1,001 companies and 100,000 narrow synthetic postings. Recheck performance on an actual snapshot before rollout.
+
+### Next increment
+
+MGT-02 will provide a separate catalogue-wide vacancy inventory, including postings without an organization. Reuse the same duplicate policy and access checks. Keep production data validation open until the application database is confirmed.
