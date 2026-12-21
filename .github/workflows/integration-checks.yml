@@ -31,7 +31,7 @@ jobs:
       - name: Install test dependencies
         if: always()
         run: |
-          grep -Ev '^(torch|sentence-transformers|transformers|spacy|en_core_web_sm|typer-slim|skillner|fastapi-mail|linkedin-api|exchangelib|google-|wordcloud|seaborn|twilio)' backend/requirements.txt > /tmp/test-requirements.txt
+          grep -Ev '^(torch|sentence-transformers|transformers|spacy|en_core_web_sm|typer-slim|skillner|fastapi-mail|linkedin-api|exchangelib|google-|wordcloud|seaborn)' backend/requirements.txt > /tmp/test-requirements.txt
           pip install -r /tmp/test-requirements.txt email-validator
       - name: Backend tests
         if: always()
