@@ -1,10 +1,13 @@
-"""Aggregate inventory for staff. Never expose raw user or employer rows."""
+"""Staff inventory and company reporting with explicit read permissions."""
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from typing import Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
 from sqlalchemy.orm import Session
 
 from ..db.database import get_db
 from ..db.models import User
+from ..services import company_directory
 from ..services.auth_service import get_current_user
 from ..services.management_access import AUDIT_ROLES, management_role
 from ..services.management_metrics import catalogue_snapshot
@@ -26,4 +29,70 @@ def overview(
     db: Session = Depends(get_db),
 ):
     response.headers["Cache-Control"] = "private, no-store"
-    return {"role": role, **catalogue_snapshot(db, include_audit=role in AUDIT_ROLES)}
+    return {
+        "role": role,
+        "can_view_companies": role in AUDIT_ROLES,
+        **catalogue_snapshot(db, include_audit=role in AUDIT_ROLES),
+    }
+
+
+def require_directory(response: Response, role: str = Depends(require_management)):
+    if role not in AUDIT_ROLES:
+        raise HTTPException(status_code=403, detail="Company directory access required")
+    response.headers["Cache-Control"] = "private, no-store"
+    return role
+
+
+@router.get("/companies")
+def companies(
+    q: str = Query("", max_length=150),
+    sector: str = Query("", max_length=100),
+    location: str = Query("", max_length=100),
+    group: Literal["all", "hiring", "registered", "captured", "no_active"] = "all",
+    verified: bool | None = None,
+    sort: Literal["active", "total", "name", "recent"] = "active",
+    limit: int = Query(20, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=2147483647),
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    return company_directory.directory(
+        db,
+        q=q,
+        sector=sector,
+        location=location,
+        group=group,
+        verified=verified,
+        sort=sort,
+        limit=limit,
+        offset=offset,
+    )
+
+
+@router.get("/companies/{company_id}")
+def company_profile(
+    company_id: int = Path(ge=1, le=2147483647),
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    result = company_directory.profile(db, company_id, show_plan=role == "admin")
+    if result is None:
+        raise HTTPException(status_code=404, detail="Company not found")
+    return result
+
+
+@router.get("/companies/{company_id}/vacancies")
+def company_vacancies(
+    company_id: int = Path(ge=1, le=2147483647),
+    state: Literal["all", "active", "inactive"] = "all",
+    limit: int = Query(20, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=2147483647),
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    result = company_directory.vacancies(
+        db, company_id, state=state, limit=limit, offset=offset
+    )
+    if result is None:
+        raise HTTPException(status_code=404, detail="Company not found")
+    return result

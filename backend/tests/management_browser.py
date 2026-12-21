@@ -7,6 +7,7 @@ import socket
 import tempfile
 import threading
 import time
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import uvicorn
@@ -45,9 +46,9 @@ def check(origin, tokens):
         expect(page.locator("#admin")).to_be_hidden()
         expect(page.locator("#coverage progress")).to_have_count(4)
         expect(page.locator("#inventory .metric strong")).to_have_text(
-            ["1", "1", "0", "0", "1", "0"]
+            ["18", "17", "1", "0", "28", "2"]
         )
-        expect(page.locator("#reconciliation")).to_contain_text("Postings indexed: 1")
+        expect(page.locator("#reconciliation")).to_contain_text("Postings indexed: 30")
         for width in (320, 390, 768, 1024, 1440):
             page.set_viewport_size({"width": width, "height": 800})
             assert page.evaluate("document.documentElement.scrollWidth") <= width
@@ -58,6 +59,7 @@ def check(origin, tokens):
                 page.screenshot(path=output / f"manager-{width}.png", full_page=True)
         page.get_by_text("Companies hiring", exact=True).first.click()
         expect(page.locator("#metric-hiring p")).to_be_visible()
+        company_journey(page)
         page.click("#auditLink")
         expect(page.locator("#auditLink")).to_have_attribute("aria-current", "location")
         page.route(
@@ -72,6 +74,9 @@ def check(origin, tokens):
         sign_in("viewer")
         expect(page.locator("#role")).to_contain_text("Viewer")
         expect(page.locator("#auditLink")).to_be_hidden()
+        expect(page.locator("#companiesLink")).to_be_hidden()
+        page.goto(origin + "/management.html#companies")
+        expect(page.locator("#companies")).to_be_hidden()
         expect(page.locator("#audit")).to_be_hidden()
         expect(page.locator("#metric-merged")).to_have_count(0)
         sign_in("admin")
@@ -83,10 +88,67 @@ def check(origin, tokens):
         browser.close()
 
 
+def company_journey(page):
+    def preview(name):
+        for width in (320, 390, 768, 1024, 1440):
+            page.set_viewport_size({"width": width, "height": 800})
+            assert page.evaluate("document.documentElement.scrollWidth") <= width
+            folder = os.getenv("MANAGEMENT_PREVIEW_DIR")
+            if folder and width in (390, 1440):
+                path = Path(folder) / f"{name}-{width}.png"
+                page.screenshot(path=path, full_page=True)
+
+    page.get_by_role("link", name="Browse companies hiring").click()
+    rows = page.locator(".company-row")
+    expect(rows).to_have_count(15)
+    expect(page.locator(".pager").first).to_contain_text("1–15 of 17")
+    page.get_by_role("button", name="Next").first.click()
+    expect(rows).to_have_count(2)
+    page.fill('[name="q"]', "unlisted")
+    page.click("#companyFilters .primary")
+    expect(page.locator("#companyList")).to_contain_text("No companies found")
+    page.click("#clearCompanies")
+    expect(rows).to_have_count(15)
+    page.fill('[name="sector"]', "Energy")
+    page.fill('[name="location"]', "Nairobi")
+    page.click("#companyFilters .primary")
+    expect(rows).to_have_count(1)
+    preview("directory")
+    page.get_by_role("link", name="Acacia Energy").click()
+    expect(page.locator(".history-chart strong")).to_have_count(12)
+    expect(page.locator(".breakdown")).to_contain_text("Excel")
+    expect(page.locator("#companyDetails")).not_to_contain_text("growth")
+    jobs = page.locator(".vacancy-row")
+    expect(jobs).to_have_count(10)
+    expect(jobs.first).to_contain_text("KES")
+    page.select_option("#vacancyState", "inactive")
+    expect(jobs).to_have_count(2)
+    preview("company")
+    page.click("#backToCompanies")
+    expect(rows).to_have_count(1)
+    expect(page.locator('[name="sector"]')).to_have_value("Energy")
+    page.click("#clearCompanies")
+    expect(rows).to_have_count(15)
+    page.get_by_role("button", name="Next").first.click()
+    page.get_by_role("link", name="Dormant Ltd").click()
+    expect(page.locator("#companyDetails")).to_contain_text("No retained vacancies")
+    page.go_back()
+    expect(rows).to_have_count(3)
+    page.get_by_role("link", name="Overview", exact=True).click()
+
+
 def run():
     from app.core.config import settings
     from app.db.database import SessionLocal
-    from app.db.models import JobPost, Organization, User
+    from app.db.models import (
+        EmployerAccount,
+        JobPost,
+        JobSkill,
+        Location,
+        Organization,
+        Skill,
+        User,
+    )
     from app.main import app
     from app.services.auth_service import auth_service
 
@@ -108,14 +170,41 @@ def run():
             }
             if role in {"manager", "viewer"}:
                 assignments[user.uuid] = role
-        db.add(
-            JobPost(
-                title_raw="Analyst",
-                source="fixture",
-                url="https://example.org/job",
-                organization=Organization(name="Example"),
+        company = Organization(name="Acacia Energy", verified=True, sector="Energy")
+        city = Location(city="Nairobi")
+        skill = Skill(name="Excel")
+        db.add_all([company, city, skill])
+        db.flush()
+        db.add(EmployerAccount(org_id=company.id, plan="growth", is_verified=True))
+        for i in range(14):
+            job = JobPost(
+                title_raw=["Data Analyst", "Energy Engineer", "Accountant"][i % 3],
+                source="Company website",
+                url=f"https://example.org/acacia/{i}",
+                org_id=company.id,
+                location_id=city.id,
+                is_active=i < 12,
+                salary_min=55000,
+                salary_max=90000,
+                currency="KES",
+                first_seen=datetime.utcnow() - timedelta(days=i * 21),
+                education="Bachelor's degree",
             )
-        )
+            db.add(job)
+            db.flush()
+            db.add(JobSkill(job_post_id=job.id, skill_id=skill.id))
+        for i in range(16):
+            db.add(
+                JobPost(
+                    title_raw="Coordinator",
+                    source="Fixture",
+                    url=f"https://example.org/{i}",
+                    organization=Organization(
+                        name=f"Sample Logistics {i:02}", sector="Transport"
+                    ),
+                )
+            )
+        db.add(Organization(name="Dormant Ltd"))
         db.commit()
     settings.ADMIN_EMAILS = "admin@example.org"
     settings.MANAGEMENT_ROLES = json.dumps(assignments)
