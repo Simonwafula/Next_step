@@ -1888,3 +1888,7 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Tests: 47 passed across pesapal/payment/subscription/career-pathways/skills-gap; ruff clean; JS syntax checked; sandbox probe passed.
 - Next: owner supplies Pesapal sandbox or live consumer key/secret for `/home/nextstep.co.ke/.env` (sandbox demo keys: https://developer.pesapal.com/api3-demo-keys.txt), then merge branch, pull, restart `nextstep-backend.service`, and run a real sandbox payment journey (AUD-09/AUD-15). Stripe/M-Pesa placeholders remain.
 
+
+## OPS-21 VPS deployment on 2026-12-21
+
+Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private backup and original scraper stash retained. Local scraper settings preserved alongside HTTP metrics. Untracked files unchanged. PostgreSQL Alembic b9c0d1e2f3a4 confirmed with all 711 embeddings and MinHash column. Backend and timer active. HTTPS health, search, market pulse, home and matching payment callback returned 200. Anonymous profile returned 401. Ruff check and format passed. SQLite pytest passed 620 with 12 skips after matching Click and installing missing Alembic and Twilio in dev. Pilot unavailable (pilot: command not found), handoff recorded manually on feat/OPS-21-sync. Next verify this record on origin and provision Pesapal sandbox credentials for PAY-01. No quarantine or payment performed.
