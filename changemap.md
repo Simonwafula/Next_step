@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## DS-02 (2026-12-12)
+
+Status: DONE (branch `feat/DS-02-salary-from-data`; not merged or deployed). `backend/app/services/salary_service.py` now estimates from stored salary rows: `load_market_sample` loads one currency's rows per request (`MarketSalarySample`), `estimate_salary_range` resolves the role family and seniority, uses p25/p75 of the posted salary midpoints, shrinks a group with fewer than 8 rows toward the global median (prior weight 8), and returns `min`, `max`, `median`, `sample_size`, `method`, `low_confidence`, `confidence`. Confidence comes from the sample size (`0.35 + 0.6 * min(n, 30)/30`, cap 0.95). The hand-set bands stay only as a fallback when the corpus has no salary rows (`method="heuristic"`, confidence 0.25). Search loads the sample once per request and adds `salary_sample_size` to each card. Skills gap, career pathways (per-level ladder) and intelligence products now pass `db`.
+
+Tests run: `backend/tests/test_salary_from_data.py` (6 new tests: data band, numbers move with rows, small sample low confidence and shrunk, heuristic fallback, `build_salary_fields`, search card) and `backend/tests/test_salary_service.py` updated to the new fallback contract; also `test_career_pathways_endpoint`, `test_skills_gap_scan_endpoint`, `test_intelligence_products`, `test_search_data_quality`, `test_search_response_shape`: 45 passed; `ruff check` and `ruff format --check` clean.
+
 ## DS-01 (2026-12-12)
 
 Status: DONE (branch `feat/DS-01-e5-prefixes`; not merged or deployed). Added `QUERY_PREFIX`/`PASSAGE_PREFIX` and `query_text`, `passage_text`, `embed_query`, `embed_passage`, `embed_passages` to `backend/app/ml/embeddings.py`. Every embedding call now uses them: search query, job embeddings in `ai_service` and `processing_tasks`, career transitions in `recommend.py`, and dedupe in `deduplication_service.py`. `run_incremental_embeddings(force=True)` deletes the stored vectors for the model and rebuilds them; it now embeds title plus description as one passage. New `cli embed --force`. Old stored vectors have no prefix, so they must be rebuilt. Order: run the backfill, then merge and restart the backend.

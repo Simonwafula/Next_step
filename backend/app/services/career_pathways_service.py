@@ -118,37 +118,25 @@ class CareerPathwaysService:
         )
         editorial = _EDITORIAL.get(family, {})
 
-        salary_band = salary_service.estimate_salary_range(
-            title=canonical_title,
-            seniority="mid",
-            location_text="Nairobi",
-        )
-        experience_ladder = [
-            {
-                "level": "Entry",
-                "salary_range": salary_service.format_salary_range(
-                    int(salary_band["min"] * 0.7),
-                    int(salary_band["max"] * 0.75),
-                    salary_band["currency"],
-                ),
-            },
-            {
-                "level": "Mid",
-                "salary_range": salary_service.format_salary_range(
-                    salary_band["min"],
-                    salary_band["max"],
-                    salary_band["currency"],
-                ),
-            },
-            {
-                "level": "Senior",
-                "salary_range": salary_service.format_salary_range(
-                    int(salary_band["min"] * 1.4),
-                    int(salary_band["max"] * 1.5),
-                    salary_band["currency"],
-                ),
-            },
-        ]
+        # DS-02: one estimate per level from stored salary rows.
+        experience_ladder = []
+        for level, label in (("entry", "Entry"), ("mid", "Mid"), ("senior", "Senior")):
+            band = salary_service.estimate_salary_range(
+                title=canonical_title,
+                seniority=level,
+                location_text="Nairobi",
+                db=db,
+            )
+            experience_ladder.append(
+                {
+                    "level": label,
+                    "salary_range": salary_service.format_salary_range(
+                        band["min"],
+                        band["max"],
+                        band["currency"],
+                    ),
+                }
+            )
 
         return {
             "role_slug": role_slug,

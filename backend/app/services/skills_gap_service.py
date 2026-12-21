@@ -87,6 +87,7 @@ class SkillsGapService:
             title=target_role,
             seniority=experience_level,
             location_text=preferred_location,
+            db=db,
         )
 
         return {

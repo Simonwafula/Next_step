@@ -712,18 +712,20 @@ def get_salary_with_market_context(
             seniority=seniority,
             location_text=location,
             currency=currency,
+            db=db,
         )
         data_source = "heuristic_estimate"
         confidence_score = float(heuristic["confidence"])
         confidence_tier = _confidence_tier(len(salary_mins))
         market_estimate = {
             "min": heuristic["min"],
-            "median": (heuristic["min"] + heuristic["max"]) // 2,
+            "median": heuristic["median"],
             "max": heuristic["max"],
             "p90": heuristic["max"],
             "avg_max_posted": None,
             "currency": heuristic["currency"],
-            "sample_size": len(salary_mins),
+            "sample_size": int(heuristic["sample_size"]),
+            "method": heuristic["method"],
         }
 
     result = {

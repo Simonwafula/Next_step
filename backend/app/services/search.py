@@ -745,6 +745,9 @@ def search_jobs(
         for emb in emb_rows:
             embeddings_by_job_id.setdefault(emb.job_id, emb)
 
+    # DS-02: load stored salary rows once for all result cards.
+    salary_market = salary_service.load_market_sample(db) if rows else None
+
     for jp, org, loc, title_norm in rows:
         # Calculate semantic similarity
         similarity_score = 0.0
@@ -810,7 +813,12 @@ def search_jobs(
                 else None,
                 "posted_at": posted_at,
                 "apply_url": f"/r/apply/{jp.id}",
-                **build_salary_fields(jp, loc),
+                **build_salary_fields(
+                    jp,
+                    loc,
+                    role_family=title_norm.family if title_norm else None,
+                    market=salary_market,
+                ),
                 "tenure": jp.tenure,
                 "contract_type": jp.tenure,
                 "seniority": jp.seniority,
@@ -1007,6 +1015,8 @@ def search_by_degree(
     stmt = stmt.where(*conditions)
     rows = db.execute(stmt.limit(20)).all()
 
+    # DS-02: load stored salary rows once for all result cards.
+    salary_market = salary_service.load_market_sample(db) if rows else None
     results = []
     for jp, org, loc, title_norm in rows:
         # Determine which career path this job matches
@@ -1028,7 +1038,12 @@ def search_by_degree(
                 "first_seen": jp.first_seen.isoformat()
                 if getattr(jp, "first_seen", None)
                 else None,
-                **build_salary_fields(jp, loc),
+                **build_salary_fields(
+                    jp,
+                    loc,
+                    role_family=title_norm.family if title_norm else None,
+                    market=salary_market,
+                ),
                 "tenure": jp.tenure,
                 "seniority": jp.seniority,
                 "why_match": why_match,
@@ -1084,6 +1099,8 @@ def suggest_alternatives(
         rows = db.execute(stmt.limit(10)).all()
 
         if rows:
+            # DS-02: load stored salary rows once for all result cards.
+            salary_market = salary_service.load_market_sample(db)
             results = []
             for jp, org, loc, title_norm in rows:
                 results.append(
@@ -1093,7 +1110,12 @@ def suggest_alternatives(
                         "organization": org.name if org else "Unknown Company",
                         "location": format_location(loc),
                         "url": jp.url,
-                        **build_salary_fields(jp, loc),
+                        **build_salary_fields(
+                            jp,
+                            loc,
+                            role_family=title_norm.family if title_norm else None,
+                            market=salary_market,
+                        ),
                         "why_match": (
                             f"Broader match in "
                             f"{normalized_family.replace('_', ' ')} field"
@@ -1251,7 +1273,12 @@ def format_salary(
     return None
 
 
-def build_salary_fields(job_post: JobPost, location: Location | None) -> dict:
+def build_salary_fields(
+    job_post: JobPost,
+    location: Location | None,
+    role_family: str | None = None,
+    market=None,
+) -> dict:
     salary_range = format_salary(
         job_post.salary_min,
         job_post.salary_max,
@@ -1262,6 +1289,7 @@ def build_salary_fields(job_post: JobPost, location: Location | None) -> dict:
             "salary_range": salary_range,
             "salary_estimated": False,
             "salary_confidence": None,
+            "salary_sample_size": None,
         }
 
     estimate = salary_service.estimate_salary_range(
@@ -1269,6 +1297,8 @@ def build_salary_fields(job_post: JobPost, location: Location | None) -> dict:
         seniority=job_post.seniority,
         location_text=format_location(location),
         currency=job_post.currency or "KES",
+        role_family=role_family,
+        market=market,
     )
     return {
         "salary_range": salary_service.format_salary_range(
@@ -1278,4 +1308,5 @@ def build_salary_fields(job_post: JobPost, location: Location | None) -> dict:
         ),
         "salary_estimated": bool(estimate["estimated"]),
         "salary_confidence": float(estimate["confidence"]),
+        "salary_sample_size": int(estimate["sample_size"]),
     }

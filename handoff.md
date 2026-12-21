@@ -1,6 +1,12 @@
 # Handoff
 
+## 2026-12-12 (DS-02 salary from data)
+
+Branch `feat/DS-02-salary-from-data`, stacked on `feat/DS-01-e5-prefixes`, not merged or deployed. Salary estimates now come from stored salary rows: percentile bands (p25/p75 of posted midpoints) per role family and seniority, shrunk to the global median when the group has fewer than 8 rows, with `sample_size`, `method`, and `low_confidence` in the result. Confidence is a function of the sample size, not a fixed add-up. Search cards now include `salary_sample_size`. The old hand-set bands remain only as a fallback when the database has no salary rows (`method="heuristic"`, confidence 0.25). Next open item: DS-03 ranker features and gate.
+
 ## 2026-12-12 (DS-01 e5 prefixes)
+
+Pushed to `origin/feat/DS-01-e5-prefixes` (head `b9a30ec`).
 
 Branch `feat/DS-01-e5-prefixes`, stacked on `feat/AUD-08-order-model`, not pushed. Query and document text now both carry the e5 instruction prefix through one helper pair in `backend/app/ml/embeddings.py`. Stored job vectors are old and unprefixed: after deploy, run `python -m cli embed --force` in the service environment, then restart `nextstep-backend.service` (operator-approved). The old backend already sends `query: `, so the backfill is safe to run before the restart. Next open item: DS-02 salary from data.
 
