@@ -1382,3 +1382,24 @@ Added to `main.css`:
 ### Notes
 - Merge work was performed in `/tmp/nextstep-main-clean` to avoid touching the dirty `/home/nextstep.co.ke/public_html` feature worktree.
 - `.pilot/tasks/` is absent in this checkout, so status was recorded in `changemap.md` and handoff files.
+
+## PAY-01 Pesapal API 3.0 checkout (2026-12-21) — CODE COMPLETE, NOT DEPLOYED
+
+### What changed
+- Added `backend/app/services/pesapal_service.py` (auth token cache, IPN lookup/registration cache, SubmitOrderRequest, GetTransactionStatus, pending-payment handling).
+- `backend/app/services/subscription_service.py`: `pesapal` provider now creates a pending order, submits to Pesapal, stores `order_tracking_id`, and returns the real `redirect_url`; failures mark the order `failed` (502) and missing config returns 503.
+- `backend/app/api/payment_routes.py`: `GET|POST /api/payments/webhooks/pesapal` IPN handler and `GET /api/payments/pesapal/status` callback verification; both verify via GetTransactionStatus and reuse AUD-08 `fulfil_order`.
+- `backend/app/api/user_routes.py`: checkout endpoint is sync (`def`) so the sync Pesapal HTTP call runs in FastAPI's threadpool.
+- `backend/app/core/config.py` and `.env.example`: `PESAPAL_*` settings.
+- `frontend/payment-callback.html` plus default provider `pesapal` in `career-pathways.js` and `skills-gap-scan.js`.
+- `docs/payments.md`: configuration, flow, endpoints, activation.
+- `backend/tests/test_pesapal_payments.py`: checkout persistence, token/IPN caching, provider failure, IPN POST/GET, duplicate, pending/failed, amount mismatch, tracking/reference mismatch, status endpoint, frontend contract.
+
+### Verification
+- `DATABASE_URL=sqlite:// /tmp/ns-dev/bin/pytest -q backend/tests/test_pesapal_payments.py backend/tests/test_payment_webhooks.py backend/tests/test_subscription_paywall.py backend/tests/test_career_pathways_endpoint.py backend/tests/test_skills_gap_scan_endpoint.py` -> 47 passed.
+- `ruff check` and `ruff format --check` clean on changed Python files; `node --check` clean on both edited JS files.
+- Live Pesapal sandbox probe (demo Kenyan merchant): token, RegisterIPN, SubmitOrderRequest returned a redirect URL, GetTransactionStatus pending response parsed correctly.
+
+### Activation
+- Add `PESAPAL_ENV`, `PESAPAL_CONSUMER_KEY`, `PESAPAL_CONSUMER_SECRET` to `/home/nextstep.co.ke/.env`; merge/pull and restart `nextstep-backend.service`.
+- `AUD-09` remains open for Stripe/M-Pesa real checkout and AUD-15 end-to-end browser journey.

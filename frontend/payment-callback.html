@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment result - NextStep Careers</title>
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-api-base="/api">
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="brand">
+                <img class="brand-logo" src="assets/nextstep-logo.png" alt="NextStep logo">
+                <div>
+                    <p class="brand-name">NextStep Careers</p>
+                    <p class="brand-tag">Payment</p>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Search</a>
+                <a href="dashboard.html">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container" style="max-width: 720px;">
+                <div class="auth-card" style="margin: 0 auto;">
+                    <h2 id="paymentTitle">Checking your payment</h2>
+                    <p class="auth-subtext" id="paymentMessage">Please wait while we confirm your payment with Pesapal...</p>
+                    <p class="panel-note" id="paymentDetail"></p>
+                    <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px;">
+                        <a class="solid-btn" href="dashboard.html">Go to dashboard</a>
+                        <a class="ghost-btn" href="index.html">Back to search</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const apiBase = document.body.dataset.apiBase || '/api';
+        const params = new URLSearchParams(window.location.search);
+        const titleEl = document.getElementById('paymentTitle');
+        const messageEl = document.getElementById('paymentMessage');
+        const detailEl = document.getElementById('paymentDetail');
+
+        const show = (title, message, detail = '') => {
+            titleEl.textContent = title;
+            messageEl.textContent = message;
+            detailEl.textContent = detail;
+        };
+
+        const trackingId = params.get('OrderTrackingId') || params.get('orderTrackingId');
+        const merchantReference = params.get('OrderMerchantReference') || params.get('merchantReference');
+        const cancelled = params.get('status') === 'cancelled';
+
+        if (cancelled) {
+            show(
+                'Payment cancelled',
+                'Your payment was not completed. You can try upgrading again from the dashboard or a premium feature.',
+            );
+        } else if (!trackingId || !merchantReference) {
+            show(
+                'Payment reference missing',
+                'We could not find a Pesapal payment reference in this link. If you completed a payment, check your dashboard or contact support.',
+            );
+        } else {
+            const query = new URLSearchParams({
+                orderTrackingId: trackingId,
+                merchantReference,
+            });
+            fetch(`${apiBase}/payments/pesapal/status?${query}`, { credentials: 'same-origin' })
+                .then((response) => response.json().then((data) => ({ ok: response.ok, data })))
+                .then(({ ok, data }) => {
+                    if (!ok) {
+                        throw new Error(data.detail || 'Could not verify payment');
+                    }
+                    const fulfilled =
+                        data.status === 'processed' ||
+                        (data.status === 'duplicate' && data.order_status === 'fulfilled');
+                    if (fulfilled) {
+                        show(
+                            'Payment successful',
+                            'Your subscription is active. Thank you for upgrading with NextStep Careers.',
+                            data.plan_code ? `Plan: ${data.plan_code.replace(/_/g, ' ')}` : '',
+                        );
+                    } else if (data.status === 'not_settled') {
+                        show(
+                            'Payment not completed yet',
+                            'Pesapal has not confirmed this payment as completed. If you paid, wait a moment and refresh this page.',
+                            data.payment_status ? `Status: ${data.payment_status}` : '',
+                        );
+                    } else if (data.status === 'rejected') {
+                        show(
+                            'Payment could not be verified',
+                            'The payment details did not match your order. No subscription was activated. Please contact support with your payment reference.',
+                            data.reason ? `Reason: ${data.reason}` : '',
+                        );
+                    } else {
+                        show(
+                            'Payment status unavailable',
+                            'We could not find this order. If you were charged, please contact support with your payment reference.',
+                        );
+                    }
+                })
+                .catch((error) => {
+                    show(
+                        'Could not verify payment',
+                        error.message || 'Please check your dashboard or try again shortly.',
+                    );
+                });
+        }
+    </script>
+</body>
+</html>
