@@ -20,10 +20,22 @@
         return node;
     }
 
+    async function request(path) {
+        const auth = session.getAuth();
+        const headers = auth?.access_token ? { Authorization: 'Bearer ' + auth.access_token } : {};
+        return session.requestJson('/api/management/' + path, { headers, cache: 'no-store' });
+    }
+
+    const directory = window.createCompanyDirectory({ byId, element, count, request, refresh });
+    let canBrowse = false;
+
     function activeSection() {
         const id = location.hash || '#overview';
+        const browsing = directory.route(canBrowse);
+        byId('overview').hidden = byId('definitions').hidden = browsing;
+        byId('audit').hidden = browsing || byId('auditLink').hidden;
         document.querySelectorAll('nav a').forEach(link => {
-            if (link.hash === id || (link.hash === '#definitions' && id.startsWith('#metric-'))) {
+            if ((browsing && link.hash === '#companies') || link.hash === id || (link.hash === '#definitions' && id.startsWith('#metric-'))) {
                 link.setAttribute('aria-current', 'location');
             } else {
                 link.removeAttribute('aria-current');
@@ -32,6 +44,8 @@
     }
 
     function reset() {
+        canBrowse = false;
+        directory.route(false);
         byId('workspace').hidden = byId('admin').hidden = byId('recovery').hidden = true;
         for (const id of ['inventory', 'duplicates', 'dictionary', 'coverage', 'role',
             'freshness', 'reconciliation', 'basis']) byId(id).replaceChildren();
@@ -39,6 +53,8 @@
 
     function render(data) {
         const { metrics, coverage } = data;
+        canBrowse = Boolean(data.can_view_companies);
+        byId('companiesLink').hidden = !canBrowse;
         byId('admin').hidden = data.role !== 'admin';
         byId('role').textContent = roles[data.role] + ' · Read only';
         byId('freshness').textContent = 'Updated ' + date(data.generated_at) + ' EAT · ' +
@@ -54,6 +70,13 @@
             label.href = '#' + definition.id;
             label.addEventListener('click', () => { definition.open = true; });
             card.append(label, element('strong', count(item.count)));
+            const group = { companies: 'all', hiring: 'hiring', employers: 'registered' }[key];
+            if (canBrowse && group) {
+                const browse = element('a', 'Browse →', 'browse');
+                browse.href = '#companies?group=' + group;
+                browse.setAttribute('aria-label', 'Browse ' + item.label.toLowerCase());
+                card.append(browse);
+            }
             const audit = ['indexed', 'merged', 'pending'].includes(key);
             byId(audit ? 'duplicates' : 'inventory').append(card);
         }
@@ -91,8 +114,7 @@
         byId('notice').hidden = false;
         byId('notice').textContent = 'Checking your access…';
         try {
-            const headers = auth?.access_token ? { Authorization: 'Bearer ' + auth.access_token } : {};
-            const data = await session.requestJson('/api/management/overview', { headers, cache: 'no-store' });
+            const data = await request('overview');
             if (ticket !== generation) return;
             render(data);
             byId('notice').hidden = true;
