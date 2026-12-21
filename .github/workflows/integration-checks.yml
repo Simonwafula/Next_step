@@ -35,4 +35,4 @@ jobs:
           pip install -r /tmp/test-requirements.txt email-validator
       - name: Backend tests
         if: always()
-        run: python -m pytest -q backend/tests --tb=short
+        run: python -m pytest --disable-warnings -q backend/tests --tb=short
