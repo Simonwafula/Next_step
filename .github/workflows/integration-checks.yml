@@ -1,0 +1,38 @@
+name: Next Step integration checks
+on:
+  push:
+    branches: ['checks/nextstep-20261221-1']
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: 'sqlite://'
+      APP_ENV: dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r backend/requirements-dev.txt
+      - run: |
+          python -m compileall -q backend
+          node --check frontend/js/career-pathways.js
+          node --check frontend/js/skills-gap-scan.js
+          node backend/tests/seeker_flows.cjs
+      - run: ruff check backend
+        if: always()
+      - run: ruff format --check backend
+        if: always()
+      - name: Install test dependencies
+        if: always()
+        run: |
+          grep -Ev '^(torch|sentence-transformers|transformers|spacy|en_core_web_sm|typer-slim|skillner|fastapi-mail|linkedin-api|exchangelib|google-|wordcloud|seaborn|twilio)' backend/requirements.txt > /tmp/test-requirements.txt
+          pip install -r /tmp/test-requirements.txt email-validator
+      - name: Backend tests
+        if: always()
+        run: python -m pytest -q backend/tests --tb=short
