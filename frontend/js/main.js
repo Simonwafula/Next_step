@@ -45,6 +45,7 @@ const userDropdown = document.getElementById('userDropdown');
 const logoutBtn = document.getElementById('logoutBtn');
 const dashboardNav = document.getElementById('dashboardNav');
 const dashboardMenuLink = document.getElementById('dashboardMenuLink');
+const managementMenuLink = document.getElementById('managementMenuLink');
 const adminMenuLink = document.getElementById('adminMenuLink');
 const signinForm = document.getElementById('signinForm');
 const signupForm = document.getElementById('signupForm');
@@ -141,6 +142,7 @@ const resetAuthState = () => {
 };
 
 const setAuthState = (user) => {
+    if (managementMenuLink) managementMenuLink.hidden = !user?.can_view_management;
     if (user) {
         authActions.hidden = true;
         userActions.hidden = false;
@@ -219,7 +221,7 @@ const redirectAfterAuth = (user) => {
         window.location.href = 'admin.html';
         return;
     }
-    window.location.href = 'dashboard.html';
+    window.location.href = user?.can_view_management ? 'management.html' : 'dashboard.html';
 };
 
 const openAuthModal = (view) => {

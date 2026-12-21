@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Management · NextStep Careers</title>
+    <link rel="stylesheet" href="styles/management.css">
+    <script defer src="js/session.js"></script>
+    <script defer src="js/admin/management.js"></script>
+</head>
+<body>
+    <a class="skip" href="#overview">Skip to inventory</a>
+    <header>
+        <a class="brand" href="index.html"><img src="assets/nextstep-logo.png" alt="">NextStep <span>Management</span></a>
+        <div class="tools">
+            <a id="admin" hidden href="admin.html">Admin console</a>
+            <button id="logout" hidden>Sign out</button>
+        </div>
+    </header>
+    <div class="notice" id="notice" role="status">Checking your access…</div>
+    <div class="notice" id="recovery" hidden>
+        <a href="index.html?next=management.html">Return to NextStep to sign in</a>
+        <button id="retry">Try again</button>
+    </div>
+    <noscript>Enable JavaScript to view the management dashboard.</noscript>
+    <div class="layout" id="workspace" hidden>
+        <aside>
+            <p class="eyebrow">Workspace</p>
+            <nav aria-label="Management">
+                <a href="#overview">Overview</a>
+                <a href="#audit" id="auditLink">Data quality</a>
+                <a href="#definitions">Metric definitions</a>
+            </nav>
+            <p id="role"></p>
+        </aside>
+        <main>
+            <section id="overview" tabindex="-1">
+                <div class="heading">
+                    <div><p class="eyebrow">Job catalogue</p><h1>Inventory overview</h1></div>
+                    <button id="refresh">Refresh</button>
+                </div>
+                <p id="freshness"></p>
+                <div class="metrics" id="inventory"></div>
+                <p class="hint">Active means marked active in NextStep. Employers may have closed individual vacancies.</p>
+            </section>
+            <section id="audit" tabindex="-1">
+                <h2>Data quality</h2>
+                <p id="reconciliation"></p>
+                <div class="metrics" id="duplicates"></div>
+                <h3>Coverage of active vacancies</h3>
+                <p id="basis"></p>
+                <div id="coverage"></div>
+            </section>
+            <section id="definitions" tabindex="-1">
+                <h2>Metric definitions</h2>
+                <p>Counts cover the entire connected catalogue. Open a metric to see what it includes.</p>
+                <div id="dictionary"></div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
