@@ -1,0 +1,61 @@
+name: Guest search checks
+on:
+  push:
+    branches: ['checks/guest-20261221-*']
+permissions:
+  contents: read
+env:
+  DATABASE_URL: 'sqlite://'
+  APP_ENV: dev
+  NEXTSTEP_DISABLE_TRANSFORMERS: '1'
+  PYTHONPATH: backend
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Dependencies for isolated search tests
+        run: |
+          grep -Ev '^(torch|sentence-transformers|transformers|spacy|en_core_web_sm|typer-slim|skillner|fastapi-mail|linkedin-api|exchangelib|google-|wordcloud|seaborn)' backend/requirements.txt > /tmp/test-requirements.txt
+          pip install -q -r /tmp/test-requirements.txt -r backend/requirements-dev.txt email-validator
+      - run: python backend/tests/guest_catalogue.py
+      - name: Check source imports and publication date sources
+        run: |
+          git grep -nEi 'published_at|dateposted|posted_at|date_posted' -- backend/app | cut -c1-150 | head -70
+          git grep -nE 'posted_at|apply_url|search_by_degree|why_match|application_url' -- backend/tests | cut -c1-140 | head -70
+          python - <<'PY'
+          import ast, sys, pathlib
+          mods=set()
+          for f in pathlib.Path("backend/app").rglob("*.py"):
+              for n in ast.walk(ast.parse(f.read_text())):
+                  if isinstance(n,ast.Import):
+                      mods.update(x.name.split('.')[0] for x in n.names)
+                  if isinstance(n,ast.ImportFrom) and not n.level:
+                      mods.add(n.module.split('.')[0])
+          print("IMPORTS", sorted(mods-sys.stdlib_module_names))
+          PY
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install full requirements in a clean CPU environment
+        run: |
+          python -m venv /tmp/runtime
+          source /tmp/runtime/bin/activate
+          pip install -q --upgrade pip
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.3.1
+          pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+          pip check
+          python -c 'import torch, spacy, sentence_transformers, twilio, alembic, datasketch; spacy.load("en_core_web_sm")'
