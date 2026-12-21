@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## DS-15 (2026-12-21)
+
+Status: DONE (branch `feat/DS-15-metric-registry-live`, stacked on `feat/DS-14-admin-model-reports`; not merged or deployed). `backend/app/ml/model_registry.py` `get_metric_registry(db)` read `salary_coverage_pct` and `role_families_with_baseline` from an in-process snapshot that nothing fills, so live showed 0.0 and 0, and the ranking model state was absent. It now computes salary coverage from `job_post` salary bounds, takes the baseline family count from `get_baseline_health`, and reports `ranking_model_loaded` from the ranking model file. The drift and ranking-train systemd timers are still not installed live: the drift timer install needs owner approval, and the ranking-train timer must wait for the DS-03/DS-04 gate. The repo unit templates still name the old `nexts9742` user.
+
+Tests run: new `backend/tests/test_metric_registry_live.py` (2 tests: seeded database reports 50.0% salary coverage and 2 baseline families; the ranking model flag follows the model file); the first fails on the old code. Also `test_model_stack`: 20 passed. `ruff check` and `ruff format --check` clean.
+
 ## DS-14 (2026-12-21)
 
 Status: DONE (branch `feat/DS-14-admin-model-reports`, stacked on `feat/DS-13-search-session-id`; not merged or deployed). The registry, embedding-mode, quality-dashboard, and evaluation routes in `backend/app/api/intelligence_routes.py` answered anonymously on live (200 on 2026-12-21). They now require an administrator via `Depends(require_admin())`. Updated `test_model_stack.py` and `test_evaluation_service.py` to authenticate as an admin.

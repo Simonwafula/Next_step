@@ -1,5 +1,11 @@
 # Handoff
 
+## 2026-12-21 (DS-15 live metric registry)
+
+Branch `feat/DS-15-metric-registry-live`, stacked on `feat/DS-14-admin-model-reports`, not merged or deployed. The metric registry now reports live salary coverage, baseline family count, and `ranking_model_loaded` instead of an in-process snapshot that nothing filled. The drift and ranking-train timers are still not installed live. Owner approval is needed to install the drift timer; the ranking-train timer must wait for the DS-03/DS-04 gate. Next open item: DS-03 ranker features and gate.
+
+Deploy note for DS-13 to DS-15: they are live only after merge, pull, and backend restart (owner-approved). Live evaluation keeps returning zero examples until the new code records session ids and new searches and applies arrive.
+
 ## 2026-12-21 (DS-14 admin-only model reports)
 
 Pushed to `origin/feat/DS-14-admin-model-reports` (head `e7141fc`).
