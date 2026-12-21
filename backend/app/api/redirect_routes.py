@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import uuid
-from urllib.parse import urlparse
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import RedirectResponse
@@ -11,17 +10,9 @@ from sqlalchemy.orm import Session
 from ..db.database import get_db
 from ..db.models import JobPost, UserAnalytics
 from ..services.auth_service import get_current_user_optional
+from ..services.job_links import destination
 
 router = APIRouter()
-
-
-def _safe_http_url(url: str | None) -> str | None:
-    if not url:
-        return None
-    parsed = urlparse(url)
-    if parsed.scheme not in {"http", "https"}:
-        return None
-    return url
 
 
 @router.get("/r/apply/{job_id}")
@@ -45,11 +36,7 @@ def apply_redirect(
             status_code=status.HTTP_404_NOT_FOUND, detail="Job not found"
         )
 
-    target = (
-        _safe_http_url(getattr(job, "application_url", None))
-        or _safe_http_url(getattr(job, "source_url", None))
-        or _safe_http_url(job.url)
-    )
+    target, _ = destination(job)
     if not target:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

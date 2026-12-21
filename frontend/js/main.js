@@ -893,8 +893,9 @@ const renderResults = async (items, version, offset, hasMore) => {
         const salaryText = item.salary_range
             ? `${item.salary_estimated ? 'Estimated: ' : ''}${item.salary_range}`
             : 'Salary not provided';
-        const applyLink = escapeHtml(safeUrl(item.apply_url || item.url));
-        const hasApplyLink = applyLink !== '#';
+        const actionLabel = item.action === 'apply' ? 'Apply' : 'View listing';
+        const applyLink = escapeHtml(safeUrl(item.apply_url));
+        const hasApplyLink = ['apply', 'listing'].includes(item.action) && applyLink !== '#';
         const matchLabel = matchData
             ? `${matchData.match_percentage}% match`
             : '';
@@ -940,7 +941,7 @@ const renderResults = async (items, version, offset, hasMore) => {
         const isTracked = canPersist && trackedJobIds.has(jobId);
         const actionsHtml = [
             hasApplyLink
-                ? `<a class="solid-btn btn-sm" href="${applyLink}" target="_blank" rel="noopener">Apply <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg><span class="sr-only"> in a new tab</span></a>`
+                ? `<a class="solid-btn btn-sm" href="${applyLink}" target="_blank" rel="noopener">${actionLabel} <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg><span class="sr-only"> in a new tab</span></a>`
                 : '',
             canPersist
                 ? `<button type="button" class="ghost-btn btn-sm js-save-job ${isSaved ? 'btn-saved' : ''}" ${isSaved ? 'disabled' : ''}>${isSaved ? 'Saved' : 'Save'}</button>`

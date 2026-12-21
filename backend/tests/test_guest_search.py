@@ -88,3 +88,58 @@ def test_rss_date_survives_processing(db_session_factory, monkeypatch):
         db.commit()
         result = search_jobs(db, q="economics degree")["results"][0]
         assert result["posted_at"] == "2026-01-15"
+
+
+def test_both_paths_report_only_usable_destinations(db_session_factory):
+    from app.services.job_links import destination
+
+    with db_session_factory() as db:
+        job = JobPost(
+            title_raw="Data Analyst",
+            source="fixture",
+            url="https://example.org/role",
+            source_url="https://example.org/listing",
+        )
+        db.add(job)
+        db.commit()
+        for value, action in (
+            ("https://example.org/apply", "apply"),
+            ("https://example.org/listing/", "listing"),
+            ("javascript:invalid", "listing"),
+            ("https:///missing-host", "listing"),
+            ("https://example.org:bad", "listing"),
+            (None, "listing"),
+        ):
+            job.application_url = value
+            db.commit()
+            assert destination(job) == (
+                value if action == "apply" else job.source_url,
+                action,
+            )
+            for q in ("economics degree", "analyst"):
+                row = search_jobs(db, q=q)["results"][0]
+                assert row["action"] == action
+                assert row["apply_url"] == f"/r/apply/{job.id}"
+        job.url = "unavailable"
+        job.source_url = None
+        db.commit()
+        for q in ("economics degree", "analyst"):
+            row = search_jobs(db, q=q)["results"][0]
+            assert row["action"] is row["apply_url"] is None
+
+
+def test_lever_form_is_retained_on_refresh(db_session_factory, monkeypatch):
+    from app.ingestion.connectors import lever
+
+    post = {"hostedUrl": "https://example.org/job", "text": "Auditor"}
+    monkeypatch.setattr(
+        lever.httpx, "get", lambda *a, **k: lever.httpx.Response(200, json=[post])
+    )
+    with db_session_factory() as db:
+        assert lever.ingest_lever(db, board_token="fixture") == 1
+        assert search_jobs(db, q="Auditor")["results"][0]["action"] == "listing"
+        post["applyUrl"] = "https://example.org/form"
+        assert lever.ingest_lever(db, board_token="fixture") == 0
+        result = search_jobs(db, q="accounting degree")["results"][0]
+        assert result["action"] == "apply"
+        assert result["application_url"] == post["applyUrl"]

@@ -22,6 +22,7 @@ from ..ml.embeddings import embed_text
 from ..ml.model_registry import is_hash_fallback_active
 from ..normalization.titles import get_careers_for_degree, normalize_title
 from .guest_search import Preferences, match_reason, preferences, publication_date
+from .job_links import link_fields
 from .ranking import rank_results
 from .salary_service import salary_service
 
@@ -825,13 +826,11 @@ def search_jobs(
                 "location": format_location(loc),
                 "county": county_value,
                 "url": jp.url,
-                "source_url": getattr(jp, "source_url", None) or jp.url,
-                "application_url": (getattr(jp, "application_url", None) or jp.url),
                 "first_seen": jp.first_seen.isoformat()
                 if getattr(jp, "first_seen", None)
                 else None,
                 "posted_at": posted_at,
-                "apply_url": f"/r/apply/{jp.id}",
+                **link_fields(jp),
                 **build_salary_fields(jp, loc),
                 "tenure": jp.tenure,
                 "contract_type": jp.tenure,
@@ -1050,6 +1049,7 @@ def search_by_degree(
                 "tenure": jp.tenure,
                 "seniority": jp.seniority,
                 "why_match": why_match,
+                **link_fields(jp),
                 "career_path": matched_career,
                 "posted_at": publication_date(entities.get(jp.id)),
             }
