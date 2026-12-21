@@ -194,6 +194,40 @@ class Settings(BaseModel):
     STRIPE_PUBLISHABLE_KEY: Optional[str] = os.getenv("STRIPE_PUBLISHABLE_KEY")
     STRIPE_WEBHOOK_SECRET: Optional[str] = os.getenv("STRIPE_WEBHOOK_SECRET")
 
+    # Pesapal API 3.0 (https://developer.pesapal.com)
+    # PESAPAL_ENV is "sandbox" (default) or "live"; PESAPAL_BASE_URL overrides both.
+    PESAPAL_ENV: str = os.getenv("PESAPAL_ENV", "sandbox")
+    PESAPAL_CONSUMER_KEY: Optional[str] = os.getenv("PESAPAL_CONSUMER_KEY")
+    PESAPAL_CONSUMER_SECRET: Optional[str] = os.getenv("PESAPAL_CONSUMER_SECRET")
+    PESAPAL_BASE_URL: str = os.getenv("PESAPAL_BASE_URL", "").rstrip("/")
+    # Optional pre-registered IPN id; otherwise the service registers and caches it.
+    PESAPAL_NOTIFICATION_ID: str = os.getenv("PESAPAL_NOTIFICATION_ID", "")
+    PESAPAL_IPN_URL: str = os.getenv(
+        "PESAPAL_IPN_URL",
+        (
+            f"{os.getenv('API_BASE_URL', 'https://nextstep.co.ke').rstrip('/')}"
+            "/api/payments/webhooks/pesapal"
+        ),
+    )
+    PESAPAL_CALLBACK_URL: str = os.getenv(
+        "PESAPAL_CALLBACK_URL",
+        (
+            f"{os.getenv('WEBSITE_URL', 'https://nextstep.co.ke').rstrip('/')}"
+            "/payment-callback.html"
+        ),
+    )
+    PESAPAL_CANCELLATION_URL: str = os.getenv(
+        "PESAPAL_CANCELLATION_URL",
+        (
+            f"{os.getenv('WEBSITE_URL', 'https://nextstep.co.ke').rstrip('/')}"
+            "/payment-callback.html?status=cancelled"
+        ),
+    )
+    PESAPAL_IPN_NOTIFICATION_TYPE: str = os.getenv(
+        "PESAPAL_IPN_NOTIFICATION_TYPE", "POST"
+    )
+    PESAPAL_TIMEOUT_SECONDS: float = float(os.getenv("PESAPAL_TIMEOUT_SECONDS", "20"))
+
     # Redis Configuration (for caching and background tasks)
     REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")
 

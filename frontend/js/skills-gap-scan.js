@@ -19,7 +19,7 @@ const { escapeHtml } = window.NEXTSTEP_SANITIZE || {
 
 const getAuth = () => session.getAuth();
 
-const startUpgradeCheckout = async (authToken, planCode = 'professional_monthly', provider = 'stripe') => {
+const startUpgradeCheckout = async (authToken, planCode = 'professional_monthly', provider = 'pesapal') => {
     const checkout = await requestJson(`${apiBase}/users/subscription/checkout`, {
         method: 'POST',
         headers: {

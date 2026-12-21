@@ -1856,3 +1856,35 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Implemented non-blocking pipeline file lock (`skipped_lock_held`), per-run `run_id` + per-stage status persistence in `processing_log`, unique `(job_id, model_name)` index on `job_embeddings`, and Alembic merge migration `a8b9c0d1e2f3` (dedupes rows, creates indexes, reversible).
 - Checks: ruff check + format pass; backend tests 535 passed; SQLite migration test passes; PostgreSQL 16 temp-cluster migration round-trip passes.
 - Next: PIPE-02 dedupe pagination/scalability. Production deploy of PIPE-01 needs owner approval and `alembic upgrade head` (runtime venv currently lacks alembic, AUD-21/PIPE-05).
+## 2026-12-20 — PIPE-02
+
+- Branch: `feat/PIPE-02-dedupe-scalability` (stacked on PIPE-01)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe02-wt`
+- Implemented keyset pagination for incremental dedupe (no skipped backlog), persisted MinHash signatures in `job_dedupe_map.minhash_signature` with backfill (migration `b9c0d1e2f3a4`), and `flag`/`auto_merge` duplicate policy with pending-row resolution; optional baseline LSH cap.
+- Checks: ruff check + format pass; backend tests 544 passed; SQLite migration round-trip pass; benchmark 2,988 baseline + 1,000 backlog (200 dupes, batch 200) = 16.34s, signatures reused 2,988.
+- Next: PIPE-03 stage/source failure semantics. Deploy still needs owner approval + `alembic upgrade head`.
+
+## 2026-12-20 — PIPE-03
+
+- Branch: `feat/PIPE-03-failure-semantics` (stacked on PIPE-02)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe03-wt`
+- Implemented per-source ingestion telemetry/reports (status, counts, duration, pages, HTTP status, error), HTTP error propagation in connectors, per-site scraper degraded/error reporting, pipeline `error`/`degraded` status propagation into `ProcessingLog`, and per-job savepoints in `process_job_posts` (one malformed row no longer rolls back the batch). Later stages run after a failed/degraded stage; strict fails on `error`, optional `strict_degraded` fails on `degraded`.
+- Tests: backend/tests/test_source_failure_semantics.py added (9 tests); targeted suite 9 passed; full backend suite 553 passed.
+- Checks: ruff check + format pass.
+- Next: PIPE-04 scheduling/stage coverage.
+
+## 2026-12-21 — GOV-01 Government Ingestion Quality
+
+- Branch: `feat/GOV-01-gov-ingestion-quality`
+- Added shared `gov_quality.py` (URL canonicalization, SSRF/private-IP/DNS checks, auth/social/listing/spam/generic-title and non-job document filters, real job-advert signal validation) and wired it into the `gov_careers` connector and quarantine service. The connector now resolves application links, extracts DOCX/PDF text, records per-source stats, blocks unsafe hosts, restricts gov hosts, and never stores listing/seed pages as jobs. The runner skips Unverified/Disabled sources and records success/incremental/degraded/error states.
+- Expanded `government_sources.yaml` with 82 live-verified SAGA/parastatal sources (117 Active/Verified sources, 450 URLs) and removed the 5 private-company entries from the government list.
+- Checks: ruff clean; `26 passed` across gov quality, runner, quarantine, processing, and pipeline tests. Production dry-run quarantine (not applied): 1,304 scanned, 1,166 flagged, 138 retained; production DB untouched.
+- Next: owner approval to apply the production quarantine and merge/deploy the branch; government ingestion is still not scheduled by the active `--no-ingest --no-embed` pipeline timer.
+
+## 2026-12-21 PAY-01 Pesapal payments
+
+- Branch: `feat/PAY-01-pesapal-checkout` (worktree `/home/nextstep.co.ke/.cache/pesapal-wt`), not merged or deployed.
+- Added real Pesapal API 3.0 checkout, IPN webhook, callback verification endpoint, `frontend/payment-callback.html`, and frontend provider default `pesapal`. See `docs/payments.md` and `AGENTS.md` operational log for details.
+- Tests: 47 passed across pesapal/payment/subscription/career-pathways/skills-gap; ruff clean; JS syntax checked; sandbox probe passed.
+- Next: owner supplies Pesapal sandbox or live consumer key/secret for `/home/nextstep.co.ke/.env` (sandbox demo keys: https://developer.pesapal.com/api3-demo-keys.txt), then merge branch, pull, restart `nextstep-backend.service`, and run a real sandbox payment journey (AUD-09/AUD-15). Stripe/M-Pesa placeholders remain.
+

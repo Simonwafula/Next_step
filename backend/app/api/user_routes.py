@@ -156,7 +156,7 @@ async def get_subscription_plans(
 
 
 @router.post("/subscription/checkout")
-async def create_subscription_checkout(
+def create_subscription_checkout(
     request: SubscriptionCheckoutRequest,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),

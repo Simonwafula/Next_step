@@ -1,6 +1,8 @@
 # scrapers/main.py
-import logging
 import argparse
+import logging
+import time
+
 from .scraper import SiteSpider
 from .config import SITES
 
@@ -15,29 +17,90 @@ def scrape_site(
     use_postgres: bool | None = None,
     max_pages: int | None = None,
 ) -> dict:
-    """Scrape a specific site.
+    """Scrape a specific site and return per-site status and telemetry.
 
-    Returns a small result dict so callers (CLI, pipelines) can aggregate.
+    Status is ``success`` (all pages/details fetched), ``degraded`` (some
+    listings/pages/details failed, with any HTTP status recorded), or ``error``
+    (the site could not be scraped at all).
     """
+    started = time.perf_counter()
     if site_name not in SITES:
         logging.error(
             f"Unknown site: {site_name}. Available sites: {list(SITES.keys())}"
         )
-        return {"site": site_name, "status": "error", "error": "unknown_site"}
+        return {
+            "site": site_name,
+            "status": "error",
+            "error": "unknown_site",
+            "inserted": 0,
+            "pages": 0,
+            "duration_seconds": round(time.perf_counter() - started, 3),
+            "http_status": None,
+            "stats": {},
+        }
 
+    spider = None
     try:
         logging.info(f"Starting scrape for {site_name}")
         spider = SiteSpider(site_name, use_postgres=use_postgres, max_pages=max_pages)
-        inserted = spider.run()
-        logging.info(f"Successfully completed scraping {site_name}")
-        return {"site": site_name, "status": "success", "inserted": inserted}
+        inserted = int(spider.run() or 0)
+        raw_stats: dict = {}
+        stats_getter = getattr(spider, "get_stats", None)
+        if callable(stats_getter):
+            raw_stats = dict(stats_getter() or {})
+        elif isinstance(getattr(spider, "stats", None), dict):
+            raw_stats = dict(spider.stats)
+        stats_status = raw_stats.get("status") or getattr(spider, "status", "success")
+        status = (
+            stats_status
+            if stats_status in {"success", "degraded", "error"}
+            else "success"
+        )
+        error = raw_stats.get("error") or getattr(spider, "error", None)
+        result = {
+            "site": site_name,
+            "status": status,
+            "inserted": inserted,
+            "pages": int(raw_stats.get("pages") or 0),
+            "duration_seconds": round(time.perf_counter() - started, 3),
+            "http_status": raw_stats.get("http_status"),
+            "error": error,
+            "stats": raw_stats,
+        }
+        if status == "success":
+            logging.info(f"Successfully completed scraping {site_name}")
+        elif status == "degraded":
+            logging.warning("Partially scraped %s: %s", site_name, error)
+        else:
+            logging.error("Failed to scrape %s: %s", site_name, error)
+        return result
     except Exception as e:
         logging.error(f"Failed to scrape {site_name}: {e}")
-        return {"site": site_name, "status": "error", "error": str(e)}
+        raw_stats = {}
+        if spider is not None:
+            stats_getter = getattr(spider, "get_stats", None)
+            if callable(stats_getter):
+                raw_stats = dict(stats_getter() or {})
+            elif isinstance(getattr(spider, "stats", None), dict):
+                raw_stats = dict(spider.stats)
+        status = "degraded" if int(raw_stats.get("pages") or 0) > 0 else "error"
+        raw_stats["status"] = status
+        raw_stats["error"] = str(e)
+        return {
+            "site": site_name,
+            "status": status,
+            "error": str(e),
+            "inserted": int(raw_stats.get("inserted") or 0),
+            "pages": int(raw_stats.get("pages") or 0),
+            "duration_seconds": round(time.perf_counter() - started, 3),
+            "http_status": raw_stats.get("http_status"),
+            "stats": raw_stats,
+        }
 
 
 def scrape_all_sites(*, use_postgres: bool | None = None, max_pages: int | None = None):
-    """Scrape all configured sites."""
+    """Scrape all configured sites and aggregate per-site status."""
+    started = time.perf_counter()
     results: dict[str, dict] = {}
     for site_name in SITES.keys():
         logging.info(f"\n{'=' * 50}")
@@ -56,11 +119,19 @@ def scrape_all_sites(*, use_postgres: bool | None = None, max_pages: int | None 
     successful = [
         site for site, res in results.items() if res.get("status") == "success"
     ]
-    failed = [site for site, res in results.items() if res.get("status") != "success"]
+    degraded = [
+        site for site, res in results.items() if res.get("status") == "degraded"
+    ]
+    failed = [site for site, res in results.items() if res.get("status") == "error"]
 
     logging.info(f"Successful: {len(successful)} sites")
     for site in successful:
         logging.info(f"  ✓ {site}")
+
+    if degraded:
+        logging.info(f"Degraded: {len(degraded)} sites")
+        for site in degraded:
+            logging.info(f"  ! {site} ({results[site].get('error')})")
 
     if failed:
         logging.info(f"Failed: {len(failed)} sites")
@@ -72,10 +143,24 @@ def scrape_all_sites(*, use_postgres: bool | None = None, max_pages: int | None 
         for res in results.values()
         if isinstance(res, dict)
     )
+    pages_total = sum(
+        int(res.get("pages") or 0) for res in results.values() if isinstance(res, dict)
+    )
+    if not results:
+        overall_status = "success"
+    elif not successful and not degraded:
+        overall_status = "error"
+    elif failed or degraded:
+        overall_status = "degraded"
+    else:
+        overall_status = "success"
     return {
-        "status": "completed",
+        "status": overall_status,
         "inserted_total": inserted_total,
+        "pages_total": pages_total,
+        "duration_seconds": round(time.perf_counter() - started, 3),
         "successful_sites": successful,
+        "degraded_sites": degraded,
         "failed_sites": failed,
         "results": results,
     }

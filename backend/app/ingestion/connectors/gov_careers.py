@@ -1,23 +1,42 @@
 # Generic HTML ingest for government career/vacancy pages.
 from __future__ import annotations
 
+import io
 import logging
 import re
 import time
+import zipfile
 from datetime import datetime
-import io
-from typing import Iterable, List, Tuple, Optional
-from urllib.parse import urljoin, urlparse, unquote
+from typing import Iterable, List, Optional, Tuple
+from urllib.parse import unquote, urljoin, urlparse
+from xml.etree import ElementTree
 
 import httpx
 from bs4 import BeautifulSoup
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
 
-from ...db.models import JobPost, Organization, Location
+from ...db.models import JobPost, Location, Organization
 from ...normalization.companies import normalize_company_name
 from ...normalization.locations import normalize_location
 from ...services.deduplication_service import DeduplicationService
+from ..gov_quality import (
+    DOCUMENT_EXTENSIONS,
+    canonicalize_url,
+    document_extension,
+    has_non_job_head_signal,
+    host_is_allowed,
+    is_auth_url,
+    is_document_url,
+    is_generic_title,
+    is_listing_or_archive_url,
+    is_safe_public_url,
+    is_social_or_share_url,
+    is_spam_content,
+    looks_like_job_advert,
+    url_dedupe_key,
+)
+from ..telemetry import record_http_error, record_response
 
 try:
     from pypdf import PdfReader
@@ -62,54 +81,24 @@ GENERIC_LINK_TEXT = {
     "apply",
 }
 
-DOCUMENT_EXTENSIONS = (".pdf", ".doc", ".docx")
 MAX_DESCRIPTION_CHARS = 4000
 MAX_DOCUMENT_BYTES = 8 * 1024 * 1024
 
-_NON_JOB_HINTS = (
-    "tender",
-    "request for proposal",
-    "request for quotations",
-    "request for quotation",
-    "rfp",
-    "rfq",
-    "expression of interest",
-    "eoi",
-    "bid document",
-    "annual development plan",
-    "adp",
-    "memoranda",
-    "public participation",
-    "downloads",
-    "resources",
+_DOCX_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+_APPLY_TEXT_PATTERN = re.compile(
+    r"^(?:"
+    r"apply(?:\s+(?:now|online|here|today|for\s+(?:this\s+)?(?:job|position|post|vacancy|role)))?"
+    r"|click\s+(?:here\s+)?to\s+apply"
+    r"|submit\s+(?:your\s+|an\s+)?application"
+    r"|start\s+(?:your\s+)?application"
+    r"|e-?recruit(?:ment)?"
+    r"|online\s+application"
+    r")$",
+    re.IGNORECASE,
 )
-
-_JOB_POSITIVE_HINTS = (
-    "vacan",
-    "recruit",
-    "career",
-    "job",
-    "position",
-    "opening",
-    "opportun",
-    "intern",
-    "attachment",
-    "graduate",
-    "fellowship",
-)
-
-_JOB_PAGE_SIGNALS = (
-    "vacan",
-    "recruit",
-    "job",
-    "position",
-    "apply",
-    "application",
-    "deadline",
-    "closing",
-    "qualifications",
-    "requirements",
-    "how to apply",
+_APPLY_HREF_PATTERN = re.compile(
+    r"(?:^|[/_.?=&-])(?:apply|application|applications|erecruit|e-recruit|erecruitment|e-recruitment)(?:[/_.?=&-]|$)",
+    re.IGNORECASE,
 )
 
 
@@ -122,8 +111,8 @@ def _coerce_list(value) -> List[str]:
 
 
 def _has_keyword(text: str, keywords: Iterable[str]) -> bool:
-    haystack = text.lower()
-    return any(keyword in haystack for keyword in keywords)
+    haystack = (text or "").lower()
+    return any(keyword.lower() in haystack for keyword in keywords if keyword)
 
 
 def _title_from_url(url: str) -> str:
@@ -141,7 +130,7 @@ def _title_from_url(url: str) -> str:
 
 
 def _clean_text(text: str) -> str:
-    return " ".join(text.split()).strip()
+    return " ".join((text or "").split()).strip()
 
 
 def _best_anchor_text(anchor) -> str:
@@ -186,21 +175,54 @@ def _extract_page_content(html: str) -> tuple[str, str]:
     return title, text
 
 
-def _extract_document_text(url: str, client: httpx.Client) -> str:
-    if not url.lower().endswith(".pdf"):
-        return ""
+def _extract_pdf_text(content: bytes) -> str:
     if PdfReader is None:
         return ""
     try:
+        reader = PdfReader(io.BytesIO(content))
+        pages = []
+        for page in list(reader.pages)[:60]:
+            pages.append(page.extract_text() or "")
+        return _clean_text(" ".join(pages))[:MAX_DESCRIPTION_CHARS]
+    except Exception:
+        return ""
+
+
+def _extract_docx_text(content: bytes) -> str:
+    try:
+        with zipfile.ZipFile(io.BytesIO(content)) as archive:
+            with archive.open("word/document.xml") as document:
+                root = ElementTree.fromstring(document.read())
+        chunks = []
+        for paragraph in root.iter(f"{_DOCX_NS}p"):
+            text = "".join(node.text or "" for node in paragraph.iter(f"{_DOCX_NS}t"))
+            if text.strip():
+                chunks.append(text)
+        return _clean_text(" ".join(chunks))[:MAX_DESCRIPTION_CHARS]
+    except Exception:
+        return ""
+
+
+def _extract_document_text_from_bytes(url: str, content: bytes) -> str:
+    if not content or len(content) > MAX_DOCUMENT_BYTES:
+        return ""
+    extension = document_extension(url)
+    if extension == ".pdf":
+        return _extract_pdf_text(content)
+    if extension == ".docx":
+        return _extract_docx_text(content)
+    return ""
+
+
+def _extract_document_text(url: str, client: httpx.Client) -> str:
+    """Backwards-compatible helper used by older callers/tests."""
+    if not is_safe_public_url(url, resolve=True):
+        return ""
+    try:
         resp = client.get(url)
-        if resp.status_code >= 400:
+        if resp.status_code >= 400 or len(resp.content) > MAX_DOCUMENT_BYTES:
             return ""
-        if len(resp.content) > MAX_DOCUMENT_BYTES:
-            return ""
-        reader = PdfReader(io.BytesIO(resp.content))
-        text = " ".join(page.extract_text() or "" for page in reader.pages)
-        text = _clean_text(text)
-        return text[:MAX_DESCRIPTION_CHARS]
+        return _extract_document_text_from_bytes(url, resp.content)
     except Exception:
         return ""
 
@@ -329,13 +351,7 @@ def _extract_seniority_from_text(title: str, description: str) -> Optional[str]:
 
 def _looks_like_non_job_document(title: str, description: str) -> bool:
     """Best-effort filter to keep gov_careers focused on roles, not tenders/notices."""
-    combined = f"{title} {description}".lower()
-    if any(hint in combined for hint in _NON_JOB_HINTS):
-        # Allow through if the text very clearly signals an actual vacancy/recruitment.
-        if any(hint in combined for hint in _JOB_POSITIVE_HINTS):
-            return False
-        return True
-    return False
+    return has_non_job_head_signal(title, "", description)
 
 
 def _looks_like_job_page(
@@ -346,20 +362,155 @@ def _looks_like_job_page(
     Government sites contain many pages with 'opportunities' that are not jobs.
     This filter aims to remove obvious non-job pages while retaining job adverts.
     """
+    return looks_like_job_advert(url, title, description, is_doc=is_doc)
 
-    if is_doc:
-        # Documents are handled separately; only exclude if they look explicitly non-job.
-        return not _looks_like_non_job_document(title, description)
 
-    combined = f"{url} {title} {description}".lower()
-    if _looks_like_non_job_document(title, description):
-        return False
+def _new_stats() -> dict:
+    return {
+        "attempted": 0,
+        "succeeded": 0,
+        "failed": 0,
+        "http_errors": 0,
+        "network_errors": 0,
+        "blocked": 0,
+        "links_considered": 0,
+        "links_skipped": 0,
+        "links_matched": 0,
+        "detail_fetches": 0,
+        "documents": 0,
+        "filtered": {},
+        "statuses": [],
+        "errors": [],
+    }
 
-    # If nothing suggests an employment posting, treat it as non-job.
-    if not any(sig in combined for sig in _JOB_PAGE_SIGNALS):
-        return False
 
-    return True
+def _init_stats(stats: dict) -> dict:
+    defaults = _new_stats()
+    for key, value in defaults.items():
+        stats.setdefault(key, value)
+    if not isinstance(stats.get("filtered"), dict):
+        stats["filtered"] = {}
+    return stats
+
+
+def _record_fetch_error(stats: dict, message: str) -> None:
+    errors = stats.setdefault("errors", [])
+    if len(errors) < 20:
+        errors.append(message[:300])
+
+
+def _record_status(stats: dict, status_code: int) -> None:
+    statuses = stats.setdefault("statuses", [])
+    if len(statuses) < 30:
+        statuses.append(int(status_code))
+
+
+def _is_retryable_status(status_code: int) -> bool:
+    return status_code in {408, 425, 429} or status_code >= 500
+
+
+def _safe_fetch(
+    client: httpx.Client,
+    url: str,
+    *,
+    retries: int,
+    retry_backoff_s: float,
+    stats: dict,
+    kind: str,
+) -> Optional[httpx.Response]:
+    stats["attempted"] = int(stats.get("attempted") or 0) + 1
+    if not is_safe_public_url(url, resolve=True):
+        stats["failed"] = int(stats.get("failed") or 0) + 1
+        stats["blocked"] = int(stats.get("blocked") or 0) + 1
+        _record_fetch_error(stats, f"{kind}: blocked unsafe URL: {url}")
+        logger.warning("Blocked unsafe government-source URL: %s", url)
+        return None
+
+    for attempt in range(max(0, retries) + 1):
+        try:
+            resp = client.get(url)
+        except Exception as exc:  # pragma: no cover - network dependent
+            if attempt < max(0, retries):
+                time.sleep(max(0.0, retry_backoff_s) * (2**attempt))
+                continue
+            stats["failed"] = int(stats.get("failed") or 0) + 1
+            record_http_error(url, str(exc))
+            stats["network_errors"] = int(stats.get("network_errors") or 0) + 1
+            _record_fetch_error(stats, f"{kind}: {type(exc).__name__}: {url}: {exc}")
+            logger.warning("Gov source fetch error: %s (%s)", url, exc)
+            return None
+
+        status = int(resp.status_code)
+        if status >= 400:
+            if _is_retryable_status(status) and attempt < max(0, retries):
+                time.sleep(max(0.0, retry_backoff_s) * (2**attempt))
+                continue
+            stats["failed"] = int(stats.get("failed") or 0) + 1
+            record_response(resp, page=kind == "list", url=url, check=False)
+            stats["http_errors"] = int(stats.get("http_errors") or 0) + 1
+            _record_status(stats, status)
+            _record_fetch_error(stats, f"{kind}: HTTP {status}: {url}")
+            logger.warning("Gov source fetch failed: %s (%s)", url, status)
+            return resp
+
+        record_response(resp, page=kind == "list", url=url, check=False)
+        stats["succeeded"] = int(stats.get("succeeded") or 0) + 1
+        _record_status(stats, status)
+        return resp
+
+    return None  # pragma: no cover - defensive
+
+
+def _choose_title(anchor_text: str, page_title: str, url: str) -> str:
+    anchor = _clean_text(anchor_text)
+    page = _clean_text(page_title)
+    if page and not is_generic_title(page):
+        return page[:255]
+    if anchor and not is_generic_title(anchor):
+        return anchor[:255]
+    derived = _title_from_url(url)
+    if derived and not is_generic_title(derived):
+        return derived[:255]
+    return (page or anchor or derived or "Job posting")[:255]
+
+
+def _find_application_url(
+    html: str,
+    *,
+    base_url: str,
+    seed_url: str,
+    allowed_hosts: Iterable[str],
+    seed_keys: set[str],
+    restrict_hosts: bool,
+) -> Optional[str]:
+    soup = BeautifulSoup(html, "html.parser")
+    fallback = None
+    current_key = url_dedupe_key(base_url)
+    for anchor in soup.find_all("a", href=True):
+        href = (anchor.get("href") or "").strip()
+        if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
+            continue
+        full = urljoin(base_url, href)
+        canonical = canonicalize_url(full)
+        if not canonical or url_dedupe_key(canonical) == current_key:
+            continue
+        if not is_safe_public_url(canonical, resolve=False):
+            continue
+        if is_social_or_share_url(canonical) or is_auth_url(canonical):
+            continue
+        if is_listing_or_archive_url(canonical, seed_keys=seed_keys):
+            continue
+        if restrict_hosts and not host_is_allowed(
+            canonical, seed_url=seed_url, allowed_hosts=allowed_hosts
+        ):
+            continue
+        text = _clean_text(anchor.get_text(" ", strip=True))
+        target = f"{urlparse(canonical).path}?{urlparse(canonical).query}".lower()
+        if _APPLY_TEXT_PATTERN.match(text):
+            return canonical
+        if fallback is None and _APPLY_HREF_PATTERN.search(target):
+            fallback = canonical
+    return fallback
 
 
 def ingest_gov_careers(db: Session, **src) -> int:
@@ -370,9 +521,14 @@ def ingest_gov_careers(db: Session, **src) -> int:
     # Allow non-government sources to reuse this connector while preserving the
     # JobPost.source attribution (default remains "gov_careers").
     job_source = str(src.get("source") or "gov_careers")[:120]
+    restrict_hosts = bool(src.get("restrict_hosts", job_source == "gov_careers"))
+    allowed_hosts = _coerce_list(src.get("allowed_hosts"))
+    stats = _init_stats(
+        src.get("_stats") if isinstance(src.get("_stats"), dict) else {}
+    )
 
     org_name = normalize_company_name(src.get("org") or src.get("name"))
-    keywords = src.get("keywords") or DEFAULT_KEYWORDS
+    keywords = _coerce_list(src.get("keywords")) or DEFAULT_KEYWORDS
     max_links = int(src.get("max_links", 200))
     max_detail_pages = int(src.get("max_detail_pages", 20))
     fetch_detail = bool(src.get("fetch_detail", True))
@@ -412,7 +568,8 @@ def ingest_gov_careers(db: Session, **src) -> int:
             db.flush()
 
     deduper = DeduplicationService()
-    seen_urls: set[str] = set()
+    seed_keys = {url_dedupe_key(url) for url in list_urls if canonicalize_url(url)}
+    seen_keys: set[str] = set()
     added = 0
 
     timeout_s = float(src.get("timeout_s") or src.get("timeout") or 30)
@@ -420,90 +577,128 @@ def ingest_gov_careers(db: Session, **src) -> int:
     retry_backoff_s = float(src.get("retry_backoff_s") or 1.0)
     user_agent = str(src.get("user_agent") or "NextStepGovMonitor/1.0")
 
-    # Government sites often have SSL certificate issues.
-    # Use verify=False as a fallback for sites with expired/invalid certs.
     client = httpx.Client(
         timeout=timeout_s,
         follow_redirects=True,
-        verify=False,  # Handle SSL cert issues common with gov sites
         headers={"User-Agent": user_agent},
     )
 
+    def _get(url: str, *, kind: str) -> Optional[httpx.Response]:
+        return _safe_fetch(
+            client,
+            url,
+            retries=retries,
+            retry_backoff_s=retry_backoff_s,
+            stats=stats,
+            kind=kind,
+        )
+
     try:
-
-        def _get(url: str) -> httpx.Response:
-            last_exc: Exception | None = None
-            for attempt in range(max(0, retries) + 1):
-                try:
-                    return client.get(url)
-                except Exception as exc:  # pragma: no cover - network dependent
-                    last_exc = exc
-                    if attempt >= max(0, retries):
-                        raise
-                    time.sleep(max(0.0, retry_backoff_s) * (2**attempt))
-            # Defensive: loop always returns or raises.
-            assert last_exc is not None
-            raise last_exc
-
         detail_fetches = 0
         for list_url in list_urls:
-            if not list_url:
+            canonical_list = canonicalize_url(list_url)
+            if not canonical_list:
+                stats["links_skipped"] = int(stats.get("links_skipped") or 0) + 1
                 continue
 
             link_candidates: List[tuple[str, str]] = []
-            context_text = list_url
             page_title = ""
             page_text = ""
-            is_list_doc = list_url.lower().endswith(DOCUMENT_EXTENSIONS)
+            final_list_url = canonical_list
+            is_list_doc = is_document_url(canonical_list)
 
-            try:
-                if is_list_doc:
-                    link_candidates.append((list_url, ""))
-                else:
-                    resp = _get(list_url)
-                    if resp.status_code >= 400:
-                        logger.warning(
-                            "Gov source fetch failed: %s (%s)",
-                            list_url,
-                            resp.status_code,
+            if is_list_doc:
+                link_candidates.append((canonical_list, ""))
+                context_text = canonical_list
+                context_has_keyword = _has_keyword(context_text, keywords)
+            else:
+                resp = _get(canonical_list, kind="list")
+                if resp is None or resp.status_code >= 400:
+                    continue
+                final_list_url = canonicalize_url(str(resp.url)) or canonical_list
+                page_title, page_text = _extract_page_content(resp.text)
+                context_text = (
+                    f"{final_list_url} {page_title} {page_text[:600]}".strip()
+                )
+                context_has_keyword = _has_keyword(context_text, keywords)
+                cheap_seed_keys = seed_keys | {url_dedupe_key(final_list_url)}
+                soup = BeautifulSoup(resp.text, "html.parser")
+                for anchor in soup.find_all("a", href=True):
+                    stats["links_considered"] = (
+                        int(stats.get("links_considered") or 0) + 1
+                    )
+                    href = (anchor.get("href") or "").strip()
+                    if not href or href.startswith(
+                        ("#", "javascript:", "mailto:", "tel:")
+                    ):
+                        stats["links_skipped"] = (
+                            int(stats.get("links_skipped") or 0) + 1
                         )
                         continue
-                    soup = BeautifulSoup(resp.text, "html.parser")
-                    page_title, page_text = _extract_page_content(resp.text)
-                    context_text = f"{list_url} {page_title} {page_text[:600]}".strip()
-                    for anchor in soup.find_all("a", href=True):
-                        href = anchor.get("href")
-                        if not href:
-                            continue
-                        full_url = urljoin(list_url, href)
-                        parsed = urlparse(full_url)
-                        if parsed.scheme not in ("http", "https"):
-                            continue
-                        text = _best_anchor_text(anchor)
-                        link_candidates.append((full_url, text))
-            except Exception as exc:
-                logger.warning("Gov source fetch error: %s (%s)", list_url, exc)
-                continue
+                    full_url = urljoin(final_list_url, href)
+                    canonical = canonicalize_url(full_url)
+                    if not canonical:
+                        stats["links_skipped"] = (
+                            int(stats.get("links_skipped") or 0) + 1
+                        )
+                        continue
+                    key = url_dedupe_key(canonical)
+                    if key in seed_keys or key in seen_keys:
+                        stats["links_skipped"] = (
+                            int(stats.get("links_skipped") or 0) + 1
+                        )
+                        continue
+                    if not is_safe_public_url(canonical, resolve=False):
+                        stats["links_skipped"] = (
+                            int(stats.get("links_skipped") or 0) + 1
+                        )
+                        continue
+                    if is_social_or_share_url(canonical) or is_auth_url(canonical):
+                        stats["links_skipped"] = (
+                            int(stats.get("links_skipped") or 0) + 1
+                        )
+                        continue
+                    if is_listing_or_archive_url(canonical, seed_keys=cheap_seed_keys):
+                        stats["links_skipped"] = (
+                            int(stats.get("links_skipped") or 0) + 1
+                        )
+                        continue
+                    if restrict_hosts and not host_is_allowed(
+                        canonical,
+                        seed_url=final_list_url,
+                        allowed_hosts=allowed_hosts,
+                    ):
+                        stats["links_skipped"] = (
+                            int(stats.get("links_skipped") or 0) + 1
+                        )
+                        continue
+                    text = _best_anchor_text(anchor)
+                    is_doc = is_document_url(canonical)
+                    link_lower = f"{canonical} {text}".lower()
+                    if not (
+                        _has_keyword(link_lower, keywords)
+                        or (is_doc and context_has_keyword)
+                    ):
+                        stats["links_skipped"] = (
+                            int(stats.get("links_skipped") or 0) + 1
+                        )
+                        continue
+                    link_candidates.append((canonical, text))
 
-            context_has_keyword = _has_keyword(context_text, keywords)
             matched_links = 0
-            for link_url, text in link_candidates[:max_links]:
-                if link_url in seen_urls:
+            for canonical, anchor_text in link_candidates[:max_links]:
+                key = url_dedupe_key(canonical)
+                if key in seen_keys:
                     continue
-                seen_urls.add(link_url)
-
-                link_lower = f"{link_url} {text}".lower()
-                is_doc = link_url.lower().endswith(DOCUMENT_EXTENSIONS)
-                has_keyword = _has_keyword(link_lower, keywords)
-
-                if not (has_keyword or (is_doc and context_has_keyword)):
-                    continue
+                seen_keys.add(key)
                 matched_links += 1
+                stats["links_matched"] = int(stats.get("links_matched") or 0) + 1
 
-                url_hash = deduper.generate_url_hash(link_url)
+                is_doc = is_document_url(canonical)
+                url_hash = deduper.generate_url_hash(canonical)
                 existing = (
                     db.query(JobPost)
-                    .filter(or_(JobPost.url == link_url, JobPost.url_hash == url_hash))
+                    .filter(or_(JobPost.url == canonical, JobPost.url_hash == url_hash))
                     .first()  # Use first() instead of one_or_none() to handle duplicates
                 )
                 if existing:
@@ -511,36 +706,57 @@ def ingest_gov_careers(db: Session, **src) -> int:
                     db.add(existing)
                     continue
 
-                title = text.strip() if text else _title_from_url(link_url)
                 description = ""
+                application_url: Optional[str] = None
+                title = _choose_title(anchor_text, "", canonical)
+
                 if fetch_detail and detail_fetches < max_detail_pages:
-                    if not is_doc:
-                        try:
-                            detail_resp = _get(link_url)
-                            if detail_resp.status_code < 400:
-                                page_title, page_text = _extract_page_content(
-                                    detail_resp.text
+                    detail_fetches += 1
+                    stats["detail_fetches"] = int(stats.get("detail_fetches") or 0) + 1
+                    if is_doc:
+                        stats["documents"] = int(stats.get("documents") or 0) + 1
+                        detail_resp = _get(canonical, kind="document")
+                        if detail_resp is not None and detail_resp.status_code < 400:
+                            content = detail_resp.content or b""
+                            if len(content) <= MAX_DOCUMENT_BYTES:
+                                description = _extract_document_text_from_bytes(
+                                    canonical, content
                                 )
-                                if page_title:
-                                    title = page_title
-                                description = page_text
-                        except Exception as exc:
-                            logger.warning(
-                                "Gov detail fetch failed: %s (%s)", link_url, exc
-                            )
-                        finally:
-                            detail_fetches += 1
+                            title = _choose_title(anchor_text, "", canonical)
                     else:
-                        description = _extract_document_text(link_url, client)
-                        detail_fetches += 1
-                elif text:
-                    # If we didn't fetch details (or hit the detail budget), at least
-                    # store the surrounding list-page context for later processing.
-                    description = text[:MAX_DESCRIPTION_CHARS]
+                        detail_resp = _get(canonical, kind="detail")
+                        if detail_resp is not None and detail_resp.status_code < 400:
+                            detail_title, page_text = _extract_page_content(
+                                detail_resp.text
+                            )
+                            title = _choose_title(anchor_text, detail_title, canonical)
+                            description = page_text
+                            application_url = _find_application_url(
+                                detail_resp.text,
+                                base_url=canonicalize_url(str(detail_resp.url))
+                                or canonical,
+                                seed_url=final_list_url,
+                                allowed_hosts=allowed_hosts,
+                                seed_keys=seed_keys,
+                                restrict_hosts=restrict_hosts,
+                            )
+                elif not fetch_detail:
+                    description = anchor_text
 
                 if not _looks_like_job_page(
-                    link_url, title, description, is_doc=is_doc
+                    canonical, title, description, is_doc=is_doc
                 ):
+                    combined = f"{canonical} {title} {description}"
+                    if is_spam_content(combined):
+                        reason = "spam"
+                    elif has_non_job_head_signal(title, canonical, description):
+                        reason = "non_job_signal"
+                    elif is_generic_title(title):
+                        reason = "generic_title"
+                    else:
+                        reason = "insufficient_job_signals"
+                    filtered = stats.setdefault("filtered", {})
+                    filtered[reason] = int(filtered.get(reason) or 0) + 1
                     continue
 
                 # Extract salary and seniority from description
@@ -551,9 +767,9 @@ def ingest_gov_careers(db: Session, **src) -> int:
 
                 jp = JobPost(
                     source=job_source,
-                    url=link_url,
-                    source_url=link_url,
-                    application_url=link_url,
+                    url=canonical,
+                    source_url=canonical,
+                    application_url=application_url or canonical,
                     url_hash=url_hash,
                     title_raw=title[:255],
                     org_id=org.id if org else None,
@@ -568,44 +784,10 @@ def ingest_gov_careers(db: Session, **src) -> int:
                 db.add(jp)
                 added += 1
 
-            if not matched_links and context_has_keyword and not is_list_doc:
-                if not _has_keyword(page_text.lower(), NEGATIVE_KEYWORDS):
-                    url_hash = deduper.generate_url_hash(list_url)
-                    existing = (
-                        db.query(JobPost)
-                        .filter(
-                            or_(JobPost.url == list_url, JobPost.url_hash == url_hash)
-                        )
-                        .first()  # Use first() instead of one_or_none() to handle duplicates
-                    )
-                    if not existing:
-                        title = page_title or org_name or "Career opportunity"
-                        description = page_text[:MAX_DESCRIPTION_CHARS]
+            # No listing-page fallback: seed/listing pages must never be stored
+            # as job posts. Real openings are discovered from links above.
 
-                        # Extract salary and seniority from description
-                        salary_min, salary_max, currency = _extract_salary_from_text(
-                            description
-                        )
-                        seniority = _extract_seniority_from_text(title, description)
-
-                        jp = JobPost(
-                            source=job_source,
-                            url=list_url,
-                            source_url=list_url,
-                            application_url=list_url,
-                            url_hash=url_hash,
-                            title_raw=title[:255],
-                            org_id=org.id if org else None,
-                            location_id=location.id if location else None,
-                            description_raw=description or None,
-                            salary_min=salary_min,
-                            salary_max=salary_max,
-                            currency=currency,
-                            seniority=seniority,
-                        )
-                        db.add(jp)
-                        added += 1
-
+        stats["added"] = added
         db.commit()
     finally:
         client.close()

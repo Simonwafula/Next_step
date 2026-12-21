@@ -46,6 +46,55 @@ python -m cli embed
 python -m cli analytics
 ```
 
+### Incremental dedupe (PIPE-02)
+
+`run_incremental_dedup()` pages new jobs by `JobPost.id` (keyset batches, so a
+backlog larger than `batch_size` is never skipped) and persists each job's
+128-permutation MinHash signature in `job_dedupe_map.minhash_signature`.
+Later runs load stored signatures instead of re-reading and re-hashing
+baseline descriptions; legacy rows are backfilled once on the next run.
+
+- `NEXTSTEP_DEDUPE_POLICY=flag` (default): duplicate pairs are written with
+  `status=pending` for admin review (`/api/admin/dedup/candidates`).
+- `NEXTSTEP_DEDUPE_POLICY=auto_merge`: duplicates at or above
+  `NEXTSTEP_DEDUPE_AUTO_MERGE_THRESHOLD` (default `0.95`) are written as
+  `merged` and the duplicate job is deactivated (`is_active=false`); weaker
+  matches remain `pending`. Eligible existing `pending` rows are resolved the
+  same way on each run.
+- `NEXTSTEP_DEDUPE_BASELINE_LIMIT`: optional cap on how many recent baseline
+  jobs are loaded into the in-memory LSH index (`0` or unset = all history).
+- Invalid policy, threshold, or `batch_size <= 0` raises `ValueError` and is
+  recorded as a failed `dedupe` stage by the pipeline.
+
+### Failure semantics (PIPE-03)
+
+- `run_incremental_sources()` returns a per-source report:
+  `status` (`success`/`degraded`/`error`), `ingested`,
+  `successful_sources`, `degraded_sources`, `failed_sources`,
+  `duration_seconds`, and `results`. Each source entry includes `status`,
+  `inserted`/`ingested`, `duration_seconds`, `pages`, `http_status`,
+  `http_errors`, and `error`. `IngestionState.status` and
+  `meta_json["last_run"]` record the same summary; a failed source rolls back
+  its session and does not stop later sources.
+- `scrape_site()` and `scrape_all_sites()` report `pages`,
+  `duration_seconds`, `http_status`, `error`, and per-site `status`. A 429 or
+  other HTTP failure on one page/detail marks that site `degraded` (or `error`
+  when the first listing page fails); the aggregate report is `degraded` if
+  any site is degraded/failed and `error` only when every site failed.
+- Pipeline step status follows the source result: all sources failing is
+  `error`, partial failure (including HTTP 429) is `degraded`, and pipeline
+  overall status is `error` if any stage errored, otherwise `degraded` if any
+  stage degraded. Steps after a failed/degraded stage still run so each stage
+  is captured in the same `ProcessingLog` row; strict mode fails on `error`
+  (`strict_degraded=True` also fails on `degraded`). Details are persisted in
+  `processing_log.results.details.steps` (including source/site reports).
+- `process_job_posts()` wraps each job in a savepoint. A malformed row is
+  rolled back alone and recorded in `failures` (job id + error, first 20 kept)
+  with `failed` count; healthy rows are committed. Status is `degraded` when
+  some rows fail and `error` when all selected rows fail.
+- Admin ingestion endpoints and `python -m cli ingest` / `ingest-incremental`
+  log the detailed report status rather than unconditional success.
+
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).
 - Database lock timeouts during batch writes.

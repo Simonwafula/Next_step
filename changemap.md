@@ -1450,3 +1450,77 @@ Added to `main.css`:
   - Migration round-trip on a temporary PostgreSQL 16 cluster simulating production (`alembic_version` at `e5f6a7b8c9d0` + `7e3a2b1c8d5f` with existing `payment_orders`): upgrade ran `f6a7b8c9d0e1` skip then merge `a8b9c0d1e2f3`, deduplicated duplicate rows, rejected duplicate insert, downgrade/re-upgrade -> pass
 - Deployment note: production venv still lacks `alembic` (AUD-21); install/migration remains an owner-approved deploy step (PIPE-05). After merge/pull run `alembic -c alembic.ini upgrade head` before restarting timers.
 - Next: PIPE-02 (fix incremental dedupe pagination and scalability).
+## PIPE-02 — Incremental dedupe pagination, persisted signatures, duplicate policy (2026-12-20)
+
+- Branch: `feat/PIPE-02-dedupe-scalability` (stacked on `feat/PIPE-01-pipeline-lock-idempotency`)
+- Status: DONE (tests pass, committed and pushed on feature branch; not deployed)
+- `run_incremental_dedup()` now processes pending jobs with keyset pagination on `JobPost.id` bounded by a snapshot max id, so a backlog larger than `batch_size` is never skipped (1000 jobs / batch 200 -> 1000 processed; rerun processes 0).
+- MinHash signatures (128 permutations, little-endian uint64 bytes) are persisted in `job_dedupe_map.minhash_signature`; baseline runs load stored signatures without re-reading/re-hashing descriptions and backfill legacy rows once. Migration `b9c0d1e2f3a4` adds the nullable column (idempotent upgrade, reversible downgrade, SQLite round-trip tested).
+- Duplicate resolution policy added: `flag` (default, duplicates recorded `pending` for admin review) and `auto_merge` (`NEXTSTEP_DEDUPE_POLICY=auto_merge`; exact/high-confidence duplicates at or above `NEXTSTEP_DEDUPE_AUTO_MERGE_THRESHOLD`, default 0.95, are recorded `merged` and the duplicate job is deactivated; weaker matches stay pending). Eligible pre-existing `pending` rows are resolved on each run under `auto_merge`. Optional `NEXTSTEP_DEDUPE_BASELINE_LIMIT` caps recent baseline jobs in LSH. Pipeline options pass policy/threshold/limit through.
+- Benchmark on a temporary SQLite corpus (2,988 baseline jobs + 1,000-job backlog including 200 duplicates, batch 200): backlog run 16.34s with 2,988 signatures reused (0 recomputed), rerun 0.02s, 3,988 rows -> within the 5-minute budget.
+- Docs updated: `docs/deployment.md`, `docs/runbook.md`, `.env.example`.
+- Verification:
+  - `ruff check backend` -> All checks passed
+  - `ruff format --check backend` -> 254 files already formatted
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 544 passed
+  - Targeted dedupe/migration/pipeline tests -> 34 passed
+  - Benchmark above -> 16.34s backlog run, 0 skipped
+- Next: PIPE-03 (correct stage/source failure semantics).
+
+## PIPE-03 — Stage and source failure semantics (2026-12-20)
+
+- Branch: `feat/PIPE-03-failure-semantics` (stacked on `feat/PIPE-02-dedupe-scalability`)
+- Status: DONE (tests pass, committed and pushed on feature branch; not deployed)
+- Added ingestion telemetry (`app/ingestion/telemetry.py`) and rewrote `run_sources()`/`run_incremental_sources()` to return a structured report with per-source status, inserted count, duration, pages, requests, HTTP status/errors, and error message. Connectors (Greenhouse, Lever, RSS, tender RSS, gov_careers, document fetch) now check/record HTTP statuses and fail on HTTP errors instead of silently returning empty results. Failed sources roll back and update `IngestionState` without stopping later sources.
+- `scrape_site()`/`SiteSpider.run()`/`scrape_all_sites()` now report per-site/page/detail failures, duration, pages, and HTTP status. Partial detail/page failures (e.g. 429) mark the site `degraded` and are visible in results; all-site failure is `error`; aggregate status is `success`/`degraded`/`error`.
+- Pipeline stages mirror source/scraper status; overall status becomes `error` on any error and `degraded` on partial failures. Later stages still run after a failed/degraded stage for auditability; strict mode fails on `error` and optional `strict_degraded=True` fails on `degraded`. Source/scraper reports are stored in `ProcessingLog` step details. Admin ingestion routes, CLI ingestion commands, Celery gov task, and ingestion script now log/return detailed reports.
+- `process_job_posts()` processes each job inside a savepoint with `upsert_skill(..., commit=False)` (default `commit=True` preserved), flushes per job, records `failed`/`failures`, clears caches after rollback, and returns `degraded` on partial failure or `error` when all rows fail, without discarding healthy rows.
+- Tests added in `backend/tests/test_source_failure_semantics.py`: partial/all source failure reports, HTTP 429 capture, scraper detail/listing 429 degradation, pipeline strict logging, later-stage execution on degraded failures, `strict_degraded`, 2,000-job malformed-row isolation (1,999 committed), and all-failed process status.
+- Docs updated: `docs/deployment.md`, `docs/runbook.md`.
+- Verification:
+  - `ruff check backend` -> All checks passed
+  - `ruff format --check backend` -> formatted
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 553 passed
+  - `backend/tests/test_source_failure_semantics.py` -> 9 passed
+- Next: PIPE-04 (complete scheduling and stage coverage).
+
+## GOV-01 Government Ingestion Quality (2026-12-21) — DONE
+
+### What changed
+- Added shared `backend/app/ingestion/gov_quality.py` URL/content quality rules: canonical URLs and dedupe keys, private-IP/DNS/SSRF checks, official-host checks, auth/social/listing/spam/generic-title detection, non-job document signals, and real job-advert signal validation.
+- Hardened `backend/app/ingestion/connectors/gov_careers.py`: safe retrying fetches with per-source stats, host restriction for `gov_careers`, URL canonicalization, DOCX/PDF text extraction, application-link discovery, and removal of the listing-page fallback so seeds/listings are never stored as jobs.
+- Updated `backend/app/ingestion/runner.py`: only Active/Verified sources run; records `success`/`incremental`, `degraded`, or `error` plus per-source stats in `IngestionState.meta_json["last_run"]`; rolls back on exceptions.
+- Rewrote `backend/app/services/gov_quarantine_service.py`: hard violations are removed regardless of quality score; soft content failures only when quality is missing or below the threshold; supports dry-run and canonical duplicate grouping.
+- Expanded `backend/app/ingestion/government_sources.yaml` with 82 live-verified SAGA/parastatal careers sources (117 Active/Verified sources, 450 URLs total) and removed 5 private-company entries from the government list (Safaricom, KCB, Equity, Kenya Airways, Nation Media).
+- Added regression tests in `test_gov_careers_quality_gates.py`, `test_gov_ingestion_runner.py`, and `test_gov_quarantine_service.py`.
+
+### Verification
+- `/tmp/ns-dev/bin/ruff format --check` and `/tmp/ns-dev/bin/ruff check` on changed files -> clean.
+- `DATABASE_URL=sqlite:// /tmp/ns-dev/bin/pytest -q backend/tests/test_gov_careers_quality_gates.py backend/tests/test_gov_ingestion_runner.py backend/tests/test_gov_quarantine_service.py backend/tests/test_gov_processing_service.py backend/tests/test_pipeline_service.py` -> `26 passed`.
+- Production dry-run (`quarantine_government_nonjobs(..., dry_run=True)` on `nextstep_lmi`): scanned 1,304 active `gov_careers` rows; 1,166 would be quarantined, 138 remain; reasons: non_job_document 372, non_job_signal 273, listing_page 195, duplicate_url 131, no_job_signals 129, generic_title 48, social_or_share 11, auth_page 4, spam_content 2, unsafe_url 1; soft_skipped_high_quality 1. Production DB was not modified.
+
+### Notes
+- Applying the production quarantine and deploying/merging this branch require owner approval. Production dry-run samples were reviewed; obvious job adverts (e.g. KNBS vacancy adverts) are retained while Hansard/order papers, tender/procurement PDFs, auth/share URLs, and duplicate URL variants are flagged.
+- The live pipeline timer still runs `--no-ingest --no-embed`; government ingestion is not scheduled by the active timer.
+
+## PAY-01 Pesapal API 3.0 checkout (2026-12-21) — CODE COMPLETE, NOT DEPLOYED
+
+### What changed
+- Added `backend/app/services/pesapal_service.py` (auth token cache, IPN lookup/registration cache, SubmitOrderRequest, GetTransactionStatus, pending-payment handling).
+- `backend/app/services/subscription_service.py`: `pesapal` provider now creates a pending order, submits to Pesapal, stores `order_tracking_id`, and returns the real `redirect_url`; failures mark the order `failed` (502) and missing config returns 503.
+- `backend/app/api/payment_routes.py`: `GET|POST /api/payments/webhooks/pesapal` IPN handler and `GET /api/payments/pesapal/status` callback verification; both verify via GetTransactionStatus and reuse AUD-08 `fulfil_order`.
+- `backend/app/api/user_routes.py`: checkout endpoint is sync (`def`) so the sync Pesapal HTTP call runs in FastAPI's threadpool.
+- `backend/app/core/config.py` and `.env.example`: `PESAPAL_*` settings.
+- `frontend/payment-callback.html` plus default provider `pesapal` in `career-pathways.js` and `skills-gap-scan.js`.
+- `docs/payments.md`: configuration, flow, endpoints, activation.
+- `backend/tests/test_pesapal_payments.py`: checkout persistence, token/IPN caching, provider failure, IPN POST/GET, duplicate, pending/failed, amount mismatch, tracking/reference mismatch, status endpoint, frontend contract.
+
+### Verification
+- `DATABASE_URL=sqlite:// /tmp/ns-dev/bin/pytest -q backend/tests/test_pesapal_payments.py backend/tests/test_payment_webhooks.py backend/tests/test_subscription_paywall.py backend/tests/test_career_pathways_endpoint.py backend/tests/test_skills_gap_scan_endpoint.py` -> 47 passed.
+- `ruff check` and `ruff format --check` clean on changed Python files; `node --check` clean on both edited JS files.
+- Live Pesapal sandbox probe (demo Kenyan merchant): token, RegisterIPN, SubmitOrderRequest returned a redirect URL, GetTransactionStatus pending response parsed correctly.
+
+### Activation
+- Add `PESAPAL_ENV`, `PESAPAL_CONSUMER_KEY`, `PESAPAL_CONSUMER_SECRET` to `/home/nextstep.co.ke/.env`; merge/pull and restart `nextstep-backend.service`.
+- `AUD-09` remains open for Stripe/M-Pesa real checkout and AUD-15 end-to-end browser journey.
+

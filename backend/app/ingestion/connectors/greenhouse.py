@@ -6,6 +6,7 @@ import httpx
 from sqlalchemy.orm import Session
 
 from ...db.models import JobPost, Location, Organization
+from ..telemetry import record_response
 from ...normalization.companies import normalize_company_name
 from ...normalization.locations import normalize_location
 
@@ -18,7 +19,9 @@ def ingest_greenhouse(db: Session, **src) -> int:
         return 0
 
     url = f"https://boards-api.greenhouse.io/v1/boards/{token}/jobs"
-    jobs = httpx.get(url, timeout=30).json().get("jobs", [])
+    resp = httpx.get(url, timeout=30)
+    record_response(resp, page=True, url=url)
+    jobs = resp.json().get("jobs", [])
     if org_name:
         org_name = normalize_company_name(org_name)
         org = db.query(Organization).filter(Organization.name == org_name).one_or_none()

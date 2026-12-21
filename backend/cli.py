@@ -53,8 +53,18 @@ def ingest():
     typer.echo("Starting ingestion...")
     db = SessionLocal()
     try:
-        count = run_all_sources(db)
-        typer.echo(f"Ingestion complete. Added {count} records.")
+        report = run_all_sources(db, detailed=True)
+        log_processing_event(
+            db,
+            process_type="ingest_all",
+            status=report["status"],
+            message=f"Ingestion completed with status={report['status']}",
+            details=report,
+        )
+        typer.echo(
+            f"Ingestion complete (status={report['status']}). "
+            f"Added {report['ingested']} records."
+        )
     finally:
         db.close()
 
@@ -65,8 +75,18 @@ def ingest_incremental():
     typer.echo("Starting incremental ingestion...")
     db = SessionLocal()
     try:
-        count = run_incremental_sources(db)
-        typer.echo(f"Incremental ingestion complete. Added {count} records.")
+        report = run_incremental_sources(db)
+        log_processing_event(
+            db,
+            process_type="ingest_incremental",
+            status=report["status"],
+            message=f"Incremental ingestion completed with status={report['status']}",
+            details=report,
+        )
+        typer.echo(
+            f"Incremental ingestion complete (status={report['status']}). "
+            f"Added {report['ingested']} records."
+        )
     finally:
         db.close()
 

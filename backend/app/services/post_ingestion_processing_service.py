@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import Counter
 from datetime import datetime
+import logging
 from typing import Any, Dict
 
 from sqlalchemy import func, select
@@ -28,6 +29,8 @@ from ..normalization.locations import extract_location_raw, normalize_location
 from ..normalization.skills import extract_skills_detailed
 from ..normalization.titles import normalize_title
 from .processing_quality import calculate_quality_score, is_generic_title
+
+logger = logging.getLogger(__name__)
 
 
 def _clean_text(text: str | None) -> str | None:
@@ -206,6 +209,126 @@ def backfill_org_location(
     return result
 
 
+def _process_single_job(
+    db: Session,
+    job: JobPost,
+    *,
+    now: datetime,
+    skill_cache: dict[str, int],
+    org_cache: dict[str, int],
+    loc_cache: dict[str, int],
+) -> Dict[str, Any]:
+    """Process one job row without committing (caller owns the transaction)."""
+    title_norm_updated = 0
+    skills_upserted = 0
+    job_skills_created = 0
+
+    title_raw = _clean_text(job.title_raw) or job.title_raw
+    desc_raw = _clean_text(job.description_raw)
+
+    family, canonical = normalize_title(title_raw or "")
+    tn_id = _get_or_create_title_norm(db, family, canonical)
+    if tn_id and job.title_norm_id != tn_id:
+        job.title_norm_id = tn_id
+        title_norm_updated = 1
+
+    org_linked, loc_linked = link_org_and_location(db, job, org_cache, loc_cache)
+
+    skills_detailed = extract_skills_detailed(desc_raw or "")
+    skills_sorted = sorted(
+        skills_detailed.values(),
+        key=lambda x: x.get("confidence", 0.0),
+        reverse=True,
+    )
+
+    edu_d = extract_education_detailed(desc_raw or "")
+    exp_d = extract_experience_years_detailed(desc_raw or "")
+    seniority_d = classify_seniority_detailed(
+        title_raw or "", exp_d["value"] if exp_d else None
+    )
+    tasks_d = extract_task_statements(job.description_raw or "")
+
+    existing_skill_ids = set()
+    if job.id:
+        existing_skill_ids = {
+            row[0]
+            for row in db.execute(
+                select(JobSkill.skill_id).where(JobSkill.job_post_id == job.id)
+            ).all()
+        }
+
+    for sd in skills_sorted:
+        name = str(sd.get("value") or "").strip()
+        if not name:
+            continue
+        if name in skill_cache:
+            sid = skill_cache[name]
+        else:
+            sid = upsert_skill(db, name, commit=False)
+            if sid:
+                skill_cache[name] = sid
+                skills_upserted += 1
+
+        if not sid or sid in existing_skill_ids:
+            continue
+
+        js = JobSkill(
+            job_post_id=job.id,
+            skill_id=sid,
+            confidence=float(sd.get("confidence") or 0.5),
+        )
+        db.add(js)
+        existing_skill_ids.add(sid)
+        job_skills_created += 1
+
+    job.description_clean = desc_raw
+    if edu_d and edu_d.get("value"):
+        job.education = str(edu_d["value"])
+    if seniority_d and seniority_d.get("value"):
+        job.seniority = str(seniority_d["value"])
+
+    qscore = calculate_quality_score(
+        title=title_raw,
+        description=desc_raw,
+        org_id=job.org_id,
+        salary_min=job.salary_min,
+        salary_max=job.salary_max,
+        skills_count=len(skills_sorted),
+    )
+    job.quality_score = qscore
+
+    reasons = Counter()
+    if not desc_raw:
+        reasons["missing_description"] += 1
+    if is_generic_title(title_raw):
+        reasons["generic_title"] += 1
+    if len(skills_sorted) == 0:
+        reasons["no_skills"] += 1
+
+    entities_payload: Dict[str, Any] = {
+        "skills": skills_sorted[:50],
+        "education": edu_d or {},
+        "experience": exp_d or {},
+        "seniority": seniority_d or {},
+        "tasks": tasks_d[:30],
+        "processed_at": now.isoformat(),
+        "source": "post_ingestion_processing_service",
+    }
+    _upsert_job_entities(db, job.id, entities_payload)
+
+    job.processed_at = now
+    db.add(job)
+    return {
+        "title_norm_updated": title_norm_updated,
+        "skills_upserted": skills_upserted,
+        "job_skills_created": job_skills_created,
+        "orgs_linked": int(org_linked),
+        "locations_linked": int(loc_linked),
+        "quality_score": qscore,
+        "reasons": reasons,
+    }
+
+
 def process_job_posts(
     db: Session,
     *,
@@ -220,6 +343,11 @@ def process_job_posts(
     Does not fetch remote content; it only processes what's already in DB.
     This makes it safe and deterministic and gives clear visibility into
     which sources are failing to provide enough text for extraction.
+
+    Each job is wrapped in a savepoint. A malformed job is counted and logged
+    in ``failures`` without rolling back the other successful jobs in the
+    batch; the returned status is ``degraded`` for partial failures and
+    ``error`` when every selected job failed.
     """
     started_at = datetime.utcnow()
 
@@ -232,11 +360,13 @@ def process_job_posts(
     jobs = q.order_by(JobPost.first_seen.desc()).limit(limit).all()
 
     processed = 0
+    failed = 0
     title_normed = 0
     skills_upserted = 0
     jobskills_created = 0
     quality_scores: list[float] = []
-    reasons = Counter()
+    reasons: Counter = Counter()
+    failures: list[dict[str, Any]] = []
 
     # Cache Skill.name -> id during a run to avoid repeated lookups.
     skill_cache: dict[str, int] = {}
@@ -247,110 +377,57 @@ def process_job_posts(
 
     now = datetime.utcnow()
     for job in jobs:
-        title_raw = _clean_text(job.title_raw) or job.title_raw
-        desc_raw = _clean_text(job.description_raw)
-
-        family, canonical = normalize_title(title_raw or "")
-        tn_id = _get_or_create_title_norm(db, family, canonical)
-        if tn_id and job.title_norm_id != tn_id:
-            job.title_norm_id = tn_id
-            title_normed += 1
-
-        org_linked, loc_linked = link_org_and_location(db, job, org_cache, loc_cache)
-        orgs_linked += int(org_linked)
-        locations_linked += int(loc_linked)
-
-        skills_detailed = extract_skills_detailed(desc_raw or "")
-        skills_sorted = sorted(
-            skills_detailed.values(),
-            key=lambda x: x.get("confidence", 0.0),
-            reverse=True,
-        )
-
-        edu_d = extract_education_detailed(desc_raw or "")
-        exp_d = extract_experience_years_detailed(desc_raw or "")
-        seniority_d = classify_seniority_detailed(
-            title_raw or "", exp_d["value"] if exp_d else None
-        )
-        tasks_d = extract_task_statements(job.description_raw or "")
-
-        existing_skill_ids = set()
-        if job.id:
-            existing_skill_ids = {
-                row[0]
-                for row in db.execute(
-                    select(JobSkill.skill_id).where(JobSkill.job_post_id == job.id)
-                ).all()
-            }
-
-        for sd in skills_sorted:
-            name = str(sd.get("value") or "").strip()
-            if not name:
-                continue
-            if name in skill_cache:
-                sid = skill_cache[name]
-            else:
-                sid = upsert_skill(db, name)
-                if sid:
-                    skill_cache[name] = sid
-                    skills_upserted += 1
-
-            if not sid or sid in existing_skill_ids:
-                continue
-
-            js = JobSkill(
-                job_post_id=job.id,
-                skill_id=sid,
-                confidence=float(sd.get("confidence") or 0.5),
+        job_id = job.id
+        try:
+            with db.begin_nested():
+                outcome = _process_single_job(
+                    db,
+                    job,
+                    now=now,
+                    skill_cache=skill_cache,
+                    org_cache=org_cache,
+                    loc_cache=loc_cache,
+                )
+                # Surface deferred/constraint errors inside this job's savepoint.
+                db.flush()
+        except Exception as exc:
+            failed += 1
+            error = f"{type(exc).__name__}: {exc}"
+            if len(failures) < 20:
+                failures.append({"job_id": job_id, "error": error})
+            logger.warning(
+                "Post-ingestion processing failed for job %s: %s", job_id, exc
             )
-            db.add(js)
-            existing_skill_ids.add(sid)
-            jobskills_created += 1
+            # Any cached ids may refer to rows rolled back with this savepoint.
+            skill_cache.clear()
+            org_cache.clear()
+            loc_cache.clear()
+            continue
 
-        job.description_clean = desc_raw
-        if edu_d and edu_d.get("value"):
-            job.education = str(edu_d["value"])
-        if seniority_d and seniority_d.get("value"):
-            job.seniority = str(seniority_d["value"])
-
-        qscore = calculate_quality_score(
-            title=title_raw,
-            description=desc_raw,
-            org_id=job.org_id,
-            salary_min=job.salary_min,
-            salary_max=job.salary_max,
-            skills_count=len(skills_sorted),
-        )
-        job.quality_score = qscore
-        quality_scores.append(qscore)
-
-        if not desc_raw:
-            reasons["missing_description"] += 1
-        if is_generic_title(title_raw):
-            reasons["generic_title"] += 1
-        if len(skills_sorted) == 0:
-            reasons["no_skills"] += 1
-
-        entities_payload: Dict[str, Any] = {
-            "skills": skills_sorted[:50],
-            "education": edu_d or {},
-            "experience": exp_d or {},
-            "seniority": seniority_d or {},
-            "tasks": tasks_d[:30],
-            "processed_at": now.isoformat(),
-            "source": "post_ingestion_processing_service",
-        }
-        _upsert_job_entities(db, job.id, entities_payload)
-
-        job.processed_at = now
-        db.add(job)
         processed += 1
+        title_normed += int(outcome.get("title_norm_updated") or 0)
+        skills_upserted += int(outcome.get("skills_upserted") or 0)
+        jobskills_created += int(outcome.get("job_skills_created") or 0)
+        orgs_linked += int(outcome.get("orgs_linked") or 0)
+        locations_linked += int(outcome.get("locations_linked") or 0)
+        quality_scores.append(float(outcome.get("quality_score") or 0.0))
+        reasons.update(outcome.get("reasons") or {})
+
+    if failed and processed:
+        status = "degraded"
+    elif failed:
+        status = "error"
+    else:
+        status = "success"
 
     duration_s = (datetime.utcnow() - started_at).total_seconds()
     result = {
-        "status": "success",
+        "status": status,
         "source": source,
         "processed": processed,
+        "failed": failed,
+        "failures": failures,
+        "selected": len(jobs),
         "limit": limit,
         "only_unprocessed": only_unprocessed,
         "dry_run": dry_run,

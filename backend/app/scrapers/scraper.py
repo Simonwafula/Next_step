@@ -8,6 +8,7 @@ warnings.filterwarnings("ignore", category=NotOpenSSLWarning, module="urllib3")
 import argparse
 import logging
 import os
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from urllib.parse import urljoin
@@ -62,16 +63,116 @@ class SiteSpider:
         self.max_pages = max_pages
 
         self.session = get_session()
+        self._stats_lock = threading.Lock()
+        self.status = "success"
+        self.error: str | None = None
+        self.stats: dict = {}
+        self._reset_stats()
         if self.use_postgres:
             self.db = PostgresJobDatabase()
         else:
             self.db = Database()
 
+    def _reset_stats(self) -> None:
+        with self._stats_lock:
+            self.stats = {
+                "status": "success",
+                "pages": 0,
+                "page_requests": 0,
+                "listings_seen": 0,
+                "detail_requests": 0,
+                "detail_failures": 0,
+                "listings_inserted": 0,
+                "http_status": None,
+                "http_errors": [],
+            }
+
+    def _record_http(
+        self,
+        status_code,
+        url: str,
+        *,
+        error: str | None = None,
+    ) -> None:
+        code = None
+        if status_code is not None:
+            try:
+                code = int(status_code)
+            except (TypeError, ValueError):
+                code = None
+        with self._stats_lock:
+            if code is not None:
+                self.stats["http_status"] = code
+            failed = bool(error) or (code is not None and code >= 400)
+            if failed:
+                self.stats["http_errors"].append(
+                    {
+                        "url": url,
+                        "status": code,
+                        "error": error or f"HTTP {code}",
+                    }
+                )
+                if len(self.stats["http_errors"]) > 20:
+                    del self.stats["http_errors"][:-20]
+
+    def _record_detail_result(
+        self,
+        status_code,
+        url: str,
+        *,
+        error: str | None = None,
+    ) -> None:
+        code = None
+        if status_code is not None:
+            try:
+                code = int(status_code)
+            except (TypeError, ValueError):
+                code = None
+        failed = bool(error) or code is None or (code is not None and code >= 400)
+        with self._stats_lock:
+            self.stats["detail_requests"] += 1
+            if code is not None:
+                self.stats["http_status"] = code
+        if failed:
+            with self._stats_lock:
+                self.stats["detail_failures"] += 1
+            self._record_http(
+                code,
+                url,
+                error=error or (f"HTTP {code}" if code is not None else "fetch failed"),
+            )
+
+    def _mark_degraded(self, reason: str) -> None:
+        if self.status == "success":
+            self.status = "degraded"
+            self.error = reason
+        with self._stats_lock:
+            self.stats["status"] = self.status
+
+    def _mark_error(self, reason: str) -> None:
+        self.status = "error"
+        self.error = reason
+        with self._stats_lock:
+            self.stats["status"] = self.status
+
+    def get_stats(self) -> dict:
+        with self._stats_lock:
+            snapshot = dict(self.stats)
+            snapshot["http_errors"] = list(self.stats.get("http_errors") or [])
+        snapshot["status"] = self.status
+        snapshot["error"] = self.error
+        snapshot["inserted"] = int(snapshot.get("listings_inserted") or 0)
+        return snapshot
+
     def fetch(self, url: str):
         try:
             resp = rate_limited_get(self.session, url, verify=False)
+            self._record_http(getattr(resp, "status_code", None), url)
             return resp
         except Exception as e:
+            response = getattr(e, "response", None)
+            status_code = getattr(response, "status_code", None)
+            self._record_http(status_code, url, error=str(e))
             logging.error(f"Fetch error {url}: {e}")
             return None
 
@@ -89,7 +190,14 @@ class SiteSpider:
         return node.get_text(strip=True) if node else ""
 
     def run(self) -> int:
-        self.db.connect()
+        self._reset_stats()
+        self.status = "success"
+        self.error = None
+        try:
+            self.db.connect()
+        except Exception as exc:
+            self._mark_error(f"database connect failed: {exc}")
+            raise
         logging.info("Starting scraper run until non-200 or empty page...")
 
         # Keep memory stable even if a source returns an unexpectedly large page.
@@ -104,11 +212,17 @@ class SiteSpider:
         def worker(item):
             title, link = item
             resp = self.fetch(link)
-            content = (
-                self.parse_content(resp.text)
-                if resp and resp.status_code == 200
-                else ""
+            status_code = getattr(resp, "status_code", None) if resp else None
+            ok = bool(resp) and status_code == 200
+            error = (
+                None
+                if ok
+                else (
+                    f"HTTP {status_code}" if status_code is not None else "fetch failed"
+                )
             )
+            self._record_detail_result(status_code, link, error=error)
+            content = self.parse_content(resp.text) if ok else ""
             if content_max_chars and len(content) > content_max_chars:
                 content = content[:content_max_chars]
             return (title, link, content)
@@ -121,14 +235,26 @@ class SiteSpider:
                     break
 
                 url = self.base_url + self.list_path.format(page=page)
+                with self._stats_lock:
+                    self.stats["page_requests"] += 1
                 resp = self.fetch(url)
-                if not resp or resp.status_code != 200:
-                    logging.info(
-                        "Stopping at page %s (HTTP %s)",
-                        page,
-                        resp.status_code if resp else "error",
+                status_code = getattr(resp, "status_code", None) if resp else None
+                if not resp or status_code != 200:
+                    reason = (
+                        f"listing page {page} failed (HTTP {status_code})"
+                        if status_code is not None
+                        else f"listing page {page} fetch failed"
                     )
+                    self._record_http(status_code, url, error=reason)
+                    logging.warning("Stopping at page %s: %s", page, reason)
+                    if page == 1:
+                        self._mark_error(reason)
+                    else:
+                        self._mark_degraded(reason)
                     break
+
+                with self._stats_lock:
+                    self.stats["pages"] += 1
 
                 html = resp.text
                 listings = []
@@ -140,6 +266,9 @@ class SiteSpider:
                     seen_links.add(link)
                     listings.append((title, link))
 
+                with self._stats_lock:
+                    self.stats["listings_seen"] += len(listings)
+
                 if not listings:
                     logging.info("No listings found on page %s, stopping.", page)
                     break
@@ -150,21 +279,50 @@ class SiteSpider:
                 for row in executor.map(worker, listings):
                     batch.append(row)
                     if len(batch) >= insert_batch_size:
-                        inserted_total += self.db.batch_insert(batch)
+                        inserted = int(self.db.batch_insert(batch) or 0)
+                        inserted_total += inserted
+                        with self._stats_lock:
+                            self.stats["listings_inserted"] += inserted
+                            self.stats["listings_inserted"] = max(
+                                self.stats["listings_inserted"], inserted_total
+                            )
                         batch.clear()
                 if batch:
-                    inserted_total += self.db.batch_insert(batch)
+                    inserted = int(self.db.batch_insert(batch) or 0)
+                    inserted_total += inserted
+                    with self._stats_lock:
+                        self.stats["listings_inserted"] += inserted
+                        self.stats["listings_inserted"] = max(
+                            self.stats["listings_inserted"], inserted_total
+                        )
 
                 page += 1
+        except Exception as exc:
+            if page == 1 and not self.stats.get("pages"):
+                self._mark_error(f"scrape failed: {exc}")
+            else:
+                self._mark_degraded(f"scrape failed after page {page - 1}: {exc}")
+            raise
         finally:
             executor.shutdown(wait=True)
+            try:
+                self.db.close()
+            except Exception:
+                logging.exception("Failed to close scraper database connection")
+
+        detail_failures = int(self.stats.get("detail_failures") or 0)
+        if detail_failures and self.status == "success":
+            last_status = self.stats.get("http_status")
+            suffix = f" (last HTTP {last_status})" if last_status else ""
+            self._mark_degraded(
+                f"{detail_failures} detail page fetch(es) failed{suffix}"
+            )
 
         logging.info(
             "Total pages scraped: %s, unique listings: %s",
-            page - 1,
+            self.stats.get("pages", 0),
             len(seen_links),
         )
-        self.db.close()
         logging.info(f"Inserted {inserted_total} jobs into database. Scraper done.")
         return int(inserted_total)
 
