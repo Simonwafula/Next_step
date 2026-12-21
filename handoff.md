@@ -1892,3 +1892,7 @@ Branch: `feat/T-1A12-seniority-rollout`
 ## GUEST-01 · 2026-12-21
 
 Baseline verified on the isolated catalogue. See [search evidence](docs/guest-search.md). GUEST-02 ranking is next. VPS shell remains unavailable.
+
+## GUEST-02 · 2026-12-21
+
+Ranked the full query before pagination. [Ranking checks](https://github.com/Simonwafula/Next_step/actions/runs/50806589119) passed for both paths including explicit overrides. Ruff formatting corrected and [verified](https://github.com/Simonwafula/Next_step/actions/runs/50806882812). [Clean CPU environment](https://github.com/Simonwafula/Next_step/actions/runs/50806341856) passed pip check before and after dev tools. Production dependency drift still needs VPS access. Next is GUEST-03.
