@@ -3,6 +3,7 @@
 import json
 import re
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 
 from sqlalchemy import case, func, or_
@@ -111,3 +112,49 @@ def preferences(query, degree=None, explicit_place=None):
             primary = query.strip()
     skills = tuple(dict.fromkeys(s.lower() for s in skills if len(s) <= 64))[:6]
     return Preferences(primary, skills, None if explicit_place else inferred)
+
+
+def match_reason(job, loc, intent, career=None):
+    """Use only text in this advert or its recorded duty station."""
+    advert = "\n".join(
+        value or ""
+        for value in (job.title_raw, job.description_raw, job.requirements_raw)
+    )
+    facts = []
+    for term in intent.skills or (intent.keyword,):
+        if not term or len(term) > 80:
+            continue
+        hit = re.search(r"(?<!\w)(" + re.escape(term) + r")(?!\w)", advert, re.I)
+        if hit:
+            facts.append(f"Lists {hit[1]}")
+            break
+    place = (loc.city or loc.region) if loc else None
+    if place and place.strip().lower() not in {"unknown", "unspecified", "kenya"}:
+        if place.lower() == "remote":
+            facts.append("remote role")
+        else:
+            facts.append(f"based in {place}")
+    if not facts and career:
+        return f"Role matches {career.title()}"
+    if not facts:
+        return None
+    result = " · ".join(facts)
+    return result[0].upper() + result[1:]
+
+
+def publication_date(entity):
+    """Preserve the publisher's calendar day, never substitute the crawl date."""
+    data = getattr(entity, "entities", None)
+    if isinstance(data, dict):
+        for field in ("published_at", "datePosted", "posted_date", "posted_at"):
+            value = data.get(field)
+            if isinstance(value, str):
+                try:
+                    return (
+                        datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+                        .date()
+                        .isoformat()
+                    )
+                except ValueError:
+                    continue
+    return None

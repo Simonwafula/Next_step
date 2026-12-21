@@ -21,7 +21,7 @@ from ..normalization.companies import normalize_company_name
 from ..ml.embeddings import embed_text
 from ..ml.model_registry import is_hash_fallback_active
 from ..normalization.titles import get_careers_for_degree, normalize_title
-from .guest_search import Preferences, preferences
+from .guest_search import Preferences, match_reason, preferences, publication_date
 from .ranking import rank_results
 from .salary_service import salary_service
 
@@ -795,9 +795,7 @@ def search_jobs(
         entities = entities_by_job_id.get(jp.id)
 
         # Generate explanation
-        why_match = generate_match_explanation(
-            q, jp, title_norm, similarity_score, entities
-        )
+        why_match = match_reason(jp, loc, intent)
         curated_skills = extract_entity_skills(entities.skills if entities else None)
         top_skills = [item["value"] for item in curated_skills[:3]]
         quality_value = (
@@ -813,9 +811,7 @@ def search_jobs(
         )
         source_quality_score = get_source_quality_score(jp.source)
         source_quality_tier = get_source_quality_tier(source_quality_score)
-        posted_at = (
-            jp.first_seen.isoformat() if getattr(jp, "first_seen", None) else None
-        )
+        posted_at = publication_date(entities)
         county_value = None
         if loc:
             county_value = loc.region or loc.city or loc.raw
@@ -1016,6 +1012,17 @@ def search_by_degree(
         .offset(offset)
     ).all()
 
+    from ..db.models import JobEntities
+
+    ids = [job.id for job, *_ in rows]
+    entities = (
+        {
+            e.job_id: e
+            for e in db.scalars(select(JobEntities).where(JobEntities.job_id.in_(ids)))
+        }
+        if ids
+        else {}
+    )
     results = []
     for jp, org, loc, title_norm in rows:
         # Determine which career path this job matches
@@ -1025,7 +1032,9 @@ def search_by_degree(
                 matched_career = career
                 break
 
-        why_match = f"Matches {degree} background → {matched_career or 'relevant role'}"
+        why_match = match_reason(
+            jp, loc, intent or Preferences("", (), None), matched_career
+        )
 
         results.append(
             {
@@ -1042,6 +1051,7 @@ def search_by_degree(
                 "seniority": jp.seniority,
                 "why_match": why_match,
                 "career_path": matched_career,
+                "posted_at": publication_date(entities.get(jp.id)),
             }
         )
 

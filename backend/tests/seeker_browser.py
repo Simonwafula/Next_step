@@ -32,6 +32,17 @@ def check_browser(origin):
                 assert page.evaluate("document.documentElement.scrollWidth") <= width
 
         check_widths()
+        for query in ("economics degree, Excel, Nakuru", "Data Analyst, Excel, Nakuru"):
+            page.fill("#searchInput", query)
+            page.click('#searchForm button[type="submit"]')
+            expect(page.locator(".reason")).to_have_text(
+                "Lists Excel · based in Nakuru"
+            )
+            expect(page.locator(".result-meta")).to_contain_text(
+                "First seen by NextStep"
+            )
+        page.click("#clearSearch")
+        expect(page.get_by_text("Latest openings", exact=True)).to_be_visible()
         page.click(".menu-toggle")
         expect(page.locator("#siteNav")).to_be_visible()
         page.keyboard.press("Escape")
@@ -127,7 +138,7 @@ def run():
                 source="test",
                 description_raw="SQL and Excel",
                 location_id=location.id,
-                seniority="mid",
+                seniority="entry",
                 is_active=True,
             )
         )

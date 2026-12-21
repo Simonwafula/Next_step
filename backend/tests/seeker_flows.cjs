@@ -71,6 +71,11 @@ async function search() {
         }
         if (!url.startsWith('/api/search?')) return response({});
         const q = new URLSearchParams(url.split('?')[1]).get('q');
+        if (q === 'dates') return response({results: [
+            {id: 21, title: 'Publisher', posted_at: '2026-01-15', first_seen: '2026-02-01'},
+            {id: 22, title: 'Discovery', posted_at: 'invalid', first_seen: '2026-02-01'},
+            {id: 23, title: 'Undated'},
+        ]});
         if (q === 'empty') return response({results: []});
         return response({
             results: q === 'old'
@@ -81,6 +86,12 @@ async function search() {
         });
     };
     const {page, get, storage} = setup('main.js', api, 'fetchResults, currentSearchFilters');
+    get('searchInput').value = 'dates';
+    await page.fetchResults();
+    const [published, seen, undated] = get('resultsGrid').children.map(card => card.innerHTML);
+    check(published.includes('Posted ') && !published.includes('First seen'), 'prefer publication');
+    check(seen.includes('First seen by NextStep'), 'unknown publication uses discovery');
+    check(!undated.includes('Posted ') && !undated.includes('First seen'), 'omit unknown dates');
     get('searchInput').value = 'empty';
     await page.fetchResults();
     check(get('resultsTitle').textContent === 'No results', 'empty state');

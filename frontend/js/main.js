@@ -929,9 +929,11 @@ const renderResults = async (items, version, offset, hasMore) => {
         const contractLabel = item.contract_type
             ? escapeHtml(item.contract_type)
             : '';
-        const date = new Date(item.posted_at || item.first_seen || '');
+        const published = new Date(item.posted_at || '');
+        const hasPublisherDate = !Number.isNaN(published.getTime());
+        const date = hasPublisherDate ? published : new Date(item.first_seen || '');
         const postedLabel = Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-KE', {
-            day: 'numeric', month: 'short', year: 'numeric',
+            day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
         });
         const canPersist = Boolean(token && Number.isInteger(jobId) && jobId > 0);
         const isSaved = canPersist && savedJobIds.has(jobId);
@@ -958,7 +960,7 @@ const renderResults = async (items, version, offset, hasMore) => {
                 <div class="result-meta">
                     <span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"></use></svg>${location}</span>
                     ${contractLabel ? `<span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>${contractLabel}</span>` : ''}
-                    ${postedLabel ? `<span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg>${item.posted_at ? 'Posted' : 'Listed'} ${postedLabel}</span>` : ''}
+                    ${postedLabel ? `<span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg>${hasPublisherDate ? 'Posted' : 'First seen by NextStep'} ${postedLabel}</span>` : ''}
                 </div>
                 ${item.salary_range ? `<p class="salary">${escapeHtml(salaryText)}</p>` : ''}
                 ${matchLabel ? `<p class="result-match">${escapeHtml(matchLabel + missingLabel)}</p>` : ''}

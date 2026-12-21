@@ -72,7 +72,8 @@ def _upsert_job_entities(
 ) -> None:
     existing = db.query(JobEntities).filter(JobEntities.job_id == job_id).one_or_none()
     if existing:
-        existing.entities = payload
+        # Keep publication metadata provided by the connector during reprocessing.
+        existing.entities = {**(existing.entities or {}), **payload}
         existing.skills = payload.get("skills", []) or []
         existing.education = payload.get("education", {}) or {}
         existing.experience = payload.get("experience", {}) or {}
