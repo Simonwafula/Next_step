@@ -1,5 +1,6 @@
 """Staff inventory and company reporting with explicit read permissions."""
 
+from datetime import date
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Path, Query, Response
@@ -7,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from ..db.database import get_db
 from ..db.models import User
-from ..services import company_directory
+from ..services import company_directory, vacancy_inventory
 from ..services.auth_service import get_current_user
 from ..services.management_access import AUDIT_ROLES, management_role
 from ..services.management_metrics import catalogue_snapshot
@@ -32,13 +33,14 @@ def overview(
     return {
         "role": role,
         "can_view_companies": role in AUDIT_ROLES,
+        "can_view_catalogue": role in AUDIT_ROLES,
         **catalogue_snapshot(db, include_audit=role in AUDIT_ROLES),
     }
 
 
 def require_directory(response: Response, role: str = Depends(require_management)):
     if role not in AUDIT_ROLES:
-        raise HTTPException(status_code=403, detail="Company directory access required")
+        raise HTTPException(status_code=403, detail="Directory access required")
     response.headers["Cache-Control"] = "private, no-store"
     return role
 
@@ -96,3 +98,44 @@ def company_vacancies(
     if result is None:
         raise HTTPException(status_code=404, detail="Company not found")
     return result
+
+
+@router.get("/vacancies")
+def inventory(
+    q: str = Query("", max_length=150),
+    state: Literal["retained", "active", "inactive", "indexed", "merged", "pending"] = "retained",
+    missing: Literal["", "unlinked", "company", "role", "place", "salary", "any"] = "",
+    location: str = Query("", max_length=100),
+    sector: str = Query("", max_length=100),
+    source: str = Query("", max_length=120),
+    seniority: str = Query("", max_length=50),
+    years: int | None = Query(None, ge=0, le=99),
+    currency: str = Query("", max_length=10),
+    paid: bool | None = None,
+    since: date | None = None,
+    until: date | None = None,
+    title: str = Query("", max_length=120),
+    limit: int = Query(20, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=2147483647),
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    if since and until and since > until:
+        raise HTTPException(status_code=422, detail="Check the first seen dates")
+    return vacancy_inventory.search(
+        db, q=q, state=state, missing=missing, location=location, sector=sector,
+        source=source, seniority=seniority, years=years, currency=currency, paid=paid,
+        since=since, until=until, title=title, limit=limit, offset=offset,
+    )
+
+
+@router.get("/vacancies/{job_id}")
+def vacancy_detail(
+    job_id: int = Path(ge=1, le=2147483647),
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    record = vacancy_inventory.detail(db, job_id)
+    if record is None:
+        raise HTTPException(status_code=404, detail="Posting not found")
+    return record

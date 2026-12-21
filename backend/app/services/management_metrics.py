@@ -87,6 +87,15 @@ def retained_post():
     )
 
 
+def coverage_checks():
+    return {
+        "company": known_value(Organization.name),
+        "role": known_value(TitleNorm.canonical_title),
+        "place": or_(known_value(Location.city), known_value(Location.region)),
+        "salary": or_(func.coalesce(JobPost.salary_min, 0) > 0, func.coalesce(JobPost.salary_max, 0) > 0),
+    }
+
+
 def catalogue_snapshot(db: Session, *, include_audit: bool) -> dict:
     """One statement, no per-job reads and no joins to multi-valued attributes."""
     other = JobDedupeMap.canonical_job_id != JobPost.id
@@ -132,17 +141,7 @@ def catalogue_snapshot(db: Session, *, include_audit: bool) -> dict:
                 ),
                 _count(merged).label("merged"),
                 _count(and_(other, JobDedupeMap.status == "pending")).label("pending"),
-                _count(and_(active, named)).label("company"),
-                _count(and_(active, titled)).label("role"),
-                _count(
-                    and_(
-                        active,
-                        or_(known_value(Location.city), known_value(Location.region)),
-                    )
-                ).label("place"),
-                _count(
-                    and_(active, or_(JobPost.salary_min > 0, JobPost.salary_max > 0))
-                ).label("salary"),
+                *(_count(and_(active, check)).label(key) for key, check in coverage_checks().items()),
             ]
         )
     stmt = (
