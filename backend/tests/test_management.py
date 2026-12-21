@@ -165,3 +165,32 @@ def test_permissions_fail_closed(staff, monkeypatch):
     assert management_role(user) is None
     del client.headers["Authorization"]
     assert client.get(URL).status_code == 401
+
+
+def test_offline_audit_reports_schema_without_writes(tmp_path):
+    import sqlite3
+
+    from sqlalchemy import create_engine
+
+    from app.db.models import Base
+    from app.management_audit import audit
+
+    path = tmp_path / "test catalogue.sqlite"
+    with pytest.raises(FileNotFoundError):
+        audit(path)
+    assert not path.exists()
+    connection = sqlite3.connect(path)
+    connection.execute("CREATE TABLE organization (id INTEGER PRIMARY KEY)")
+    connection.close()
+    before = path.read_bytes()
+    missing = audit(path)["missing_schema"]
+    assert "job_post" in missing and "organization.name" in missing
+    assert path.read_bytes() == before
+
+    complete = tmp_path / "full.sqlite"
+    engine = create_engine(f"sqlite:///{complete}")
+    Base.metadata.create_all(engine)
+    engine.dispose()
+    before = complete.read_bytes()
+    assert audit(complete)["metrics"]["active"]["count"] == 0
+    assert complete.read_bytes() == before

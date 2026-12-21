@@ -37,6 +37,11 @@ def check(origin, tokens):
         expect(page.locator("#notice")).to_contain_text("does not have")
         sign_in("manager")
         expect(page.locator("#role")).to_contain_text("Manager")
+        bearer = {"Authorization": "Bearer " + tokens["manager"]["access_token"]}
+        me = page.request.get(origin + "/api/auth/me", headers=bearer).json()
+        assert me["can_view_management"] and not me["is_admin"]
+        response = page.request.get(origin + "/api/admin/overview", headers=bearer)
+        assert response.status == 403
         expect(page.locator("#admin")).to_be_hidden()
         expect(page.locator("#coverage progress")).to_have_count(4)
         expect(page.locator("#inventory .metric strong")).to_have_text(
