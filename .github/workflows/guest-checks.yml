@@ -1,0 +1,35 @@
+name: Guest search checks
+on:
+  push:
+    branches: ['checks/guest-20261221-*']
+permissions:
+  contents: read
+env:
+  DATABASE_URL: 'sqlite://'
+  APP_ENV: dev
+  NEXTSTEP_DISABLE_TRANSFORMERS: '1'
+  PYTHONPATH: backend
+jobs:
+  dependencies:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install full requirements in a clean CPU environment
+        run: |
+          python -m venv /tmp/runtime
+          source /tmp/runtime/bin/activate
+          pip install -q --upgrade pip
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.3.1
+          pip install -q -r backend/requirements.txt
+          pip check
+          python -c 'import app.scrapers.utils, email_validator, torch, spacy, sentence_transformers, twilio, alembic, datasketch; spacy.load("en_core_web_sm")'
+          pip install -q -r backend/requirements-dev.txt
+          pip check
+          python -c 'import playwright.sync_api, pytest'
+          git grep -nE 'posted_date|pubDate|publishedAt|JobEntities\(' -- backend/app | cut -c1-130 | head -80
