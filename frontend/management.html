@@ -6,6 +6,7 @@
     <title>Management · NextStep Careers</title>
     <link rel="stylesheet" href="styles/management.css">
     <script defer src="js/session.js"></script>
+    <script defer src="js/admin/companies.js"></script>
     <script defer src="js/admin/management.js"></script>
 </head>
 <body>
@@ -28,12 +29,58 @@
             <p class="eyebrow">Workspace</p>
             <nav aria-label="Management">
                 <a href="#overview">Overview</a>
+                <a href="#companies" id="companiesLink" hidden>Companies</a>
                 <a href="#audit" id="auditLink">Data quality</a>
                 <a href="#definitions">Metric definitions</a>
             </nav>
             <p id="role"></p>
         </aside>
         <main>
+            <section id="companies" tabindex="-1" hidden>
+                <p class="eyebrow">Company intelligence</p>
+                <h1>Company directory</h1>
+                <p>Search captured organizations and registered employers, including those with no vacancies.</p>
+                <form id="companyFilters">
+                    <label>Company name<input type="search" name="q" maxlength="150" placeholder="Search by name"></label>
+                    <label>Sector<input name="sector" maxlength="100" placeholder="Any industry"></label>
+                    <label>Vacancy location<input name="location" maxlength="100" placeholder="City or county"></label>
+                    <label>Show<select name="group">
+                        <option value="all">All companies</option>
+                        <option value="hiring">Companies hiring</option>
+                        <option value="registered">Registered employers</option>
+                        <option value="captured">No employer account</option>
+                        <option value="no_active">No active vacancies</option>
+                    </select></label>
+                    <label>Company verification<select name="verified">
+                        <option value="">Any status</option>
+                        <option value="true">Verified</option>
+                        <option value="false">Unverified</option>
+                    </select></label>
+                    <label>Sort by<select name="sort">
+                        <option value="active">Most active vacancies</option>
+                        <option value="total">Most vacancies ever</option>
+                        <option value="recent">Recently observed</option>
+                        <option value="name">Name A–Z</option>
+                    </select></label>
+                    <div class="tools"><button class="primary">Search</button><button type="button" id="clearCompanies">Clear filters</button></div>
+                </form>
+                <p class="hint">Location matches any retained vacancy. Counts include all locations and exclude confirmed duplicates.</p>
+                <div id="companyList" aria-live="polite"></div>
+            </section>
+            <section id="profile" tabindex="-1" hidden>
+                <a id="backToCompanies" href="#companies">← Company directory</a>
+                <div id="companyDetails" aria-live="polite"></div>
+                <div id="companyJobs" hidden>
+                    <div class="heading"><h2>Vacancies</h2>
+                        <select id="vacancyState" aria-label="Vacancy status">
+                            <option value="all">All vacancies</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div id="vacancyList" aria-live="polite"></div>
+                </div>
+            </section>
             <section id="overview" tabindex="-1">
                 <div class="heading">
                     <div><p class="eyebrow">Job catalogue</p><h1>Inventory overview</h1></div>

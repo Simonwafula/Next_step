@@ -19,6 +19,11 @@ def _http_url(value):
     return value
 
 
+def listing_url(source_url, url):
+    """Return only a validated listing destination."""
+    return _http_url(source_url) or _http_url(url)
+
+
 def _destination_key(url):
     parts = urlsplit(url)
     return parts.netloc.lower(), parts.path.rstrip("/"), parts.query
@@ -26,7 +31,7 @@ def _destination_key(url):
 
 def destination(job):
     """Ingestion often copies the listing URL into application_url."""
-    listing = _http_url(job.source_url) or _http_url(job.url)
+    listing = listing_url(job.source_url, job.url)
     form = _http_url(job.application_url)
     if form and (not listing or _destination_key(form) != _destination_key(listing)):
         return form, "apply"
@@ -38,7 +43,7 @@ def destination(job):
 def link_fields(job):
     url, action = destination(job)
     return {
-        "source_url": _http_url(job.source_url) or _http_url(job.url),
+        "source_url": listing_url(job.source_url, job.url),
         "application_url": url if action == "apply" else None,
         "apply_url": f"/r/apply/{job.id}" if url else None,
         "action": action,
