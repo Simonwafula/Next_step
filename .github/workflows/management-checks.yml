@@ -1,0 +1,65 @@
+name: Management checks
+on:
+  push:
+    branches: ['checks/management-20261221-*']
+permissions:
+  contents: read
+env:
+  DATABASE_URL: 'sqlite://'
+  APP_ENV: dev
+  NEXTSTEP_DISABLE_TRANSFORMERS: '1'
+  PYTHONPATH: backend
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q ruff==0.14.14 SQLAlchemy==2.0.31
+      - run: |
+          node --check frontend/js/admin/companies.js
+          node --check frontend/js/admin/management.js
+          ruff check backend
+          ruff format --diff backend
+      - name: Compare 100000 postings with the directory
+        if: always()
+        run: |
+          python - <<'PY'
+          from datetime import datetime
+          from time import perf_counter
+          from sqlalchemy import create_engine
+          from sqlalchemy.orm import Session
+          from app.db.models import Base
+          from app.services.company_directory import directory,profile,vacancies
+          from app.services.management_metrics import catalogue_snapshot
+          engine = create_engine("sqlite://")
+          Base.metadata.create_all(engine)
+          with engine.begin() as conn:
+              conn.exec_driver_sql("""
+              WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<1001)
+              INSERT INTO organization(id,name,verified) SELECT n,'Test '||n,0 FROM ids
+              """)
+              conn.exec_driver_sql("""
+              WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<100000)
+              INSERT INTO job_post(id, org_id, source, title_raw, url, first_seen, last_seen, is_active, repost_count, attachment_flag)
+              SELECT n, 1+((n-1)%1000),'fixture','Inspector','https://example.org/'||n,datetime('now'),datetime('now'), n%2, 0, 0 FROM ids
+              """)
+          with Session(engine) as db:
+              totals = catalogue_snapshot(db,include_audit=True)["metrics"]
+              start=perf_counter()
+              for group, key in [('all','companies'),('hiring','hiring')]:
+                  result=directory(db,q='',sector='',location='',group=group,verified=None,sort='active',limit=15,offset=0)
+                  assert result['total']==totals[key]['count']
+              print('Two directory pages',round(perf_counter()-start,3))
+              start=perf_counter()
+              company=profile(db,1,show_plan=False)
+              assert company['active']==100 and company['total']==100 and sum(r['count'] for r in company['history'])==100
+              assert vacancies(db,1,state='active',limit=20,offset=0)['total']==100
+              assert profile(db,1001,show_plan=False)['total']==0
+              print('Two profiles and one vacancy list',round(perf_counter()-start,3))
+          PY
