@@ -215,42 +215,6 @@ sources:
   source_url: https://nyeriassembly.go.ke/vacancies/
   notes: Assembly service board vacancies/adverts.
   last_checked: '2026-01-18'
-- name: Safaricom - Careers
-  type: gov_careers
-  org: Safaricom - Careers
-  group: national
-  category: Private Company
-  sector: Private
-  status: Active
-  list_urls:
-  - https://www.safaricom.co.ke/careers/
-  source_url: https://www.safaricom.co.ke/careers/
-  notes: Safaricom career landing page; jobs hosted on Oracle CX.
-  last_checked: '2026-01-18'
-- name: KCB Bank Kenya - Vacancies
-  type: gov_careers
-  org: KCB Bank Kenya - Vacancies
-  group: national
-  category: Private Company
-  sector: Private
-  status: Active
-  list_urls:
-  - https://ke.kcbgroup.com/about-us/careers/vacancies
-  source_url: https://ke.kcbgroup.com/about-us/careers/vacancies
-  notes: KCB vacancies page.
-  last_checked: '2026-01-18'
-- name: Equity Bank - Job Search (Taleo)
-  type: gov_careers
-  org: Equity Bank - Job Search (Taleo)
-  group: national
-  category: Private Company
-  sector: Private
-  status: Active
-  list_urls:
-  - https://equitybank.taleo.net/careersection/ext_new/jobsearch.ftl
-  source_url: https://equitybank.taleo.net/careersection/ext_new/jobsearch.ftl
-  notes: External applicant jobsearch.
-  last_checked: '2026-01-18'
 - name: Central Bank of Kenya (CBK) - Careers Portal
   type: gov_careers
   org: Central Bank of Kenya (CBK) - Careers Portal
@@ -286,30 +250,6 @@ sources:
   - https://www.kplc.co.ke/careers
   source_url: https://www.kplc.co.ke/careers
   notes: KPLC careers landing page.
-  last_checked: '2026-01-18'
-- name: Kenya Airways - Careers Portal
-  type: gov_careers
-  org: Kenya Airways - Careers Portal
-  group: national
-  category: Private/State-linked Company
-  sector: Private
-  status: Active
-  list_urls:
-  - https://careers.kenya-airways.com/
-  source_url: https://careers.kenya-airways.com/
-  notes: Recruitment portal.
-  last_checked: '2026-01-18'
-- name: Nation Media Group - Careers
-  type: gov_careers
-  org: Nation Media Group - Careers
-  group: national
-  category: Private Company
-  sector: Private
-  status: Active
-  list_urls:
-  - https://www.nationmedia.com/careers/
-  source_url: https://www.nationmedia.com/careers/
-  notes: Careers page with job openings.
   last_checked: '2026-01-18'
 - name: Mombasa County Government
   type: gov_careers
@@ -1558,3 +1498,998 @@ sources:
   - https://assembly.nairobi.go.ke/
   notes: Many assemblies post adverts under Vacancies/Notices/Downloads rather than
     a dedicated Careers page.
+- name: Kenya Ports Authority (KPA) - Careers
+  type: gov_careers
+  org: Kenya Ports Authority
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kpa.co.ke/Careers
+  - https://www.kpa.co.ke/Vacancies
+  source_url: https://www.kpa.co.ke/Careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Railways Corporation (KRC) - Careers
+  type: gov_careers
+  org: Kenya Railways Corporation
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://krc.co.ke/excellent-career-opportunities/
+  source_url: https://krc.co.ke/excellent-career-opportunities/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Pipeline Company (KPC) - Careers
+  type: gov_careers
+  org: Kenya Pipeline Company
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kpc.co.ke/career/
+  - https://www.kpc.co.ke/about/careers/internships/
+  source_url: https://www.kpc.co.ke/career/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: KenGen (Kenya Electricity Generating Company) - Careers
+  type: gov_careers
+  org: KenGen
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://career.kengen.co.ke/
+  source_url: https://career.kengen.co.ke/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: KETRACO (Kenya Electricity Transmission Company) - Careers
+  type: gov_careers
+  org: KETRACO
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.ketraco.co.ke/about-us/careers
+  source_url: https://www.ketraco.co.ke/about-us/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: REREC (Rural Electrification and Renewable Energy Corporation) - Careers
+  type: gov_careers
+  org: REREC
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://rerec.co.ke/career/
+  - https://rerec.co.ke/career?career_page=1&career_status=active
+  source_url: https://rerec.co.ke/career/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Geothermal Development Company (GDC) - Careers
+  type: gov_careers
+  org: Geothermal Development Company
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.gdc.co.ke/careers/
+  source_url: https://www.gdc.co.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Broadcasting Corporation (KBC) - Careers
+  type: gov_careers
+  org: Kenya Broadcasting Corporation
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kbc.co.ke/careers/
+  source_url: https://www.kbc.co.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Postal Corporation of Kenya - Careers
+  type: gov_careers
+  org: Postal Corporation of Kenya
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://posta.co.ke/careers/
+  source_url: https://posta.co.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Post Office Savings Bank (Postbank) - Careers
+  type: gov_careers
+  org: Kenya Post Office Savings Bank
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://postbank.co.ke/careers/
+  source_url: https://postbank.co.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya National Highways Authority (KeNHA) - Careers
+  type: gov_careers
+  org: Kenya National Highways Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kenha.co.ke/careers/
+  source_url: https://kenha.co.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Urban Roads Authority (KURA) - Job Opportunities
+  type: gov_careers
+  org: Kenya Urban Roads Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kura.go.ke/job-opportunities/
+  source_url: https://kura.go.ke/job-opportunities/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Rural Roads Authority (KeRRA) - Job Vacancies
+  type: gov_careers
+  org: Kenya Rural Roads Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kerra.go.ke/job-vacancies/
+  source_url: https://kerra.go.ke/job-vacancies/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Civil Aviation Authority (KCAA) - Vacancies
+  type: gov_careers
+  org: Kenya Civil Aviation Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kcaa.or.ke/about-us/careers/vacancies
+  source_url: https://www.kcaa.or.ke/about-us/careers/vacancies
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Maritime Authority (KMA) - Vacancies
+  type: gov_careers
+  org: Kenya Maritime Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kma.go.ke/vacancy/
+  source_url: https://kma.go.ke/vacancy/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Wildlife Service (KWS) - Careers
+  type: gov_careers
+  org: Kenya Wildlife Service
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kws.go.ke/careers/
+  - https://kws.go.ke/vacancies/
+  source_url: https://kws.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Forest Research Institute (KEFRI) - Careers
+  type: gov_careers
+  org: Kenya Forest Research Institute
+  group: national
+  category: Research Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kefri.org/components/human/human.html
+  source_url: https://www.kefri.org/components/human/human.html
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Agricultural and Livestock Research Organization (KALRO) - Jobs
+  type: gov_careers
+  org: KALRO
+  group: national
+  category: Research Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kalro.org/jobs-and-internship/
+  source_url: https://kalro.org/jobs-and-internship/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Marine and Fisheries Research Institute (KMFRI) - Careers
+  type: gov_careers
+  org: KMFRI
+  group: national
+  category: Research Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://careers.kmfri.go.ke/
+  source_url: https://careers.kmfri.go.ke/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Medical Supplies Authority (KEMSA) - Careers
+  type: gov_careers
+  org: KEMSA
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kemsa.co.ke/careers/
+  source_url: https://www.kemsa.co.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenyatta National Hospital (KNH) - Careers
+  type: gov_careers
+  org: Kenyatta National Hospital
+  group: national
+  category: Public Hospital
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://knh.or.ke/index.php/careers/
+  source_url: https://knh.or.ke/index.php/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Moi Teaching and Referral Hospital (MTRH) - Careers
+  type: gov_careers
+  org: Moi Teaching and Referral Hospital
+  group: national
+  category: Public Hospital
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.mtrh.go.ke/?page_id=68
+  source_url: https://www.mtrh.go.ke/?page_id=68
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Medical Training College (KMTC) - Careers
+  type: gov_careers
+  org: Kenya Medical Training College
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kmtc.ac.ke/resource-center/careers
+  source_url: https://kmtc.ac.ke/resource-center/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Institute of Curriculum Development (KICD) - Careers
+  type: gov_careers
+  org: Kenya Institute of Curriculum Development
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kicd.ac.ke/media-centre/careers/
+  source_url: https://kicd.ac.ke/media-centre/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya National Examinations Council (KNEC) - Careers
+  type: gov_careers
+  org: Kenya National Examinations Council
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.knec.ac.ke/careers/index.html
+  source_url: https://www.knec.ac.ke/careers/index.html
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Universities and Colleges Central Placement Service (KUCCPS) - Careers
+  type: gov_careers
+  org: KUCCPS
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kuccps.ac.ke/seeking-join-our-team
+  source_url: https://kuccps.ac.ke/seeking-join-our-team
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Higher Education Loans Board (HELB) - Careers
+  type: gov_careers
+  org: HELB
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.helb.co.ke/career/
+  source_url: https://www.helb.co.ke/career/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: TVET Authority - Vacancies
+  type: gov_careers
+  org: TVET Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://tvet.go.ke/vacancies
+  source_url: https://tvet.go.ke/vacancies
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Commission for University Education (CUE) - E-Recruitment
+  type: gov_careers
+  org: Commission for University Education
+  group: national
+  category: Government Commission
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://imis.cue.or.ke/eRecruitment/
+  source_url: https://imis.cue.or.ke/eRecruitment/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya National Qualifications Authority (KNQA) - Opportunities
+  type: gov_careers
+  org: Kenya National Qualifications Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://knqa.go.ke/opportunities/
+  - https://careers.knqa.go.ke/
+  source_url: https://knqa.go.ke/opportunities/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Industrial Training Authority (NITA) - Careers
+  type: gov_careers
+  org: National Industrial Training Authority
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.nita.go.ke/careers.html
+  source_url: https://www.nita.go.ke/careers.html
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya School of Government (KSG) - Careers
+  type: gov_careers
+  org: Kenya School of Government
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://ksg.ac.ke/careers-2/
+  source_url: https://ksg.ac.ke/careers-2/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Utalii College - Careers
+  type: gov_careers
+  org: Kenya Utalii College
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://utalii.ac.ke/careers/
+  source_url: https://utalii.ac.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: KASNEB - Careers
+  type: gov_careers
+  org: KASNEB
+  group: national
+  category: Professional Body
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kasneb.or.ke/careers
+  source_url: https://www.kasneb.or.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Accreditation Service (KENAS) - Careers
+  type: gov_careers
+  org: KENAS
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kenas.go.ke/careers
+  source_url: https://www.kenas.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Industrial Research and Development Institute (KIRDI) - Careers
+  type: gov_careers
+  org: KIRDI
+  group: national
+  category: Research Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kirdi.go.ke/careers
+  source_url: https://www.kirdi.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Industrial Property Institute (KIPI) - Careers
+  type: gov_careers
+  org: Kenya Industrial Property Institute
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kipi.go.ke/careers
+  source_url: https://www.kipi.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Anti-Counterfeit Authority (ACA) - Careers
+  type: gov_careers
+  org: Anti-Counterfeit Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.aca.go.ke/about-us-aca/careers
+  source_url: https://www.aca.go.ke/about-us-aca/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Construction Authority (NCA) - Careers
+  type: gov_careers
+  org: National Construction Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.nca.go.ke/careers
+  source_url: https://www.nca.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Environment Management Authority (NEMA) - Careers
+  type: gov_careers
+  org: NEMA
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://nema.go.ke/jobs-listings-loop/
+  - https://e-recruitment.nema.go.ke/
+  source_url: https://nema.go.ke/jobs-listings-loop/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Water Resources Authority (WRA) - Careers
+  type: gov_careers
+  org: Water Resources Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://wra.go.ke/careers/
+  source_url: https://wra.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Lake Victoria South Water Works Development Agency - Vacancies
+  type: gov_careers
+  org: Lake Victoria South Water Works Development Agency
+  group: national
+  category: Water Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.lvswwda.go.ke/vacancies/
+  source_url: https://www.lvswwda.go.ke/vacancies/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Coast Water Works Development Agency - Careers
+  type: gov_careers
+  org: Coast Water Works Development Agency
+  group: national
+  category: Water Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.cwwda.go.ke/careers
+  source_url: https://www.cwwda.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Northern Water Works Development Agency - Vacancies
+  type: gov_careers
+  org: Northern Water Works Development Agency
+  group: national
+  category: Water Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.nwwda.go.ke/index.php/news-events/vacancies
+  source_url: https://www.nwwda.go.ke/index.php/news-events/vacancies
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Tanathi Water Works Development Agency - Careers
+  type: gov_careers
+  org: Tanathi Water Works Development Agency
+  group: national
+  category: Water Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://tanathi.go.ke/wp/careers-1/
+  source_url: https://tanathi.go.ke/wp/careers-1/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Lake Basin Development Authority (LBDA) - Vacancies
+  type: gov_careers
+  org: Lake Basin Development Authority
+  group: national
+  category: Development Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.lbda.go.ke/open-vacancies/
+  source_url: https://www.lbda.go.ke/open-vacancies/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Coast Development Authority (CDA) - Careers
+  type: gov_careers
+  org: Coast Development Authority
+  group: national
+  category: Development Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.cda.go.ke/careers
+  source_url: https://www.cda.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kerio Valley Development Authority (KVDA) - Careers
+  type: gov_careers
+  org: Kerio Valley Development Authority
+  group: national
+  category: Development Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kvda.go.ke/careers
+  source_url: https://www.kvda.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Development Corporation (KDC) - Job Openings
+  type: gov_careers
+  org: Kenya Development Corporation
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kdc.go.ke/about-us/opportunities/job-openings
+  source_url: https://www.kdc.go.ke/about-us/opportunities/job-openings
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: KenTrade - Careers
+  type: gov_careers
+  org: KenTrade
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kentrade.go.ke/about-us/careers/
+  source_url: https://kentrade.go.ke/about-us/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Deposit Insurance Corporation (KDIC) - Careers
+  type: gov_careers
+  org: Kenya Deposit Insurance Corporation
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kdic.go.ke/careers
+  source_url: https://www.kdic.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Insurance Regulatory Authority (IRA) - Careers
+  type: gov_careers
+  org: Insurance Regulatory Authority
+  group: national
+  category: Regulatory Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.ira.go.ke/careers/
+  source_url: https://www.ira.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Capital Markets Authority (CMA) - Careers
+  type: gov_careers
+  org: Capital Markets Authority
+  group: national
+  category: Regulatory Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.cma.or.ke/careers/
+  source_url: https://www.cma.or.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Competition Authority of Kenya (CAK) - Careers
+  type: gov_careers
+  org: Competition Authority of Kenya
+  group: national
+  category: Regulatory Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.cak.go.ke/careers
+  source_url: https://www.cak.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Policyholders Compensation Fund (PCF) - Vacancies
+  type: gov_careers
+  org: Policyholders Compensation Fund
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.pcf.go.ke/index.php?option=com_content&view=category&id=11&Itemid=137
+  source_url: https://www.pcf.go.ke/index.php?option=com_content&view=category&id=11&Itemid=137
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Micro and Small Enterprises Authority (MSEA) - Careers
+  type: gov_careers
+  org: Micro and Small Enterprises Authority
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://msea.go.ke/careers/
+  source_url: https://msea.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya National Trading Corporation (KNTC) - Careers
+  type: gov_careers
+  org: Kenya National Trading Corporation
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kntc.go.ke/careers
+  source_url: https://www.kntc.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: New Kenya Co-operative Creameries (New KCC) - Careers
+  type: gov_careers
+  org: New Kenya Co-operative Creameries
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.newkcc.co.ke/careers-2/
+  source_url: https://www.newkcc.co.ke/careers-2/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Cereals and Produce Board (NCPB) - Vacancies
+  type: gov_careers
+  org: National Cereals and Produce Board
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://ncpb.co.ke/vacancies/
+  source_url: https://ncpb.co.ke/vacancies/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Dairy Board (KDB) - Careers
+  type: gov_careers
+  org: Kenya Dairy Board
+  group: national
+  category: Regulatory Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kdb.go.ke/careers/
+  source_url: https://kdb.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Tea Board of Kenya - Vacancies
+  type: gov_careers
+  org: Tea Board of Kenya
+  group: national
+  category: Regulatory Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.teaboard.or.ke/about-us/vacancies
+  source_url: https://www.teaboard.or.ke/about-us/vacancies
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Ordnance Factories Corporation (KOFC) - Careers
+  type: gov_careers
+  org: Kenya Ordnance Factories Corporation
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kofc.co.ke/careers/
+  source_url: https://kofc.co.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Numerical Machining Complex (NMC) - Career Opportunities
+  type: gov_careers
+  org: Numerical Machining Complex
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://nmc.go.ke/procurement-opportunities-2/
+  source_url: https://nmc.go.ke/procurement-opportunities-2/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Communications Authority of Kenya (CA) - Careers
+  type: gov_careers
+  org: Communications Authority of Kenya
+  group: national
+  category: Regulatory Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.ca.go.ke/careers
+  source_url: https://www.ca.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya National Innovation Agency (KENIA) - Careers
+  type: gov_careers
+  org: Kenya National Innovation Agency
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kenia.go.ke/careers
+  source_url: https://www.kenia.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Space Agency (KSA) - Careers
+  type: gov_careers
+  org: Kenya Space Agency
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://ksa.go.ke/ksa-careers.html
+  source_url: https://ksa.go.ke/ksa-careers.html
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Commission for Science, Technology and Innovation (NACOSTI) - Careers
+  type: gov_careers
+  org: NACOSTI
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.nacosti.go.ke/careers/
+  source_url: https://www.nacosti.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Education Network (KENET) - Recruitment Portal
+  type: gov_careers
+  org: KENET
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://recruitment.kenet.or.ke/
+  source_url: https://recruitment.kenet.or.ke/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Youth Service (NYS) - Jobs
+  type: gov_careers
+  org: National Youth Service
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.nys.go.ke/jobs
+  source_url: https://www.nys.go.ke/jobs
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya National Library Service (KNLS) - Careers
+  type: gov_careers
+  org: Kenya National Library Service
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.knls.ac.ke/careers/
+  source_url: https://www.knls.ac.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Council for Persons with Disabilities (NCPWD) - Careers
+  type: gov_careers
+  org: National Council for Persons with Disabilities
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://ncpwd.go.ke/careers/
+  source_url: https://ncpwd.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Authority for the Campaign Against Alcohol and Drug Abuse (NACADA)
+    - Careers
+  type: gov_careers
+  org: NACADA
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.nacada.go.ke/careers
+  source_url: https://www.nacada.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Ethics and Anti-Corruption Commission (EACC) - Careers
+  type: gov_careers
+  org: Ethics and Anti-Corruption Commission
+  group: national
+  category: Independent Commission
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://eacc.go.ke/en/default/careers/
+  - https://jobs.integrity.go.ke/
+  source_url: https://eacc.go.ke/en/default/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Independent Policing Oversight Authority (IPOA) - Careers
+  type: gov_careers
+  org: Independent Policing Oversight Authority
+  group: national
+  category: Independent Commission
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.ipoa.go.ke/ipoa/careers
+  source_url: https://www.ipoa.go.ke/ipoa/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Police Service Commission (NPSC) - Advertised Jobs
+  type: gov_careers
+  org: National Police Service Commission
+  group: national
+  category: Independent Commission
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.npsc.go.ke/advertised-jobs/
+  - https://www.npsc.go.ke/internship/
+  source_url: https://www.npsc.go.ke/advertised-jobs/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Commission on Administrative Justice (CAJ/Ombudsman) - Careers
+  type: gov_careers
+  org: Commission on Administrative Justice
+  group: national
+  category: Independent Commission
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.ombudsman.go.ke/careers
+  source_url: https://www.ombudsman.go.ke/careers
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Salaries and Remuneration Commission (SRC) - Careers
+  type: gov_careers
+  org: Salaries and Remuneration Commission
+  group: national
+  category: Independent Commission
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://src.go.ke/careers/
+  - https://src.go.ke/work-with-us/internship
+  source_url: https://src.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Commission on Revenue Allocation (CRA) - Careers
+  type: gov_careers
+  org: Commission on Revenue Allocation
+  group: national
+  category: Independent Commission
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://cra.go.ke/careers/
+  source_url: https://cra.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Office of the Registrar of Political Parties (ORPP) - Careers
+  type: gov_careers
+  org: Office of the Registrar of Political Parties
+  group: national
+  category: Constitutional Office
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://orpp.or.ke/careers-5/
+  source_url: https://orpp.or.ke/careers-5/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: National Land Commission (NLC) - Careers
+  type: gov_careers
+  org: National Land Commission
+  group: national
+  category: Constitutional Office
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://landcommission.go.ke/careers/
+  - https://recruitment.landcommission.go.ke:2022/
+  source_url: https://landcommission.go.ke/careers/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya National Shipping Line (KNSL) - Careers
+  type: gov_careers
+  org: Kenya National Shipping Line
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.knsl.go.ke/careers-0
+  source_url: https://www.knsl.go.ke/careers-0
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'
+- name: Kenya Literature Bureau (KLB) - Careers
+  type: gov_careers
+  org: Kenya Literature Bureau
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://klb.co.ke/careers-2/
+  source_url: https://klb.co.ke/careers-2/
+  notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
+  last_checked: '2026-12-21'

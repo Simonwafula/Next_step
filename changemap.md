@@ -1382,3 +1382,22 @@ Added to `main.css`:
 ### Notes
 - Merge work was performed in `/tmp/nextstep-main-clean` to avoid touching the dirty `/home/nextstep.co.ke/public_html` feature worktree.
 - `.pilot/tasks/` is absent in this checkout, so status was recorded in `changemap.md` and handoff files.
+
+## GOV-01 Government Ingestion Quality (2026-12-21) — DONE
+
+### What changed
+- Added shared `backend/app/ingestion/gov_quality.py` URL/content quality rules: canonical URLs and dedupe keys, private-IP/DNS/SSRF checks, official-host checks, auth/social/listing/spam/generic-title detection, non-job document signals, and real job-advert signal validation.
+- Hardened `backend/app/ingestion/connectors/gov_careers.py`: safe retrying fetches with per-source stats, host restriction for `gov_careers`, URL canonicalization, DOCX/PDF text extraction, application-link discovery, and removal of the listing-page fallback so seeds/listings are never stored as jobs.
+- Updated `backend/app/ingestion/runner.py`: only Active/Verified sources run; records `success`/`incremental`, `degraded`, or `error` plus per-source stats in `IngestionState.meta_json["last_run"]`; rolls back on exceptions.
+- Rewrote `backend/app/services/gov_quarantine_service.py`: hard violations are removed regardless of quality score; soft content failures only when quality is missing or below the threshold; supports dry-run and canonical duplicate grouping.
+- Expanded `backend/app/ingestion/government_sources.yaml` with 82 live-verified SAGA/parastatal careers sources (117 Active/Verified sources, 450 URLs total) and removed 5 private-company entries from the government list (Safaricom, KCB, Equity, Kenya Airways, Nation Media).
+- Added regression tests in `test_gov_careers_quality_gates.py`, `test_gov_ingestion_runner.py`, and `test_gov_quarantine_service.py`.
+
+### Verification
+- `/tmp/ns-dev/bin/ruff format --check` and `/tmp/ns-dev/bin/ruff check` on changed files -> clean.
+- `DATABASE_URL=sqlite:// /tmp/ns-dev/bin/pytest -q backend/tests/test_gov_careers_quality_gates.py backend/tests/test_gov_ingestion_runner.py backend/tests/test_gov_quarantine_service.py backend/tests/test_gov_processing_service.py backend/tests/test_pipeline_service.py` -> `26 passed`.
+- Production dry-run (`quarantine_government_nonjobs(..., dry_run=True)` on `nextstep_lmi`): scanned 1,304 active `gov_careers` rows; 1,166 would be quarantined, 138 remain; reasons: non_job_document 372, non_job_signal 273, listing_page 195, duplicate_url 131, no_job_signals 129, generic_title 48, social_or_share 11, auth_page 4, spam_content 2, unsafe_url 1; soft_skipped_high_quality 1. Production DB was not modified.
+
+### Notes
+- Applying the production quarantine and deploying/merging this branch require owner approval. Production dry-run samples were reviewed; obvious job adverts (e.g. KNBS vacancy adverts) are retained while Hansard/order papers, tender/procurement PDFs, auth/share URLs, and duplicate URL variants are flagged.
+- The live pipeline timer still runs `--no-ingest --no-embed`; government ingestion is not scheduled by the active timer.
