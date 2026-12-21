@@ -14,8 +14,10 @@ from app.db.models import (
     EmployerAccount,
     JobDedupeMap,
     JobPost,
+    JobSkill,
     Location,
     Organization,
+    Skill,
     TitleNorm,
     User,
 )
@@ -194,3 +196,96 @@ def test_offline_audit_reports_schema_without_writes(tmp_path):
     before = complete.read_bytes()
     assert audit(complete)["metrics"]["active"]["count"] == 0
     assert complete.read_bytes() == before
+
+
+COMPANIES = "/api/management/companies"
+
+
+@pytest.mark.parametrize("role", ["viewer", "finance", "ordinary"])
+def test_directory_denied_even_with_direct_link(staff, monkeypatch, role):
+    client, _, user = staff
+    monkeypatch.setattr(settings, "MANAGEMENT_ROLES", json.dumps({user.uuid: role}))
+    for suffix in ("", "/1", "/1/vacancies"):
+        assert client.get(COMPANIES + suffix).status_code == 403
+    del client.headers["Authorization"]
+    assert client.get(COMPANIES).status_code == 401
+
+
+@pytest.fixture()
+def directory(staff, monkeypatch):
+    client, db, user = staff
+    monkeypatch.setattr(settings, "MANAGEMENT_ROLES", json.dumps({user.uuid: "manager"}))
+    db.add_all([
+        Organization(id=1, name="Example 100%", sector="Energy", verified=True),
+        Organization(id=2, name="Dormant"),
+        Organization(id=3, name="Unknown Company"),
+        Organization(id=4, name="Other"),
+        TitleNorm(id=1, canonical_title="Analyst", family="Data"),
+        Skill(id=1, name="SQL"),
+        Location(id=1, city="Nakuru"),
+    ])
+    db.flush()
+    db.add(EmployerAccount(org_id=1, plan="growth", is_verified=False))
+    for i in range(1, 8):
+        db.add(JobPost(
+            id=i, source="example", title_raw="Data Analyst",
+            url=f"https://example.org/{i}", title_norm_id=1, education="Degree",
+            org_id=1 if i <= 4 else {5:3, 6:4, 7:None}[i],
+            is_active=i != 3, location_id=1 if i==1 else None,
+            salary_min=50000, currency="KES",
+        ))
+    db.flush()
+    db.add_all([JobSkill(job_post_id=1, skill_id=1) for _ in range(2)])
+    for i, status in ((2,"pending"),(4,"merged")):
+        db.add(JobDedupeMap(job_id=i,canonical_job_id=1,similarity_score=0.92,status=status))
+    db.commit()
+    return client, user
+
+
+def test_directory_filters_counts_and_pagination(directory):
+    client, _ = directory
+    metrics = client.get(URL).json()["metrics"]
+    for group, metric, expected in (("all","companies",4),("registered","employers",1),("hiring","hiring",2)):
+        response = client.get(COMPANIES, params={"group":group})
+        assert response.status_code == 200
+        assert response.json()["total"] == metrics[metric]["count"] == expected
+    for params in ({"q":"%"},{"sector":"ENER"},{"location":"nakuru"},{"verified":True}):
+        row, = client.get(COMPANIES, params=params).json()["items"]
+        assert row["id"] == 1 and row["active"] == 2 and row["total"] == 3
+    assert client.get(COMPANIES+"?group=no_active").json()["items"][0]["id"] == 2
+    assert client.get(COMPANIES+"?group=captured").json()["total"] == 3
+    assert client.get(COMPANIES+"?q=absent").json()["total"] == 0
+    ids = [client.get(COMPANIES,params={"limit":1,"offset":i}).json()["items"][0]["id"] for i in range(4)]
+    assert ids == [1,4,3,2]
+    assert client.get(COMPANIES+"?offset=8").json()["total"] == 4
+    assert client.get(COMPANIES+"?limit=101").status_code == 422
+    assert client.get(COMPANIES+"?sort=invalid").status_code == 422
+
+
+def test_profile_evidence_and_account_visibility(directory, monkeypatch):
+    client, user = directory
+    response = client.get(COMPANIES+"/1")
+    assert "no-store" in response.headers["cache-control"]
+    data = response.json()
+    assert data["verified"] and not data["account_verified"]
+    assert "plan" not in data and "growth" not in response.text
+    assert len(data["history"]) == 12
+    assert sum(p["count"] for p in data["history"]) == 3
+    assert data["breakdown"]["skills"] == [{"label":"SQL", "count":1}]
+    assert data["breakdown"]["roles"] == [{"label":"Analyst", "count":3}]
+    assert client.get(COMPANIES+"/2").json()["total"] == 0
+    assert client.get(COMPANIES+"/999").status_code == 404
+    monkeypatch.setattr(settings,"ADMIN_EMAILS",user.email)
+    assert client.get(COMPANIES+"/1").json()["plan"] == "growth"
+
+
+def test_vacancies_exclude_merged_and_other_companies(directory):
+    client, _ = directory
+    path = COMPANIES+"/1/vacancies"
+    for state, ids in (("all",{1,2,3}),("active",{1,2}),("inactive",{3})):
+        payload = client.get(path,params={"state":state}).json()
+        assert {row["id"] for row in payload["items"]} == ids
+        assert payload["total"] == len(ids)
+    assert client.get(path+"?limit=1&offset=1").json()["items"][0]["id"] == 2
+    assert client.get(COMPANIES+"/2/vacancies").json()["items"] == []
+    assert client.get(COMPANIES+"/99/vacancies").status_code == 404

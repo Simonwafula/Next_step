@@ -68,7 +68,7 @@ COVERAGE = {
 }
 
 
-def _known(column):
+def known_value(column):
     return func.lower(func.trim(func.coalesce(column, ""))).not_in(
         ["", "unknown", "unknown company", "unspecified", "n/a", "none"]
     )
@@ -78,18 +78,23 @@ def _count(condition):
     return func.count(case((condition, 1)))
 
 
-def catalogue_snapshot(db: Session, *, include_audit: bool) -> dict:
-    """One statement, no per-job reads and no joins to multi-valued attributes."""
-    other = JobDedupeMap.canonical_job_id != JobPost.id
-    merged = and_(other, JobDedupeMap.status == "merged")
-    retained = or_(
+def retained_post():
+    """Requires a left join to JobDedupeMap by posting ID."""
+    return or_(
         JobDedupeMap.job_id.is_(None),
         JobDedupeMap.canonical_job_id == JobPost.id,
         JobDedupeMap.status != "merged",
     )
+
+
+def catalogue_snapshot(db: Session, *, include_audit: bool) -> dict:
+    """One statement, no per-job reads and no joins to multi-valued attributes."""
+    other = JobDedupeMap.canonical_job_id != JobPost.id
+    merged = and_(other, JobDedupeMap.status == "merged")
+    retained = retained_post()
     active = and_(retained, JobPost.is_active.is_(True))
-    named = _known(Organization.name)
-    titled = _known(TitleNorm.canonical_title)
+    named = known_value(Organization.name)
+    titled = known_value(TitleNorm.canonical_title)
     columns = [
         select(func.count(Organization.id))
         .correlate(None)
@@ -126,7 +131,7 @@ def catalogue_snapshot(db: Session, *, include_audit: bool) -> dict:
                 _count(and_(active, named)).label("company"),
                 _count(and_(active, titled)).label("role"),
                 _count(
-                    and_(active, or_(_known(Location.city), _known(Location.region)))
+                    and_(active, or_(known_value(Location.city), known_value(Location.region)))
                 ).label("place"),
                 _count(
                     and_(active, or_(JobPost.salary_min > 0, JobPost.salary_max > 0))
