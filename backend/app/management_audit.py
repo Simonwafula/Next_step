@@ -29,14 +29,44 @@ REQUIRED = {
 }
 
 
-def audit(path: Path) -> dict:
+DIRECTORIES = {
+    **REQUIRED,
+    "organization": REQUIRED["organization"] | {"sector", "verified"},
+    "employer_account": REQUIRED["employer_account"] | {"is_verified", "plan"},
+    "title_norm": REQUIRED["title_norm"] | {"family"},
+    "location": REQUIRED["location"] | {"raw"},
+    "job_skill": {"job_post_id", "skill_id"},
+    "skill": {"id", "name"},
+    "job_entities": {"job_id", "experience"},
+    "job_post": REQUIRED["job_post"]
+    | {
+        "source",
+        "url",
+        "source_url",
+        "application_url",
+        "first_seen",
+        "title_raw",
+        "description_raw",
+        "description_clean",
+        "requirements_raw",
+        "education",
+        "seniority",
+        "tenure",
+        "repost_count",
+        "currency",
+    },
+}
+
+
+def audit(path: Path, *, directories: bool = False) -> dict:
     uri = path.resolve(strict=True).as_uri() + "?mode=ro"
     engine = create_engine("sqlite://", creator=lambda: sqlite3.connect(uri, uri=True))
     try:
         with Session(engine) as db:
             schema = inspect(db.connection())
             missing = []
-            for table, required in REQUIRED.items():
+            tables = DIRECTORIES if directories else REQUIRED
+            for table, required in tables.items():
                 if not schema.has_table(table):
                     missing.append(table)
                     continue
@@ -54,7 +84,9 @@ def audit(path: Path) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("catalogue", type=Path, help="Existing SQLite snapshot")
-    result = audit(parser.parse_args().catalogue)
+    parser.add_argument("--directories", action="store_true")
+    args = parser.parse_args()
+    result = audit(args.catalogue, directories=args.directories)
     print(json.dumps(result, indent=2))
     if "missing_schema" in result:
         raise SystemExit(2)
