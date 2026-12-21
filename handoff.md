@@ -1888,3 +1888,7 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Tests: 47 passed across pesapal/payment/subscription/career-pathways/skills-gap; ruff clean; JS syntax checked; sandbox probe passed.
 - Next: owner supplies Pesapal sandbox or live consumer key/secret for `/home/nextstep.co.ke/.env` (sandbox demo keys: https://developer.pesapal.com/api3-demo-keys.txt), then merge branch, pull, restart `nextstep-backend.service`, and run a real sandbox payment journey (AUD-09/AUD-15). Stripe/M-Pesa placeholders remain.
 
+
+## GUEST-01 · 2026-12-21
+
+Baseline verified on the isolated catalogue. See [search evidence](docs/guest-search.md). GUEST-02 ranking is next. VPS shell remains unavailable.

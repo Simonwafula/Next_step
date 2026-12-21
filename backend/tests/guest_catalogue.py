@@ -81,7 +81,10 @@ def measure():
                     response = client.get(link, follow_redirects=False)
                     link = response.headers.get("location")
                 reached += int(link in destinations[job["id"]])
-            print("GUEST_RESULT", json.dumps([query, ids, len(relevant.intersection(ids)), reached, checked]))
+            print(
+                "GUEST_RESULT",
+                json.dumps([query, ids, len(relevant.intersection(ids)), reached, checked]),
+            )
 
 
 if __name__ == "__main__":
