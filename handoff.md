@@ -1900,3 +1900,7 @@ Ranked the full query before pagination. [Ranking checks](https://github.com/Sim
 ## GUEST-03 · 2026-12-21
 
 Chrome verified degree and keyword reasons and discovery dates in [the guest journey](https://github.com/Simonwafula/Next_step/actions/runs/50807217353). RSS publication dates persist across enrichment. [Formatting and Node date cases](https://github.com/Simonwafula/Next_step/actions/runs/50807573401) passed. GUEST-04 link handling is next.
+
+## GUEST-04 · 2026-12-21
+
+Guest degree and keyword cards now share destination selection with the public redirect. Chrome verified both destinations and the absent-action case as part of AUD-15. The controlled comparison and live check instructions are in [guest search evidence](docs/guest-search.md). [CI](https://github.com/Simonwafula/Next_step/actions/runs/50808079996) passed 625 backend tests with 12 skips, plus lint, formatting, Node and Chrome. AUD-15 live verification remains open.
