@@ -342,3 +342,22 @@ def test_ingest_blocks_private_ip_links_and_records_failure(
     assert stats["attempted"] == 1
     assert stats["succeeded"] == 1
     assert stats["links_matched"] == 0
+
+
+def test_redirect_target_checked_before_second_request(monkeypatch):
+    httpx = gov_careers.httpx
+    visited = []
+
+    def respond(request):
+        visited.append(str(request.url))
+        return httpx.Response(302, headers={"Location": "https://localhost/"})
+
+    monkeypatch.setattr(gov_quality, "_resolved_host_is_public", lambda host: True)
+    with httpx.Client(
+        transport=httpx.MockTransport(respond),
+        follow_redirects=True,
+        event_hooks={"request": [gov_careers._validate_request_target]},
+    ) as client:
+        with pytest.raises(ValueError, match="Blocked non-public"):
+            client.get("https://example.org/jobs")
+    assert visited == ["https://example.org/jobs"]
