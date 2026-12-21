@@ -22,3 +22,30 @@ Count distinct vacancies matching the labelled role, skill and city in the first
 Total 0/50 relevant slots and 40/40 fixture links. Ten slots were empty. No unresolved fixture links.
 
 Reproduce from the repository root in a test environment with `DATABASE_URL=sqlite:// NEXTSTEP_DISABLE_TRANSFORMERS=1 PYTHONPATH=backend python backend/tests/guest_catalogue.py`.
+
+## After GUEST-02 to GUEST-04
+
+[Verification run](https://github.com/Simonwafula/Next_step/actions/runs/50808079996) with the same fixture definitions, timestamps and query order. Every eligible row competes before the page limit for combined degree, skill and place queries. Explicit location and county filters take precedence over inferred places. City matches sort first, then skill count, then recency and job ID. Simple keyword queries retain their existing ranking.
+
+| Query | First five IDs | Relevant / 5 | Fixture links reached / checked |
+| --- | --- | --- | --- |
+| economics degree, Excel, Nairobi | 104, 103, 102, 101, 100 | 5 | 5/5 |
+| statistics graduate, SQL, Kisumu | 204, 203, 202, 201, 200 | 5 | 5/5 |
+| degree in finance, CPA, Mombasa | 304, 303, 302, 301, 300 | 5 | 5/5 |
+| computer science degree, Python, Nakuru | 404, 403, 402, 401, 400 | 5 | 5/5 |
+| public health degree, DHIS2, Eldoret | 504, 503, 502, 501, 500 | 5 | 5/5 |
+| marketing graduate, SEO, Nairobi | 604, 603, 602, 601, 600 | 5 | 5/5 |
+| education degree, Moodle, Thika | 704, 703, 702, 701, 700 | 5 | 5/5 |
+| psychology graduate, HRIS, Machakos | 804, 803, 802, 801, 800 | 5 | 5/5 |
+| auditor, Excel, Mombasa | 904, 903, 902, 901, 900 | 5 | 5/5 |
+| data analyst, SQL, Nairobi | 1004, 1003, 1002, 1001, 1000 | 5 | 5/5 |
+
+Total 50/50 relevant slots and 50/50 fixture destinations. No unresolved fixture links. No live employer sites were contacted. These counts measure the deliberately constructed ordering cases only.
+
+## Guest checks for AUD-15
+
+Run `node backend/tests/seeker_flows.cjs` and `PYTHONPATH=backend python backend/tests/seeker_browser.py` with Chrome and the development dependencies. The browser uses temporary SQLite, checks the guest paths before sign-in, and follows the account flow at mobile and desktop widths.
+
+- For a degree and a keyword query, confirm the skill and duty station are supported by the advert. Verify publisher dates where available and “First seen by NextStep” otherwise. Neither date should appear if both are missing.
+- Verify Apply for a distinct form, View listing for the source fallback and no action without a usable target. Read each public redirect without submitting an application.
+- For live verification, record a dated catalogue snapshot and repeat the ten queries. Inspect each visible link for a specific vacancy still accepting applications. Record unavailable, expired and unverified destinations separately. Do not infer live availability from a successful redirect.

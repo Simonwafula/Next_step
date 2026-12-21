@@ -1900,3 +1900,15 @@ Ranked the full query before pagination. [Ranking checks](https://github.com/Sim
 ## GUEST-03 · 2026-12-21
 
 Chrome verified degree and keyword reasons and discovery dates in [the guest journey](https://github.com/Simonwafula/Next_step/actions/runs/50807217353). RSS publication dates persist across enrichment. [Formatting and Node date cases](https://github.com/Simonwafula/Next_step/actions/runs/50807573401) passed. GUEST-04 link handling is next.
+
+## GUEST-04 · 2026-12-21
+
+Guest degree and keyword cards now share destination selection with the public redirect. Chrome verified both destinations and the absent-action case as part of AUD-15. The controlled comparison and live check instructions are in [guest search evidence](docs/guest-search.md). [CI](https://github.com/Simonwafula/Next_step/actions/runs/50808079996) passed 625 backend tests with 12 skips, plus lint, formatting, Node and Chrome. AUD-15 live verification remains open.
+
+## Guest search and package verification · 2026-12-21
+
+[GUEST-01 to GUEST-04](docs/guest-search.md) cover ten controlled Kenyan queries. The score moved from 0/50 exact matches to 50/50 when deliberately newer near misses competed with older results. The fixture comparison does not measure real vacancy availability. Feature tips verified on GitHub include ec6f7368, e59f1d9c, 76ac8f8c, e4032b13.
+
+The runtime declares ratelimit, requests, urllib3 and email-validator. Matplotlib uses 3.9.4. Pytest, pytest-asyncio, Ruff and Playwright belong to the development environment. [CI](https://github.com/Simonwafula/Next_step/actions/runs/50808168815) used Python 3.11, a clean virtual environment and CPU Torch 2.3.1. All 637 backend tests passed with 25 warnings. Both pip checks, Ruff, Node and Chrome passed. Embedding downloads were disabled for these isolated tests.
+
+VPS deployment remains BLOCKED. Running git status and pip check failed before shell startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. No production changes. After access is restored, inspect local edits and follow the migration runbook before switching the live checkout. Verify the runtime separately for AUD-21, then check public guest results and employer links under AUD-15.
