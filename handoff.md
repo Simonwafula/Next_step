@@ -2,6 +2,8 @@
 
 ## 2026-12-21 (DS-13 search session id join)
 
+Pushed to `origin/feat/DS-13-search-session-id` (head `15b7e17`).
+
 Branch `feat/DS-13-search-session-id`, stacked on `feat/DS-02-salary-from-data`, not merged or deployed. Search logs now store the visitor `ns_session` cookie id (set on first search, reused on apply), so offline evaluation can join searches to applies. Next open item: DS-14 admin-only model reports.
 
 ## 2026-12-12 (DS-02 salary from data)
