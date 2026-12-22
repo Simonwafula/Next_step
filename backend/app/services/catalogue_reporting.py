@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 from sqlalchemy import distinct, extract, func, select
 
-from ..db.models import JobDedupeMap, JobPost
+from ..db.models import JobDedupeMap, JobPost, JobSkill, Skill
 from .management_metrics import known_value, retained_post
 
 
@@ -57,3 +57,20 @@ def top_values(db, scope, field, *joins):
         .limit(5)
     ).all()
     return [{"label": value, "count": count} for value, count in rows]
+
+
+def label_key(field):
+    return func.lower(func.trim(field))
+
+
+def requirement_scope(kind, name):
+    value = func.lower(name.strip())
+    if kind == "education":
+        return known_value(JobPost.education) & (label_key(JobPost.education) == value)
+    jobs = (
+        select(JobSkill.job_post_id)
+        .join(Skill, Skill.id == JobSkill.skill_id)
+        .where(known_value(Skill.name), label_key(Skill.name) == value)
+        .correlate(None)
+    )
+    return JobPost.id.in_(jobs)
