@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## OPS-22 · 2026-12-22
+
+Verified the combined code at `9fd262f` on `origin/feat/OPS-22-integration`. All 27 published feature tips at review time are ancestors. The integration includes MGT-00 through MGT-05, DS-01 through DS-05, DS-13 through DS-15, PIPE-04, PIPE-05, EMB-01, GOV-01 and OPS-21. Kept the Monday ranking timer, shared write lock, guest link selection and session tracking. The two existing scraper edits match the tracked PIPE-05 versions byte for byte.
+
+The first two runs exposed shared lock permissions, a persisted test model and Alembic disabling application loggers. Isolated test files and preserved loggers. With DATABASE_URL=sqlite:// and transformer downloads disabled, backend pytest passed 755 with 12 skips for the missing spaCy English model. Ruff check and format, Node seeker flows, changed frontend JS syntax, scheduler shell syntax and git diff --check passed. No production service restart, migration, timer install or model rebuild.
+
 ## REPO-01 · 2026-12-20
 
 Combined the seeker interface and account work with the audit fixes for signing keys, deduplication and scoring, plus pipeline locking, logging and the embedding migration. The merge includes all 40 reviewed feature branch tips. The four guest search follow-ups use GUEST-01 through GUEST-04 because their original audit numbers overlap existing work.

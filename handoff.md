@@ -1,5 +1,18 @@
 # Handoff
 
+## OPS-22 · 2026-12-22
+
+Verified `9fd262f` on `origin/feat/OPS-22-integration` including all 27 published feature tips checked on 2026-12-22. The release target is main. Backend tests passed 755 with 12 skips for en_core_web_sm. Ruff, Node and shell checks passed. Pilot CLI was unavailable. Handled session continuity in the tracked logs.
+
+Before deployment, review the migration through d5e6f7a8b9c0 with a backup, configure an application-owned shared lock directory per docs/runbook.md and plan the e5 vector rebuild. No services, runtime dependencies, database or timers changed in this task.
+
+Review follow-ups for unpublished work
+
+- PIPE-06 at 07b46dc returns the stored audit unchanged through _last_pipeline_audit. Filter nested fields and remove analytics free text from the response. Test with a synthetic message.
+- EMB-02 builds its IVFFlat fallback before backfilling the vector column. Load vectors first and check the index on PostgreSQL.
+- Reconcile the draft GOV-01 government-only ingestion job with PIPE-04's dedicated ingestion timer to prevent duplicate source runs. The local AUD-26 through AUD-31 branch remains separate.
+- DS-05 anchors growth windows to the last posting date. Check stale feeds before treating the result as the current calendar week. Next operational check is AUD-21 runtime verification.
+
 ## REPO-01 · 2026-12-20
 
 Combined the seeker interface and account work with the audit fixes for signing keys, deduplication and scoring, plus pipeline locking, logging and the embedding migration. The merge includes all 40 reviewed feature branch tips. The four guest search follow-ups use GUEST-01 through GUEST-04 because their original audit numbers overlap existing work.
