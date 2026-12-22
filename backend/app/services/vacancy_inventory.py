@@ -15,7 +15,7 @@ from ..db.models import (
     Skill,
     TitleNorm,
 )
-from .company_directory import _timestamp
+from .catalogue_reporting import timestamp
 from .job_links import destination, listing_url
 from .management_metrics import coverage_checks, retained_post
 
@@ -63,7 +63,7 @@ def _record(row):
         job["canonical_job_id"] = None
     job["duplicate"] = status if job["canonical_job_id"] else None
     for key in ("first_seen", "last_seen"):
-        job[key] = _timestamp(job[key])
+        job[key] = timestamp(job[key])
     return {k: v for k, v in job.items() if not k.startswith("has_")}
 
 

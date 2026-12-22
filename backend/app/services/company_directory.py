@@ -1,13 +1,10 @@
 """Read-only reporting on captured organizations and their retained postings."""
 
-from datetime import datetime, timezone
-
-from sqlalchemy import case, distinct, extract, func, or_, select
+from sqlalchemy import case, func, or_, select
 from sqlalchemy.orm import Session
 
 from ..db.models import (
     EmployerAccount,
-    JobDedupeMap,
     JobPost,
     JobSkill,
     Location,
@@ -15,29 +12,13 @@ from ..db.models import (
     Skill,
     TitleNorm,
 )
+from .catalogue_reporting import posting_history, retained_postings, timestamp, top_values
 from .job_links import listing_url
-from .management_metrics import known_value, retained_post
-
-
-def _timestamp(value):
-    if value is None:
-        return None
-    if value.tzinfo is None:
-        value = value.replace(tzinfo=timezone.utc)
-    return value.isoformat()
-
-
-def _postings(*columns):
-    return (
-        select(*columns)
-        .select_from(JobPost)
-        .outerjoin(JobDedupeMap, JobDedupeMap.job_id == JobPost.id)
-        .where(retained_post())
-    )
+from .management_metrics import known_value
 
 
 def _companies(company_id=None):
-    totals = _postings(
+    totals = retained_postings(
         JobPost.org_id,
         func.count().label("total"),
         func.count(case((JobPost.is_active.is_(True), 1))).label("active"),
@@ -71,8 +52,8 @@ def _companies(company_id=None):
 def _company(row):
     return {
         **row,
-        "first_seen": _timestamp(row["first_seen"]),
-        "last_seen": _timestamp(row["last_seen"]),
+        "first_seen": timestamp(row["first_seen"]),
+        "last_seen": timestamp(row["last_seen"]),
         "inactive": row["total"] - row["active"],
     }
 
@@ -89,7 +70,7 @@ def directory(
     if location.strip():
         # Match places where the company has posted. Preserve all-time totals.
         places = (
-            _postings(JobPost.org_id)
+            retained_postings(JobPost.org_id)
             .join(Location, Location.id == JobPost.location_id)
             .where(
                 or_(
@@ -137,40 +118,6 @@ def directory(
     }
 
 
-def _history(db, company_id):
-    now = datetime.now(timezone.utc)
-    first = now.year * 12 + now.month - 1 - 11
-    start = datetime(first // 12, first % 12 + 1, 1)
-    year = extract("year", JobPost.first_seen)
-    month = extract("month", JobPost.first_seen)
-    rows = db.execute(
-        _postings(year, month, func.count())
-        .where(JobPost.org_id == company_id, JobPost.first_seen >= start)
-        .group_by(year, month)
-    ).all()
-    counts = {(int(y), int(m)): count for y, m, count in rows}
-    return [
-        {"month": f"{y}-{m:02d}", "count": counts.get((y, m), 0)}
-        for i in range(first, first + 12)
-        for y, m in [(i // 12, i % 12 + 1)]
-    ]
-
-
-def _top(db, company_id, field, *joins):
-    label = func.trim(field)
-    volume = func.count(distinct(JobPost.id))
-    stmt = _postings(label, volume)
-    for table, condition in joins:
-        stmt = stmt.outerjoin(table, condition)
-    rows = db.execute(
-        stmt.where(JobPost.org_id == company_id, known_value(label))
-        .group_by(label)
-        .order_by(volume.desc(), label)
-        .limit(5)
-    ).all()
-    return [{"label": value, "count": count} for value, count in rows]
-
-
 def profile(db: Session, company_id: int, *, show_plan: bool):
     row = db.execute(_companies(company_id)).mappings().one_or_none()
     if row is None:
@@ -180,31 +127,32 @@ def profile(db: Session, company_id: int, *, show_plan: bool):
         company["plan"] = db.execute(
             select(EmployerAccount.plan).where(EmployerAccount.org_id == company_id)
         ).scalar_one_or_none()
-    company["history"] = _history(db, company_id)
+    scope = JobPost.org_id == company_id
+    company["history"] = posting_history(db, scope)
     company["breakdown"] = {
-        "roles": _top(
+        "roles": top_values(
             db,
-            company_id,
+            scope,
             func.coalesce(
                 func.nullif(func.trim(TitleNorm.canonical_title), ""), JobPost.title_raw
             ),
             (TitleNorm, TitleNorm.id == JobPost.title_norm_id),
         ),
-        "locations": _top(
+        "locations": top_values(
             db,
-            company_id,
+            scope,
             func.coalesce(func.nullif(func.trim(Location.city), ""), Location.region),
             (Location, Location.id == JobPost.location_id),
         ),
-        "skills": _top(
+        "skills": top_values(
             db,
-            company_id,
+            scope,
             Skill.name,
             (JobSkill, JobSkill.job_post_id == JobPost.id),
             (Skill, Skill.id == JobSkill.skill_id),
         ),
-        "education": _top(db, company_id, JobPost.education),
-        "sources": _top(db, company_id, JobPost.source),
+        "education": top_values(db, scope, JobPost.education),
+        "sources": top_values(db, scope, JobPost.source),
     }
     return company
 
@@ -218,7 +166,7 @@ def vacancies(db: Session, company_id: int, *, state, limit, offset):
     ):
         return None
     stmt = (
-        _postings(
+        retained_postings(
             JobPost.id,
             JobPost.source_url,
             JobPost.url,
@@ -252,8 +200,8 @@ def vacancies(db: Session, company_id: int, *, state, limit, offset):
             {
                 **{k: v for k, v in row.items() if k not in {"url", "source_url"}},
                 "listing_url": listing_url(row["source_url"], row["url"]),
-                "first_seen": _timestamp(row["first_seen"]),
-                "last_seen": _timestamp(row["last_seen"]),
+                "first_seen": timestamp(row["first_seen"]),
+                "last_seen": timestamp(row["last_seen"]),
             }
             for row in rows
         ],

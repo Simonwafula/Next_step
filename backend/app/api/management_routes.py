@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from ..db.database import get_db
 from ..db.models import User
-from ..services import company_directory, vacancy_inventory
+from ..services import company_directory, role_directory, vacancy_inventory
 from ..services.auth_service import get_current_user
 from ..services.management_access import AUDIT_ROLES, management_role
 from ..services.management_metrics import catalogue_snapshot
@@ -154,3 +154,31 @@ def vacancy_detail(
     if record is None:
         raise HTTPException(status_code=404, detail="Posting not found")
     return record
+
+
+@router.get("/roles")
+def occupations(
+    q: str = Query("", max_length=150),
+    family: str = Query("", max_length=120),
+    state: Literal["active", "all", "historical"] = "active",
+    sort: Literal["active", "total", "employers", "title"] = "active",
+    limit: int = Query(20, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=2147483647),
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    return role_directory.directory(
+        db, q=q, family=family, state=state, sort=sort, limit=limit, offset=offset
+    )
+
+
+@router.get("/roles/{title_id}")
+def occupation_profile(
+    title_id: int = Path(ge=1, le=2147483647),
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    item = role_directory.profile(db, title_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Occupation not found")
+    return item

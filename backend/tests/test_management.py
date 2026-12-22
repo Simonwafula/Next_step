@@ -19,6 +19,7 @@ from app.db.models import (
     Location,
     Organization,
     Skill,
+    TitleAdjacency,
     TitleNorm,
     User,
 )
@@ -418,3 +419,81 @@ def test_posting_search_and_detail(directory, staff):
         assert item["duplicate"] == state and item["canonical_job_id"] == 1
         assert item["application_url"] is None
     assert client.get(POSTINGS + "/999").status_code == 404
+
+
+ROLES = "/api/management/roles"
+
+
+@pytest.mark.parametrize("role", ["ordinary", "viewer", "finance"])
+def test_role_directory_permissions(staff, monkeypatch, role):
+    client, _, user = staff
+    monkeypatch.setattr(settings, "MANAGEMENT_ROLES", json.dumps({user.uuid: role}))
+    for path in (ROLES, ROLES + "/1"):
+        assert client.get(path).status_code == 403
+    del client.headers["Authorization"]
+    assert client.get(ROLES).status_code == 401
+
+
+def test_occupations_reconcile_variants_and_drilldown(directory, staff):
+    client, _ = directory
+    _, db, _ = staff
+    db.add_all([
+        TitleNorm(id=2, family="Finance", canonical_title=" analyst "),
+        TitleNorm(id=3, family="Legal", canonical_title="Counsel"),
+        TitleNorm(id=4, family="Other", canonical_title="N/A"),
+        TitleNorm(id=5, family="Data", canonical_title="Unused"),
+        TitleAdjacency(title_a="Counsel", title_b=" ANALYST ", similarity=0.8),
+        TitleAdjacency(title_a="Analyst", title_b="counsel", similarity=0.7),
+        TitleAdjacency(title_a="Analyst", title_b="analyst", similarity=1),
+        JobEntities(job_id=1, experience={"value": 0}),
+    ])
+    db.flush()
+    db.get(JobPost, 1).seniority = "Entry"
+    db.get(JobPost, 2).title_norm_id = 2
+    db.get(JobPost, 2).title_raw = "Budget officer 100%"
+    db.get(JobPost, 2).currency = "usd"
+    db.get(JobPost, 3).title_norm_id = 3
+    db.get(JobPost, 5).title_norm_id = 4
+    db.get(JobPost, 7).salary_min = None
+    db.commit()
+    overview = client.get(URL).json()
+    data = client.get(ROLES).json()
+    assert data["total"] == overview["metrics"]["roles"]["count"] == 1
+    item, = data["items"]
+    assert item["active"] == 4 and item["employers"] == 2
+    assert item["entry"] == 1 and item["entry_percent"] == 25
+    assert item["families"] == 2
+    for params in ({"family": "finance"}, {"q": "%"}, {"q": "BUDGET"}):
+        assert client.get(ROLES, params=params).json()["items"] == [item]
+    assert client.get(ROLES + "?q=unused").json()["total"] == 0
+    assert client.get(ROLES + "?state=all&offset=10").json()["total"] == 2
+    assert client.get(ROLES + "?state=all&limit=1&offset=1").json()["items"][0]["id"] == 3
+    historical, = client.get(ROLES + "?state=historical").json()["items"]
+    assert historical["entry_percent"] is None
+    assert client.get(ROLES + "?sort=invalid").status_code == 422
+    assert client.get(ROLES + "?limit=101").status_code == 422
+    for i in (4, 5, 999):
+        assert client.get(f"{ROLES}/{i}").status_code == 404
+    response = client.get(ROLES + "/2")
+    assert "no-store" in response.headers["cache-control"]
+    profile = response.json()
+    assert profile["id"] == 1 and profile["total"] == 4
+    assert len(profile["history"]) == 12
+    assert sum(month["count"] for month in profile["history"]) == 4
+    assert profile["related"] == [{"id": 3, "title": "Counsel"}]
+    assert [r["count"] for r in profile["employer_list"]] == [2, 1]
+    breakdown = profile["breakdown"]
+    assert breakdown["skills"] == [{"label": "SQL", "count": 1}]
+    assert breakdown["years"] == [{"label": "0", "count": 1}]
+    assert breakdown["pay"] == [{"label": "KES", "count": 2}, {"label": "USD", "count": 1}]
+    jobs = client.get(POSTINGS, params={"title": profile["title"], "state": "active"})
+    assert jobs.json()["total"] == profile["active"]
+
+
+def test_role_history_excludes_merged_records(directory):
+    client, _ = directory
+    profile = client.get(ROLES + "/1").json()
+    assert profile["active"] == 5 and profile["total"] == 6
+    assert sum(month["count"] for month in profile["history"]) == 6
+    assert profile["related"] == []
+    assert profile["breakdown"]["education"] == [{"label": "Degree", "count": 6}]
