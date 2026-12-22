@@ -168,6 +168,27 @@ Run the SQLite preflight with `--directories` on a consistent application snapsh
 
 [CI](https://github.com/Simonwafula/Next_step/actions/runs/50971882970) verified 662 backend tests (25 warnings), dependency checks, Ruff, Node and management and seeker journeys in Chrome. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50972017255) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
 
+## Skills and qualifications · Sprint 4 (MGT-04)
+
+In **Skills & qualifications**, choose Skills or Qualifications, enter a name if needed and select **Search**. The list defaults to requirements on active postings. Sort by demand, hiring companies, active roles, all time volume or name. A role profile also links to its recorded skills and qualifications.
+
+Select a label to inspect active and historical demand. The chart covers 12 UTC calendar months of first observations, including the partial current month. Company names open company profiles. A role or a second requirement opens the active postings matching both conditions. The back link restores search filters and pagination.
+
+### Counting rules
+
+- A skill comes from the linked skills table. A qualification is the recorded education field on the posting. The report makes no inference about specific certificates, equivalence or mandatory criteria. Incomplete extraction may reduce counts.
+- Labels ignore case and surrounding spaces. Blanks and common placeholders are excluded. Each retained posting counts once per label, including when skill links repeat. A posting may contribute to many skills. Adding the skills together can overcount vacancies.
+- Employer counts use distinct named company records and role counts use distinct standardized titles, both for active postings. Breakdowns show the five most frequent labels on active postings. Paired skills share an advert. The selected skill is excluded from its own list of pairs.
+- All verified directory readers can access this page. It uses existing data without a new dependency or schema change.
+
+### Requests
+
+`GET /api/management/requirements` accepts `kind` (skill or education), `q`, `state` (active, all, historical), `sort` (active, total, employers, roles, name), `limit` (1–100) and nonnegative `offset`. Historical selects labels without active postings. `GET /api/management/requirements/profile` accepts `kind` and an exact `name`. Missing records return 404. The inventory supports exact `skill`, `also_skill` and `education` filters and combines them with all other filters.
+
+The [full suite](https://github.com/Simonwafula/Next_step/actions/runs/50973107465) passed 666 tests with 25 warnings and both browser journeys. That run flagged formatting in a browser assertion. The final run below verified the correction. [Temporary screenshots](https://github.com/Simonwafula/Next_step/actions/runs/50973244255/artifacts/17510932901) use synthetic data.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50973244255) verified 29 management tests, Ruff, Node and the Chrome management journey. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50973210712) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
 ### Next increment
 
-Sprint 4 covers skills and qualifications (MGT-04) and labour market indicators (MGT-05).
+MGT-05 adds labour market indicators for comparable reporting periods.

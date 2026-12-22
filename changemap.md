@@ -1563,3 +1563,11 @@ Branch `feat/MGT-03-role-directory` at implementation `b7433978`. Trace standard
 [CI](https://github.com/Simonwafula/Next_step/actions/runs/50971882970) verified 662 backend tests (25 warnings), dependency checks, Ruff, Node and management and seeker journeys in Chrome. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50972017255) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
 
 Production verification BLOCKED. The shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Used GitHub for code and isolated CI. Pilot CLI unavailable. Once access returns, check the directory schema and reconcile counts on the application snapshot. Sprint 4 covers skills and qualifications (MGT-04) and labour market indicators (MGT-05).
+
+## MGT-04 · Skills and qualifications · 2026-12-22
+
+Branch `feat/MGT-04-skills-qualifications` at implementation `da4edc64`. Explore distinct demand for skills and education, including paired skills. All 666 backend tests passed. The final check corrected whitespace in one browser assertion.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50973244255) verified 29 management tests, Ruff, Node and the Chrome management journey. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50973210712) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
+Production verification BLOCKED. The shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Used GitHub for code and isolated CI. Pilot CLI unavailable. Once access returns, check the directory schema and reconcile counts on the application snapshot. MGT-05 adds labour market indicators for comparable reporting periods.
