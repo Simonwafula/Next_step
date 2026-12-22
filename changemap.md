@@ -1632,3 +1632,35 @@ Production verification BLOCKED. The shell failed before git status with `bwrap:
 ## OPS-21 VPS deployment on 2026-12-21
 
 Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private backup and original scraper stash retained. Local scraper settings preserved alongside HTTP metrics. Untracked files unchanged. PostgreSQL Alembic b9c0d1e2f3a4 confirmed with all 711 embeddings and MinHash column. Backend and timer active. HTTPS health, search, market pulse, home and matching payment callback returned 200. Anonymous profile returned 401. Ruff check and format passed. SQLite pytest passed 620 with 12 skips after matching Click and installing missing Alembic and Twilio in dev. Pilot unavailable (pilot: command not found), handoff recorded manually on feat/OPS-21-sync. Next verify this record on origin and provision Pesapal sandbox credentials for PAY-01. No quarantine or payment performed.
+## PIPE-05 — Migration chain hygiene, startup schema, runtime checks (2026-12-20)
+
+- Branch: `feat/PIPE-05-migration-runtime` (stacked on `feat/PIPE-03-failure-semantics`)
+- Status: DONE on branch (tests pass, committed and pushed; not deployed — production install/migration needs owner approval)
+- Alembic chain now upgrades/downgrades cleanly head <-> base on SQLite and PostgreSQL 16 from a fresh database. SQLite compatibility patches: batch alter for `user_analytics`/`skill.alias`/`job_dedupe_map`, portable JSON variant instead of Postgres JSONB in `a1b2c3d4e5f6`/`b2c3d4e5f6a7`/`c3d4e5f6a7b8`/`d4e5f6a7b8c9`, idempotent batch add/drop with named FKs. New `backend/tests/test_migration_chain.py` asserts one head (`b9c0d1e2f3a4`) and full fresh upgrade -> base -> upgrade round-trip.
+- Production `init_db()` no longer calls `create_all` on non-SQLite databases by default (`NEXTSTEP_STARTUP_CREATE_ALL=1` is an explicit dev escape hatch); scraper Postgres/migration helpers no longer create schema at connect time. Schema evolution is Alembic-owned. `scripts/bootstrap_prod.sh` preflights runtime and runs `alembic upgrade heads`/`current`.
+- Runtime reconciliation: `backend/requirements.txt` re-pinned to the observed 2026-12-20 production venv (48 runtime packages), test/lint tools moved to `backend/requirements-dev.txt`, optional integrations/visualizations moved to `backend/requirements-optional.txt`. New read-only preflight `backend/app/services/runtime_check.py` + `scripts/check_runtime.py` (`--json`) reports missing/drifted distributions and verifies Alembic imports and reports one head.
+- Live scraper edits reviewed and committed: `jobwebkenya` listing selector scoped to job-detail hrefs; new `runinga` source (`verify_tls: true`, newline content separator); `SiteSpider` honors per-site `verify_tls`/`content_separator`. Tests in `backend/tests/test_scraper_live_config.py`.
+- Known production gap: `/home/nextstep.co.ke/.venv` does not have `alembic` installed yet; production `alembic_version` still has two rows until owner-approved deploy runs `alembic upgrade heads`. `scripts/check_runtime.py` reports missing and cannot complete migration preflight there until approved.
+- Verification:
+  - `ruff check backend scripts/check_runtime.py` -> All checks passed; `ruff format --check backend scripts/check_runtime.py` -> clean
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 567 passed
+  - Fresh SQLite chain round-trip (`test_migration_chain.py`) -> pass; PG 16 fresh upgrade/downgrade/upgrade round-trip -> pass
+  - `PYTHONPATH=/tmp/opencode/alembic-deps <prod-python> scripts/check_runtime.py` -> PASS (48 requirements checked, single head b9c0d1e2f3a4)
+- Next: PIPE-04 scheduling/stage coverage (other active branch); then PIPE-06. Owner approval needed for production `alembic` install + migration run/deploy.
+
+## EMB-01 — Canonical embedding identity and backfill (2026-12-22)
+
+- Branch: `feat/EMB-01-canonical-embedding-identity` (stacked on `feat/PIPE-05-migration-runtime`)
+- Status: DONE on branch (tests pass, committed and pushed; no production changes — migration/backfill need owner approval)
+- Added `embedding_models` metadata table + migration `d5e6f7a8b9c0` seeded with canonical active model `e5-small-v2` v1 (`intfloat/e5-small-v2`, dimension 384). Partial unique index enforces one active model row; unique name index. Migration removes legacy `intfloat/e5-small-v2` rows from `job_embeddings` (documented as data cleanup not restored on downgrade).
+- `get_active_embedding_model(db)` resolves the active model from DB metadata with algorithm-registry fallback. Search filters by active model name and validates vector dimension, returning explicit `embedding_model` metadata. Stray legacy model rows are never used.
+- Embedding refresh now composes title + description text, limits to active jobs with usable descriptions, and returns remaining count; optional `max_jobs` cap supports bounded backfills.
+- Added `backfill_canonical_embeddings()` and CLI `python -m cli backfill-embeddings` (dry-run default, `--apply`, `--limit`, `--batch-size`): ensures canonical metadata, deletes legacy alias rows, re-embeds active pending jobs under canonical id, reports before/after coverage. Helper `embedding_coverage()` reports usable active coverage and rows by model.
+- Updated scripts `generate_embeddings.py` (canonical metadata id + HF model id split) and `load_baseline_to_sqlite.py` (maps legacy aliases to canonical, dedupes rows) so new artifacts do not reintroduce stray names.
+- Production read-only baseline (2026-12-22): 2,930 active jobs, 2,801 with usable descriptions, 505 canonical active embeddings (18.0% coverage), 100 legacy `intfloat/e5-small-v2` rows on inactive/no-description jobs. 95% coverage target requires about 2,296 more canonical embeddings; run `backfill-embeddings --apply` only with owner approval.
+- Tests added in `backend/tests/test_embedding_identity.py` (metadata fallback, unique active index, canonical ensure/re-activation, coverage counts, dry-run no mutation, apply cleanup/re-embed/idempotence, limit, search metadata + legacy ignore, migration round trip with single active index).
+- Verification:
+  - `ruff check backend scripts/...` -> All checks passed; `ruff format --check` -> clean
+  - full backend test suite (`DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q`) -> 578 passed
+  - SQLite full-chain + EMB-01 migration round-trip -> pass; temporary PostgreSQL 16 upgrade/downgrade/re-upgrade round-trip -> pass
+- Next: deploy needs owner approval: run `alembic -c backend/alembic.ini upgrade heads`, install/use runtime with `alembic`, then `python -m cli backfill-embeddings --apply` after reviewing dry-run. EMB-02 (pgvector storage/index) follows.

@@ -2012,3 +2012,23 @@ Production verification BLOCKED. The shell failed before git status with `bwrap:
 ## OPS-21 VPS deployment on 2026-12-21
 
 Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private backup and original scraper stash retained. Local scraper settings preserved alongside HTTP metrics. Untracked files unchanged. PostgreSQL Alembic b9c0d1e2f3a4 confirmed with all 711 embeddings and MinHash column. Backend and timer active. HTTPS health, search, market pulse, home and matching payment callback returned 200. Anonymous profile returned 401. Ruff check and format passed. SQLite pytest passed 620 with 12 skips after matching Click and installing missing Alembic and Twilio in dev. Pilot unavailable (pilot: command not found), handoff recorded manually on feat/OPS-21-sync. Next verify this record on origin and provision Pesapal sandbox credentials for PAY-01. No quarantine or payment performed.
+## 2026-12-20 — PIPE-05
+
+- Branch: `feat/PIPE-05-migration-runtime` (stacked on PIPE-03)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe05-wt`
+- SQLite-compatible Alembic migrations through one head `b9c0d1e2f3a4`; fresh upgrade/downgrade/upgrade round-trip passes on SQLite and PG16.
+- Startup `create_all` skipped on Postgres unless `NEXTSTEP_STARTUP_CREATE_ALL=1`; scraper/migration helpers no longer create schema; `scripts/bootstrap_prod.sh` runs runtime preflight + Alembic.
+- Requirements split into runtime (`requirements.txt`, re-pinned to observed prod venv), dev (`requirements-dev.txt`), optional (`requirements-optional.txt`); added read-only `scripts/check_runtime.py` preflight.
+- Committed reviewed live scraper config edits (`jobwebkenya` selector scope, `runinga` source/URL, per-site `verify_tls`/`content_separator`).
+- Checks: ruff check + format pass; 567 backend tests pass; PG16 migration round-trip passes.
+- Pending owner approval: install `alembic` into production venv, run `alembic upgrade heads`, deploy branch. Production currently lacks `alembic` and still has two `alembic_version` rows.
+
+## 2026-12-22 — EMB-01
+
+- Branch: `feat/EMB-01-canonical-embedding-identity` (stacked on PIPE-05)
+- WORKTREE: `/home/nextstep.co.ke/.cache/emb01-wt`
+- Added `embedding_models` metadata registry + migration `d5e6f7a8b9c0`: seeds single active canonical model `e5-small-v2` v1 (`intfloat/e5-small-v2`, dim 384), enforces one active row, removes legacy `intfloat/e5-small-v2` rows from `job_embeddings`.
+- Search reads active model metadata and ignores non-matching model names or wrong-dimension vectors, returning `embedding_model` metadata.
+- Embedding refresh uses title + description for active usable jobs; added `embedding_coverage()` and `backfill-embeddings` CLI (`--apply` required for writes, dry-run default) to delete stray rows and re-embed pending jobs under canonical id.
+- Checks: ruff pass; full backend suite 578 passed; SQLite + PG16 migration round-trips pass; production read-only dry-run reports 100 legacy rows, 505/2801 canonical coverage (18.03%).
+- Production read-only baseline: 505/2,801 active usable jobs embedded canonically (18.0%), 100 legacy rows; 95% target needs ~2,296 more embeddings. No production changes made; owner approval required for `alembic upgrade heads` + `python -m cli backfill-embeddings --apply`.

@@ -17,7 +17,10 @@ sites:
   jobwebkenya:
     base_url: "https://www.jobwebkenya.com"
     listing_path: "/jobs/page/{page}"
-    listing_selector: "li.job a"
+    listing_selector: >-
+      li.job a[href^='https://jobwebkenya.com/jobs/'],
+      li.job a[href^='https://www.jobwebkenya.com/jobs/'],
+      li.job a[href^='/jobs/']
     title_attribute: null       # use .text instead
     content_selector: "div.section.single"
     pagination_selector: "ul.pagination li a[href*='/jobs/page/']"
@@ -29,3 +32,13 @@ sites:
     title_attribute: null
     content_selector: "li#printable"
     pagination_selector: "ul.pagination li a[href*='/jobs/page/']"
+
+  runinga:
+    base_url: "https://runinga.com"
+    listing_path: "/category/jobs-in-kenya/page/{page}/"
+    listing_selector: "article.vce-post.category-jobs-in-kenya h2.entry-title a[href^='https://runinga.com/']"
+    title_attribute: null
+    content_selector: "article.vce-single .entry-content"
+    content_separator: "\n"
+    verify_tls: true
+    pagination_selector: "a[href*='/category/jobs-in-kenya/page/']"

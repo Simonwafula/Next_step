@@ -111,12 +111,13 @@ bootstrap_venv() {
 
 run_migrations() {
   local alembic_cfg="$REPO_ROOT/backend/alembic.ini"
-  if [[ -f "$alembic_cfg" ]]; then
-    sudo -u "$APP_USER" bash -lc "set -o allexport; source '$ENV_FILE'; set +o allexport; source '$VENV_DIR/bin/activate'; cd '$REPO_ROOT/backend'; alembic -c '$alembic_cfg' upgrade heads"
-    return
+  if [[ ! -f "$alembic_cfg" ]]; then
+    echo "Error: missing $alembic_cfg; production schema changes require Alembic (no startup create_all fallback)." >&2
+    exit 1
   fi
-  echo "alembic.ini not found; running SQLAlchemy init_db() instead."
-  sudo -u "$APP_USER" bash -lc "set -o allexport; source '$ENV_FILE'; set +o allexport; source '$VENV_DIR/bin/activate'; cd '$REPO_ROOT/backend'; python -c \"from app.db.database import init_db; init_db()\""
+  sudo -u "$APP_USER" bash -lc "set -o allexport; source '$ENV_FILE'; set +o allexport; source '$VENV_DIR/bin/activate'; cd '$REPO_ROOT'; '$VENV_DIR/bin/python' scripts/check_runtime.py"
+  sudo -u "$APP_USER" bash -lc "set -o allexport; source '$ENV_FILE'; set +o allexport; source '$VENV_DIR/bin/activate'; cd '$REPO_ROOT/backend'; alembic -c '$alembic_cfg' upgrade heads"
+  sudo -u "$APP_USER" bash -lc "set -o allexport; source '$ENV_FILE'; set +o allexport; source '$VENV_DIR/bin/activate'; cd '$REPO_ROOT/backend'; alembic -c '$alembic_cfg' current"
 }
 
 write_systemd_units() {

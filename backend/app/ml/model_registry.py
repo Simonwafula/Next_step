@@ -30,8 +30,74 @@ logger = logging.getLogger(__name__)
 # embeddings.py hardcoded the HuggingFace path inline.
 # All callers should import from here.
 CANONICAL_EMBEDDING_MODEL_SHORT = "e5-small-v2"
+CANONICAL_EMBEDDING_MODEL_VERSION = "v1"
 CANONICAL_EMBEDDING_MODEL_HF = "intfloat/e5-small-v2"
 CANONICAL_EMBEDDING_DIM = 384  # e5-small-v2 output dimension
+
+# Legacy/stray model identifiers that must not be treated as active models.
+# Migration d5e6f7a8b9c0 removes existing rows with these names and the
+# canonical backfill re-embeds affected jobs under CANONICAL_EMBEDDING_MODEL_SHORT.
+LEGACY_EMBEDDING_MODEL_ALIASES = (CANONICAL_EMBEDDING_MODEL_HF,)
+
+
+def get_active_embedding_model(db=None) -> dict[str, Any]:
+    """Return metadata for the single active embedding model.
+
+    Reads the ``embedding_models`` registry table when a session is supplied and
+    available; otherwise falls back to the canonical algorithm-registry entry.
+    The returned mapping always includes ``name``, ``version``, ``hf_model_id``,
+    ``dimension`` and ``source`` so readers never have to guess which model owns
+    the stored vectors.
+    """
+    if db is not None:
+        try:
+            from sqlalchemy import select
+
+            from ..db.models import EmbeddingModel
+
+            # A savepoint keeps the caller's transaction usable when the
+            # metadata table does not exist yet (pre-migration production) or
+            # during partial rollouts.
+            with db.begin_nested():
+                row = (
+                    db.execute(
+                        select(EmbeddingModel)
+                        .where(EmbeddingModel.is_active.is_(True))
+                        .order_by(EmbeddingModel.id)
+                        .limit(1)
+                    )
+                    .scalars()
+                    .first()
+                )
+            if row is not None:
+                return {
+                    "id": row.id,
+                    "name": row.name,
+                    "version": row.version,
+                    "hf_model_id": row.hf_model_id,
+                    "dimension": int(row.dimension),
+                    "is_active": bool(row.is_active),
+                    "source": "embedding_models",
+                }
+        except Exception:
+            # Read paths (including search) remain usable before the metadata
+            # table exists or during partial migrations.
+            pass
+
+    registry = load_algorithm_registry()
+    embeddings = registry.get("algorithms", {}).get("embeddings", {})
+    return {
+        "id": None,
+        "name": str(embeddings.get("name") or CANONICAL_EMBEDDING_MODEL_SHORT),
+        "version": str(embeddings.get("version") or CANONICAL_EMBEDDING_MODEL_VERSION),
+        "hf_model_id": str(
+            embeddings.get("hf_model_id") or CANONICAL_EMBEDDING_MODEL_HF
+        ),
+        "dimension": int(embeddings.get("dimension") or CANONICAL_EMBEDDING_DIM),
+        "is_active": True,
+        "source": "algorithm_registry",
+    }
+
 
 # ---------------------------------------------------------------------------
 # T-DS-985: Hash-fallback detection
@@ -165,8 +231,9 @@ _DEFAULT_REGISTRY: dict[str, Any] = {
         "embeddings": {
             "name": CANONICAL_EMBEDDING_MODEL_SHORT,
             "hf_model_id": CANONICAL_EMBEDDING_MODEL_HF,
-            "version": "v1",
+            "version": CANONICAL_EMBEDDING_MODEL_VERSION,
             "dimension": CANONICAL_EMBEDDING_DIM,
+            "is_active": True,
             "notes": "intfloat/e5-small-v2 via HuggingFace transformers. Hash-vector fallback when unavailable.",
         },
     },

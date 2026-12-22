@@ -95,6 +95,38 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 - Admin ingestion endpoints and `python -m cli ingest` / `ingest-incremental`
   log the detailed report status rather than unconditional success.
 
+### Migrations and runtime checks (PIPE-05)
+
+- `alembic heads` reports a single head (`d5e6f7a8b9c0`). Before deploying a
+  schema change run `python scripts/check_runtime.py` with the production
+  interpreter, then `alembic -c alembic.ini upgrade heads` and
+  `alembic -c alembic.ini current` from `backend/`.
+- Production schema evolution no longer relies on FastAPI startup
+  `create_all`; `init_db()` only auto-creates tables for SQLite tests/dev or
+  when `NEXTSTEP_STARTUP_CREATE_ALL=1` is explicitly set for a non-production
+  database. Scrapers also no longer call `create_all` when connecting.
+- `backend/requirements.txt` is the runtime set (pinned to the production venv
+  observed 2026-12-20), `requirements-dev.txt` holds test/lint tools, and
+  `requirements-optional.txt` holds optional integration/visualization
+  packages. The production venv currently lacks `alembic`; installing it
+  requires owner approval. `scripts/check_runtime.py` reports any missing or
+  drifted package and validates the Alembic CLI without changing state.
+- Fresh full-chain migration tests live in
+  `backend/tests/test_migration_chain.py` (upgrade head -> downgrade base ->
+  re-upgrade on SQLite).
+- EMB-01 canonical embedding identity is stored in `embedding_models` (seeded
+  with `e5-small-v2` v1, `intfloat/e5-small-v2`, dimension 384; a partial
+  unique index permits only one active row). Search reads this metadata, uses
+  only canonical rows whose vector length matches the model dimension, and
+  includes `embedding_model` metadata in its response.
+- Reconcile/backfill embeddings with
+  `python -m cli backfill-embeddings` (read-only dry run by default). Review the
+  report (legacy alias rows found, usable active job coverage, missing count),
+  then run `python -m cli backfill-embeddings --apply [--limit N] [--batch-size
+  N]` only with owner approval. The apply path ensures the canonical metadata
+  row is active, deletes legacy `intfloat/e5-small-v2` rows, and embeds pending
+  active jobs that have usable descriptions under the canonical id.
+
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).
 - Database lock timeouts during batch writes.

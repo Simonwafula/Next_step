@@ -13,12 +13,12 @@ from sqlalchemy.orm import Session
 from sqlalchemy.exc import IntegrityError
 
 try:
-    from db.database import SessionLocal, engine
-    from db.models import Base, JobPost, Organization
+    from db.database import SessionLocal
+    from db.models import JobPost, Organization
 except ImportError:
     # Try absolute imports if relative imports fail
-    from app.db.database import SessionLocal, engine
-    from app.db.models import Base, JobPost, Organization
+    from app.db.database import SessionLocal
+    from app.db.models import JobPost, Organization
 
 logging.basicConfig(level=logging.INFO)
 
@@ -28,10 +28,8 @@ class PostgresJobDatabase:
         self.session: Optional[Session] = None
 
     def connect(self):
-        """Connect to PostgreSQL database"""
+        """Connect to PostgreSQL database (schema is managed by Alembic)."""
         try:
-            # Ensure tables exist
-            Base.metadata.create_all(bind=engine)
             self.session = SessionLocal()
             logging.info("Connected to PostgreSQL database")
         except Exception as e:

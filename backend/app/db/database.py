@@ -1,6 +1,12 @@
+import logging
+import os
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker
+
 from ..core.config import settings
+
+logger = logging.getLogger(__name__)
 
 # Use centralized settings for DATABASE_URL
 DATABASE_URL = settings.DATABASE_URL
@@ -32,9 +38,41 @@ if DATABASE_URL.startswith("sqlite"):
         # to aid debugging (tests will still proceed but with missing tables).
 
 
+def _is_sqlite_url(url: str | None = None) -> bool:
+    return (url or DATABASE_URL).startswith("sqlite")
+
+
+def _startup_create_all_enabled() -> bool:
+    """SQLite tests/dev use create_all; Postgres schema is owned by Alembic.
+
+    Production (PostgreSQL) must evolve schema via ``alembic upgrade heads``.
+    ``NEXTSTEP_STARTUP_CREATE_ALL=1`` is an explicit development escape hatch.
+    """
+    if _is_sqlite_url():
+        return True
+    return os.getenv("NEXTSTEP_STARTUP_CREATE_ALL", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+
 def init_db():
-    # Ensure pgvector extension (Postgres only)
-    if not DATABASE_URL.startswith("sqlite"):
+    if not _startup_create_all_enabled():
+        dialect = DATABASE_URL.split(":", 1)[0] if ":" in DATABASE_URL else DATABASE_URL
+        logger.info(
+            "Startup create_all skipped for %s; run Alembic migrations "
+            "(alembic -c backend/alembic.ini upgrade heads).",
+            dialect,
+        )
+        return
+
+    if not _is_sqlite_url():
+        logger.warning(
+            "NEXTSTEP_STARTUP_CREATE_ALL enabled; creating missing tables at startup "
+            "instead of using Alembic migrations."
+        )
         with engine.connect() as conn:
             conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector;"))
             conn.commit()

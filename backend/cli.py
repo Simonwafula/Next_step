@@ -12,7 +12,10 @@ from app.ingestion.runner import (  # noqa: E402
     run_all_sources,
     run_incremental_sources,
 )
-from app.ml.embeddings import run_incremental_embeddings  # noqa: E402
+from app.ml.embeddings import (  # noqa: E402
+    backfill_canonical_embeddings,
+    run_incremental_embeddings,
+)
 from app.normalization.dedupe import run_incremental_dedup  # noqa: E402
 from app.scrapers.main import scrape_all_sites  # noqa: E402
 from scripts.backfill_normalized_entities import (  # noqa: E402
@@ -283,6 +286,46 @@ def embed(
             f"Embedding complete: {result['processed']} jobs embedded "
             f"(model: {result['model']})."
         )
+    finally:
+        db.close()
+
+
+@app.command("backfill-embeddings")
+def backfill_embeddings_cmd(
+    apply: bool = typer.Option(
+        False,
+        "--apply",
+        help="Persist changes (default is a read-only dry run).",
+    ),
+    batch_size: int = typer.Option(100, min=1, help="Embeddings per batch."),
+    limit: int = typer.Option(
+        0,
+        min=0,
+        help="Maximum pending jobs to embed in this run (0 means no limit).",
+    ),
+):
+    """Reconcile canonical embedding identity and backfill active jobs."""
+    typer.echo("Running canonical embedding backfill...")
+    db = SessionLocal()
+    try:
+        result = backfill_canonical_embeddings(
+            db,
+            apply=apply,
+            batch_size=batch_size,
+            limit=limit if limit > 0 else None,
+        )
+        if apply:
+            log_processing_event(
+                db,
+                process_type="embedding_backfill",
+                status=result["status"],
+                message=(
+                    f"Canonical embedding backfill processed {result['processed']} "
+                    f"jobs with {result['model']} ({result['coverage_pct']}% coverage)"
+                ),
+                details=result,
+            )
+        typer.echo(result)
     finally:
         db.close()
 

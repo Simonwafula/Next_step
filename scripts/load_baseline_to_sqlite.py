@@ -12,6 +12,10 @@ sys.path.insert(0, str(backend_path))
 
 from app.db.database import SessionLocal, init_db
 from app.db.models import JobPost, JobEntities, JobEmbedding, TitleNorm
+from app.ml.model_registry import (
+    CANONICAL_EMBEDDING_MODEL_SHORT,
+    LEGACY_EMBEDDING_MODEL_ALIASES,
+)
 
 
 def load_baseline_to_sqlite(artifact_dir):
@@ -79,6 +83,8 @@ def load_baseline_to_sqlite(artifact_dir):
 
         # 5. Load Embeddings
         emb_df = pd.read_csv(os.path.join(artifact_dir, "job_embeddings.csv"))
+        seen_embeddings = set()
+        loaded_embeddings = 0
         for _, row in emb_df.iterrows():
             # row['vector'] is a string representation of a list
             vec = (
@@ -86,12 +92,21 @@ def load_baseline_to_sqlite(artifact_dir):
                 if isinstance(row["vector"], str)
                 else row["vector"]
             )
-            emb = JobEmbedding(
-                job_id=int(row["job_id"]), model_name=row["model_name"], vector_json=vec
+            raw_model_name = str(row["model_name"])
+            model_name = (
+                CANONICAL_EMBEDDING_MODEL_SHORT
+                if raw_model_name in LEGACY_EMBEDDING_MODEL_ALIASES
+                else raw_model_name
             )
+            job_id = int(row["job_id"])
+            if (job_id, model_name) in seen_embeddings:
+                continue
+            seen_embeddings.add((job_id, model_name))
+            emb = JobEmbedding(job_id=job_id, model_name=model_name, vector_json=vec)
             db.add(emb)
+            loaded_embeddings += 1
         db.commit()
-        print(f"  Loaded {len(emb_df)} embeddings.")
+        print(f"  Loaded {loaded_embeddings} embeddings.")
 
     except Exception as e:
         db.rollback()

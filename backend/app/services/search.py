@@ -19,7 +19,10 @@ from ..db.models import (
 )
 from ..normalization.companies import normalize_company_name
 from ..ml.embeddings import embed_query
-from ..ml.model_registry import is_hash_fallback_active
+from ..ml.model_registry import (
+    get_active_embedding_model,
+    is_hash_fallback_active,
+)
 from ..normalization.titles import get_careers_for_degree, normalize_title
 from .guest_search import Preferences, match_reason, preferences, publication_date
 from .job_links import link_fields
@@ -725,12 +728,11 @@ def search_jobs(
     # Hash vectors are not semantically meaningful; using them for cosine similarity
     # would randomise ranking. Only embed when the real model is active.
     _degraded = is_hash_fallback_active()
-    # DS-01: query text needs the e5 "query: " prefix; embed_query adds it.
     query_embedding = embed_query(q) if (q and not _degraded) else None
-    # T-DS-981: canonical model name from registry
-    from ..ml.model_registry import CANONICAL_EMBEDDING_MODEL_SHORT
-
-    embedding_model = CANONICAL_EMBEDDING_MODEL_SHORT
+    # EMB-01/T-DS-981: resolve the one active model from explicit metadata.
+    embedding_metadata = get_active_embedding_model(db)
+    embedding_model = embedding_metadata["name"]
+    embedding_dimension = int(embedding_metadata["dimension"])
 
     from ..db.models import JobEmbedding, JobEntities
 
@@ -792,7 +794,8 @@ def search_jobs(
                     import json
 
                     job_vec = json.loads(job_vec)
-                similarity_score = cosine_similarity(query_embedding, job_vec)
+                if isinstance(job_vec, list) and len(job_vec) == embedding_dimension:
+                    similarity_score = cosine_similarity(query_embedding, job_vec)
             except Exception:
                 similarity_score = 0.0
 
@@ -902,6 +905,12 @@ def search_jobs(
         offset=int(offset),
         has_more=bool(has_more),
         degraded_mode=bool(_degraded),
+        embedding_model={
+            "name": embedding_model,
+            "version": embedding_metadata.get("version"),
+            "dimension": embedding_dimension,
+            "source": embedding_metadata.get("source"),
+        },
         title_clusters=[
             {"title": title_value, "count_ads": int(count)}
             for title_value, count in clusters.most_common(50)
