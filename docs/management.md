@@ -90,7 +90,7 @@ The API checks each request against the verified account. Administrators, manage
 ### Counting rules
 
 - **All companies** includes every organization record, even placeholders and records without vacancies. **Companies hiring** requires a known name and an active retained vacancy. **Registered employers** requires a linked employer account. A registered employer can also be hiring.
-- Retain all postings except confirmed duplicate rows pointing to a different posting. A named organization can have more than one record in the catalogue. The directory preserves those IDs. Records without a linked organization appear in the overview reconciliation only.
+- Retain all postings except confirmed duplicate rows pointing to a different posting. A named organization can have more than one record in the catalogue. The directory preserves those IDs. Records without a linked organization appear in the overview reconciliation and the vacancy inventory.
 - With filters cleared, directory active totals plus unlinked active postings equal the overview active total. Directory all-time totals plus unlinked retained postings equal indexed postings minus merged duplicates. Counts come from the current database, so use a stable snapshot for reconciliation.
 - A location filter finds organizations with at least one matching retained vacancy, including historical postings. The result still shows all locations in company totals. Job location is not inferred to be the employer's headquarters.
 - First and last observations use retained job posting timestamps. The 12-month chart counts postings by month first seen, in UTC. Months without matching records display zero. The current month is partial. This does not measure hires or historical open inventory.
@@ -114,6 +114,36 @@ Both lists accept `limit` from 1 to 100 and nonnegative `offset`. Results includ
 
 [CI](https://github.com/Simonwafula/Next_step/actions/runs/50860038111) exercised Chrome at 320, 390, 768, 1024 and 1440 pixels with 18 synthetic organizations, including one with no postings. [Temporary previews](https://github.com/Simonwafula/Next_step/actions/runs/50860041408/artifacts/17462343443) show the overview, a filtered directory and a company profile at desktop and mobile widths. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50859932707) used SQLite, 1,001 companies and 100,000 narrow synthetic postings. Recheck performance on an actual snapshot before rollout.
 
+## Vacancy inventory · Sprint 3 (MGT-02)
+
+Select **Vacancies** or use **Browse** on an overview count. Missing values on the data quality panel link to the affected active vacancies. Select a title to see the advert, or **Inspect** from a company profile. **Vacancy inventory** above the advert restores the list and its filters. The same verified directory readers as in Sprint 2 have access. The overview advertises this with `can_view_catalogue`. The API enforces access on each request.
+
+### Reading the inventory
+
+- The default list retains both active and inactive vacancies. The indexed view also contains confirmed merges. A possible duplicate stays in demand totals until confirmed. Follow a duplicate reference to inspect the matching posting.
+- Active describes the tracking flag in the database. No employer closing date is inferred. The inclusive date filters use the UTC date first seen. Display dates are in Nairobi time.
+- Missing company includes unnamed and placeholder organizations. Unlinked means there is no matching organization record. A raw location may be displayed even when city and region are both missing.
+- Advertised pay requires at least one positive bound. Check the original advert for pay period and currency. Experience is the extracted number of years, which may be missing even where the advert mentions experience.
+- The detail page displays original and cleaned text as plain text. Adverts can contain contact information. Treat them as staff data. Separate validated source and application links go directly to the external pages without recording a seeker application event.
+
+### Requests
+
+`GET /api/management/vacancies` returns a page in descending first seen and ID order. Use `limit` from 1 to 100 and nonnegative `offset`. `GET /api/management/vacancies/{id}` returns one posting or 404. Both responses are private and disable caching.
+
+| Filter | Matching rule |
+| --- | --- |
+| `state` | retained, active, inactive, indexed, pending or merged |
+| `missing` | company, role, place, salary, any of those four, or unlinked |
+| `q` | Literal substring in title, standardized role, company, descriptions, requirements, education or linked skills |
+| `location`, `sector`, `source`, `seniority` | Substring in recorded fields |
+| `title`, `years` | Exact standardized role or exact extracted experience in years |
+| `paid`, `currency` | Presence of advertised pay and exact currency code |
+| `since`, `until` | Inclusive first observation days in YYYY-MM-DD format |
+
+Add `--directories` to the SQLite preflight command above to include directory tables and columns. The default preflight still checks the overview independently. Verify counts using a consistent snapshot of the application database before rollout.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50970703625) verified 657 backend tests (25 warnings), Ruff, Node and the management and seeker browser journeys. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50970739084) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
 ### Next increment
 
-MGT-02 will provide a separate catalogue-wide vacancy inventory, including postings without an organization. Reuse the same duplicate policy and access checks. Keep production data validation open until the application database is confirmed.
+MGT-03 adds the occupational roles directory and links demand back to individual vacancies.

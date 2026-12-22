@@ -1928,3 +1928,11 @@ Built on MGT-00 (`29edf064`) in `feat/MGT-01-company-directory`. [Directory guid
 [CI](https://github.com/Simonwafula/Next_step/actions/runs/50860038111) ran 652 passing backend tests (25 warnings), both browser journeys, Node and Ruff checks. The [100,000-post synthetic check](https://github.com/Simonwafula/Next_step/actions/runs/50859932707) verified directory and profile counts. Screenshots use isolated fixtures. No migration, package installation on the VPS, access grant, live-data export or production deployment.
 
 Production verification BLOCKED. The workspace shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Pilot CLI unavailable. Once access is restored, run the preflight on a consistent snapshot and compare active directory totals plus unlinked active jobs with the management overview. Next code increment is MGT-02, the catalogue-wide vacancy inventory.
+
+## MGT-02 · Vacancy inventory · 2026-12-22
+
+Branch `feat/MGT-02-vacancy-inventory` at implementation `2cff4a1b`. Search across the full catalogue, inspect original and cleaned adverts, trace missing fields and compare duplicate records. The optional directory preflight checks additional schema requirements.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50970703625) verified 657 backend tests (25 warnings), Ruff, Node and the management and seeker browser journeys. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50970739084) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
+Production verification BLOCKED. The shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Used GitHub for code and isolated CI. Pilot CLI unavailable. Once access returns, check the directory schema and reconcile counts on the application snapshot. MGT-03 adds the occupational roles directory and links demand back to individual vacancies.
