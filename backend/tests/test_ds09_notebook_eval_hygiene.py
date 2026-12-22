@@ -1,54 +1,58 @@
-"""DS-09: Notebook evaluation hygiene markers.
+"""DS-09: notebook evaluation hygiene guards.
 
-Verifies the seniority notebook (coursework model) now:
-- selects the model by CV best_score_ (not the test table),
-- reports macro-F1 and per-class recall,
-- uses log1p on skewed counts instead of MinMaxScaler,
-- fits LabelBinarizer on training classes only,
-- includes majority-class and keyword-rule baselines.
+The notebook must:
+- select the best model by CV best_score_, not by the test-set table;
+- report macro-F1 and per-class recall alongside weighted scores;
+- include majority-class and keyword-rule baselines;
+- compress skewed counts with log1p instead of MinMaxScaler;
+- fit LabelBinarizer on training classes only.
 """
-
-from __future__ import annotations
 
 import json
 from pathlib import Path
 
-
-def _notebook_source() -> str:
-    nb = json.loads(
-        Path(
-            "notebooks/csa821_assignment_1_nextstep_kenya_seniority_classification.ipynb"
-        ).read_text(encoding="utf-8")
-    )
-    return "".join("".join(c.get("source", [])) for c in nb["cells"])
+NOTEBOOK = Path(
+    "notebooks/csa821_assignment_1_nextstep_kenya_seniority_classification.ipynb"
+)
 
 
-def test_notebook_selects_model_by_cv_best_score() -> None:
-    src = _notebook_source()
-    assert "best_score_" in src
-    assert "Selected by CV best_score_" in src
+def _source() -> str:
+    nb = json.loads(NOTEBOOK.read_text())
+    return "\n".join("".join(cell["source"]) for cell in nb["cells"])
+
+
+def test_notebook_selects_best_model_by_cv_score() -> None:
+    src = _source()
+    assert "max(cv_scores, key=cv_scores.get)" in src
+    assert "CV best_score_ (selection basis)" in src
+    # The test table must not drive model selection.
+    assert "best_model_name = results_df.iloc[0]" not in src
+    assert "not by the test table" in src
 
 
 def test_notebook_reports_macro_and_per_class_metrics() -> None:
-    src = _notebook_source()
-    assert "f1_macro" in src
-    assert "recall_macro" in src
-    assert "per_class_recall" in src
+    src = _source()
+    assert '"f1_macro"' in src
+    assert '"recall_macro"' in src
+    assert '"per_class_recall"' in src
 
 
-def test_notebook_uses_log1p_instead_of_minmax() -> None:
-    src = _notebook_source()
+def test_notebook_has_baselines() -> None:
+    src = _source()
+    assert "DummyClassifier" in src
+    assert "majority" in src.lower()
+    assert "keyword_rule_baseline" in src
+
+
+def test_notebook_uses_log1p_not_minmax_on_numeric() -> None:
+    src = _source()
     assert "np.log1p" in src
-    assert "FunctionTransformer" in src
+    assert "FunctionTransformer(np.log1p" in src
+    # MinMaxScaler must not be the numeric scaler.
+    assert "MinMaxScaler()" not in src
 
 
-def test_notebook_fits_label_binarizer_on_train() -> None:
-    src = _notebook_source()
-    assert "LabelBinarizer().fit(classes)" in src or "fit(classes)" in src
+def test_notebook_fits_labelbinarizer_on_train() -> None:
+    src = _source()
+    assert "LabelBinarizer().fit(classes)" in src
     assert "classes=y_train" in src
-
-
-def test_notebook_includes_both_baselines() -> None:
-    src = _notebook_source()
-    assert "Majority-class baseline" in src
-    assert "Keyword-rule baseline" in src
