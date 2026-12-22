@@ -188,3 +188,22 @@ details p { margin: .6rem 0 0 1rem; }
 }
 #requirementDetails .eyebrow { margin-top: 1.3rem; }
 .breakdown article > div > :first-child { min-width: 0; }
+
+#marketData { margin-top: 1.4rem; }
+#marketData .metric span { color: var(--accent); font-weight: 600; }
+.market-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.market-grid table { width: 100%; border-collapse: collapse; font-size: .86rem; font-variant-numeric: tabular-nums; }
+.market-grid th, .market-grid td { text-align: right; padding: .55rem .22rem; border-top: 1px solid var(--line); }
+.market-grid th:first-child { text-align: left; width: 42%; }
+.market-grid thead { color: var(--quiet); font-size: .77rem; }
+.market-grid tbody th { font-weight: 500; }
+.market-grid a { font-weight: 700; }
+@media (max-width: 1030px) {
+    .market-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 460px) {
+    .market-grid article { padding: .7rem; }
+    .market-grid table { font-size: .8rem; }
+    .market-grid thead { font-size: .7rem; }
+    .market-grid th:first-child { width: auto; }
+}

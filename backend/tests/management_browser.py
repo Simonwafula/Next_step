@@ -63,6 +63,7 @@ def check(origin, tokens):
         posting_journey(page)
         role_journey(page)
         requirement_journey(page)
+        market_journey(page)
         page.click("#auditLink")
         expect(page.locator("#auditLink")).to_have_attribute("aria-current", "location")
         page.route(
@@ -81,6 +82,9 @@ def check(origin, tokens):
         expect(page.locator("#vacanciesLink")).to_be_hidden()
         expect(page.locator("#rolesLink")).to_be_hidden()
         expect(page.locator("#requirementsLink")).to_be_hidden()
+        expect(page.locator("#marketLink")).to_be_hidden()
+        page.goto(origin + "/management.html#market")
+        expect(page.locator("#market")).to_be_hidden()
         page.goto(origin + "/management.html#requirement?kind=skill&name=Excel")
         expect(page.locator("#requirement")).to_be_hidden()
         page.goto(origin + "/management.html#occupation/1")
@@ -108,6 +112,35 @@ def preview(page, name):
         if folder and width in (390, 1440):
             path = Path(folder) / f"{name}-{width}.png"
             page.screenshot(path=path, full_page=True)
+
+
+def market_journey(page):
+    page.click("#marketLink")
+    report = page.locator("#marketData")
+    expect(report.locator(".history-chart strong")).to_have_count(12)
+    page.fill('#marketFilters [name="sector"]', "Energy")
+    page.click("#marketFilters .primary")
+    page.wait_for_function("location.hash.includes('sector=Energy')")
+    expect(report.locator(".market-grid")).to_contain_text("Excel")
+    preview(page, "labour-market")
+    count = int(report.locator(".metric strong").first.inner_text())
+    assert count > 0
+    report.get_by_role("link", name="View recent adverts").click()
+    expect(page.locator("#postingList .vacancy-row")).to_have_count(count)
+    expect(page.locator('#postingFilters [name="sector"]')).to_have_value("Energy")
+    page.go_back()
+    report.get_by_role("table", name="Skills").locator("a").last.click()
+    expect(page.locator("#postingList .vacancy-row")).to_have_count(count)
+    expect(page.locator('#postingFilters [name="skill"]')).to_have_value("Excel")
+    page.go_back()
+    page.fill('#marketFilters [name="through"]', "2020-01")
+    expect(report.locator(".history-chart strong")).to_have_count(12)
+    expect(page.locator('#marketFilters [name="through"]')).to_have_value("2020-01")
+    page.click("#marketFilters .primary")
+    expect(report).to_contain_text("no matching adverts")
+    page.click("#resetMarket")
+    expect(report.locator(".market-grid")).to_contain_text("Excel")
+    page.get_by_role("link", name="Overview", exact=True).click()
 
 
 def requirement_journey(page):
