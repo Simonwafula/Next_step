@@ -1401,3 +1401,10 @@ Added to `main.css`:
 ### Notes
 - Applying the production quarantine and deploying/merging this branch require owner approval. Production dry-run samples were reviewed; obvious job adverts (e.g. KNBS vacancy adverts) are retained while Hansard/order papers, tender/procurement PDFs, auth/share URLs, and duplicate URL variants are flagged.
 - The live pipeline timer still runs `--no-ingest --no-embed`; government ingestion is not scheduled by the active timer.
+
+### Source expansion (2026-12-22)
+- Added 78 live-verified sources to `government_sources.yaml`: 7 missing counties (Kilifi, Marsabit, Uasin Gishu, Kericho, Siaya, Kisii, Nyamira) completing all 47 counties, Council of Governors careers, 21 public universities, 16 public agencies/institutions, 15 banks, and 18 large Kenyan companies.
+- New banks/corporates keep `type: gov_careers` and default `gov_careers` job attribution with `group: bank` / `group: corporate` metadata; external ATS/application portals are declared in `allowed_hosts`.
+- KCB Bank Kenya and Standard Group were added as `Unverified` placeholders because their official pages returned Cloudflare 403 during live checks; all other additions are `Verified (Active)`.
+- `government_sources.yaml` now has 268 sources (141 national, 47 county, 47 county assembly, 15 bank, 18 corporate), 193 Active/Verified, 540 URLs.
+- Verification: low-concurrency (4 workers) live URL checks; 26 focused gov/runner/quarantine/processing/pipeline tests passed; ruff clean.

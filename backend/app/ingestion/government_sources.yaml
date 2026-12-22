@@ -2493,3 +2493,975 @@ sources:
   source_url: https://klb.co.ke/careers-2/
   notes: Verified SAGA/parastatal careers or vacancies source (live-checked 2026-12-21).
   last_checked: '2026-12-21'
+- name: Kilifi County Government
+  type: gov_careers
+  org: Kilifi County Government
+  group: county
+  county: Kilifi
+  homepage: https://www.kilifi.go.ke/
+  status: Verified (Active)
+  list_urls:
+  - https://kilificpsb.go.ke/index.php/employment-opportunities/jobs
+  - https://kilificpsb.go.ke/index.php/advertised-job-positions
+  source_url: https://kilificpsb.go.ke/index.php/employment-opportunities/jobs
+  notes: Kilifi County Public Service Board advertised job positions and downloads.
+  last_checked: '2026-12-22'
+- name: Marsabit County Government
+  type: gov_careers
+  org: Marsabit County Government
+  group: county
+  county: Marsabit
+  homepage: https://marsabit.go.ke/
+  status: Verified (Active)
+  list_urls:
+  - https://marsabitcpsb.go.ke/job-vacancies
+  - https://marsabitcpsb.go.ke/jobs
+  source_url: https://marsabitcpsb.go.ke/job-vacancies
+  notes: Marsabit County Public Service Board vacancies and downloadable job adverts.
+  last_checked: '2026-12-22'
+- name: Uasin Gishu County Government
+  type: gov_careers
+  org: Uasin Gishu County Government
+  group: county
+  county: Uasin Gishu
+  homepage: https://www.uasingishu.go.ke/
+  status: Verified (Active)
+  list_urls:
+  - https://jobs.uasingishu.go.ke/
+  source_url: https://jobs.uasingishu.go.ke/
+  notes: Uasin Gishu County online jobs portal; advert selector shows an empty state
+    when no adverts are active.
+  last_checked: '2026-12-22'
+- name: Kericho County Government
+  type: gov_careers
+  org: Kericho County Government
+  group: county
+  county: Kericho
+  homepage: https://www.kericho.go.ke/
+  status: Verified (Active)
+  list_urls:
+  - https://www.psbkericho.co.ke/vacancies
+  - https://internaladvert.psbkericho.co.ke/
+  - https://www.kericho.go.ke/templates/careers
+  source_url: https://www.psbkericho.co.ke/vacancies
+  notes: Kericho County careers page, Public Service Board vacancies and internal
+    adverts portal.
+  last_checked: '2026-12-22'
+- name: Siaya County Government
+  type: gov_careers
+  org: Siaya County Government
+  group: county
+  county: Siaya
+  homepage: https://siaya.go.ke/
+  status: Verified (Active)
+  list_urls:
+  - https://cpsb.siaya.go.ke/vacancies
+  - https://cpsb.siaya.go.ke/advert_2026
+  source_url: https://cpsb.siaya.go.ke/vacancies
+  notes: Siaya County Public Service Board vacancies and 2026 advert pages.
+  last_checked: '2026-12-22'
+- name: Kisii County Government
+  type: gov_careers
+  org: Kisii County Government
+  group: county
+  county: Kisii
+  homepage: https://kisii.go.ke/
+  status: Verified (Active)
+  list_urls:
+  - https://kisii.go.ke/job-listings
+  source_url: https://kisii.go.ke/job-listings
+  notes: Kisii County Government official job listings page.
+  last_checked: '2026-12-22'
+- name: Nyamira County Government
+  type: gov_careers
+  org: Nyamira County Government
+  group: county
+  county: Nyamira
+  homepage: https://www.nyamira.go.ke/
+  status: Verified (Active)
+  list_urls:
+  - https://www.nyamira.go.ke/templates/document_list?id=3
+  - https://cpsb.nyamira.go.ke/
+  source_url: https://www.nyamira.go.ke/templates/document_list?id=3
+  notes: Nyamira County careers/job opportunity documents page plus County Public
+    Service Board portal (JS-rendered).
+  last_checked: '2026-12-22'
+- name: Council of Governors (COG) - Careers
+  type: gov_careers
+  org: Council of Governors
+  group: national
+  category: Intergovernmental Body
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://cog.go.ke/careers
+  source_url: https://cog.go.ke/careers
+  notes: Council of Governors official careers page.
+  last_checked: '2026-12-22'
+- name: University of Nairobi (UoN) - Jobs
+  type: gov_careers
+  org: University of Nairobi
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.uonbi.ac.ke/jobs
+  source_url: https://www.uonbi.ac.ke/jobs
+  notes: Official University of Nairobi jobs page.
+  last_checked: '2026-12-22'
+- name: Kenyatta University (KU) - Careers
+  type: gov_careers
+  org: Kenyatta University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.ku.ac.ke/careers
+  source_url: https://www.ku.ac.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Egerton University - Careers Portal
+  type: gov_careers
+  org: Egerton University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://profiles.egerton.ac.ke/careers
+  source_url: https://profiles.egerton.ac.ke/careers
+  notes: Official Egerton University profiles careers portal with vacancy declarations.
+  last_checked: '2026-12-22'
+- name: Jomo Kenyatta University of Agriculture and Technology (JKUAT) - Vacancies
+  type: gov_careers
+  org: Jomo Kenyatta University of Agriculture and Technology
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.jkuat.ac.ke/vacancies
+  source_url: https://www.jkuat.ac.ke/vacancies
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Maseno University - Careers
+  type: gov_careers
+  org: Maseno University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://maseno.ac.ke/careers
+  - https://maseno.ac.ke/vacancies
+  source_url: https://maseno.ac.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Masinde Muliro University of Science and Technology (MMUST) - Vacancies
+  type: gov_careers
+  org: Masinde Muliro University of Science and Technology
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://mmust.ac.ke/vacancies
+  source_url: https://mmust.ac.ke/vacancies
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Dedan Kimathi University of Technology (DeKUT) - Recruitment Portal
+  type: gov_careers
+  org: Dedan Kimathi University of Technology
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://recruitment.dkut.ac.ke/
+  source_url: https://recruitment.dkut.ac.ke/
+  notes: Official DeKUT recruitment portal.
+  last_checked: '2026-12-22'
+- name: Chuka University - Vacancies
+  type: gov_careers
+  org: Chuka University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.chuka.ac.ke/vacancies
+  source_url: https://www.chuka.ac.ke/vacancies
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Technical University of Kenya (TUK) - Careers Portal
+  type: gov_careers
+  org: Technical University of Kenya
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://careers.tukenya.ac.ke/
+  source_url: https://careers.tukenya.ac.ke/
+  notes: Official TUK careers portal with advertised positions.
+  last_checked: '2026-12-22'
+- name: Technical University of Mombasa (TUM) - Careers
+  type: gov_careers
+  org: Technical University of Mombasa
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://jobs.tum.ac.ke/
+  source_url: https://jobs.tum.ac.ke/
+  notes: Official TUM jobs portal.
+  last_checked: '2026-12-22'
+- name: Pwani University - Recruitment Portal
+  type: gov_careers
+  org: Pwani University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://recruitment.pu.ac.ke/
+  source_url: https://recruitment.pu.ac.ke/
+  notes: Official Pwani University recruitment portal with live vacancy listings.
+  last_checked: '2026-12-22'
+- name: Jaramogi Oginga Odinga University of Science and Technology (JOOUST) - Vacancies
+  type: gov_careers
+  org: Jaramogi Oginga Odinga University of Science and Technology
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.jooust.ac.ke/index.php/about-jooust/jooust-downloads/3-university-downloads/84-vacancies
+  source_url: https://www.jooust.ac.ke/index.php/about-jooust/jooust-downloads/3-university-downloads/84-vacancies
+  notes: Official JOOUST university downloads vacancies page.
+  last_checked: '2026-12-22'
+- name: Laikipia University - Careers
+  type: gov_careers
+  org: Laikipia University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.laikipia.ac.ke/careers
+  source_url: https://www.laikipia.ac.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: South Eastern Kenya University (SEKU) - Job Opportunities
+  type: gov_careers
+  org: South Eastern Kenya University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.seku.ac.ke/open-job-opportunities.html
+  source_url: https://www.seku.ac.ke/open-job-opportunities.html
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Meru University of Science and Technology (MUST) - Careers
+  type: gov_careers
+  org: Meru University of Science and Technology
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.must.ac.ke/category/careers
+  source_url: https://www.must.ac.ke/category/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Karatina University - Careers
+  type: gov_careers
+  org: Karatina University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://karu.ac.ke/careers
+  - https://jobs.karu.ac.ke/
+  source_url: https://karu.ac.ke/careers
+  notes: Karatina University careers page and online jobs board.
+  last_checked: '2026-12-22'
+- name: The Co-operative University of Kenya (CUK) - Careers
+  type: gov_careers
+  org: The Co-operative University of Kenya
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.cuk.ac.ke/cuk-careers
+  source_url: https://www.cuk.ac.ke/cuk-careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Taita Taveta University (TTU) - Careers
+  type: gov_careers
+  org: Taita Taveta University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://www.ttu.ac.ke/careers
+  source_url: https://www.ttu.ac.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: University of Embu - Job Opportunities
+  type: gov_careers
+  org: University of Embu
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://embuni.ac.ke/job-opportunities
+  source_url: https://embuni.ac.ke/job-opportunities
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Kirinyaga University - Jobs
+  type: gov_careers
+  org: Kirinyaga University
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://kyu.ac.ke/job
+  source_url: https://kyu.ac.ke/job
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Open University of Kenya (OUK) - Careers
+  type: gov_careers
+  org: Open University of Kenya
+  group: national
+  category: Public University
+  sector: Education
+  status: Verified (Active)
+  list_urls:
+  - https://ouk.ac.ke/careers
+  source_url: https://ouk.ac.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: SACCO Societies Regulatory Authority (SASRA) - Careers
+  type: gov_careers
+  org: SACCO Societies Regulatory Authority
+  group: national
+  category: Regulatory Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.sasra.go.ke/careers
+  source_url: https://www.sasra.go.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Jomo Kenyatta Foundation (JKF) - Careers
+  type: gov_careers
+  org: Jomo Kenyatta Foundation
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.jkf.co.ke/index.php/about-us/careers
+  source_url: https://www.jkf.co.ke/index.php/about-us/careers
+  notes: Official JKF careers page (currently no vacant positions listed).
+  last_checked: '2026-12-22'
+- name: Kenya Education Management Institute (KEMI) - Careers
+  type: gov_careers
+  org: Kenya Education Management Institute
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kemi.ac.ke/careers
+  - https://www.kemi.ac.ke/jobs
+  source_url: https://www.kemi.ac.ke/careers
+  notes: Official KEMI careers and job openings pages.
+  last_checked: '2026-12-22'
+- name: Kenya Medical Practitioners and Dentists Council (KMPDC) - Jobs/Vacancies
+  type: gov_careers
+  org: Kenya Medical Practitioners and Dentists Council
+  group: national
+  category: Regulatory Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://kmpdc.go.ke/careers
+  source_url: https://kmpdc.go.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: National Syndemic Diseases Control Council (NSDCC) - Vacancies
+  type: gov_careers
+  org: National Syndemic Diseases Control Council
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://nsdcc.go.ke/careers
+  source_url: https://nsdcc.go.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Kenya Animal Genetic Resources Centre (KAGRC) - Vacancies
+  type: gov_careers
+  org: Kenya Animal Genetic Resources Centre
+  group: national
+  category: Research Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kagrc.go.ke/vacancies
+  source_url: https://www.kagrc.go.ke/vacancies
+  notes: Official KAGRC vacancies page (currently no vacancies listed).
+  last_checked: '2026-12-22'
+- name: Kenya Meat Commission (KMC) - Careers
+  type: gov_careers
+  org: Kenya Meat Commission
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.kmc.go.ke/kmc-overview/careers
+  source_url: https://www.kmc.go.ke/kmc-overview/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Bandari Maritime Academy (BMA) - Vacancies
+  type: gov_careers
+  org: Bandari Maritime Academy
+  group: national
+  category: Public Institution
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://bma.ac.ke/vacancies
+  source_url: https://bma.ac.ke/vacancies
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Kenya Copyright Board (KECOBO) - Careers
+  type: gov_careers
+  org: Kenya Copyright Board
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://copyright.go.ke/about-us/careers
+  source_url: https://copyright.go.ke/about-us/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: National Museums of Kenya (NMK) - Vacancies
+  type: gov_careers
+  org: National Museums of Kenya
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://museums.or.ke/career
+  source_url: https://museums.or.ke/career
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Unclaimed Financial Assets Authority (UFAA) - Recruitment Portal
+  type: gov_careers
+  org: Unclaimed Financial Assets Authority
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://careers.ufaa.go.ke/
+  source_url: https://careers.ufaa.go.ke/
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Financial Reporting Centre (FRC) - Opportunities
+  type: gov_careers
+  org: Financial Reporting Centre
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.frc.go.ke/opportunities
+  source_url: https://www.frc.go.ke/opportunities
+  notes: FRC opportunities page linking to the recruitment portal.
+  last_checked: '2026-12-22'
+- name: Lake Victoria North Water Works Development Agency (LVNWWDA) - Careers
+  type: gov_careers
+  org: Lake Victoria North Water Works Development Agency
+  group: national
+  category: Water Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://lvnwwda.go.ke/careers
+  - https://lvnwwda.go.ke/jobs
+  source_url: https://lvnwwda.go.ke/careers
+  notes: Official LVNWWDA careers and job openings pages.
+  last_checked: '2026-12-22'
+- name: Energy and Petroleum Regulatory Authority (EPRA) - Vacancies
+  type: gov_careers
+  org: Energy and Petroleum Regulatory Authority
+  group: national
+  category: Regulatory Authority
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://www.epra.go.ke/vacancies
+  source_url: https://www.epra.go.ke/vacancies
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Kenya Meteorological Department (KMD) - Vacancies
+  type: gov_careers
+  org: Kenya Meteorological Department
+  group: national
+  category: State Agency
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://meteo.go.ke/organization/vacancies
+  source_url: https://meteo.go.ke/organization/vacancies
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Export Processing Zones Authority (EPZA) - Careers
+  type: gov_careers
+  org: Export Processing Zones Authority
+  group: national
+  category: State Corporation
+  sector: Government
+  status: Verified (Active)
+  list_urls:
+  - https://epzakenya.go.ke/careers-opportunities
+  source_url: https://epzakenya.go.ke/careers-opportunities
+  notes: Official EPZA careers page (currently no vacancies listed).
+  last_checked: '2026-12-22'
+- name: KCB Bank Kenya - Careers
+  type: gov_careers
+  org: KCB Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Unverified
+  list_urls:
+  - https://ke.kcbgroup.com/careers
+  source_url: https://ke.kcbgroup.com/careers
+  notes: Official KCB careers page; live check returned Cloudflare 403 on 2026-12-22,
+    so left disabled until reachable.
+  last_checked: '2026-12-22'
+- name: Equity Bank Kenya - Careers
+  type: gov_careers
+  org: Equity Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://ke.equitybankgroup.com/careers
+  source_url: https://ke.equitybankgroup.com/careers
+  notes: Official Equity Bank careers page (JS-rendered shell).
+  last_checked: '2026-12-22'
+- name: Co-operative Bank of Kenya - Careers
+  type: gov_careers
+  org: Co-operative Bank of Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://www.co-opbank.co.ke/careers
+  source_url: https://www.co-opbank.co.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: NCBA Bank Kenya - Careers
+  type: gov_careers
+  org: NCBA Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://ncbagroup.com/careers
+  source_url: https://ncbagroup.com/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Absa Bank Kenya - Careers
+  type: gov_careers
+  org: Absa Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://www.absa.africa/careers/
+  allowed_hosts:
+  - absa.wd3.myworkdayjobs.com
+  source_url: https://www.absa.africa/careers/
+  notes: Official Absa Group careers page; Workday job links allowlisted.
+  last_checked: '2026-12-22'
+- name: Standard Chartered Bank Kenya - Careers
+  type: gov_careers
+  org: Standard Chartered Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://www.sc.com/en/global-careers
+  allowed_hosts:
+  - jobs.standardchartered.com
+  source_url: https://www.sc.com/en/global-careers
+  notes: Official Standard Chartered careers page; jobs portal allowlisted.
+  last_checked: '2026-12-22'
+- name: Stanbic Bank Kenya - Careers
+  type: gov_careers
+  org: Stanbic Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://www.standardbank.com/sbg/standard-bank-group/careers
+  source_url: https://www.standardbank.com/sbg/standard-bank-group/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Diamond Trust Bank (DTB) Kenya - Careers
+  type: gov_careers
+  org: Diamond Trust Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://dtbk.dtbafrica.com/careers
+  source_url: https://dtbk.dtbafrica.com/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: I&M Bank Kenya - Careers
+  type: gov_careers
+  org: I&M Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://imbank.myadrenalin.com/CANDMICROSITE/#/
+  source_url: https://imbank.myadrenalin.com/CANDMICROSITE/#/
+  notes: Official I&M Bank candidate microsite (JS-rendered; direct bank site returned
+    Cloudflare 403).
+  last_checked: '2026-12-22'
+- name: Family Bank Kenya - Careers
+  type: gov_careers
+  org: Family Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://familybank.co.ke/?page_id=2696
+  source_url: https://familybank.co.ke/?page_id=2696
+  notes: Official Family Bank careers page (currently reports no open opportunities).
+  last_checked: '2026-12-22'
+- name: HFC Kenya - Careers
+  type: gov_careers
+  org: HFC Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://hfcb.co.ke/careers
+  source_url: https://hfcb.co.ke/careers
+  notes: Official HFCB careers page.
+  last_checked: '2026-12-22'
+- name: Prime Bank Kenya - Careers
+  type: gov_careers
+  org: Prime Bank Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://www.primebank.co.ke/careers
+  source_url: https://www.primebank.co.ke/careers
+  notes: Official Prime Bank careers page (currently no vacancies listed).
+  last_checked: '2026-12-22'
+- name: National Bank of Kenya (NBK) - Careers
+  type: gov_careers
+  org: National Bank of Kenya
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://www.nationalbank.co.ke/about-us/careers
+  source_url: https://www.nationalbank.co.ke/about-us/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Credit Bank - Careers
+  type: gov_careers
+  org: Credit Bank
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://creditbank.co.ke/careers
+  allowed_hosts:
+  - forms.cloud.microsoft
+  source_url: https://creditbank.co.ke/careers
+  notes: Official Credit Bank careers page; Microsoft Forms application link allowlisted.
+  last_checked: '2026-12-22'
+- name: Sidian Bank - Careers
+  type: gov_careers
+  org: Sidian Bank
+  group: bank
+  category: Commercial Bank
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://sidianbank.co.ke/vacancy
+  source_url: https://sidianbank.co.ke/vacancy
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Safaricom PLC - Careers
+  type: gov_careers
+  org: Safaricom PLC
+  group: corporate
+  category: Corporate
+  sector: Telecommunications
+  status: Verified (Active)
+  list_urls:
+  - https://www.safaricom.co.ke/careers
+  allowed_hosts:
+  - egjd.fa.us6.oraclecloud.com
+  source_url: https://www.safaricom.co.ke/careers
+  notes: Official Safaricom careers page; Oracle jobs portal allowlisted.
+  last_checked: '2026-12-22'
+- name: Kenya Airways - Careers
+  type: gov_careers
+  org: Kenya Airways
+  group: corporate
+  category: Corporate
+  sector: Aviation
+  status: Verified (Active)
+  list_urls:
+  - https://careers.kenya-airways.com/
+  source_url: https://careers.kenya-airways.com/
+  notes: Official Kenya Airways careers portal (JS-rendered).
+  last_checked: '2026-12-22'
+- name: Nation Media Group (NMG) - Careers
+  type: gov_careers
+  org: Nation Media Group
+  group: corporate
+  category: Corporate
+  sector: Media
+  status: Verified (Active)
+  list_urls:
+  - https://www.nationmedia.com/careers
+  allowed_hosts:
+  - recruit-central.netcom.app
+  source_url: https://www.nationmedia.com/careers
+  notes: Official NMG careers page; recruiting portal allowlisted.
+  last_checked: '2026-12-22'
+- name: Royal Media Services - Careers
+  type: gov_careers
+  org: Royal Media Services
+  group: corporate
+  category: Corporate
+  sector: Media
+  status: Verified (Active)
+  list_urls:
+  - https://royalmedia.co.ke/careers
+  source_url: https://royalmedia.co.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Standard Group - Careers
+  type: gov_careers
+  org: Standard Group
+  group: corporate
+  category: Corporate
+  sector: Media
+  status: Unverified
+  list_urls:
+  - https://standardmedia.co.ke/recruitment/vacancies
+  source_url: https://standardmedia.co.ke/recruitment/vacancies
+  notes: Official Standard Group vacancies portal; live check returned 403 on 2026-12-22,
+    so left disabled until reachable.
+  last_checked: '2026-12-22'
+- name: Telkom Kenya - Careers
+  type: gov_careers
+  org: Telkom Kenya
+  group: corporate
+  category: Corporate
+  sector: Telecommunications
+  status: Verified (Active)
+  list_urls:
+  - https://telkom.co.ke/about-us/careers
+  - https://telkom.co.ke/about-us/careers/vacancies/
+  source_url: https://telkom.co.ke/about-us/careers
+  notes: Official Telkom Kenya careers and vacancies pages.
+  last_checked: '2026-12-22'
+- name: Airtel Kenya - Careers
+  type: gov_careers
+  org: Airtel Kenya
+  group: corporate
+  category: Corporate
+  sector: Telecommunications
+  status: Verified (Active)
+  list_urls:
+  - https://erey.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs
+  source_url: https://erey.fa.em3.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/jobs
+  notes: Official Airtel Africa Oracle Candidate Experience portal covering Airtel
+    Kenya roles (JS-rendered; direct airtelkenya.com returned 403).
+  last_checked: '2026-12-22'
+- name: East African Breweries PLC (EABL) - Careers
+  type: gov_careers
+  org: East African Breweries PLC
+  group: corporate
+  category: Corporate
+  sector: Manufacturing
+  status: Verified (Active)
+  list_urls:
+  - https://www.eabl.com/careers
+  allowed_hosts:
+  - diageo.wd3.myworkdayjobs.com
+  source_url: https://www.eabl.com/careers
+  notes: EABL careers redirects to Diageo careers; Diageo Workday job links allowlisted.
+  last_checked: '2026-12-22'
+- name: Bidco Africa - Careers
+  type: gov_careers
+  org: Bidco Africa
+  group: corporate
+  category: Corporate
+  sector: Manufacturing
+  status: Verified (Active)
+  list_urls:
+  - https://www.bidcoafrica.com/careers
+  source_url: https://www.bidcoafrica.com/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Brookside Dairy - Careers
+  type: gov_careers
+  org: Brookside Dairy
+  group: corporate
+  category: Corporate
+  sector: Manufacturing
+  status: Verified (Active)
+  list_urls:
+  - https://www.brookside.co.ke/careers.php
+  source_url: https://www.brookside.co.ke/careers.php
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Kakuzi PLC - Careers
+  type: gov_careers
+  org: Kakuzi PLC
+  group: corporate
+  category: Corporate
+  sector: Agriculture
+  status: Verified (Active)
+  list_urls:
+  - https://www.kakuzi.co.ke/careers
+  source_url: https://www.kakuzi.co.ke/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Centum Investment - Careers
+  type: gov_careers
+  org: Centum Investment Company PLC
+  group: corporate
+  category: Corporate
+  sector: Financial Services
+  status: Verified (Active)
+  list_urls:
+  - https://careers.centum.co.ke/
+  source_url: https://careers.centum.co.ke/
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'
+- name: Britam Holdings - Careers
+  type: gov_careers
+  org: Britam Holdings PLC
+  group: corporate
+  category: Corporate
+  sector: Insurance
+  status: Verified (Active)
+  list_urls:
+  - https://www.britam.com/careers
+  allowed_hosts:
+  - britam.taleo.net
+  source_url: https://www.britam.com/careers
+  notes: Official Britam careers page; Taleo job search allowlisted.
+  last_checked: '2026-12-22'
+- name: Jubilee Holdings - Careers
+  type: gov_careers
+  org: Jubilee Holdings Limited
+  group: corporate
+  category: Corporate
+  sector: Insurance
+  status: Verified (Active)
+  list_urls:
+  - https://jubileeinsurance.com/ke/careers
+  source_url: https://jubileeinsurance.com/ke/careers
+  notes: Official Jubilee Insurance careers page linking to the Jubilee jobs portal.
+  last_checked: '2026-12-22'
+- name: CIC Insurance Group - Careers
+  type: gov_careers
+  org: CIC Insurance Group PLC
+  group: corporate
+  category: Corporate
+  sector: Insurance
+  status: Verified (Active)
+  list_urls:
+  - https://careers.cicinsurancegroup.com/jobs/
+  - https://ke.cicinsurancegroup.com/jobs/
+  source_url: https://careers.cicinsurancegroup.com/jobs/
+  notes: Official CIC Insurance careers and jobs pages.
+  last_checked: '2026-12-22'
+- name: Sameer Africa - Careers
+  type: gov_careers
+  org: Sameer Africa PLC
+  group: corporate
+  category: Corporate
+  sector: Manufacturing
+  status: Verified (Active)
+  list_urls:
+  - https://sameerafrica.com/careers
+  - https://sameerafrica.com/vacancies
+  source_url: https://sameerafrica.com/careers
+  notes: Official Sameer Africa careers and vacancies pages.
+  last_checked: '2026-12-22'
+- name: Vivo Energy Kenya - Careers
+  type: gov_careers
+  org: Vivo Energy Kenya
+  group: corporate
+  category: Corporate
+  sector: Energy
+  status: Verified (Active)
+  list_urls:
+  - https://www.vivoenergy.com/en/careers
+  allowed_hosts:
+  - apply.workable.com
+  source_url: https://www.vivoenergy.com/en/careers
+  notes: Official Vivo Energy careers page; Workable jobs portal allowlisted.
+  last_checked: '2026-12-22'
+- name: Naivas Supermarket - Careers
+  type: gov_careers
+  org: Naivas Supermarket
+  group: corporate
+  category: Corporate
+  sector: Retail
+  status: Verified (Active)
+  list_urls:
+  - https://naivas.info/careers
+  source_url: https://naivas.info/careers
+  notes: Official careers/vacancies source (live-checked 2026-12-22).
+  last_checked: '2026-12-22'

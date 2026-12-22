@@ -1820,3 +1820,10 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Expanded `government_sources.yaml` with 82 live-verified SAGA/parastatal sources (117 Active/Verified sources, 450 URLs) and removed the 5 private-company entries from the government list.
 - Checks: ruff clean; `26 passed` across gov quality, runner, quarantine, processing, and pipeline tests. Production dry-run quarantine (not applied): 1,304 scanned, 1,166 flagged, 138 retained; production DB untouched.
 - Next: owner approval to apply the production quarantine and merge/deploy the branch; government ingestion is still not scheduled by the active `--no-ingest --no-embed` pipeline timer.
+
+## 2026-12-22 — GOV-01 source expansion
+
+- Branch: `feat/GOV-01-gov-ingestion-quality`
+- Added 78 live-verified sources to `government_sources.yaml`: 7 missing counties (completing all 47), Council of Governors careers, 21 public universities, 16 public agencies/institutions, 15 banks, and 18 large Kenyan companies. Banks/corporates remain `gov_careers` with `group: bank` / `group: corporate` and `allowed_hosts` for external ATS/application portals.
+- KCB and Standard Group were added as `Unverified` placeholders because official pages returned Cloudflare 403 during live checks; all other additions are `Verified (Active)`. Config now has 268 sources (141 national, 47 county, 47 county assembly, 15 bank, 18 corporate), 193 Active/Verified, 540 URLs.
+- Checks: ruff clean; 26 focused tests passed. No production DB or deploy changes; quarantine apply and merge/deploy still require owner approval.
