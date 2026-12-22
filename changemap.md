@@ -4,7 +4,11 @@
 
 Rebuilt 2,823 active job vectors with e5-small-v2 and the passage prefix in batches of eight. The service role now has SELECT on the embedding model registry. A private PostgreSQL archive of the prior registry and vectors passed checksum and archive read checks before replacement. The rebuild replaced 505 existing vectors. Read-only verification found 2,823 distinct eligible jobs with finite 384-dimensional unit vectors and zero missing. Another 129 active jobs had no usable description.
 
-The embedding timer uses offline inference and `--require-semantic` so a failed model load or invalid batch cannot write fallback data. The installer leaves shared temporary files alone. The wrapper preserves lock file contents. Initial regression checks failed as expected before the fix. Ruff check and format, shell syntax, 50 targeted tests, systemd verification and production CLI help passed. The isolated SQLite suite passed 757 tests with 12 skips for the missing spaCy English model. Next step is timer activation and verification.
+The embedding timer uses offline inference and `--require-semantic` so a failed model load or invalid batch cannot write fallback data. The installer leaves shared temporary files alone. The wrapper preserves lock file contents. Initial regression checks failed as expected before the fix. Ruff check and format, shell syntax, 50 targeted tests, systemd verification and production CLI help passed. The isolated SQLite suite passed 757 tests with 12 skips for the missing spaCy English model.
+
+Verified `2db2b9a` on GitHub main and `feat/OPS-24-semantic-schedule`. All six production timers are enabled and active. Their service and timer files match the repository. The shared application-owned lock directory is configured in the service environment. The installed embedding service ran successfully with zero pending jobs. The other five jobs were left on their schedules. Next check their first completion logs and investigate the 129 active jobs without usable text.
+
+The restarted backend passed public health, market pulse, keyword and degree search checks. The analyst query scored five results using the 384-dimensional registry model with degraded mode off. Anonymous account and management requests returned 401. The rollback archive and previous timer configuration are outside the web root in the private OPS-24 backup directory.
 
 ## OPS-23 · 2026-12-22
 
