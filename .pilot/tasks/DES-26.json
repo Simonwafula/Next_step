@@ -1,0 +1,10 @@
+{
+  "id": "DES-26",
+  "title": "Staff and seeker workspace design walkthrough",
+  "branch": "feat/DES-26-workspace-walkthrough",
+  "status": "in_progress",
+  "design": "docs/design/README.md",
+  "remaining": [
+    "Review navigation and correction scope before starting implementation."
+  ]
+}

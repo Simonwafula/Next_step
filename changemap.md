@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## DES-26 · 2026-12-22 · Design review
+
+[Workspace walkthrough](docs/design/README.md) on `feat/DES-26-workspace-walkthrough`, based on PLAN-25. The standalone mockup uses synthetic data, simulated edits and a short seeker path. No production implementation or deployment. Next decision is whether the overview, evidence and correction scope are clear on both desktop and mobile.
+
+Chromium passed at 320, 390, 736 and 1024 pixels. Checked company linking and creation, mapping, undo, simulated read-only mode, source drafts, saved jobs, search, Back and Forward, failed save and retry, and absence of external requests. Ruff lint and format passed. Backend and frontend files match the OPS-24 test baseline (757 passed, 12 spaCy skips). Pilot CLI unavailable.
+
 ## PLAN-25 · 2026-12-22 · Draft for review
 
 [Staff and seeker navigation plan](docs/plans/2026-12-22-management-and-seeker-navigation.md) on `feat/PLAN-25-management-navigation`. Reviewed current permissions, screens and normalization logic against a read-only aggregate snapshot. Proposed starting with the missing-company queue and one reversible correction, followed by title mapping and source history. Preserve MGT-06 for county reporting. Next decision is the first walkthrough and who may publish corrections. No application, data or permission changes.

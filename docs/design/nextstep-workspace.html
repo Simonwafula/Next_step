@@ -1,0 +1,2462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NextStep · Workspace design review</title>
+  <style>
+    html{color-scheme:light dark}
+    body{margin:0 auto;max-width:1440px;background:light-dark(#f5f7f4,#15241f)}
+  </style>
+</head>
+<body id="ns26-standalone">
+<div id="ns26" aria-label="NextStep workspace design">
+  <style>
+    #ns26 {
+      color-scheme: light dark;
+      --paper: light-dark(#f5f7f4, #15241f);
+      --tile: light-dark(#fff, #1e302a);
+      --line: light-dark(#dfe6e0, #374942);
+      --ink: light-dark(#152f29, #edf6ef);
+      --dim: light-dark(#59706a, #b0c4ba);
+      --green: light-dark(#006349, #76dcaf);
+      --mint: light-dark(#e5f4eb, #254c40);
+      --gold: light-dark(#975616, #ffd596);
+      --sand: light-dark(#fff3dd, #523d28);
+      --blue: light-dark(#3c5e9c, #adcafa);
+      --sky: light-dark(#eaf0fe, #293f64);
+      --radius: 14px;
+      --pad: 18px;
+      --rail: 184px;
+      --pine: light-dark(#073d33, #092e28);
+      font:
+        14px/1.45 "Lato",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+      letter-spacing: 0;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: clip;
+      container-type: inline-size;
+      font-variant-numeric: tabular-nums;
+    }
+    #ns26 * {
+      box-sizing: border-box;
+      min-width: 0;
+    }
+    #ns26 :is(h1, h2, h3, p, form, blockquote) {
+      margin: 0;
+    }
+    #ns26 :is(button, input, select, textarea) {
+      font: inherit;
+      color: inherit;
+      letter-spacing: inherit;
+    }
+    #ns26 button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: none;
+      border: 0;
+      border-radius: 8px;
+      line-height: 1.35;
+      text-align: left;
+      padding: 0;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+    #ns26 button:not(:disabled) {
+      cursor: pointer;
+    }
+    #ns26 button:disabled {
+      opacity: 0.48;
+    }
+    #ns26 button:hover:not(:disabled) {
+      background-color: var(--mint);
+      color: var(--green);
+    }
+    #ns26 svg {
+      width: 17px;
+      height: 17px;
+      flex: none;
+      vertical-align: middle;
+    }
+    #ns26 .shell {
+      display: grid;
+      grid-template-columns: var(--rail) minmax(0, 1fr);
+    }
+    #ns26 aside {
+      background: var(--pine);
+      color: #d6e8e2;
+      display: flex;
+      flex-direction: column;
+      padding: 0 12px 16px;
+    }
+    #ns26 .brand {
+      font-size: 21px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.9px;
+      gap: 9px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      height: 69px;
+      padding-left: 10px;
+    }
+    #ns26 .brand svg {
+      width: 29px;
+      height: 29px;
+    }
+    #ns26 .group {
+      letter-spacing: 1.6px;
+      font-weight: 700;
+      font-size: 10px;
+      color: #a9c9bc;
+      margin: 26px 11px 9px;
+      text-transform: uppercase;
+    }
+    #ns26 aside button {
+      padding: 11px;
+      width: 100%;
+      justify-content: flex-start;
+      gap: 10px;
+      margin: 1px 0;
+      font-weight: 500;
+      font-size: 13px;
+    }
+    #ns26 aside button.sel,
+    #ns26 aside button:hover:not(:disabled) {
+      background: #1c5949;
+      color: #fff;
+    }
+    #ns26 aside .sel {
+      box-shadow: inset 3px 0 #b9e98f;
+    }
+    #ns26 aside .sel svg {
+      color: #c0ef9e;
+    }
+    #ns26 .profile {
+      margin-top: auto;
+      padding: 26px 0 0;
+    }
+    #ns26 .profile button {
+      border: 1px solid #397060;
+      justify-content: center;
+    }
+    #ns26 .face {
+      height: 32px;
+      width: 32px;
+      border-radius: 50%;
+      background: #e4eedc;
+      color: #24503e;
+      font-size: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex: none;
+    }
+    #ns26 .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      background: var(--mint);
+      color: var(--green);
+      border-radius: 20px;
+      padding: 4px 9px;
+      font-weight: 700;
+      width: max-content;
+      max-width: 100%;
+    }
+    #ns26 .warn {
+      background: var(--sand);
+      color: var(--gold);
+    }
+    #ns26 .info {
+      background: var(--sky);
+      color: var(--blue);
+    }
+    #ns26 .plain {
+      background: var(--paper);
+      color: var(--dim);
+    }
+    #ns26 aside .count {
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: auto;
+      background: #deefb5;
+      color: #234a38;
+      min-width: 21px;
+      padding: 2px 5px;
+      text-align: center;
+      border-radius: 6px;
+    }
+    #ns26 header {
+      background: var(--tile);
+      border-bottom: 1px solid var(--line);
+      min-height: 64px;
+      padding: 12px 3.5%;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    #ns26 .search {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex: 1;
+      color: var(--dim);
+    }
+    #ns26 .search input {
+      width: 100%;
+      border: 0;
+      padding: 7px 0;
+      min-height: 32px;
+      background: transparent;
+      color: var(--ink);
+    }
+    #ns26 input::placeholder {
+      color: var(--dim);
+      opacity: 1;
+    }
+    #ns26 .key {
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 12px;
+    }
+    #ns26 .r {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    #ns26 .between {
+      justify-content: space-between;
+    }
+    #ns26 .right {
+      margin-left: auto;
+    }
+    #ns26 .switch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 1px solid var(--line);
+      padding-left: 15px;
+    }
+    #ns26 .sep {
+      height: 17px;
+      border-left: 1px solid var(--line);
+    }
+    #ns26 .menu {
+      display: none;
+    }
+    #ns26 main {
+      padding: 24px 3.5% 30px;
+      display: grid;
+      gap: 17px;
+      align-content: start;
+    }
+    #ns26 .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #ns26 h1 {
+      font:
+        normal clamp(27px, 3.6cqw, 38px) / 1.13 Georgia,
+        "DejaVu Serif",
+        serif;
+      letter-spacing: -1.15px;
+      color: var(--ink);
+      overflow-wrap: anywhere;
+    }
+    #ns26 h2 {
+      font-size: 17px;
+      line-height: 1.3;
+      letter-spacing: -0.45px;
+      font-weight: 750;
+      color: var(--ink);
+    }
+    #ns26 h3 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.18px;
+    }
+    #ns26 .eyebrow {
+      font-weight: 800;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.4px;
+      color: var(--dim);
+    }
+    #ns26 p,
+    #ns26 .hint {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.55;
+    }
+    #ns26 small {
+      font:
+        400 12px/1.4 "Lato",
+        "Segoe UI",
+        Arial,
+        sans-serif;
+      color: var(--dim);
+      display: block;
+    }
+    #ns26 .hero p {
+      margin-top: 5px;
+    }
+    #ns26 .action,
+    #ns26 .outline {
+      font-size: 13px;
+      font-weight: 700;
+      min-height: 38px;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      background: var(--tile);
+      justify-content: center;
+    }
+    #ns26 .action {
+      background: light-dark(#006149, #b9e98f);
+      color: light-dark(#fff, #12362c);
+      border-color: transparent;
+    }
+    #ns26 .action:hover:not(:disabled) {
+      background: light-dark(#004836, #d3ffae);
+      color: light-dark(#fff, #12362c);
+    }
+    #ns26 .link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--green);
+      gap: 5px;
+      padding: 4px 1px;
+    }
+    #ns26 .link svg {
+      width: 15px;
+    }
+    #ns26 .box {
+      background: var(--tile);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: var(--pad);
+      overflow-wrap: anywhere;
+    }
+    #ns26 .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: 0;
+      overflow: hidden;
+    }
+    #ns26 .stats button {
+      padding: 16px;
+      display: grid;
+      align-content: start;
+      justify-content: stretch;
+      gap: 6px;
+      position: relative;
+      border-radius: 0;
+    }
+    #ns26 .stats button + button {
+      border-left: 1px solid var(--line);
+    }
+    #ns26 .stats span {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--dim);
+    }
+    #ns26 .stats svg {
+      color: var(--green);
+      width: 16px;
+    }
+    #ns26 .stats strong {
+      font-weight: 750;
+      letter-spacing: -1px;
+      font-size: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #ns26 .stats strong svg {
+      color: var(--dim);
+      width: 15px;
+    }
+    #ns26 .split {
+      display: grid;
+      grid-template-columns: 1.22fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    #ns26 .half {
+      grid-template-columns: 1fr 1fr;
+    }
+    #ns26 .stack {
+      display: grid;
+      gap: 14px;
+      align-content: start;
+    }
+    #ns26 .cover {
+      background: light-dark(#104c3f, #113e35);
+      color: #fff;
+      border-color: transparent;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    #ns26 .cover h2,
+    #ns26 .cover button {
+      color: #fff;
+    }
+    #ns26 .cover small,
+    #ns26 .cover p {
+      color: #c5dfd5;
+    }
+    #ns26 .cover .link {
+      color: #c9f6a5;
+    }
+    #ns26 .bars {
+      display: flex;
+      align-items: stretch;
+      gap: 3%;
+      height: 142px;
+      margin: auto 0 0;
+      padding-top: 7px;
+      background: repeating-linear-gradient(to top, transparent 0 34px, #ffffff15 34px 35px);
+      background-position: 0 -21px;
+    }
+    #ns26 .bars button {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 5px;
+      flex: 1;
+      align-items: center;
+      padding: 0 0 1px;
+    }
+    #ns26 .bars button:hover:not(:disabled) {
+      background-color: #ffffff15;
+      color: #fff;
+    }
+    #ns26 .bars button:hover i {
+      background: #d7fda5;
+    }
+    #ns26 .bars i {
+      border-radius: 5px 5px 1px 1px;
+      width: 75%;
+      max-width: 33px;
+      background: #62b995;
+    }
+    #ns26 .bars button:last-child i {
+      background: #cbf49a;
+    }
+    #ns26 .bars b {
+      font-size: 12px;
+    }
+    #ns26 .bars small {
+      font-size: 11px;
+    }
+    #ns26 .queue {
+      display: grid;
+      gap: 6px;
+      align-content: start;
+    }
+    #ns26 .task {
+      display: flex;
+      justify-content: flex-start;
+      width: 100%;
+      gap: 11px;
+      padding: 9px 2px;
+    }
+    #ns26 .task strong {
+      font-size: 18px;
+      margin-left: auto;
+    }
+    #ns26 .task .text {
+      flex: 1;
+    }
+    #ns26 .task .text b {
+      display: block;
+      font-size: 13px;
+    }
+    #ns26 .tile {
+      height: 32px;
+      width: 32px;
+      flex: none;
+      display: grid;
+      place-items: center;
+      border-radius: 9px;
+      background: var(--mint);
+      color: var(--green);
+      font-weight: 750;
+      font-size: 12px;
+    }
+    #ns26 .tile.amber {
+      background: var(--sand);
+      color: var(--gold);
+    }
+    #ns26 .tile.blue {
+      background: var(--sky);
+      color: var(--blue);
+    }
+    #ns26 .table {
+      display: grid;
+      align-content: start;
+    }
+    #ns26 .row {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.15fr) minmax(0, 1fr) 16px;
+      gap: 12px;
+      align-items: center;
+      justify-content: stretch;
+      padding: 12px 4px;
+      border-radius: 0;
+      width: 100%;
+      border-top: 1px solid var(--line);
+      font-size: 13px;
+    }
+    #ns26 .row:last-child {
+      padding-bottom: 6px;
+    }
+    #ns26 .row > svg {
+      color: var(--dim);
+    }
+    #ns26 .row .lead {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #ns26 .row b {
+      display: block;
+      font-weight: 700;
+    }
+    #ns26 .row small {
+      margin-top: 3px;
+    }
+    #ns26 .row.head {
+      border-top: none;
+      color: var(--dim);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.65px;
+      padding-top: 17px;
+      padding-bottom: 9px;
+    }
+    #ns26 .crumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      color: var(--dim);
+      font-size: 12px;
+    }
+    #ns26 .crumb button {
+      color: var(--green);
+      font-weight: 650;
+      padding: 4px 0;
+    }
+    #ns26 .crumb svg {
+      width: 14px;
+    }
+    #ns26 input,
+    #ns26 textarea,
+    #ns26 select {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--tile);
+      min-height: 38px;
+      padding: 8px 10px;
+      max-width: 100%;
+    }
+    #ns26 label {
+      display: grid;
+      gap: 6px;
+      font-weight: 600;
+      font-size: 13px;
+    }
+    #ns26 label :is(input, select, textarea) {
+      font-weight: 400;
+      width: 100%;
+    }
+    #ns26 select {
+      font-size: 13px;
+    }
+    #ns26 .filters > * {
+      flex: 1 1 128px;
+    }
+    #ns26 .filters input {
+      flex: 1.5 1 160px;
+    }
+    #ns26 .filters {
+      gap: 8px;
+    }
+    #ns26 .kv {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      flex-wrap: wrap;
+    }
+    #ns26 .kv b {
+      display: block;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+    }
+    #ns26 .kv small {
+      margin-bottom: 3px;
+    }
+    #ns26 blockquote {
+      font:
+        17px/1.65 Georgia,
+        serif;
+      border-left: 3px solid #65ac8b;
+      padding: 0 0 0 14px;
+    }
+    #ns26 .notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 11px 15px;
+      border-radius: 10px;
+      background: var(--mint);
+      color: var(--green);
+    }
+    #ns26 .notice.alert {
+      background: var(--sand);
+      color: var(--gold);
+    }
+    #ns26 .notice div {
+      flex: 1 1 170px;
+    }
+    #ns26 .notice small {
+      color: inherit;
+    }
+    #ns26 .empty {
+      text-align: center;
+      padding: 24px 6px;
+      color: var(--dim);
+    }
+    #ns26 .page {
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+    #ns26 .choices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #ns26 .choices button {
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: var(--tile);
+    }
+    #ns26 .choices .pick {
+      background: var(--mint);
+      color: var(--green);
+      border-color: var(--green);
+      font-weight: 700;
+    }
+    #ns26 .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    #ns26 .snippet {
+      background: var(--paper);
+      padding: 16px;
+      border-radius: 10px;
+      color: var(--dim);
+    }
+    #ns26 .details {
+      max-width: 660px;
+      margin-inline: auto;
+      width: 100%;
+    }
+    #ns26 .phone {
+      display: none;
+    }
+    #ns26 .legal {
+      color: var(--dim);
+      font-size: 11.5px;
+    }
+    #ns26 .titleblock {
+      flex: 1 1 230px;
+    }
+    #ns26 .fit {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    #ns26 .fit > span:first-child {
+      flex: 1;
+    }
+    #ns26 .feedback {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--gold);
+    }
+    #ns26 .metric {
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.6px;
+    }
+    #ns26 .row .lead span:last-child {
+      overflow-wrap: anywhere;
+    }
+    #ns26 .sidefoot {
+      padding: 12px 2px 0;
+    }
+    #ns26 .sidefoot button {
+      border: 0;
+      color: #c7e4d8;
+      font-size: 12px;
+    }
+    @container (max-width:925px) {
+      #ns26 {
+        --pad: 15px;
+      }
+      #ns26 .shell {
+        grid-template-columns: 164px minmax(0, 1fr);
+      }
+      #ns26 .stats button {
+        padding: 13px 11px;
+      }
+      #ns26 .stats span {
+        font-size: 12px;
+      }
+      #ns26 .stats span svg,
+      #ns26 .task small {
+        display: none;
+      }
+      #ns26 .task {
+        padding: 13px 2px;
+      }
+      #ns26 .split {
+        gap: 12px;
+        grid-template-columns: 1fr 1fr;
+      }
+      #ns26 .hero h1 {
+        font-size: 29px;
+      }
+      #ns26 .switch .who {
+        display: none;
+      }
+      #ns26 aside button {
+        font-size: 12px;
+      }
+    }
+    @container (max-width:815px) {
+      #ns26 .shell {
+        display: block;
+      }
+      #ns26 aside {
+        display: none;
+      }
+      #ns26 .expanded aside {
+        display: block;
+        padding: 14px;
+      }
+      #ns26 aside nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3px;
+      }
+      #ns26 .group {
+        grid-column: 1/-1;
+        margin: 10px 10px 2px;
+      }
+      #ns26 .profile {
+        padding-top: 12px;
+      }
+      #ns26 .sidefoot {
+        padding-top: 0;
+      }
+      #ns26 .menu {
+        display: inline-flex;
+        min-height: 34px;
+        min-width: 32px;
+      }
+      #ns26 .brand {
+        height: 36px;
+      }
+      #ns26 .phone {
+        display: inline-flex;
+      }
+      #ns26 .search .key,
+      #ns26 .switch {
+        display: none;
+      }
+      #ns26 header {
+        gap: 10px;
+      }
+      #ns26 .search input {
+        font-size: 13px;
+      }
+    }
+    @container (max-width:630px) {
+      #ns26 main {
+        padding: 18px 14px;
+        gap: 13px;
+      }
+      #ns26 .box:not(.stats) {
+        padding: 15px;
+      }
+      #ns26 .hero {
+        align-items: flex-start;
+      }
+      #ns26 .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      #ns26 .stats button:nth-child(3) {
+        border-left: 0;
+      }
+      #ns26 .stats button:nth-child(n + 3) {
+        border-top: 1px solid var(--line);
+      }
+      #ns26 .stats span svg {
+        display: block;
+      }
+      #ns26 .stats strong {
+        font-size: 24px;
+      }
+      #ns26 .split {
+        grid-template-columns: 1fr;
+      }
+      #ns26 .task small {
+        display: block;
+      }
+      #ns26 .task {
+        padding: 9px 2px;
+      }
+      #ns26 .row {
+        grid-template-columns: 1fr auto 13px;
+        gap: 7px;
+      }
+      #ns26 .row .second {
+        display: none;
+      }
+      #ns26 .row .last {
+        max-width: 105px;
+      }
+      #ns26 .row .lead {
+        gap: 6px;
+      }
+      #ns26 .row .lead .tile {
+        display: none;
+      }
+      #ns26 .hero .action {
+        min-height: 40px;
+      }
+      #ns26 .bars {
+        height: 126px;
+      }
+      #ns26 .filters > * {
+        flex-basis: 110px;
+      }
+      #ns26 header {
+        min-height: 54px;
+        flex-wrap: wrap;
+      }
+      #ns26 .search input {
+        font-size: 14px;
+      }
+      #ns26 .search {
+        flex-basis: 112px;
+      }
+      #ns26 .hero p {
+        font-size: 12px;
+      }
+      #ns26 .crumb .sep {
+        display: none;
+      }
+      #ns26 .row.head {
+        letter-spacing: 0.4px;
+      }
+    }
+    @container (max-width:400px) {
+      #ns26 .row {
+        font-size: 12px;
+      }
+      #ns26 .row .last {
+        max-width: 86px;
+      }
+      #ns26 .stats button {
+        padding: 11px;
+      }
+      #ns26 .stats span svg {
+        display: none;
+      }
+      #ns26 .phone.word {
+        display: none;
+      }
+      #ns26 .task small {
+        display: none;
+      }
+      #ns26 .filters input {
+        flex-basis: 100%;
+      }
+    }
+    @media (pointer: coarse) {
+      #ns26 button,
+      #ns26 select,
+      #ns26 input {
+        min-height: 44px;
+      }
+      #ns26 :is(select, input, textarea, .search input) {
+        font-size: 16px;
+      }
+    }
+    #ns26 .profile button.outline {
+      background: var(--pine);
+      color: #e2f5ec;
+      border-color: #558678;
+    }
+    #ns26 .profile button.outline:hover {
+      background: #246251;
+    }
+    #ns26 .brandMini {
+      display: none;
+    }
+    #ns26 .profile {
+      padding-top: 18px;
+    }
+    #ns26 .sidefoot {
+      padding-top: 4px;
+    }
+    #ns26 .sidefoot button {
+      justify-content: center;
+    }
+    #ns26 .switcher {
+      display: none;
+    }
+    #ns26 .compact button.row {
+      padding-block: 7px;
+    }
+    #ns26 .compact .box {
+      gap: 9px;
+    }
+    #ns26 .compact .stats {
+      gap: 0;
+    }
+    #ns26 .compact main {
+      gap: 12px;
+    }
+    #ns26 .kv > div {
+      flex: 1 1 115px;
+    }
+    #ns26 .notice button {
+      color: inherit;
+    }
+    #ns26 .headline {
+      display: inline-flex;
+      gap: 7px;
+      align-items: center;
+    }
+    #ns26 .search > button {
+      color: var(--dim);
+    }
+    @container (max-width:815px) {
+      #ns26 .brandMini {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--green);
+        font-weight: 800;
+        font-size: 17px;
+        letter-spacing: -0.5px;
+      }
+      #ns26 .brandMini svg {
+        width: 23px;
+        height: 23px;
+      }
+      #ns26 .brandMini svg path:first-child {
+        fill: var(--green);
+      }
+      #ns26 .brandMini svg path:last-child {
+        fill: #22a36c;
+      }
+      #ns26 .switcher {
+        display: flex;
+      }
+      #ns26 header {
+        gap: 13px;
+      }
+      #ns26 .search {
+        border-left: 1px solid var(--line);
+        padding-left: 12px;
+      }
+    }
+    @container (max-width:570px) {
+      #ns26 header {
+        gap: 6px 12px;
+      }
+      #ns26 header .pill {
+        margin-left: auto;
+      }
+      #ns26 header .search {
+        order: 4;
+        flex-basis: 100%;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 2px 10px;
+        margin-top: 3px;
+      }
+      #ns26 .switcher {
+        display: none;
+      }
+      #ns26 header .search input {
+        min-height: 31px;
+      }
+      #ns26 .hero .titleblock {
+        flex-basis: 100%;
+      }
+      #ns26 .hero .action {
+        width: 100%;
+      }
+    }
+    @container (min-width:816px) {
+      #ns26 .rail-toggle {
+        display: flex;
+        min-height: 32px;
+        min-width: 24px;
+      }
+      #ns26 .expanded {
+        display: block;
+      }
+      #ns26 .expanded aside {
+        display: none;
+      }
+    }
+  </style>
+  <div class="ns-app"></div>
+</div>
+<script>
+  (() => {
+    const root = document.getElementById("ns26"),
+      app = root.querySelector(".ns-app");
+    const paths = {
+      home: "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
+      inbox: "M3 13l4-9h10l4 9v7H3zM3 13h5l2 3h4l2-3h5",
+      company: "M4 21V3h11v18M15 9h5v12M2 21h20M8 7h3M8 11h3M8 15h3",
+      jobs: "M5 7h14q2 0 2 2v10H3V9q0-2 2-2M9 7V4h6v3M3 11q9 5 18 0M12 12v3",
+      roles: "M9 3h6v5H9zM2 16h7v5H2zM15 16h7v5h-7zM12 8v4M5 16v-4h14v4",
+      sources: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2Q3 12 12 22Q21 12 12 2",
+      market: "M3 3v18h18M7 15l5-6 4 3 5-7",
+      history: "M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l4 3",
+      right: "M9 6l6 6-6 6",
+      left: "M15 6l-6 6 6 6",
+      arrow: "M4 12h16M14 6l6 6-6 6",
+      up: "M6 18 18 6M6 6h12v12",
+      menu: "M3 5h18M3 12h18M3 19h18",
+      close: "M5 5l14 14M19 5 5 19",
+      search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6",
+      check: "M4 12l5 5L20 6",
+      plus: "M5 12h14M12 5v14",
+      place: "M20 10q0 5-8 12Q4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+      person: "M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21q0-7 8-7t8 7",
+      bookmark: "M6 3h12v18l-6-4-6 4z",
+      refresh: "M20 11a8 8 0 1 0-2 7M20 4v7h-7",
+      edit: "M4 16 16 4l4 4L8 20H4zM13 7l4 4",
+      eye: "M2 12Q12-3 22 12Q12 27 2 12M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0",
+    };
+    const icon = (k) =>
+      '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"><path d="' +
+      paths[k] +
+      '"/></svg>';
+    const mark =
+      '<svg aria-hidden="true" viewBox="0 0 40 40" fill="none"><path d="M3 35V15C3 8 8 3 15 3s12 5 12 12v1h-6v-1a6 6 0 0 0-12 0v20Z" fill="#fff"/><path d="M3 31h12v-7h8v-7h8l-4-4h10v10l-3-3h-4v10h-8v7H3Z" fill="#b9e98f"/></svg>';
+    const esc = (s) =>
+      String(s ?? "").replace(
+        /[&<>"']/g,
+        (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      );
+    const btn = (go, label, cls = "link", attr = "") =>
+      '<button type="button" class="' +
+      cls +
+      '" data-go="' +
+      esc(go) +
+      '" ' +
+      attr +
+      ">" +
+      label +
+      "</button>";
+    const pill = (s, c = "") => '<span class="pill ' + c + '">' + esc(s) + "</span>";
+    const tile = (symbol, c = "") =>
+      '<span class="tile ' + c + '">' + (paths[symbol] ? icon(symbol) : esc(symbol)) + "</span>";
+    const small = (s) => "<small>" + esc(s) + "</small>";
+    const title = (t, sub = "", act = "") =>
+      '<div class="hero"><div class="titleblock"><h1>' +
+      esc(t) +
+      "</h1>" +
+      (sub ? "<p>" + esc(sub) + "</p>" : "") +
+      "</div>" +
+      act +
+      "</div>";
+    const box = (t, body, act = "", c = "") =>
+      '<section class="box stack ' +
+      c +
+      '"><div class="r between"><h2>' +
+      esc(t) +
+      "</h2>" +
+      act +
+      "</div>" +
+      body +
+      "</section>";
+    const lead = (text, sub, symbol = "", c = "") =>
+      '<span class="lead">' +
+      (symbol ? tile(symbol, c) : "") +
+      "<span><b>" +
+      esc(text) +
+      "</b>" +
+      small(sub) +
+      "</span></span>";
+    const row = (go, a, b, c) =>
+      btn(
+        go,
+        a + '<span class="second">' + b + '</span><span class="last">' + c + "</span>" + icon("right"),
+        "row",
+      );
+    const table = (heads, rows) =>
+      '<div class="table"><div class="row head"><span>' +
+      heads[0] +
+      '</span><span class="second">' +
+      heads[1] +
+      "</span><span>" +
+      heads[2] +
+      "</span></div>" +
+      (rows || '<div class="empty">No matching records</div>') +
+      "</div>";
+    const kv = (k, v, a = "") =>
+      '<div class="kv"><div>' + small(k) + "<b>" + esc(v) + "</b></div>" + a + "</div>";
+    const opts = (items, val) =>
+      items
+        .map(
+          ([v, n]) =>
+            '<option value="' +
+            esc(v) +
+            '" ' +
+            (String(v) === String(val) ? "selected" : "") +
+            ">" +
+            esc(n) +
+            "</option>",
+        )
+        .join("");
+    const select = (k, label, items, val) =>
+      '<select data-filter="' + k + '" aria-label="' + label + '">' + opts(items, val) + "</select>";
+    const initialCompanies = [
+      ["Kijani Ledger", "Financial services"],
+      ["Miale Foods", "Manufacturing"],
+      ["Lakeview Health", "Healthcare"],
+      ["Tawi Networks", "Technology"],
+      ["Nyota Freight", "Logistics"],
+      ["Pamoja Learning", "Education"],
+      ["Riverbend Solar", "Energy"],
+      ["Uzima Studio", "Design"],
+    ];
+    const sources = [
+      ["Career Post", "careers.example", "RSS feed", "08:10"],
+      ["County Bulletin", "counties.example", "HTML scraper", "07:45"],
+      ["Work Kenya", "work.example", "Partner feed", "07:20"],
+      ["Talent Desk", "talent.example", "HTML scraper", "06:50"],
+    ];
+    const roles = [
+      ["Accountant", "Finance", "Excel, Reconciliation"],
+      ["Data analyst", "Technology", "Excel, SQL"],
+      ["Operations officer", "Operations", "Planning, Excel"],
+      ["Sales executive", "Sales", "CRM, Negotiation"],
+      ["IT support officer", "Technology", "Networking, Support"],
+      ["HR officer", "People", "Recruitment, Excel"],
+      ["Project officer", "Operations", "Planning, Reporting"],
+      ["Finance assistant", "Finance", "Excel, Bookkeeping"],
+    ];
+    const titles = [
+      "Accountant II",
+      "Junior Data Analyst",
+      "Operations Officer",
+      "Sales Executive",
+      "ICT Officer III",
+      "HR Officer",
+      "Project Officer",
+      "Finance Assistant",
+    ];
+    const towns = ["Nairobi", "Kisumu", "Mombasa", "Nakuru", "Eldoret"];
+    const totals = [8, 12, 9, 15, 10, 13, 17];
+    const fixtures = Array.from({ length: 84 }, (_, i) => {
+      const c = (i * 3 + Math.floor(i / 5)) % 8,
+        r = (i + Math.floor(i / 8) * 3) % 8,
+        s = (i + Math.floor(i / 6)) % 4;
+      const day =
+        22 -
+        totals
+          .slice()
+          .reverse()
+          .findIndex((_, j) => totals.slice(6 - j).reduce((a, b) => a + b, 0) > i);
+      const name = initialCompanies[c][0],
+        town = towns[i % 5],
+        raw = titles[r] + " – " + town;
+      return {
+        id: 184 + i,
+        c: i % 7 === 0 ? -1 : c,
+        r: i % 14 === 4 ? -1 : r,
+        s,
+        day,
+        raw,
+        town: i % 12 === 3 ? "" : town,
+        excerpt:
+          name +
+          " is recruiting a " +
+          titles[r] +
+          " in " +
+          town +
+          ". The successful candidate will work with our local team. Required skills include " +
+          roles[r][2].replace(", ", " and ") +
+          ".",
+        employer: name,
+        skills: roles[r][2],
+      };
+    });
+    const labels = {
+      home: "Overview",
+      inbox: "Review inbox",
+      jobs: "Vacancies",
+      companies: "Companies",
+      roles: "Occupations",
+      sources: "Sources",
+      market: "Labour market",
+      history: "Change history",
+      feed: "My opportunities",
+      saved: "Saved jobs",
+      job: "Vacancy",
+      co: "Company",
+      src: "Source",
+      role: "Occupation",
+      find: "Search",
+      form: "Edit",
+      preview: "Preview",
+    };
+    const emptyState = () => ({
+      version: 1,
+      route: { p: "home" },
+      trail: [],
+      events: [],
+      saved: [],
+      viewer: false,
+    });
+    let st = emptyState(),
+      draft = null,
+      notice = "",
+      menu = false,
+      failed = false,
+      people,
+      jobs,
+      sites;
+    const design = { density: "Comfortable", layout: "Chart first", scenario: "Normal" };
+    function rebuild() {
+      people = initialCompanies.map((x) => x.slice());
+      jobs = fixtures.map((j) => ({ ...j }));
+      sites = sources.map((s) => s.slice());
+      for (const a of st.events) {
+        if (a.undone) continue;
+        if (a.kind === "company") people[a.id] = [a.value, a.sector];
+        else if (a.kind === "site") sites[a.id] = [a.value, a.domain, a.type, "Draft"];
+        else {
+          const j = jobs.find((j) => j.id === a.id);
+          if (j) {
+            j[a.kind] = a.value;
+            j[a.kind + "Checked"] = true;
+          }
+        }
+      }
+    }
+    function job(id) {
+      return jobs.find((j) => j.id === +id);
+    }
+    function field(a, v) {
+      if (a === "c") return people[v]?.[0] || "Missing company";
+      if (a === "r") return roles[v]?.[0] || "Unmapped";
+      return v || "Missing";
+    }
+    const issues = [
+      ["c", "Missing company", "company", "amber"],
+      ["r", "Unmapped title", "roles", "blue"],
+      ["town", "Missing location", "place", ""],
+    ];
+    const missing = (j, k) => (k === "town" ? !j.town : j[k] === -1);
+    const count = (k) => jobs.filter((j) => missing(j, k)).length;
+    const nIssues = () => issues.reduce((n, [k]) => n + count(k), 0);
+    const ratio = (a, b) => (b ? Math.round((100 * a) / b) + "%" : "—");
+    const nav = (p, ico, badge = "") =>
+      btn(
+        "nav:" + p,
+        icon(ico) + labels[p] + (badge ? '<span class="count">' + badge + "</span>" : ""),
+        active() === p ? "sel" : "",
+        active() === p ? 'aria-current="page"' : "",
+      );
+    function active() {
+      const p = st.route.p;
+      return { co: "companies", role: "roles", src: "sources", job: st.route.seek ? "feed" : "jobs" }[p] || p;
+    }
+    function seeker() {
+      return ["feed", "saved"].includes(st.route.p) || !!st.route.seek;
+    }
+    function shell(body) {
+      const seek = seeker(),
+        mode = seek ? "Job seeker" : st.viewer ? "Viewer" : "Administrator";
+      const menuItems = seek
+        ? nav("feed", "jobs") + nav("saved", "bookmark", st.saved.length)
+        : nav("home", "home") +
+          nav("inbox", "inbox", nIssues()) +
+          '<div class="group">Catalogue</div>' +
+          nav("jobs", "jobs") +
+          nav("companies", "company") +
+          nav("roles", "roles") +
+          nav("sources", "sources") +
+          '<div class="group">Insights</div>' +
+          nav("market", "market") +
+          nav("history", "history");
+      const switcher = btn(
+        "nav:" + (seek ? "home" : "feed"),
+        icon(seek ? "home" : "person") + (seek ? "Admin view" : "Seeker view"),
+        "outline",
+      );
+      return (
+        '<div class="shell ' +
+        (design.density === "Compact" ? "compact " : "") +
+        (menu ? "expanded" : "") +
+        '"><aside><div class="brand">' +
+        mark +
+        'NextStep</div><nav aria-label="Workspace">' +
+        menuItems +
+        '</nav><div class="profile">' +
+        switcher +
+        '<div class="sidefoot">' +
+        btn("reset", icon("refresh") + "Reset sample", "") +
+        "</div></div></aside><div><header>" +
+        btn(
+          "menu",
+          icon(menu ? "close" : "menu"),
+          "menu rail-toggle",
+          'aria-label="Menu" aria-expanded="' + menu + '"',
+        ) +
+        '<div class="brandMini">' +
+        mark +
+        'NextStep</div><form id="nssearch" class="search">' +
+        btn("lookup", icon("search"), "", 'aria-label="Search"') +
+        '<input name="term" type="search" placeholder="' +
+        (seek ? "Search vacancies" : "Search the catalogue") +
+        '" aria-label="Search" value="' +
+        esc(st.route.p === "find" ? st.route.q : "") +
+        '"><span class="key">/</span></form>' +
+        pill("Sample data", "plain") +
+        '<div class="switcher">' +
+        switcher +
+        '</div><div class="switch"><div class="face">' +
+        (seek ? "AK" : "SW") +
+        '</div><div class="who"><b>' +
+        (seek ? "Amani" : "Simon") +
+        "</b>" +
+        small(mode) +
+        '</div></div></header><main aria-live="polite">' +
+        body +
+        "</main></div></div>"
+      );
+    }
+    function trail() {
+      const r = st.route,
+        last = st.trail.at(-1),
+        parent = { job: r.seek ? "feed" : "jobs", co: "companies", role: "roles", src: "sources" }[r.p];
+      if (r.p === "home" || r.p === "feed") return "";
+      const back = last
+        ? btn("back", icon("left") + "Back to " + esc(last.label || labels[last.p] || "results"))
+        : "";
+      const up = parent ? btn("nav:" + parent, "All " + labels[parent].toLowerCase()) : "";
+      return (
+        '<div class="crumb">' +
+        back +
+        (back && up ? '<span class="sep"></span>' : "") +
+        up +
+        (seeker() ? "" : btn("nav:home", icon("home") + "Overview", "right")) +
+        "</div>"
+      );
+    }
+    function tasks() {
+      return issues
+        .map(([k, label, ic, c]) =>
+          btn(
+            "queue:" + k,
+            tile(ic, c) +
+              '<span class="text"><b>' +
+              label +
+              "</b>" +
+              small(ratio(count(k), jobs.length) + " of active vacancies") +
+              "</span><strong>" +
+              count(k) +
+              "</strong>" +
+              icon("right"),
+            "task",
+          ),
+        )
+        .join("");
+    }
+    function sourceTable() {
+      return table(
+        ["Website", "Last check", "Vacancies"],
+        sites
+          .map(([n, d, t, tm], i) =>
+            row(
+              "src:" + i,
+              lead(n, d, "sources", i % 2 ? "blue" : ""),
+              tm === "Draft" ? pill(tm, "warn") : tm + " EAT",
+              String(jobs.filter((j) => j.s === i).length),
+            ),
+          )
+          .join(""),
+      );
+    }
+    function overview() {
+      const stats = [
+        ["jobs", "Active vacancies", jobs.length, "jobs"],
+        ["company", "Companies", people.length, "companies"],
+        ["roles", "Occupations", roles.length, "roles"],
+        ["sources", "Sources", sites.length, "sources"],
+      ];
+      const summary =
+        '<div class="box stats">' +
+        stats
+          .map(([ic, l, n, p]) =>
+            btn("nav:" + p, "<span>" + icon(ic) + l + "</span><strong>" + n + icon("up") + "</strong>", ""),
+          )
+          .join("") +
+        "</div>";
+      const chart =
+        '<section class="box cover"><div class="r between"><h2>New vacancies</h2>' +
+        btn("nav:market", "Explore " + icon("arrow")) +
+        '</div><p>First seen · 16–22 Dec 2026</p><div class="bars">' +
+        totals
+          .map((n, i) =>
+            btn(
+              "day:" + (16 + i),
+              "<b>" +
+                n +
+                '</b><i style="height:' +
+                Math.round(n * 4.4) +
+                'px"></i>' +
+                small(["Wed", "Thu", "Fri", "Sat", "Sun", "Mon", "Tue"][i]),
+              "",
+              'aria-label="' + (16 + i) + " December, " + n + ' vacancies"',
+            ),
+          )
+          .join("") +
+        "</div></section>";
+      const todo = box(
+        "Needs review",
+        "<div>" + tasks() + "</div>",
+        btn("nav:inbox", "Inbox " + icon("arrow")),
+        "queue",
+      );
+      return (
+        title(
+          "Workspace overview",
+          "Kenya · 22 December 2026 · 08:30 EAT",
+          btn("queue:c", "Review missing companies " + icon("arrow"), "action"),
+        ) +
+        summary +
+        '<div class="split">' +
+        (design.layout === "Chart first" ? chart + todo : todo + chart) +
+        "</div>" +
+        box("Source activity", sourceTable(), btn("nav:sources", "All sources " + icon("arrow"))) +
+        small("Sample catalogue · Active means listed in NextStep. Employer availability is unverified.")
+      );
+    }
+    function filtered(r) {
+      let all = jobs.filter(
+        (j) =>
+          (!r.issue || missing(j, r.issue)) &&
+          ["s", "c", "r", "day"].every((k) => r[k] == null || r[k] === "" || j[k] === +r[k]) &&
+          (!r.saved || st.saved.includes(j.id)),
+      );
+      if (r.q)
+        all = all.filter((j) =>
+          [j.raw, field("c", j.c), field("r", j.r), j.skills, sites[j.s][0], j.id]
+            .join(" ")
+            .toLowerCase()
+            .includes(r.q.toLowerCase()),
+        );
+      if (r.sort === "old") all.reverse();
+      if (r.sort === "az") all.sort((a, b) => a.raw.localeCompare(b.raw));
+      return all;
+    }
+    function paged(rows, r, head, unit = "records") {
+      const size = 6,
+        max = Math.max(1, Math.ceil(rows.length / size));
+      r.page = Math.min(max, Math.max(1, +r.page || 1));
+      const pos = (r.page - 1) * size;
+      return (
+        '<div class="box">' +
+        table(head, rows.slice(pos, pos + size).join("")) +
+        '<div class="r between page">' +
+        small(
+          (rows.length ? pos + 1 + "–" + Math.min(pos + size, rows.length) + " of " : "") +
+            rows.length +
+            " " +
+            (rows.length === 1 ? (unit === "vacancies" ? "vacancy" : "record") : unit),
+        ) +
+        '<div class="r">' +
+        btn("page:-1", icon("left") + "Previous", "outline", r.page <= 1 ? "disabled" : "") +
+        btn("page:1", "Next" + icon("right"), "outline", r.page >= max ? "disabled" : "") +
+        "</div></div></div>"
+      );
+    }
+    const mapped = (arr) => arr.map((v, i) => [i, v[0]]);
+    function listing(r) {
+      const list = filtered(r),
+        issue = issues.find((x) => x[0] === r.issue);
+      let label = r.day
+        ? r.day + " December"
+        : r.c != null
+          ? field("c", r.c)
+          : r.r != null
+            ? field("r", r.r)
+            : issue?.[1] || "Vacancies";
+      r.label = label === "Vacancies" ? "vacancies" : label;
+      const filters =
+        '<div class="r filters">' +
+        select("s", "Source", [["", "All sources"], ...mapped(sites)], r.s) +
+        select("issue", "Review status", [["", "All checks"], ...issues.map((x) => x.slice(0, 2))], r.issue) +
+        select(
+          "sort",
+          "Sort order",
+          [
+            ["", "Newest first"],
+            ["old", "Oldest first"],
+            ["az", "Title A–Z"],
+          ],
+          r.sort,
+        ) +
+        "</div>";
+      const rows = list.map((j) =>
+        row(
+          "job:" + j.id,
+          lead(j.raw, "#" + j.id + " · " + sites[j.s][0]),
+          j.c === -1 ? pill("Missing", "warn") : esc(field("c", j.c)),
+          j.r === -1
+            ? pill("Unmapped", "info")
+            : r.issue === "town"
+              ? pill("Missing", "warn")
+              : esc(field("r", j.r)),
+        ),
+      );
+      return (
+        title(
+          label,
+          list.length +
+            " active " +
+            (list.length === 1 ? "vacancy" : "vacancies") +
+            (r.q ? " matching “" + r.q + "”" : ""),
+          btn("clear", "Clear filters", "outline"),
+        ) +
+        filters +
+        paged(
+          rows,
+          r,
+          ["Advertised title", "Company", r.issue === "town" ? "Location" : "Occupation"],
+          "vacancies",
+        )
+      );
+    }
+    function directory(r) {
+      const co = r.p === "companies",
+        src = r.p === "sources",
+        arr = co ? people : src ? sites : roles;
+      const add =
+        st.viewer || (!co && !src)
+          ? ""
+          : btn(
+              "edit:" + (co ? "company" : "site") + ":-1",
+              icon("plus") + (co ? "Add company" : "Draft source"),
+              "action",
+            );
+      const rows = arr
+        .map(([n, d], i) => {
+          const num = jobs.filter((j) => j[co ? "c" : src ? "s" : "r"] === i).length;
+          return row(
+            (co ? "co" : src ? "src" : "role") + ":" + i,
+            lead(
+              n,
+              src ? d : co ? d : roles[i][2],
+              co ? n.slice(0, 2).toUpperCase() : src ? "sources" : "roles",
+              ["", "blue", "amber"][i % 3],
+            ),
+            src ? esc(sites[i][2]) : co ? pill(num ? "Hiring" : "No listings", num ? "" : "plain") : esc(d),
+            num + " active",
+          );
+        })
+        .filter((_, i) => !r.q || arr[i].join(" ").toLowerCase().includes(r.q.toLowerCase()));
+      return (
+        title(
+          labels[r.p],
+          co
+            ? "Explore hiring activity and company records."
+            : src
+              ? "Monitor each feed and its latest collection."
+              : "Compare advertised titles with mapped occupations.",
+          add,
+        ) +
+        '<form class="r filters" id="nsfilter"><input type="search" name="term" aria-label="Filter directory" placeholder="Filter ' +
+        labels[r.p].toLowerCase() +
+        '" value="' +
+        esc(r.q) +
+        '"><button class="outline">Filter</button></form>' +
+        paged(rows, r, [
+          co ? "Company" : src ? "Source" : "Occupation",
+          co ? "Activity" : src ? "Connector" : "Family",
+          "Vacancies",
+        ])
+      );
+    }
+    function profile(r) {
+      const id = r.id,
+        co = r.p === "co",
+        src = r.p === "src",
+        k = co ? "c" : src ? "s" : "r",
+        rec = (co ? people : src ? sites : roles)[id];
+      if (!rec) return title("Record unavailable", "Return to the directory.");
+      const list = jobs.filter((j) => j[k] === id),
+        places = new Set(list.map((j) => j.town).filter(Boolean));
+      const detail = co
+        ? kv("Sector", rec[1]) +
+          kv("Locations in adverts", Array.from(places).join(", ") || "No linked locations")
+        : src
+          ? kv("Connector", rec[2]) +
+            kv("Last collection", rec[3] === "Draft" ? "Not yet run" : rec[3] + " EAT · 22 Dec") +
+            kv("Status", rec[3] === "Draft" ? "Draft awaiting review" : "Last run completed")
+          : kv("Role family", rec[1]) + kv("Common skills", rec[2]);
+      const counts = {};
+      for (const j of list) {
+        const v = co || src ? field("r", j.r) : j.raw;
+        counts[v] = (counts[v] || 0) + 1;
+      }
+      const variants = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 4)
+        .map(([n, v]) => kv(n, v + " vacancies"))
+        .join("");
+      const preview = list
+        .slice(0, 4)
+        .map((j) => row("job:" + j.id, lead(j.raw, "#" + j.id), esc(sites[j.s][0]), esc(field("c", j.c))))
+        .join("");
+      return (
+        title(
+          rec[0],
+          src ? rec[1] : co ? "Company profile" : "Occupation profile",
+          !st.viewer && co ? btn("edit:company:" + id, icon("edit") + "Edit company", "outline") : "",
+        ) +
+        '<div class="split half">' +
+        box("Record details", detail) +
+        box(co || src ? "Top occupations" : "Advertised titles", variants || small("No linked vacancies")) +
+        "</div>" +
+        box(
+          "Linked vacancies",
+          table(["Vacancy", "Source", "Company"], preview),
+          btn("scope:" + k + ":" + id, "View all " + list.length + icon("arrow")),
+        )
+      );
+    }
+    function vacancy(r) {
+      const j = job(r.id);
+      if (!j) return title("Vacancy unavailable");
+      const seek = r.seek;
+      const summary = title(
+        j.raw,
+        "Vacancy #" + j.id + " · First seen " + j.day + " Dec 2026",
+        seek
+          ? btn(
+              "save:" + j.id,
+              icon("bookmark") + (st.saved.includes(j.id) ? "Saved · Remove" : "Save job"),
+              "action",
+            )
+          : pill("Active in catalogue"),
+      );
+      const evidence = box(
+        "Original advert",
+        '<div class="r">' +
+          tile("sources") +
+          "<div><b>" +
+          esc(sites[j.s][0]) +
+          "</b>" +
+          small(sites[j.s][1]) +
+          "</div></div><blockquote>" +
+          esc(j.excerpt) +
+          "</blockquote>" +
+          kv("Cleaned title", j.raw.split(" – ")[0]) +
+          '<div class="chips">' +
+          j.skills
+            .split(", ")
+            .map((s) => pill(s, "plain"))
+            .join("") +
+          "</div>",
+        seek ? "" : btn("src:" + j.s, "View source " + icon("up")),
+      );
+      if (seek)
+        return (
+          summary +
+          evidence +
+          box(
+            "Why this job appears",
+            kv(
+              "Your skills",
+              j.skills.includes("Excel") ? "Excel appears in this advert" : "Explore related vacancies",
+            ) +
+              kv("Location", j.town || "Confirm with the employer") +
+              kv("Employer", j.c < 0 ? j.employer : field("c", j.c)) +
+              kv(
+                "Related jobs",
+                field("r", j.r),
+                j.r >= 0 ? btn("similar:" + j.r, "Explore " + icon("arrow")) : "",
+              ),
+          )
+        );
+      const actions = (k, text) => (st.viewer ? "" : btn("edit:" + k + ":" + j.id, text, "outline"));
+      const fields = [
+        ["c", "Company"],
+        ["r", "Occupation"],
+        ["town", "Location"],
+      ]
+        .map(([k, l]) => {
+          const unknown = missing(j, k),
+            v = field(k, j[k]),
+            dest = k === "c" ? "co" : k === "r" ? "role" : "";
+          return (
+            '<div class="kv"><div>' +
+            small(
+              l + " · " + (unknown ? "Needs review" : j[k + "Checked"] ? "Staff confirmed" : "Imported"),
+            ) +
+            (!unknown && dest ? btn(dest + ":" + j[k], esc(v) + icon("up")) : "<b>" + esc(v) + "</b>") +
+            "</div>" +
+            actions(k, unknown ? (k === "c" ? "Link company" : "Map") : "Edit") +
+            "</div>"
+          );
+        })
+        .join("");
+      const last = st.trail.at(-1),
+        list = last?.p === "jobs" ? filtered(last) : [],
+        idx = list.findIndex((x) => x.id === j.id);
+      const order =
+        idx < 0
+          ? ""
+          : '<div class="r between">' +
+            btn("step:-1", icon("left") + "Previous", "outline", idx < 1 ? "disabled" : "") +
+            small(idx + 1 + " of " + list.length) +
+            btn("step:1", "Next " + icon("right"), "outline", idx >= list.length - 1 ? "disabled" : "") +
+            "</div>";
+      return (
+        summary +
+        '<div class="split half">' +
+        evidence +
+        box("Catalogue record", fields + kv("Role family", roles[j.r]?.[1] || "Unassigned")) +
+        "</div>" +
+        order +
+        box("Change history", historyItems(j.id))
+      );
+    }
+    const fieldNames = {
+      c: "Company",
+      r: "Occupation",
+      town: "Location",
+      company: "Company record",
+      site: "Source draft",
+    };
+    function editForm() {
+      const { kind: k, id } = draft,
+        j = job(id),
+        isLink = ["c", "r", "town"].includes(k);
+      const record = k === "company" ? people[id] : null;
+      const heading = isLink
+        ? k === "c"
+          ? "Link company"
+          : k === "r"
+            ? "Map occupation"
+            : "Correct location"
+        : k === "site"
+          ? "Draft a source"
+          : record
+            ? "Edit company"
+            : "Add company";
+      let controls = "";
+      if (isLink) {
+        const all = k === "c" ? mapped(people) : k === "r" ? mapped(roles) : towns.map((v) => [v, v]);
+        controls =
+          '<div class="snippet">' +
+          small("Advert evidence") +
+          "<p>" +
+          esc(j.excerpt) +
+          "</p></div>" +
+          kv("Current " + fieldNames[k].toLowerCase(), field(k, j[k])) +
+          (k === "c"
+            ? '<label>Find a company<input type="search" name="lookup" placeholder="Search company names"></label>'
+            : "") +
+          "<label>" +
+          fieldNames[k] +
+          '<select required name="value">' +
+          opts(
+            [["", "Select " + fieldNames[k].toLowerCase()], ...all],
+            draft.value ?? (j[k] === -1 ? "" : j[k]),
+          ) +
+          "</select></label>" +
+          (k === "c" ? btn("newcompany", icon("plus") + "Create a company first") : "");
+      } else {
+        controls =
+          "<label>" +
+          (k === "site" ? "Source name" : "Company name") +
+          '<input name="value" maxlength="55" required value="' +
+          esc(draft.value ?? record?.[0]) +
+          '"></label>';
+        controls +=
+          k === "site"
+            ? '<label>Website domain<input name="domain" required maxlength="80" placeholder="example.org" value="' +
+              esc(draft.domain) +
+              '"></label><label>Connector<select name="type">' +
+              opts(
+                [
+                  ["RSS feed", "RSS feed"],
+                  ["HTML scraper", "HTML scraper"],
+                  ["Partner feed", "Partner feed"],
+                ],
+                draft.type,
+              ) +
+              "</select></label>" +
+              small("A draft cannot collect data. Connection testing and approval are separate steps.")
+            : '<label>Sector<input name="sector" required maxlength="48" value="' +
+              esc(draft.sector ?? record?.[1]) +
+              '"></label>';
+      }
+      return (
+        '<div class="details stack">' +
+        title(heading, isLink ? "#" + j.id + " · " + j.raw : "Sample catalogue") +
+        '<form class="box stack" id="nsedit">' +
+        controls +
+        '<label>Reason for change<textarea name="reason" rows="2" maxlength="160" required placeholder="What supports this change?">' +
+        esc(draft.reason) +
+        '</textarea></label><div class="feedback" role="alert"></div><div class="r between">' +
+        btn("cancel", "Cancel", "outline") +
+        '<button class="action">Preview change ' +
+        icon("arrow") +
+        "</button></div></form></div>"
+      );
+    }
+    function preview() {
+      const d = draft;
+      let impact =
+        d.kind === "company"
+          ? d.id < 0
+            ? "One company will be added. No vacancies will be linked automatically."
+            : jobs.filter((j) => j.c === d.id).length +
+              " linked vacancies will show the updated company record."
+          : d.kind === "site"
+            ? "One draft. No website will be contacted."
+            : "Only vacancy #" + d.id + " will change. The original advert stays intact.";
+      if (d.single && missing(job(d.id), d.kind))
+        impact +=
+          " " +
+          issues.find((x) => x[0] === d.kind)[1] +
+          " queue changes from " +
+          count(d.kind) +
+          " to " +
+          (count(d.kind) - 1) +
+          ".";
+      return (
+        '<div class="details stack">' +
+        title("Preview change", fieldNames[d.kind] + " · Admin review") +
+        box(
+          "Confirm details",
+          kv("Before", d.before) +
+            kv("After", d.after) +
+            kv("Reason", d.reason) +
+            '<div class="notice"><div>' +
+            esc(impact) +
+            "</div></div>" +
+            (failed
+              ? '<div role="alert" class="feedback">The save failed. Nothing changed. You can retry.</div>'
+              : "") +
+            '<div class="r between">' +
+            btn("revise", "Edit details", "outline") +
+            btn("commit", failed ? "Retry save" : "Confirm change", "action") +
+            "</div>",
+        ) +
+        "</div>"
+      );
+    }
+    function historyItems(id) {
+      const rows = st.events
+        .map((a, i) => ({ ...a, index: i }))
+        .filter((a) => !id || (a.single && a.id === id))
+        .reverse();
+      if (!rows.length) return small("No changes in this sample session.");
+      return rows
+        .map(
+          (a) =>
+            '<div class="kv"><div style="flex:1 1 200px">' +
+            small(fieldNames[a.kind] + (a.single ? " · #" + a.id : "") + " · Simon · " + a.time) +
+            "<b>" +
+            esc(a.before) +
+            " → " +
+            esc(a.after) +
+            "</b><p>" +
+            esc(a.reason) +
+            "</p></div>" +
+            (a.undone
+              ? pill("Reversed", "plain")
+              : canUndo(a.index)
+                ? btn("undo:" + a.index, "Undo", "outline")
+                : "") +
+            "</div>",
+        )
+        .join("");
+    }
+    function canUndo(i) {
+      return !st.viewer && i >= 0 && i === st.events.findLastIndex((a) => !a.undone);
+    }
+    function feed(r) {
+      const saved = r.p === "saved",
+        list = filtered({ ...r, saved }).filter(
+          (j) => saved || r.r != null || r.q || j.skills.includes("Excel"),
+        );
+      return (
+        title(
+          saved ? "Saved jobs" : r.r != null ? field("r", r.r) : r.q ? "Search results" : "My opportunities",
+          saved
+            ? "Your shortlist on this device."
+            : r.q
+              ? "Matching “" + r.q + "”"
+              : r.r != null
+                ? "Jobs in this occupation."
+                : "Based on your Excel skills · Kenya",
+          btn(
+            "nav:" + (saved ? "feed" : "saved"),
+            saved ? "Recommendations" : "Saved jobs (" + st.saved.length + ")",
+            "outline",
+          ),
+        ) +
+        paged(
+          list.map((j) =>
+            row(
+              "seek:" + j.id,
+              lead(j.raw, j.c < 0 ? j.employer : field("c", j.c), "jobs"),
+              esc(j.town || "Unspecified"),
+              st.saved.includes(j.id) ? pill("Saved") : esc(j.skills.split(",")[0]),
+            ),
+          ),
+          r,
+          ["Vacancy", "Location", "Skill"],
+          "vacancies",
+        )
+      );
+    }
+    function page() {
+      const r = st.route;
+      switch (r.p) {
+        case "home":
+          return overview();
+        case "inbox":
+          return (
+            title(
+              "Review inbox",
+              nIssues() +
+                " field issues across " +
+                jobs.filter((j) => issues.some(([k]) => missing(j, k))).length +
+                " vacancies",
+            ) +
+            box("Needs review", tasks()) +
+            small("A vacancy can appear in multiple queues.")
+          );
+        case "companies":
+        case "roles":
+        case "sources":
+          return directory(r);
+        case "co":
+        case "src":
+        case "role":
+          return profile(r);
+        case "jobs":
+          return listing(r);
+        case "job":
+          return vacancy(r);
+        case "form":
+          return editForm();
+        case "preview":
+          return preview();
+        case "history":
+          return (
+            title("Change history", "Review simulated edits. Undo the latest change first.") +
+            box("This session", historyItems())
+          );
+        case "market": {
+          const list = roles
+            .map(([n, f], i) => ({ n, f, i, total: jobs.filter((j) => j.r === i).length }))
+            .sort((a, b) => b.total - a.total);
+          return (
+            title("Labour market", "Active vacancies by occupation · Kenya · 16–22 Dec 2026") +
+            box(
+              "Hiring demand",
+              table(
+                ["Occupation", "Vacancies", "Share"],
+                list
+                  .map((a) => row("scope:r:" + a.i, lead(a.n, a.f), a.total, ratio(a.total, jobs.length)))
+                  .join("") +
+                  row(
+                    "queue:r",
+                    lead("Unmapped", "Needs review"),
+                    count("r"),
+                    ratio(count("r"), jobs.length),
+                  ),
+              ),
+            ) +
+            small(
+              "Counts cover this sample of 84 postings. Each vacancy counts once. Rounded percentages may differ from 100%.",
+            )
+          );
+        }
+        case "find": {
+          const q = r.q.toLowerCase();
+          const matching = (arr, name) =>
+            arr
+              .map((v, i) =>
+                v.join(" ").toLowerCase().includes(q)
+                  ? row(name + ":" + i, lead(v[0], v[1]), "", "Open")
+                  : "",
+              )
+              .join("");
+          const n = filtered(r).length;
+          return (
+            title("Search results", "Catalogue matches for “" + r.q + "”") +
+            box("Vacancies", btn("matches", n + " matching vacancies " + icon("arrow"))) +
+            box(
+              "Companies, roles and sources",
+              matching(people, "co") + matching(roles, "role") + matching(sites, "src") ||
+                small("No matching directory records."),
+            )
+          );
+        }
+        case "feed":
+        case "saved":
+          return feed(r);
+        default:
+          return overview();
+      }
+    }
+    function restore(input) {
+      const v = input?.privateContent;
+      if (
+        v?.version !== 1 ||
+        !Array.isArray(v.events) ||
+        !Array.isArray(v.trail) ||
+        !Array.isArray(v.saved) ||
+        !Object.hasOwn(labels, v.route?.p)
+      )
+        return;
+      if (v.route.p === "form" || v.route.p === "preview") return;
+      st = JSON.parse(JSON.stringify(v));
+      draft = null;
+      notice = "";
+      menu = false;
+    }
+    function persist() {
+      if (draft || !window.openai?.setWidgetState) return;
+      const state = JSON.parse(JSON.stringify(st));
+      const data = JSON.stringify(state).length < 12500 ? state : null;
+      window.openai
+        .setWidgetState({
+          modelContent: {
+            section: labels[st.route.p],
+            sampleCorrections: st.events.filter((e) => !e.undone).length,
+          },
+          privateContent: data,
+        })
+        .catch(() => {});
+    }
+    const standalone = document.getElementById("ns26-standalone") !== null;
+    function render(save = true) {
+      rebuild();
+      const stateNotice = notice
+        ? '<div class="notice" role="status"><div>' +
+          esc(notice) +
+          "</div>" +
+          (canUndo(st.events.length - 1) ? btn("undo:" + (st.events.length - 1), "Undo") : "") +
+          btn("nav:history", "History") +
+          "</div>"
+        : "";
+      root.style.setProperty("--pad", design.density === "Compact" ? "12px" : "18px");
+      const prev = st.route.p === "preview",
+        form = st.route.p === "form";
+      const top =
+        prev || form
+          ? '<div class="crumb">' +
+            btn(prev ? "revise" : "cancel", icon("left") + (prev ? "Back to edit" : "Cancel and return")) +
+            "</div>"
+          : trail();
+      const read =
+        st.viewer && !seeker()
+          ? '<div class="notice alert">Read-only preview ' + btn("viewer", "Return to admin") + "</div>"
+          : "";
+      const foot =
+        '<div class="r between legal"><span>Design preview · Sample records only</span>' +
+        (!seeker() && !draft
+          ? btn("viewer", icon("eye") + (st.viewer ? "Admin view" : "Read-only view"))
+          : "") +
+        "</div>";
+      app.innerHTML = shell(top + stateNotice + read + page() + foot);
+      if (save) persist();
+    }
+    function navigate(next, remember = true) {
+      if (remember && !draft) st.trail = [...st.trail, st.route].slice(-12);
+      st.route = next;
+      if (root.clientWidth <= 815) menu = false;
+      notice = "";
+      draft = null;
+      failed = false;
+      if (standalone && remember) next.fromHistory = true;
+      if (standalone && remember)
+        history.pushState(
+          { route: next, trail: st.trail },
+          "",
+          "#" + next.p + (next.id ? "-" + next.id : ""),
+        );
+      render();
+    }
+    function back() {
+      if (draft?.origin) {
+        st.route = draft.origin;
+        draft = null;
+        failed = false;
+        menu = false;
+        render();
+        return;
+      }
+      if (standalone && history.state?.route && st.trail.length && st.route.fromHistory) {
+        history.back();
+        return;
+      }
+      navigate(st.trail.pop() || { p: "home" }, false);
+      sync();
+    }
+    function save() {
+      if (!draft || st.viewer || st.route.p !== "preview") return;
+      if (design.scenario === "Fail first save" && !failed) {
+        failed = true;
+        render();
+        return;
+      }
+      let { origin, returnTo, ...a } = draft;
+      const newCompany = a.kind === "company" && a.id < 0;
+      if (newCompany) a.id = people.length;
+      if (a.kind === "site") a.id = sites.length;
+      a.time =
+        new Date().toLocaleTimeString("en-GB", {
+          timeZone: "Africa/Nairobi",
+          hour: "2-digit",
+          minute: "2-digit",
+        }) + " EAT";
+      st.events.push(a);
+      draft = null;
+      failed = false;
+      st.route = origin;
+      rebuild();
+      if (newCompany && returnTo) {
+        draft = { ...returnTo, value: a.id };
+        st.route = { p: "form" };
+        notice = "Company added. Confirm the link separately.";
+        render();
+        return;
+      }
+      if (
+        a.single &&
+        st.trail.at(-1)?.p === "jobs" &&
+        !filtered(st.trail.at(-1)).some((j) => j.id === a.id)
+      ) {
+        st.route = st.trail.pop();
+        st.route.fromHistory = false;
+        notice = "Vacancy #" + a.id + " updated. It left this filtered list.";
+      } else
+        notice =
+          (a.kind === "site"
+            ? "Source draft saved"
+            : newCompany
+              ? "Company added"
+              : fieldNames[a.kind] + " updated") + ".";
+      sync();
+      render();
+      if (st.route.p === "jobs") app.querySelector(".row[data-go]")?.focus({ preventScroll: true });
+    }
+    function sync() {
+      if (standalone) history.replaceState({ route: st.route, trail: st.trail }, "", "#" + st.route.p);
+    }
+    function edit(kind, id) {
+      if (st.viewer) return;
+      draft = { kind, id, origin: st.route, single: ["town", "c", "r"].includes(kind) };
+      st.route = { p: "form" };
+      notice = "";
+      failed = false;
+      render();
+    }
+    function validate(form) {
+      const fd = Object.fromEntries(new FormData(form));
+      const reject = (msg) => {
+        form.querySelector(".feedback").textContent = msg;
+      };
+      const d = draft,
+        k = d.kind;
+      d.reason = fd.reason.trim();
+      if (!d.reason || !fd.value.trim()) return reject("Complete the field and give a reason.");
+      d.value = fd.value.trim();
+      if (d.single) {
+        if (k !== "town") d.value = Number(d.value);
+        const before = job(d.id)[k];
+        if (before === d.value) return reject("Choose a different value.");
+        d.before = field(k, before);
+        d.after = field(k, d.value);
+      } else if (k === "company") {
+        d.sector = fd.sector.trim();
+        if (!d.sector) return reject("Enter a sector.");
+        if (people.some(([name], i) => i !== d.id && name.toLowerCase() === d.value.toLowerCase()))
+          return reject("This company already exists. Select it from the directory.");
+        d.before = d.id === -1 ? "New record" : people[d.id].join(" · ");
+        d.after = d.value + " · " + d.sector;
+        if (d.before === d.after) return reject("Change a value before previewing.");
+      } else {
+        d.domain = fd.domain.trim().toLowerCase();
+        if (!/^[a-z0-9.-]+[.][a-z]{2,}$/.test(d.domain))
+          return reject("Enter a domain without a path or protocol.");
+        if (sites.some((s) => s[1] === d.domain)) return reject("This domain already exists.");
+        d.type = fd.type;
+        d.before = "New source";
+        d.after = d.value + " · " + d.domain + " · " + d.type;
+      }
+      notice = "";
+      st.route = { p: "preview" };
+      render();
+    }
+    function search(form) {
+      const term = String(new FormData(form).get("term") || "")
+        .trim()
+        .slice(0, 90);
+      if (form.id === "nsfilter") {
+        st.route.q = term;
+        st.route.page = 1;
+        sync();
+        render();
+        return;
+      }
+      if (term) navigate({ p: seeker() ? "feed" : "find", q: term });
+      else form.querySelector("input").focus();
+    }
+    app.addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (e.target.id === "nsedit") validate(e.target);
+      else search(e.target);
+    });
+    app.addEventListener("input", (e) => {
+      if (e.target.name !== "lookup") return;
+      const term = e.target.value.trim().toLowerCase();
+      const choices = mapped(people).filter(([, n]) => n.toLowerCase().includes(term));
+      e.target.form.elements.value.innerHTML = opts(
+        [["", choices.length ? "Select company" : "No company found"], ...choices],
+        choices.length === 1 ? choices[0][0] : "",
+      );
+    });
+    app.addEventListener("change", (e) => {
+      const key = e.target.dataset.filter;
+      if (!key) return;
+      st.route[key] = e.target.value;
+      st.route.page = 1;
+      notice = "";
+      sync();
+      render();
+      app.querySelector('[data-filter="' + key + '"]')?.focus({ preventScroll: true });
+    });
+    app.addEventListener("click", (e) => {
+      const t = e.target.closest("[data-go]");
+      if (!t) return;
+      const [action, a, b] = t.dataset.go.split(":"),
+        r = st.route,
+        id = Number(a);
+      if (action === "menu") {
+        menu = !menu;
+        app.querySelector(".shell").classList.toggle("expanded", menu);
+        t.setAttribute("aria-expanded", String(menu));
+        t.innerHTML = icon(menu ? "close" : "menu");
+        return;
+      }
+      if (action === "lookup") {
+        search(app.querySelector("#nssearch"));
+        return;
+      }
+      if (action === "back" || action === "cancel") {
+        back();
+        return;
+      }
+      if (action === "reset") {
+        st = emptyState();
+        draft = null;
+        menu = false;
+        notice = "";
+        sync();
+        render();
+        return;
+      }
+      if (action === "nav") {
+        if (seeker() !== (a === "feed" || a === "saved")) {
+          st.trail = [];
+          navigate({ p: a }, false);
+          sync();
+          return;
+        }
+        navigate({ p: a });
+        return;
+      }
+      if (action === "viewer") {
+        st.viewer = !st.viewer;
+        notice = "";
+        render();
+        return;
+      }
+      if (action === "queue") {
+        navigate({ p: "jobs", issue: a });
+        return;
+      }
+      if (action === "clear") {
+        navigate({ p: "jobs" });
+        return;
+      }
+      if (action === "matches") {
+        navigate({ p: "jobs", q: r.q });
+        return;
+      }
+      if (action === "scope") {
+        navigate({ p: "jobs", [a]: Number(b) });
+        return;
+      }
+      if (action === "day") {
+        navigate({ p: "jobs", day: id });
+        return;
+      }
+      if (action === "similar") {
+        navigate({ p: "feed", r: id });
+        return;
+      }
+      if (["co", "src", "role", "job", "seek"].includes(action)) {
+        navigate({ p: action === "seek" ? "job" : action, id, seek: action === "seek" });
+        return;
+      }
+      if (action === "page") {
+        r.page += id;
+        notice = "";
+        sync();
+        render();
+        return;
+      }
+      if (action === "step") {
+        const seq = filtered(st.trail.at(-1)),
+          j = seq[seq.findIndex((j) => j.id === r.id) + id];
+        if (j) {
+          r.id = j.id;
+          notice = "";
+          sync();
+          render();
+        }
+        return;
+      }
+      if (action === "edit") {
+        edit(a, Number(b));
+        return;
+      }
+      if (action === "newcompany" && draft) {
+        draft.reason = app.querySelector("[name=reason]").value;
+        draft = {
+          kind: "company",
+          id: -1,
+          returnTo: draft,
+          origin: draft.origin,
+          value: app.querySelector("[name=lookup]").value,
+        };
+        render();
+        return;
+      }
+      if (action === "revise" && draft) {
+        st.route = { p: "form" };
+        render();
+        return;
+      }
+      if (action === "commit") {
+        save();
+        return;
+      }
+      if (action === "undo" && canUndo(id)) {
+        st.events[id].undone = true;
+        if (draft) st.route = draft.origin;
+        draft = null;
+        notice = "Latest change reversed. Counts restored.";
+        render();
+        return;
+      }
+      if (action === "save") {
+        st.saved = st.saved.includes(id) ? st.saved.filter((x) => x !== id) : [...st.saved, id];
+        render();
+        return;
+      }
+    });
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && draft) back();
+      if (e.key === "/" && !["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) {
+        e.preventDefault();
+        app.querySelector("#nssearch input").focus();
+      }
+    });
+    if (standalone) sync();
+    if (standalone)
+      window.addEventListener("popstate", (e) => {
+        st.trail = e.state?.trail || [];
+        navigate(e.state?.route || { p: "home" }, false);
+      });
+    restore(window.openai?.widgetState);
+    render(false);
+    window.addEventListener("openai:set_globals", (event) => {
+      const state = event.detail?.globals?.widgetState;
+      if (state && !draft) {
+        restore(state);
+        render(false);
+      }
+    });
+    if (globalThis.Tweak) {
+      const tweaks = new Tweak({ container: root, onChange: () => render(false) });
+      tweaks.addSelect(design, "layout", {
+        label: "Overview priority",
+        options: ["Chart first", "Inbox first"],
+      });
+      tweaks.addSelect(design, "density", { label: "Panel spacing", options: ["Comfortable", "Compact"] });
+      tweaks.addSelect(design, "scenario", {
+        label: "Save behaviour",
+        options: ["Normal", "Fail first save"],
+      });
+    }
+  })();
+</script>
+</body>
+</html>
