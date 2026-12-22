@@ -30,16 +30,21 @@
     const directory = window.createCompanyDirectory({ byId, element, count, request, refresh, catalogue });
     const postings = window.createVacancyInventory(catalogue);
     const occupations = window.createRoleDirectory(catalogue);
+    const requirements = window.createRequirementDirectory(catalogue);
+    const directories = { companies: directory, vacancies: postings, roles: occupations, requirements };
     let canInspect = false;
     let canBrowse = false;
 
     function activeSection() {
         const id = location.hash || '#overview';
-        const companies = directory.route(canBrowse);
-        const jobs = postings.route(canInspect);
-        const showingRoles = occupations.route(canInspect);
-        const browsing = companies || jobs || showingRoles;
-        const selected = companies ? '#companies' : jobs ? '#vacancies' : showingRoles ? '#roles' : id;
+        let selected = id;
+        let browsing = false;
+        for (const [key, view] of Object.entries(directories)) {
+            if (view.route(key === 'companies' ? canBrowse : canInspect)) {
+                selected = '#' + key;
+                browsing = true;
+            }
+        }
         byId('overview').hidden = byId('definitions').hidden = browsing;
         byId('audit').hidden = browsing || byId('auditLink').hidden;
         document.querySelectorAll('nav a').forEach(link => {
@@ -54,9 +59,7 @@
     function reset() {
         canBrowse = false;
         canInspect = false;
-        directory.route(false);
-        postings.route(false);
-        occupations.route(false);
+        for (const view of Object.values(directories)) view.route(false);
         byId('workspace').hidden = byId('admin').hidden = byId('recovery').hidden = true;
         for (const id of ['inventory', 'duplicates', 'dictionary', 'coverage', 'role',
             'freshness', 'reconciliation', 'basis']) byId(id).replaceChildren();
@@ -66,6 +69,7 @@
         const { metrics, coverage } = data;
         canBrowse = Boolean(data.can_view_companies);
         canInspect = Boolean(data.can_view_catalogue);
+        byId('requirementsLink').hidden = !canInspect;
         byId('rolesLink').hidden = byId('vacanciesLink').hidden = !canInspect;
         byId('companiesLink').hidden = !canBrowse;
         byId('admin').hidden = data.role !== 'admin';

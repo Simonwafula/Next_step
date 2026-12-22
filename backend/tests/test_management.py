@@ -505,3 +505,73 @@ def test_role_history_excludes_merged_records(directory):
     assert sum(month["count"] for month in profile["history"]) == 6
     assert profile["related"] == []
     assert profile["breakdown"]["education"] == [{"label": "Degree", "count": 6}]
+
+
+REQUIREMENTS = "/api/management/requirements"
+
+
+@pytest.mark.parametrize("role", ["ordinary", "viewer", "finance"])
+def test_requirement_permissions(staff, monkeypatch, role):
+    client, _, user = staff
+    monkeypatch.setattr(settings, "MANAGEMENT_ROLES", json.dumps({user.uuid: role}))
+    for url in (REQUIREMENTS, REQUIREMENTS + "/profile?kind=skill&name=SQL"):
+        assert client.get(url).status_code == 403
+    del client.headers["Authorization"]
+    assert client.get(REQUIREMENTS).status_code == 401
+
+
+def test_requirement_counts_and_exact_filters(directory, staff):
+    client, _ = directory
+    _, db, _ = staff
+    db.add_all(
+        [
+            Skill(id=2, name=" sql "),
+            Skill(id=3, name="SQL Server"),
+            Skill(id=4, name="C++"),
+            Skill(id=5, name="Unknown"),
+        ]
+    )
+    db.flush()
+    for job, skill in ((1, 2), (1, 3), (2, 2), (3, 4), (4, 1), (5, 3), (7, 5)):
+        db.add(JobSkill(job_post_id=job, skill_id=skill))
+    db.get(JobPost, 2).education = " degree "
+    db.get(JobPost, 7).education = "N/A"
+    db.commit()
+    page = client.get(REQUIREMENTS).json()
+    assert page["total"] == 2
+    assert client.get(REQUIREMENTS + "?q=%25").json()["total"] == 0
+    assert client.get(REQUIREMENTS + "?state=all&offset=9").json()["total"] == 3
+    assert client.get(REQUIREMENTS + "?limit=101").status_code == 422
+    assert client.get(REQUIREMENTS + "?kind=other").status_code == 422
+    assert (
+        client.get(REQUIREMENTS + "?state=historical").json()["items"][0]["name"]
+        == "C++"
+    )
+    for kind, name, active, total in (
+        ("skill", "SQL", 2, 2),
+        ("education", "Degree", 4, 5),
+    ):
+        response = client.get(
+            REQUIREMENTS + "/profile", params={"kind": kind, "name": name}
+        )
+        assert "no-store" in response.headers["cache-control"]
+        result = response.json()
+        assert result["total"] == total and result["active"] == active
+        assert sum(m["count"] for m in result["history"]) == total
+        assert result["roles"] == 1
+        assert result["breakdown"]["roles"] == [{"label": "Analyst", "count": active}]
+        assert result["breakdown"]["employers"][0]["count"] == 2
+        params = {kind: name, "state": "active"}
+        assert client.get(POSTINGS, params=params).json()["total"] == active
+        if kind == "skill":
+            assert result["breakdown"]["skills"] == [
+                {"label": "SQL Server", "count": 1}
+            ]
+            assert result["breakdown"]["education"] == [{"label": "Degree", "count": 2}]
+    both = client.get(POSTINGS, params={"skill": " sql ", "education": "degree"})
+    assert both.json()["total"] == 2
+    pair = client.get(POSTINGS, params={"skill": "SQL", "also_skill": "SQL Server"})
+    assert pair.json()["total"] == 1
+    assert (
+        client.get(REQUIREMENTS + "/profile?kind=skill&name=unknown").status_code == 404
+    )

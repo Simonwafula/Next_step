@@ -8,7 +8,12 @@ from sqlalchemy.orm import Session
 
 from ..db.database import get_db
 from ..db.models import User
-from ..services import company_directory, role_directory, vacancy_inventory
+from ..services import (
+    company_directory,
+    requirement_directory,
+    role_directory,
+    vacancy_inventory,
+)
 from ..services.auth_service import get_current_user
 from ..services.management_access import AUDIT_ROLES, management_role
 from ..services.management_metrics import catalogue_snapshot
@@ -116,6 +121,9 @@ def inventory(
     paid: bool | None = None,
     since: date | None = None,
     until: date | None = None,
+    skill: str = Query("", max_length=120),
+    also_skill: str = Query("", max_length=120),
+    education: str = Query("", max_length=120),
     title: str = Query("", max_length=120),
     limit: int = Query(20, ge=1, le=100),
     offset: int = Query(0, ge=0, le=2147483647),
@@ -138,6 +146,9 @@ def inventory(
         paid=paid,
         since=since,
         until=until,
+        skill=skill,
+        also_skill=also_skill,
+        education=education,
         title=title,
         limit=limit,
         offset=offset,
@@ -181,4 +192,33 @@ def occupation_profile(
     item = role_directory.profile(db, title_id)
     if item is None:
         raise HTTPException(status_code=404, detail="Occupation not found")
+    return item
+
+
+@router.get("/requirements")
+def requirements(
+    kind: Literal["skill", "education"] = "skill",
+    q: str = Query("", max_length=120),
+    state: Literal["active", "all", "historical"] = "active",
+    sort: Literal["active", "total", "employers", "roles", "name"] = "active",
+    limit: int = Query(20, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=2147483647),
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    return requirement_directory.directory(
+        db, kind=kind, q=q, state=state, sort=sort, limit=limit, offset=offset
+    )
+
+
+@router.get("/requirements/profile")
+def requirement_profile(
+    kind: Literal["skill", "education"],
+    name: str = Query(min_length=1, max_length=120),
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    item = requirement_directory.profile(db, kind=kind, name=name)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Requirement not found")
     return item

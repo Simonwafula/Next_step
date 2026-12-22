@@ -182,7 +182,9 @@ details p { margin: .6rem 0 0 1rem; }
 }
 #roleDetails .employers { grid-template-columns: 1fr; }
 #roleDetails .eyebrow, #postingDetails .eyebrow { margin-top: 1.3rem; }
-#roleList .company-row { grid-template-columns: minmax(0,1fr) 5rem 7rem 6rem; }
+:is(#roleList, #requirementList) .company-row { grid-template-columns: minmax(0,1fr) 5rem 7rem 6rem; }
 @media (max-width: 620px) {
-    #roleList .company-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    :is(#roleList, #requirementList) .company-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
 }
+#requirementDetails .eyebrow { margin-top: 1.3rem; }
+.breakdown article > div > :first-child { min-width: 0; }

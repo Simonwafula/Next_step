@@ -55,7 +55,11 @@ window.createRoleDirectory = ({ directory, element, link, cell, count, historyCh
                 const line = element('div');
                 const value = key === 'pay' && pair.label !== 'Unspecified' ?
                     link(pair.label, search({ currency: pair.label })) : element('span', pair.label);
-                line.append(value, element('strong', count(pair.count)));
+                if (key === 'skills' || key === 'education') {
+                    const params = new URLSearchParams({ kind: key === 'skills' ? 'skill' : 'education', name: pair.label });
+                    line.append(link(pair.label, '#requirement?' + params));
+                } else line.append(value);
+                line.append(element('strong', count(pair.count)));
                 group.append(line);
             }
             grid.append(group);
