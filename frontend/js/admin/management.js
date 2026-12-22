@@ -26,16 +26,22 @@
         return session.requestJson('/api/management/' + path, { headers, cache: 'no-store' });
     }
 
-    const directory = window.createCompanyDirectory({ byId, element, count, request, refresh });
+    const catalogue = window.createCatalogue({ byId, element, count, request, refresh });
+    const directory = window.createCompanyDirectory({ byId, element, count, request, refresh, catalogue });
+    const postings = window.createVacancyInventory(catalogue);
+    let canInspect = false;
     let canBrowse = false;
 
     function activeSection() {
         const id = location.hash || '#overview';
-        const browsing = directory.route(canBrowse);
+        const companies = directory.route(canBrowse);
+        const jobs = postings.route(canInspect);
+        const browsing = companies || jobs;
+        const selected = companies ? '#companies' : jobs ? '#vacancies' : id;
         byId('overview').hidden = byId('definitions').hidden = browsing;
         byId('audit').hidden = browsing || byId('auditLink').hidden;
         document.querySelectorAll('nav a').forEach(link => {
-            if ((browsing && link.hash === '#companies') || link.hash === id || (link.hash === '#definitions' && id.startsWith('#metric-'))) {
+            if (link.hash === selected || (link.hash === '#definitions' && id.startsWith('#metric-'))) {
                 link.setAttribute('aria-current', 'location');
             } else {
                 link.removeAttribute('aria-current');
@@ -45,7 +51,9 @@
 
     function reset() {
         canBrowse = false;
+        canInspect = false;
         directory.route(false);
+        postings.route(false);
         byId('workspace').hidden = byId('admin').hidden = byId('recovery').hidden = true;
         for (const id of ['inventory', 'duplicates', 'dictionary', 'coverage', 'role',
             'freshness', 'reconciliation', 'basis']) byId(id).replaceChildren();
@@ -54,6 +62,8 @@
     function render(data) {
         const { metrics, coverage } = data;
         canBrowse = Boolean(data.can_view_companies);
+        canInspect = Boolean(data.can_view_catalogue);
+        byId('vacanciesLink').hidden = !canInspect;
         byId('companiesLink').hidden = !canBrowse;
         byId('admin').hidden = data.role !== 'admin';
         byId('role').textContent = roles[data.role] + ' · Read only';
@@ -71,9 +81,10 @@
             label.addEventListener('click', () => { definition.open = true; });
             card.append(label, element('strong', count(item.count)));
             const group = { companies: 'all', hiring: 'hiring', employers: 'registered' }[key];
-            if (canBrowse && group) {
+            const state = ['active', 'inactive', 'indexed', 'merged', 'pending'].includes(key);
+            if ((canBrowse && group) || (canInspect && state)) {
                 const browse = element('a', 'Browse →', 'browse');
-                browse.href = '#companies?group=' + group;
+                browse.href = group ? '#companies?group=' + group : '#vacancies?state=' + key;
                 browse.setAttribute('aria-label', 'Browse ' + item.label.toLowerCase());
                 card.append(browse);
             }
@@ -90,11 +101,12 @@
             if (data.unlinked) {
                 byId('reconciliation').textContent += ' Vacancies without a company record: ' +
                     count(data.unlinked.total) + ' (' + count(data.unlinked.active) +
-                    ' active). These appear only in the overview.';
+                    ' active). ';
+                if (canInspect) byId('reconciliation').append(catalogue.link('Inspect unlinked vacancies', '#vacancies?missing=unlinked'));
             }
             byId('basis').textContent = active ? 'Based on ' + count(active) + ' active vacancies.' :
                 'There are no active vacancies to measure yet.';
-            for (const field of Object.values(coverage)) {
+            for (const [key, field] of Object.entries(coverage)) {
                 const row = element('div', undefined, 'coverage-row');
                 const bar = element('progress');
                 bar.max = 100;
@@ -103,7 +115,8 @@
                 if (field.percent === null) bar.hidden = true;
                 row.append(element('b', field.label), bar,
                     element('strong', field.percent === null ? '—' : count(field.percent) + '%'),
-                    element('span', count(field.missing) + ' missing'));
+                    canInspect ? catalogue.link(count(field.missing) + ' missing', '#vacancies?state=active&missing=' + key) :
+                        element('span', count(field.missing) + ' missing'));
                 byId('coverage').append(row);
             }
         }

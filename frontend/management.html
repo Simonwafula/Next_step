@@ -6,6 +6,8 @@
     <title>Management · NextStep Careers</title>
     <link rel="stylesheet" href="styles/management.css">
     <script defer src="js/session.js"></script>
+    <script defer src="js/admin/catalogue.js"></script>
+    <script defer src="js/admin/vacancies.js"></script>
     <script defer src="js/admin/companies.js"></script>
     <script defer src="js/admin/management.js"></script>
 </head>
@@ -30,6 +32,7 @@
             <nav aria-label="Management">
                 <a href="#overview">Overview</a>
                 <a href="#companies" id="companiesLink" hidden>Companies</a>
+                <a href="#vacancies" id="vacanciesLink" hidden>Vacancies</a>
                 <a href="#audit" id="auditLink">Data quality</a>
                 <a href="#definitions">Metric definitions</a>
             </nav>
@@ -40,7 +43,7 @@
                 <p class="eyebrow">Company intelligence</p>
                 <h1>Company directory</h1>
                 <p>Search captured organizations and registered employers, including those with no vacancies.</p>
-                <form id="companyFilters">
+                <form id="companyFilters" class="filters">
                     <label>Company name<input type="search" name="q" maxlength="150" placeholder="Search by name"></label>
                     <label>Sector<input name="sector" maxlength="100" placeholder="Any industry"></label>
                     <label>Vacancy location<input name="location" maxlength="100" placeholder="City or county"></label>
@@ -80,6 +83,54 @@
                     </div>
                     <div id="vacancyList" aria-live="polite"></div>
                 </div>
+            </section>
+            <section id="vacancies" class="catalogue" tabindex="-1" hidden>
+                <p class="eyebrow">Job catalogue</p>
+                <h1>Vacancy inventory</h1>
+                <p>Active means tracked by NextStep. Check the listing for the employer’s current status.</p>
+                <form id="postingFilters" class="filters">
+                    <label>Title, company or keyword<input type="search" name="q" maxlength="150" placeholder="Try Excel or analyst"></label>
+                    <label>Records<select name="state">
+                        <option value="retained">All except merged</option>
+                        <option value="active">Active vacancies</option>
+                        <option value="inactive">Inactive vacancies</option>
+                        <option value="indexed">All indexed postings</option>
+                        <option value="merged">Merged duplicates</option>
+                        <option value="pending">Possible duplicates</option>
+                    </select></label>
+                    <label>Missing data<select name="missing">
+                        <option value="">No restriction</option>
+                        <option value="any">Any coverage gap</option>
+                        <option value="unlinked">No company link</option>
+                        <option value="company">No named company</option>
+                        <option value="role">No standardized role</option>
+                        <option value="place">No city or region</option>
+                        <option value="salary">No advertised pay</option>
+                    </select></label>
+                    <details>
+                        <summary>More filters</summary>
+                        <div class="filter-grid">
+                            <label>City or county<input name="location" maxlength="100"></label>
+                            <label>Company sector<input name="sector" maxlength="100"></label>
+                            <label>Listing source<input name="source" maxlength="120"></label>
+                            <label>Seniority<input name="seniority" maxlength="50"></label>
+                            <label>Experience in years (exact)<input name="years" type="number" min="0" max="99"></label>
+                            <label>Standardized role (exact)<input name="title" maxlength="120"></label>
+                            <label>Advertised pay<select name="paid">
+                                <option value="">Any</option><option value="true">Available</option><option value="false">Unavailable</option>
+                            </select></label>
+                            <label>Pay currency<input name="currency" maxlength="10" placeholder="KES"></label>
+                            <label>First seen from (UTC)<input type="date" name="since"></label>
+                            <label>First seen through (UTC)<input type="date" name="until"></label>
+                        </div>
+                    </details>
+                    <div class="tools"><button class="primary">Search</button><button type="button" data-clear>Clear filters</button></div>
+                </form>
+                <div id="postingList" aria-live="polite"></div>
+            </section>
+            <section id="posting" class="catalogue" tabindex="-1" hidden>
+                <a id="backToPostings" href="#vacancies">← Vacancy inventory</a>
+                <div id="postingDetails" aria-live="polite"></div>
             </section>
             <section id="overview" tabindex="-1">
                 <div class="heading">

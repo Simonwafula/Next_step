@@ -60,6 +60,7 @@ def check(origin, tokens):
         page.get_by_role("link", name="Companies hiring", exact=True).click()
         expect(page.locator("#metric-hiring p")).to_be_visible()
         company_journey(page)
+        posting_journey(page)
         page.click("#auditLink")
         expect(page.locator("#auditLink")).to_have_attribute("aria-current", "location")
         page.route(
@@ -75,6 +76,9 @@ def check(origin, tokens):
         expect(page.locator("#role")).to_contain_text("Viewer")
         expect(page.locator("#auditLink")).to_be_hidden()
         expect(page.locator("#companiesLink")).to_be_hidden()
+        expect(page.locator("#vacanciesLink")).to_be_hidden()
+        page.goto(origin + "/management.html#posting/1")
+        expect(page.locator("#posting")).to_be_hidden()
         page.goto(origin + "/management.html#companies")
         expect(page.locator("#companies")).to_be_hidden()
         expect(page.locator("#audit")).to_be_hidden()
@@ -88,32 +92,65 @@ def check(origin, tokens):
         browser.close()
 
 
-def company_journey(page):
-    def preview(name):
-        for width in (320, 390, 768, 1024, 1440):
-            page.set_viewport_size({"width": width, "height": 800})
-            assert page.evaluate("document.documentElement.scrollWidth") <= width
-            folder = os.getenv("MANAGEMENT_PREVIEW_DIR")
-            if folder and width in (390, 1440):
-                path = Path(folder) / f"{name}-{width}.png"
-                page.screenshot(path=path, full_page=True)
+def preview(page, name):
+    for width in (320, 390, 768, 1024, 1440):
+        page.set_viewport_size({"width": width, "height": 800})
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        folder = os.getenv("MANAGEMENT_PREVIEW_DIR")
+        if folder and width in (390, 1440):
+            path = Path(folder) / f"{name}-{width}.png"
+            page.screenshot(path=path, full_page=True)
 
+
+def posting_journey(page):
+    page.get_by_role("link", name="Browse active vacancies").click()
+    rows = page.locator("#postingList .vacancy-row")
+    expect(rows).to_have_count(15)
+    expect(page.locator("#postingList")).to_contain_text("1–15 of 28")
+    page.locator("#postingList button").first.click()
+    expect(rows).to_have_count(13)
+    page.fill('#postingFilters [name="q"]', "analyst")
+    page.click("#postingFilters summary")
+    page.fill('#postingFilters [name="currency"]', "KES")
+    page.click("#postingFilters .primary")
+    expect(rows).to_have_count(4)
+    preview(page, "vacancies")
+    rows.first.locator("a").click()
+    detail = page.locator("#postingDetails")
+    expect(detail).to_contain_text("Bachelor's degree")
+    expect(detail).to_contain_text("Excel")
+    expect(
+        detail.get_by_role("link", name="Application destination")
+    ).to_have_attribute("href", "https://example.org/apply/0")
+    detail.get_by_text("Original description").click()
+    expect(detail).to_contain_text("<em>monthly</em>")
+    expect(detail.locator("em")).to_have_count(0)
+    preview(page, "posting")
+    page.click("#backToPostings")
+    expect(rows).to_have_count(4)
+    expect(page.locator('#postingFilters [name="currency"]')).to_have_value("KES")
+    page.click("#postingFilters [data-clear]")
+    expect(page.locator("#postingList")).to_contain_text("1–15 of 30")
+    page.get_by_role("link", name="Overview", exact=True).click()
+
+
+def company_journey(page):
     page.get_by_role("link", name="Browse companies hiring").click()
     rows = page.locator(".company-row")
     expect(rows).to_have_count(15)
     expect(page.locator(".pager").first).to_contain_text("1–15 of 17")
     page.get_by_role("button", name="Next").first.click()
     expect(rows).to_have_count(2)
-    page.fill('[name="q"]', "unlisted")
+    page.fill('#companyFilters [name="q"]', "unlisted")
     page.click("#companyFilters .primary")
     expect(page.locator("#companyList")).to_contain_text("No companies found")
     page.click("#clearCompanies")
     expect(rows).to_have_count(15)
-    page.fill('[name="sector"]', "Energy")
-    page.fill('[name="location"]', "Nairobi")
+    page.fill('#companyFilters [name="sector"]', "Energy")
+    page.fill('#companyFilters [name="location"]', "Nairobi")
     page.click("#companyFilters .primary")
     expect(rows).to_have_count(1)
-    preview("directory")
+    preview(page, "directory")
     page.get_by_role("link", name="Acacia Energy").click()
     expect(page.locator(".history-chart strong")).to_have_count(12)
     expect(page.locator(".breakdown")).to_contain_text("Excel")
@@ -123,10 +160,10 @@ def company_journey(page):
     expect(jobs.first).to_contain_text("KES")
     page.select_option("#vacancyState", "inactive")
     expect(jobs).to_have_count(2)
-    preview("company")
+    preview(page, "company")
     page.click("#backToCompanies")
     expect(rows).to_have_count(1)
-    expect(page.locator('[name="sector"]')).to_have_value("Energy")
+    expect(page.locator('#companyFilters [name="sector"]')).to_have_value("Energy")
     page.click("#clearCompanies")
     expect(rows).to_have_count(15)
     page.get_by_role("button", name="Next").first.click()
@@ -184,6 +221,10 @@ def run():
                 org_id=company.id,
                 location_id=city.id,
                 is_active=i < 12,
+                description_raw="Check <em>monthly</em> reports.",
+                description_clean="Check monthly reports.",
+                application_url=f"https://example.org/apply/{i}",
+                seniority="Junior",
                 salary_min=55000,
                 salary_max=90000,
                 currency="KES",

@@ -1,15 +1,13 @@
 'use strict';
 
 // Use hash navigation so back/forward retains the search and page.
-window.createCompanyDirectory = ({ byId, element, count, request, refresh }) => {
+window.createCompanyDirectory = ({ byId, element, count, request, refresh, catalogue }) => {
+    const { day, salary, cell, pager, link } = catalogue;
     const form = byId('companyFilters');
     const list = byId('companyList');
     const details = byId('companyDetails');
     const vacancies = byId('vacancyList');
     const state = byId('vacancyState');
-    const day = iso => iso ? new Date(iso).toLocaleDateString('en-KE', {
-        day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Africa/Nairobi',
-    }) : 'No observations';
     let version = 0;
     let vacancyVersion = 0;
     let companyId;
@@ -28,17 +26,6 @@ window.createCompanyDirectory = ({ byId, element, count, request, refresh }) => 
         }
         node.replaceChildren(element('p', error.status === 404
             ? 'Company not found.' : 'Could not load these records.'), button('Retry', retry));
-    }
-
-    function pager(data, jump) {
-        const { offset, total, limit, items } = data;
-        const bar = element('div', undefined, 'pager');
-        const range = items.length ? count(offset + 1) + '–' + count(offset + items.length) +
-            ' of ' + count(total) : 'No results on this page';
-        bar.append(element('span', range));
-        if (offset) bar.append(button('Previous', () => jump(Math.max(0, offset - limit))));
-        if (offset + limit < total) bar.append(button('Next', () => jump(offset + limit)));
-        return bar;
     }
 
     function go(hash) {
@@ -61,12 +48,6 @@ window.createCompanyDirectory = ({ byId, element, count, request, refresh }) => 
     });
     byId('clearCompanies').addEventListener('click', () => go('#companies'));
     state.addEventListener('change', () => loadVacancies(0));
-
-    function cell(label, text) {
-        const box = element('div', undefined, 'company-cell');
-        box.append(element('span', label), element('strong', text));
-        return box;
-    }
 
     async function loadList(ticket, filters) {
         form.reset();
@@ -166,14 +147,6 @@ window.createCompanyDirectory = ({ byId, element, count, request, refresh }) => 
         details.append(grid);
     }
 
-    function salary(job) {
-        const low = job.salary_min > 0 ? count(job.salary_min) : '';
-        const high = job.salary_max > 0 ? count(job.salary_max) : '';
-        if (!low && !high) return 'Salary unavailable';
-        const value = low && high ? low + '–' + high : low ? 'From ' + low : 'Up to ' + high;
-        return value + ' ' + (job.currency || '(currency unavailable)');
-    }
-
     async function loadVacancies(offset) {
         const ticket = ++vacancyVersion;
         vacancies.textContent = 'Loading vacancies…';
@@ -193,7 +166,7 @@ window.createCompanyDirectory = ({ byId, element, count, request, refresh }) => 
                     link.rel = 'noopener noreferrer';
                     title.replaceChildren(link);
                 }
-                info.append(title,
+                info.append(title, ' · ', link('Inspect', '#posting/' + job.id),
                     element('p', [job.city || job.region, job.seniority, job.source,
                         'First seen ' + day(job.first_seen)].filter(Boolean).join(' · ')));
                 card.append(info, element('span', salary(job)),

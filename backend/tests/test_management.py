@@ -13,6 +13,7 @@ from app.db.database import get_db
 from app.db.models import (
     EmployerAccount,
     JobDedupeMap,
+    JobEntities,
     JobPost,
     JobSkill,
     Location,
@@ -195,7 +196,12 @@ def test_offline_audit_reports_schema_without_writes(tmp_path):
     engine.dispose()
     before = complete.read_bytes()
     assert audit(complete)["metrics"]["active"]["count"] == 0
+    assert audit(complete, directories=True)["metrics"]["active"]["count"] == 0
     assert complete.read_bytes() == before
+    with sqlite3.connect(complete) as connection:
+        connection.execute("DROP TABLE job_entities")
+    assert "job_entities" in audit(complete, directories=True)["missing_schema"]
+    assert "missing_schema" not in audit(complete)
 
 
 COMPANIES = "/api/management/companies"
@@ -326,3 +332,89 @@ def test_vacancies_exclude_merged_and_other_companies(directory):
     assert client.get(path + "?limit=1&offset=1").json()["items"][0]["id"] == 2
     assert client.get(COMPANIES + "/2/vacancies").json()["items"] == []
     assert client.get(COMPANIES + "/99/vacancies").status_code == 404
+
+
+POSTINGS = "/api/management/vacancies"
+
+
+@pytest.mark.parametrize("role", ["ordinary", "viewer", "finance"])
+def test_posting_access(staff, monkeypatch, role):
+    client, _, user = staff
+    monkeypatch.setattr(settings, "MANAGEMENT_ROLES", json.dumps({user.uuid: role}))
+    for url in (POSTINGS, POSTINGS + "/1"):
+        assert client.get(url).status_code == 403
+    del client.headers["Authorization"]
+    assert client.get(POSTINGS + "/1").status_code == 401
+
+
+def test_posting_totals(directory):
+    client, _ = directory
+    overview = client.get(URL).json()
+    for state in ("active", "inactive", "indexed", "merged", "pending"):
+        response = client.get(POSTINGS, params={"state": state})
+        assert "no-store" in response.headers["cache-control"]
+        assert response.json()["total"] == overview["metrics"][state]["count"]
+    for key, value in overview["coverage"].items():
+        params = {"state": "active", "missing": key}
+        assert client.get(POSTINGS, params=params).json()["total"] == value["missing"]
+    data = client.get(POSTINGS).json()
+    assert {item["id"] for item in data["items"]} == {1, 2, 3, 5, 6, 7}
+    assert client.get(POSTINGS + "?missing=unlinked").json()["total"] == 1
+    assert client.get(POSTINGS + "?missing=company").json()["total"] == 2
+    assert client.get(POSTINGS + "?q=%25").json()["total"] == 3
+    assert client.get(POSTINGS + "?offset=10").json()["total"] == 6
+    assert client.get(POSTINGS + "?limit=1&offset=1").json()["items"][0]["id"] == 6
+    assert client.get(POSTINGS + "?limit=101").status_code == 422
+    assert client.get(POSTINGS + "?state=expired").status_code == 422
+    assert (
+        client.get(POSTINGS + "?since=2026-02-01&until=2026-01-01").status_code == 422
+    )
+
+
+def test_posting_search_and_detail(directory, staff):
+    client, _ = directory
+    _, db, _ = staff
+    post = db.get(JobPost, 1)
+    post.first_seen = datetime(2024, 7, 2, 23, 59, 59)
+    post.description_raw = "A <script>test</script> advert"
+    post.description_clean = "A test advert"
+    post.requirements_raw = "Forecasting"
+    post.application_url = "https://example.org/form"
+    post.seniority = "Junior"
+    db.add(JobEntities(job_id=1, experience={"value": 0, "evidence": "irrelevant"}))
+    db.get(JobPost, 2).salary_min = 0
+    db.get(JobPost, 2).application_url = "javascript:void(0)"
+    db.commit()
+    params = dict(
+        q="sql",
+        sector="energy",
+        location="nakuru",
+        source="EXAMPLE",
+        seniority="jun",
+        years=0,
+        currency="kes",
+        paid=True,
+        since="2024-07-02",
+        until="2024-07-02",
+        title=" analyst ",
+    )
+    (item,) = client.get(POSTINGS, params=params).json()["items"]
+    assert item["id"] == 1 and not item["missing"]
+    assert "description_raw" not in item
+    assert client.get(POSTINGS + "?q=forecast").json()["total"] == 1
+    assert client.get(POSTINGS + "?years=2").json()["total"] == 0
+    assert client.get(POSTINGS + "?paid=false").json()["total"] == 1
+    assert client.get(POSTINGS + "?currency=KES").json()["total"] == 5
+    response = client.get(POSTINGS + "/1")
+    assert "no-store" in response.headers["cache-control"]
+    data = response.json()
+    assert data["skills"] == ["SQL"] and data["experience_years"] == 0
+    assert data["description_raw"] == post.description_raw
+    assert data["application_url"] == post.application_url
+    assert data["listing_url"] == post.url and "apply_url" not in data
+    assert "irrelevant" not in response.text and "growth" not in response.text
+    for job_id, state in ((2, "pending"), (4, "merged")):
+        item = client.get(f"{POSTINGS}/{job_id}").json()
+        assert item["duplicate"] == state and item["canonical_job_id"] == 1
+        assert item["application_url"] is None
+    assert client.get(POSTINGS + "/999").status_code == 404
