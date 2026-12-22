@@ -575,3 +575,76 @@ def test_requirement_counts_and_exact_filters(directory, staff):
     assert (
         client.get(REQUIREMENTS + "/profile?kind=skill&name=unknown").status_code == 404
     )
+
+
+MARKET = "/api/management/market"
+
+
+@pytest.mark.parametrize("role", ["ordinary", "viewer", "finance"])
+def test_market_permissions(staff, monkeypatch, role):
+    client, _, user = staff
+    monkeypatch.setattr(settings, "MANAGEMENT_ROLES", json.dumps({user.uuid: role}))
+    assert client.get(MARKET).status_code == 403
+    del client.headers["Authorization"]
+    assert client.get(MARKET).status_code == 401
+
+
+def test_market_windows_and_rankings(directory, staff):
+    client, _ = directory
+    _, db, _ = staff
+    for i, observed in enumerate(
+        [
+            datetime(2024, 2, 29, 23, 59, 59),
+            datetime(2024, 2, 1),
+            datetime(2024, 1, 1),
+            datetime(2024, 2, 4),
+            datetime(2024, 3, 1),
+            datetime(2024, 1, 31, 23, 59),
+            datetime(2023, 12, 31),
+        ],
+        1,
+    ):
+        db.get(JobPost, i).first_seen = observed
+    db.get(JobPost, 6).source = "Another"
+    db.get(JobPost, 1).seniority = "Entry"
+    db.get(JobPost, 2).salary_min = None
+    db.commit()
+    params = {"through": "2024-02", "months": 1}
+    response = client.get(MARKET, params=params)
+    assert "no-store" in response.headers["cache-control"]
+    data = response.json()
+    assert data["recent"]["until"] == "2024-02-29"
+    assert data["recent"]["postings"] == data["prior"]["postings"] == 2
+    assert data["recent"]["companies"] == data["recent"]["roles"] == 1
+    assert data["recent"]["entry"] == data["recent"]["salary"] == 1
+    assert len(data["history"]) == 12
+    assert [m["count"] for m in data["history"][-3:]] == [1, 2, 2]
+    assert data["rankings"]["skill"] == [{"label": "SQL", "recent": 1, "prior": 0}]
+    assert data["rankings"]["title"] == [{"label": "Analyst", "recent": 2, "prior": 2}]
+    for sort, label in (("rising", "example"), ("falling", "Another")):
+        ranked = client.get(MARKET, params={**params, "sort": sort}).json()["rankings"]
+        assert ranked["source"][0]["label"] == label
+        assert ranked["title"] == []
+    filters = {"location": "nakuru", "sector": "energy", "source": "EXAMPLE"}
+    result = client.get(MARKET, params={**params, **filters}).json()
+    assert result["recent"]["postings"] == 1 and not result["prior"]["postings"]
+    for period in ("recent", "prior"):
+        window = result[period]
+        query = {**filters, "since": window["since"], "until": window["until"]}
+        assert client.get(POSTINGS, params=query).json()["total"] == window["postings"]
+
+
+def test_market_rejects_partial_periods_and_handles_empty(directory):
+    client, _ = directory
+    for query in (
+        "months=0",
+        "months=7",
+        "through=2024-13",
+        "through=9999-12",
+        "sort=other",
+    ):
+        assert client.get(MARKET + "?" + query).status_code == 422
+    data = client.get(MARKET + "?months=6&through=2020-01").json()
+    assert data["prior"]["since"] == "2019-02-01"
+    assert data["recent"]["postings"] == 0 and not any(data["rankings"].values())
+    assert client.get(MARKET).json()["through"] < datetime.utcnow().strftime("%Y-%m")

@@ -31,7 +31,8 @@
     const postings = window.createVacancyInventory(catalogue);
     const occupations = window.createRoleDirectory(catalogue);
     const requirements = window.createRequirementDirectory(catalogue);
-    const directories = { companies: directory, vacancies: postings, roles: occupations, requirements };
+    const market = window.createMarketReport({ ...catalogue, byId, request, refresh });
+    const directories = { companies: directory, vacancies: postings, roles: occupations, requirements, market };
     let canInspect = false;
     let canBrowse = false;
 
@@ -69,7 +70,7 @@
         const { metrics, coverage } = data;
         canBrowse = Boolean(data.can_view_companies);
         canInspect = Boolean(data.can_view_catalogue);
-        byId('requirementsLink').hidden = !canInspect;
+        byId('marketLink').hidden = byId('requirementsLink').hidden = !canInspect;
         byId('rolesLink').hidden = byId('vacanciesLink').hidden = !canInspect;
         byId('companiesLink').hidden = !canBrowse;
         byId('admin').hidden = data.role !== 'admin';

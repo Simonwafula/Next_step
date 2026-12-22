@@ -25,8 +25,8 @@ def retained_postings(*columns):
     )
 
 
-def posting_history(db, scope):
-    now = datetime.now(timezone.utc)
+def posting_history(db, scope, *, through=None):
+    now = through or datetime.now(timezone.utc)
     first = now.year * 12 + now.month - 1 - 11
     start = datetime(first // 12, first % 12 + 1, 1)
     year = extract("year", JobPost.first_seen)
