@@ -1,5 +1,5 @@
 from sqlalchemy.orm import Session
-from sqlalchemy import select, func, desc, and_, or_
+from sqlalchemy import select, func, desc, and_, or_, case
 from ..db.models import (
     JobPost,
     Organization,
@@ -8,8 +8,13 @@ from ..db.models import (
     Skill,
     JobSkill,
 )
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from collections import Counter
+
+# Counts of 1 to 5 are too small to call a trend.
+MIN_TREND_SAMPLE = 6
+# Changes inside this band (percent) are reported as stable, not a trend.
+TREND_THRESHOLD_PCT = 10.0
 
 
 def get_weekly_insights(db: Session, location: str | None = None) -> dict:
@@ -70,8 +75,9 @@ def get_weekly_insights(db: Session, location: str | None = None) -> dict:
         role_family = title_norm.family if title_norm else "other"
         current_roles[role_family] += 1
 
-        if job.salary_min:
-            current_salaries.append(job.salary_min)
+        salary = salary_midpoint(job.salary_min, job.salary_max)
+        if salary is not None:
+            current_salaries.append(salary)
 
         if job.tenure:
             current_tenure[job.tenure] += 1
@@ -173,8 +179,31 @@ def get_market_trends(db: Session, days: int = 30, location: str | None = None) 
 
     role_trends = db.execute(role_trends_stmt).all()
 
+    # Growth needs same-week data from one month earlier (35 days back).
+    growth_start = datetime.utcnow() - timedelta(days=max(days, 35))
+    growth_conditions = [JobPost.first_seen >= growth_start]
+    if location:
+        growth_conditions.append(
+            or_(
+                Location.city.ilike(f"%{location}%"),
+                Location.region.ilike(f"%{location}%"),
+                Location.country.ilike(f"%{location}%"),
+            )
+        )
+    growth_daily_stmt = (
+        select(
+            func.date(JobPost.first_seen).label("date"),
+            func.count(JobPost.id).label("count"),
+        )
+        .join(Location, Location.id == JobPost.location_id, isouter=True)
+        .where(and_(*growth_conditions))
+        .group_by(func.date(JobPost.first_seen))
+        .order_by("date")
+    )
+    growth_daily_counts = db.execute(growth_daily_stmt).all()
+
     # Calculate growth rates
-    growth_rates = calculate_growth_rates(daily_counts)
+    growth_rates = calculate_growth_rates(growth_daily_counts)
 
     return {
         "period": f"Past {days} days",
@@ -197,7 +226,8 @@ def get_salary_insights(
 ) -> dict:
     """Get salary insights by role family and location"""
 
-    conditions = [JobPost.salary_min.is_not(None)]
+    conditions = [or_(JobPost.salary_min.is_not(None), JobPost.salary_max.is_not(None))]
+    salary_value = _salary_midpoint_expr()
 
     if role_family:
         conditions.append(TitleNorm.family.ilike(f"%{role_family}%"))
@@ -214,11 +244,11 @@ def get_salary_insights(
     # Salary statistics
     salary_stats_stmt = (
         select(
-            func.percentile_cont(0.25).within_group(JobPost.salary_min).label("p25"),
-            func.percentile_cont(0.5).within_group(JobPost.salary_min).label("median"),
-            func.percentile_cont(0.75).within_group(JobPost.salary_min).label("p75"),
-            func.min(JobPost.salary_min).label("min_salary"),
-            func.max(JobPost.salary_max).label("max_salary"),
+            func.percentile_cont(0.25).within_group(salary_value).label("p25"),
+            func.percentile_cont(0.5).within_group(salary_value).label("median"),
+            func.percentile_cont(0.75).within_group(salary_value).label("p75"),
+            func.min(salary_value).label("min_salary"),
+            func.max(salary_value).label("max_salary"),
             func.count(JobPost.id).label("sample_size"),
             JobPost.currency,
         )
@@ -234,9 +264,7 @@ def get_salary_insights(
     role_salary_stmt = (
         select(
             TitleNorm.family,
-            func.percentile_cont(0.5)
-            .within_group(JobPost.salary_min)
-            .label("median_salary"),
+            func.percentile_cont(0.5).within_group(salary_value).label("median_salary"),
             func.count(JobPost.id).label("count"),
         )
         .join(TitleNorm, TitleNorm.id == JobPost.title_norm_id)
@@ -373,14 +401,11 @@ def get_trending_skills(db: Session, days: int = 7) -> list[dict]:
     trending = []
     for skill, current_count in current_skills.items():
         prev_count = prev_skills.get(skill, 0)
-        if prev_count > 0:
-            growth_rate = ((current_count - prev_count) / prev_count) * 100
-        else:
-            growth_rate = 100 if current_count > 0 else 0
+        if current_count < MIN_TREND_SAMPLE or prev_count < MIN_TREND_SAMPLE:
+            continue
+        growth_rate = ((current_count - prev_count) / prev_count) * 100
 
-        if (
-            growth_rate > 20 and current_count >= 3
-        ):  # Significant growth with minimum volume
+        if growth_rate > 20:  # Significant growth with minimum volume in both periods
             trending.append(
                 {
                     "skill": skill,
@@ -405,41 +430,99 @@ def calculate_median(values: list[float]) -> float:
     return sorted_values[n // 2]
 
 
-def calculate_growth_rates(daily_counts: list) -> dict:
-    """Calculate growth rates from daily counts"""
-    if len(daily_counts) < 7:
-        return {"weekly_growth": 0, "trend": "insufficient_data"}
+def salary_midpoint(salary_min: float | None, salary_max: float | None) -> float | None:
+    """Use the midpoint when both salary bounds exist, else the known bound."""
+    if salary_min is not None and salary_max is not None:
+        return (salary_min + salary_max) / 2
+    if salary_min is not None:
+        return salary_min
+    if salary_max is not None:
+        return salary_max
+    return None
 
-    recent_week = sum(count for _, count in daily_counts[-7:])
-    prev_week = (
-        sum(count for _, count in daily_counts[-14:-7])
-        if len(daily_counts) >= 14
-        else recent_week
+
+def _salary_midpoint_expr():
+    """SQL expression for the salary midpoint when both bounds exist."""
+    return case(
+        (
+            and_(JobPost.salary_min.is_not(None), JobPost.salary_max.is_not(None)),
+            (JobPost.salary_min + JobPost.salary_max) / 2.0,
+        ),
+        else_=func.coalesce(JobPost.salary_min, JobPost.salary_max),
     )
 
-    if prev_week > 0:
-        weekly_growth = ((recent_week - prev_week) / prev_week) * 100
-    else:
-        weekly_growth = 0
 
+def _as_date(value) -> date | None:
+    """Convert a DB date value (date, datetime, or ISO string) to a date."""
+    if isinstance(value, datetime):
+        return value.date()
+    if isinstance(value, date):
+        return value
+    if isinstance(value, str):
+        try:
+            return date.fromisoformat(value[:10])
+        except ValueError:
+            return None
+    return None
+
+
+def _insufficient_growth(recent_count: int, baseline_count: int) -> dict:
+    return {
+        "weekly_growth": 0,
+        "trend": "insufficient_data",
+        "recent_count": recent_count,
+        "baseline_count": baseline_count,
+    }
+
+
+def calculate_growth_rates(daily_counts: list) -> dict:
+    """Compare the latest 7 days with the same 7 days one month earlier."""
+    rows = []
+    for item in daily_counts:
+        day = _as_date(item[0])
+        if day is not None:
+            rows.append((day, item[1] or 0))
+
+    if not rows:
+        return _insufficient_growth(0, 0)
+
+    latest = max(day for day, _ in rows)
+    recent_start = latest - timedelta(days=6)
+    baseline_start = latest - timedelta(days=34)
+    baseline_end = latest - timedelta(days=28)
+
+    recent_week = sum(count for day, count in rows if recent_start <= day <= latest)
+    baseline_week = sum(
+        count for day, count in rows if baseline_start <= day <= baseline_end
+    )
+
+    if recent_week < MIN_TREND_SAMPLE or baseline_week < MIN_TREND_SAMPLE:
+        return _insufficient_growth(recent_week, baseline_week)
+
+    weekly_growth = ((recent_week - baseline_week) / baseline_week) * 100
     trend = (
         "growing"
-        if weekly_growth > 5
+        if weekly_growth > TREND_THRESHOLD_PCT
         else "declining"
-        if weekly_growth < -5
+        if weekly_growth < -TREND_THRESHOLD_PCT
         else "stable"
     )
 
-    return {"weekly_growth": round(weekly_growth, 1), "trend": trend}
+    return {
+        "weekly_growth": round(weekly_growth, 1),
+        "trend": trend,
+        "recent_count": recent_week,
+        "baseline_count": baseline_week,
+    }
 
 
 def organize_role_trends(role_trends: list) -> dict:
     """Organize role trends by family"""
     trends_by_family = {}
-    for family, count, date in role_trends:
+    for family, count, day in role_trends:
         if family not in trends_by_family:
             trends_by_family[family] = []
-        trends_by_family[family].append({"date": str(date), "count": count})
+        trends_by_family[family].append({"date": str(day), "count": count})
 
     return {
         family.replace("_", " ").title() if family else "Other": data

@@ -1,5 +1,9 @@
 # Handoff
 
+## 2026-12-22 (DS-05 LMI small samples)
+
+Branch `feat/DS-05-lmi-small-samples`, stacked on `feat/DS-04-retraining-loop`, not merged or deployed. `services/lmi.py` now returns `insufficient_data` for growth when either week has fewer than 6 posts, compares the latest week with the same week one month earlier, uses a ±10% trend band, fetches 35 days for growth in market trends, requires 6+ mentions in both periods for trending skills, and uses the salary midpoint when both bounds exist (weekly and salary insights). New test `backend/tests/test_lmi_small_samples.py` (6 tests) fails on old code and passes on new code. Next open item: DS-06 circular seniority label.
+
 ## 2026-12-22 (DS-04 retraining loop)
 
 Pushed to `origin/feat/DS-04-retraining-loop` (head `9392054`).
