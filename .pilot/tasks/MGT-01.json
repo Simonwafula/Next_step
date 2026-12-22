@@ -1,0 +1,11 @@
+{
+  "id": "MGT-01",
+  "title": "Company directory and profiles",
+  "branch": "feat/MGT-01-company-directory",
+  "implementation": "dae5b3c5c1778f975c20e513936868361e6a1701",
+  "status": "in_progress",
+  "verification": "https://github.com/Simonwafula/Next_step/actions/runs/50860038111",
+  "remaining": [
+    "Reconcile the management overview and directory on the production snapshot."
+  ]
+}

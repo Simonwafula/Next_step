@@ -1,0 +1,11 @@
+{
+  "id": "MGT-02",
+  "title": "Vacancy inventory",
+  "branch": "feat/MGT-02-vacancy-inventory",
+  "implementation": "2cff4a1bac80f753f73a469d32d2be6009b39d11",
+  "status": "in_progress",
+  "verification": "https://github.com/Simonwafula/Next_step/actions/runs/50970703625",
+  "remaining": [
+    "Verify the directory on the production snapshot."
+  ]
+}

@@ -1912,3 +1912,51 @@ Guest degree and keyword cards now share destination selection with the public r
 The runtime declares ratelimit, requests, urllib3 and email-validator. Matplotlib uses 3.9.4. Pytest, pytest-asyncio, Ruff and Playwright belong to the development environment. [CI](https://github.com/Simonwafula/Next_step/actions/runs/50808168815) used Python 3.11, a clean virtual environment and CPU Torch 2.3.1. All 637 backend tests passed with 25 warnings. Both pip checks, Ruff, Node and Chrome passed. Embedding downloads were disabled for these isolated tests.
 
 VPS deployment remains BLOCKED. Running git status and pip check failed before shell startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. No production changes. After access is restored, inspect local edits and follow the migration runbook before switching the live checkout. Verify the runtime separately for AUD-21, then check public guest results and employer links under AUD-15.
+
+## MGT-00 · Management foundation · 2026-12-21
+
+Branch `feat/MGT-00-management-foundation` at `390764dfe57056a19c909c064a2c0bd3127d811b` adds the read-only [management workspace](docs/management.md), the aggregate overview and the offline SQLite preflight. The code is ready for review. No production accounts, configuration or schema were changed.
+
+The [full CPU suite](https://github.com/Simonwafula/Next_step/actions/runs/50856957418) passed 646 tests and both browser journeys. Its formatting step flagged two files. The [recheck](https://github.com/Simonwafula/Next_step/actions/runs/50857314568) confirmed formatting and reconciled 100,000 synthetic postings. The [final isolated checks](https://github.com/Simonwafula/Next_step/actions/runs/50857525339) cover Chrome at widths from 320 to 1440 pixels, the API permission boundary, session recovery, tests and Ruff. The workflow is confined to the checks branch.
+
+Production audit BLOCKED. Both the workspace and public_html failed before shell startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Pilot CLI commands could not run. Once access returns, identify the actual application database, evaluate an existing consistent snapshot, and record the reconciliation and timings separately from fixture results. MGT-01 (company directory) follows. Deployment and production validation remain separate.
+
+## MGT-01 · Company directory · 2026-12-21
+
+Built on MGT-00 (`29edf064`) in `feat/MGT-01-company-directory`. [Directory guide](docs/management.md#company-directory--sprint-2-mgt-01). The read-only directory includes companies with no postings, preserves filters across navigation, separates account and organization verification, and reconciles totals by showing unlinked vacancies separately. Company profiles show retained jobs, calendar-month observations, sources, roles, skills, locations and education. Admins alone see the plan.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50860038111) ran 652 passing backend tests (25 warnings), both browser journeys, Node and Ruff checks. The [100,000-post synthetic check](https://github.com/Simonwafula/Next_step/actions/runs/50859932707) verified directory and profile counts. Screenshots use isolated fixtures. No migration, package installation on the VPS, access grant, live-data export or production deployment.
+
+Production verification BLOCKED. The workspace shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Pilot CLI unavailable. Once access is restored, run the preflight on a consistent snapshot and compare active directory totals plus unlinked active jobs with the management overview. Next code increment is MGT-02, the catalogue-wide vacancy inventory.
+
+## MGT-02 · Vacancy inventory · 2026-12-22
+
+Branch `feat/MGT-02-vacancy-inventory` at implementation `2cff4a1b`. Search across the full catalogue, inspect original and cleaned adverts, trace missing fields and compare duplicate records. The optional directory preflight checks additional schema requirements.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50970703625) verified 657 backend tests (25 warnings), Ruff, Node and the management and seeker browser journeys. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50970739084) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
+Production verification BLOCKED. The shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Used GitHub for code and isolated CI. Pilot CLI unavailable. Once access returns, check the directory schema and reconcile counts on the application snapshot. MGT-03 adds the occupational roles directory and links demand back to individual vacancies.
+
+## MGT-03 · Occupational roles directory · 2026-12-22
+
+Branch `feat/MGT-03-role-directory` at implementation `b7433978`. Trace standardized occupations to active employers, posting history, skill and education counts, related titles and individual adverts. The 101-role fixture reconciled the sample profile and linked inventory.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50971882970) verified 662 backend tests (25 warnings), dependency checks, Ruff, Node and management and seeker journeys in Chrome. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50972017255) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
+Production verification BLOCKED. The shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Used GitHub for code and isolated CI. Pilot CLI unavailable. Once access returns, check the directory schema and reconcile counts on the application snapshot. Sprint 4 covers skills and qualifications (MGT-04) and labour market indicators (MGT-05).
+
+## MGT-04 · Skills and qualifications · 2026-12-22
+
+Branch `feat/MGT-04-skills-qualifications` at implementation `da4edc64`. Explore distinct demand for skills and education, including paired skills. All 666 backend tests passed. The final check corrected whitespace in one browser assertion.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50973244255) verified 29 management tests, Ruff, Node and the Chrome management journey. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50973210712) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
+Production verification BLOCKED. The shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Used GitHub for code and isolated CI. Pilot CLI unavailable. Once access returns, check the directory schema and reconcile counts on the application snapshot. MGT-05 adds labour market indicators for comparable reporting periods.
+
+## MGT-05 · Labour market indicators · 2026-12-22
+
+Branch `feat/MGT-05-labour-market` at implementation `e2ab43ee`. Compare complete periods, rank six demand categories and inspect supporting vacancies. Fixed midnight date comparisons and a race when changing the selected month.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50974372228) verified 672 passing backend tests (25 warnings), clean dependency checks, Ruff, Node, and management and seeker browser journeys. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50974377259) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
+Production verification BLOCKED. The shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Used GitHub for code and isolated CI. Pilot CLI unavailable. Once access returns, check the directory schema and reconcile counts on the application snapshot. Sprint 5 (MGT-06) covers geographic reporting for Kenya’s 47 counties.

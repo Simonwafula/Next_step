@@ -1,0 +1,11 @@
+{
+  "id": "MGT-04",
+  "title": "Skills and qualifications",
+  "branch": "feat/MGT-04-skills-qualifications",
+  "implementation": "da4edc6425db82beb3bd094998fec9d58614526b",
+  "status": "in_progress",
+  "verification": "https://github.com/Simonwafula/Next_step/actions/runs/50973244255",
+  "remaining": [
+    "Verify the directory on the production snapshot."
+  ]
+}
