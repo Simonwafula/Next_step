@@ -15,9 +15,27 @@ branch_labels = None
 depends_on = None
 
 
+def _add_column(table: str, column: sa.Column) -> None:
+    bind = op.get_bind()
+    if bind.dialect.name == "sqlite":
+        with op.batch_alter_table(table) as batch_op:
+            batch_op.add_column(column)
+    else:
+        op.add_column(table, column)
+
+
+def _drop_column(table: str, name: str) -> None:
+    bind = op.get_bind()
+    if bind.dialect.name == "sqlite":
+        with op.batch_alter_table(table) as batch_op:
+            batch_op.drop_column(name)
+    else:
+        op.drop_column(table, name)
+
+
 def upgrade() -> None:
     # JobDedupeMap: add review tracking columns
-    op.add_column(
+    _add_column(
         "job_dedupe_map",
         sa.Column(
             "status",
@@ -26,20 +44,23 @@ def upgrade() -> None:
             server_default="pending",
         ),
     )
-    op.add_column(
+    _add_column(
         "job_dedupe_map",
         sa.Column("reviewed_at", sa.DateTime(), nullable=True),
     )
-    op.add_column(
+    _add_column(
         "job_dedupe_map",
         sa.Column(
-            "reviewed_by", sa.Integer(), sa.ForeignKey("users.id"), nullable=True
+            "reviewed_by",
+            sa.Integer(),
+            sa.ForeignKey("users.id", name="fk_job_dedupe_map_reviewed_by_users"),
+            nullable=True,
         ),
     )
     op.create_index("ix_job_dedupe_map_status", "job_dedupe_map", ["status"])
 
     # CompanyReview: add moderation workflow columns
-    op.add_column(
+    _add_column(
         "company_reviews",
         sa.Column(
             "moderation_status",
@@ -48,16 +69,16 @@ def upgrade() -> None:
             server_default="pending",
         ),
     )
-    op.add_column(
+    _add_column(
         "company_reviews",
         sa.Column("moderated_at", sa.DateTime(), nullable=True),
     )
-    op.add_column(
+    _add_column(
         "company_reviews",
         sa.Column(
             "moderated_by",
             sa.Integer(),
-            sa.ForeignKey("users.id"),
+            sa.ForeignKey("users.id", name="fk_company_reviews_moderated_by_users"),
             nullable=True,
         ),
     )
@@ -70,11 +91,11 @@ def upgrade() -> None:
 
 def downgrade() -> None:
     op.drop_index("ix_company_reviews_moderation_status", "company_reviews")
-    op.drop_column("company_reviews", "moderated_by")
-    op.drop_column("company_reviews", "moderated_at")
-    op.drop_column("company_reviews", "moderation_status")
+    _drop_column("company_reviews", "moderated_by")
+    _drop_column("company_reviews", "moderated_at")
+    _drop_column("company_reviews", "moderation_status")
 
     op.drop_index("ix_job_dedupe_map_status", "job_dedupe_map")
-    op.drop_column("job_dedupe_map", "reviewed_by")
-    op.drop_column("job_dedupe_map", "reviewed_at")
-    op.drop_column("job_dedupe_map", "status")
+    _drop_column("job_dedupe_map", "reviewed_by")
+    _drop_column("job_dedupe_map", "reviewed_at")
+    _drop_column("job_dedupe_map", "status")

@@ -18,13 +18,13 @@ sys.path.append(str(Path(__file__).parent.parent))
 from sqlalchemy.orm import Session
 
 try:
-    from db.database import SessionLocal, engine
-    from db.models import Base, JobPost, Organization
+    from db.database import SessionLocal
+    from db.models import JobPost, Organization
 
     from .config import DB_PATH, TABLE_NAME
 except ImportError:
-    from app.db.database import SessionLocal, engine
-    from app.db.models import Base, JobPost, Organization
+    from app.db.database import SessionLocal
+    from app.db.models import JobPost, Organization
     from app.scrapers.config import DB_PATH, TABLE_NAME
 
 logging.basicConfig(
@@ -41,7 +41,6 @@ class JobDataMigrator:
     def connect_postgres(self):
         """Connect to PostgreSQL database"""
         try:
-            Base.metadata.create_all(bind=engine)
             self.pg_session = SessionLocal()
             logging.info("Connected to PostgreSQL database")
         except Exception as e:

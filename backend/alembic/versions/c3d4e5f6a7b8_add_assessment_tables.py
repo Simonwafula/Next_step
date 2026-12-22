@@ -9,9 +9,16 @@ from alembic import op
 import sqlalchemy as sa
 
 try:
-    from sqlalchemy.dialects.postgresql import JSONB
-except ImportError:
-    JSONB = sa.JSON  # type: ignore[misc,assignment]
+    from sqlalchemy.dialects.postgresql import JSONB as _PG_JSONB
+except ImportError:  # pragma: no cover - SQLAlchemy always ships postgresql
+    _PG_JSONB = None
+
+
+def JSONB():  # noqa: N802 - mirrors the SQLAlchemy dialect type name
+    if _PG_JSONB is None:
+        return sa.JSON()
+    return _PG_JSONB().with_variant(sa.JSON(), "sqlite")
+
 
 revision = "c3d4e5f6a7b8"
 down_revision = "b2c3d4e5f6a7"

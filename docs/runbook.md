@@ -95,6 +95,26 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 - Admin ingestion endpoints and `python -m cli ingest` / `ingest-incremental`
   log the detailed report status rather than unconditional success.
 
+### Migrations and runtime checks (PIPE-05)
+
+- `alembic heads` reports a single head (`b9c0d1e2f3a4`). Before deploying a
+  schema change run `python scripts/check_runtime.py` with the production
+  interpreter, then `alembic -c alembic.ini upgrade heads` and
+  `alembic -c alembic.ini current` from `backend/`.
+- Production schema evolution no longer relies on FastAPI startup
+  `create_all`; `init_db()` only auto-creates tables for SQLite tests/dev or
+  when `NEXTSTEP_STARTUP_CREATE_ALL=1` is explicitly set for a non-production
+  database. Scrapers also no longer call `create_all` when connecting.
+- `backend/requirements.txt` is the runtime set (pinned to the production venv
+  observed 2026-12-20), `requirements-dev.txt` holds test/lint tools, and
+  `requirements-optional.txt` holds optional integration/visualization
+  packages. The production venv currently lacks `alembic`; installing it
+  requires owner approval. `scripts/check_runtime.py` reports any missing or
+  drifted package and validates the Alembic CLI without changing state.
+- Fresh full-chain migration tests live in
+  `backend/tests/test_migration_chain.py` (upgrade head -> downgrade base ->
+  re-upgrade on SQLite).
+
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).
 - Database lock timeouts during batch writes.

@@ -46,10 +46,14 @@ The `nextstep.co.ke` vhost should:
    - `bash scripts/setup_prod_environment.sh`
 3. Load env for one-off commands:
    - `set -o allexport; source /home/nextstep.co.ke/.env; set +o allexport`
-4. Run migrations carefully:
+4. Run runtime preflight and migrations carefully:
+   - `cd /home/nextstep.co.ke/public_html`
+   - `/home/nextstep.co.ke/.venv/bin/python scripts/check_runtime.py`
+   - `/home/nextstep.co.ke/.venv/bin/python -m alembic -c backend/alembic.ini heads` (must show one head)
    - `cd /home/nextstep.co.ke/public_html/backend`
-   - `/home/nextstep.co.ke/.venv/bin/alembic -c alembic.ini current`
-   - If multiple heads exist, inspect before upgrading.
+   - `/home/nextstep.co.ke/.venv/bin/alembic -c alembic.ini upgrade heads`
+   - If the runtime venv lacks `alembic`, stop: installing it or changing the runtime venv requires owner approval (PIPE-05 / AUD-21).
+   - PostgreSQL schema evolution is owned by Alembic. Startup `init_db()` skips `create_all` on non-SQLite databases unless `NEXTSTEP_STARTUP_CREATE_ALL=1` is set (development-only escape hatch).
 5. Restart app services:
    - `sudo systemctl restart nextstep-backend.service` (the pipeline timer picks up new code on its next run)
 6. Verify:
@@ -77,6 +81,14 @@ Live server files:
 
 Long term, the repo should generate or fully define the live server files above.
 
+## Migrations and runtime checks (PIPE-05)
+
+- Alembic has one head (`b9c0d1e2f3a4`). Revision `a8b9c0d1e2f3` merges the former `f6a7b8c9d0e1` and `7e3a2b1c8d5f` heads and enforces one `job_embeddings(job_id, model_name)` row with supporting model index; `b9c0d1e2f3a4` adds `job_dedupe_map.minhash_signature`. Production `alembic_version` currently has two rows; `alembic upgrade heads` applies the remaining revisions and leaves one current head.
+- Fresh upgrade/downgrade/re-upgrade chain is covered by `backend/tests/test_migration_chain.py` and the per-revision migration tests on SQLite (PIPE-01/02 also verified on a temporary PostgreSQL 16 cluster).
+- `python scripts/check_runtime.py` is the read-only preflight: it compares installed distributions with `backend/requirements.txt` and runs `python -m alembic -c backend/alembic.ini heads` to verify Alembic is importable and reports one head. `--json` emits machine-readable output.
+- Runtime reconciliation (2026-12-20): `backend/requirements.txt` pins match the versions observed in the production `.venv`; test tools moved to `backend/requirements-dev.txt`; visualization/integration packages not installed in production moved to `backend/requirements-optional.txt`. The only current runtime gap is `alembic==1.13.2` (the production `.venv` currently cannot import Alembic). Installing it there requires owner approval; until then the runtime preflight reports `alembic: missing` and migration commands cannot run in production.
+- Live scraper edits reviewed and committed in PIPE-05: `jobwebkenya` listing selector restricts to job-detail URLs, new `runinga` source with newline content separator and TLS verification (`verify_tls: true`); other sources keep the prior `verify=False` behavior.
+
 ## Known Operational Issue
 
-Alembic currently has a multi-head / duplicate-table mismatch in production history. Do not assume `alembic upgrade head` is safe without checking current revision state first.
+Alembic single head is resolved on the PIPE-05 branch, but production migration application and installing `alembic` into the runtime venv remain owner-approved deploy steps. Until completed, production still runs the pre-PIPE-01 schema and `check_runtime.py` reports the missing `alembic` package.

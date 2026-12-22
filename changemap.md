@@ -1433,3 +1433,19 @@ Added to `main.css`:
   - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 553 passed
   - `backend/tests/test_source_failure_semantics.py` -> 9 passed
 - Next: PIPE-04 (complete scheduling and stage coverage).
+
+## PIPE-05 — Migration chain hygiene, startup schema, runtime checks (2026-12-20)
+
+- Branch: `feat/PIPE-05-migration-runtime` (stacked on `feat/PIPE-03-failure-semantics`)
+- Status: DONE on branch (tests pass, committed and pushed; not deployed — production install/migration needs owner approval)
+- Alembic chain now upgrades/downgrades cleanly head <-> base on SQLite and PostgreSQL 16 from a fresh database. SQLite compatibility patches: batch alter for `user_analytics`/`skill.alias`/`job_dedupe_map`, portable JSON variant instead of Postgres JSONB in `a1b2c3d4e5f6`/`b2c3d4e5f6a7`/`c3d4e5f6a7b8`/`d4e5f6a7b8c9`, idempotent batch add/drop with named FKs. New `backend/tests/test_migration_chain.py` asserts one head (`b9c0d1e2f3a4`) and full fresh upgrade -> base -> upgrade round-trip.
+- Production `init_db()` no longer calls `create_all` on non-SQLite databases by default (`NEXTSTEP_STARTUP_CREATE_ALL=1` is an explicit dev escape hatch); scraper Postgres/migration helpers no longer create schema at connect time. Schema evolution is Alembic-owned. `scripts/bootstrap_prod.sh` preflights runtime and runs `alembic upgrade heads`/`current`.
+- Runtime reconciliation: `backend/requirements.txt` re-pinned to the observed 2026-12-20 production venv (48 runtime packages), test/lint tools moved to `backend/requirements-dev.txt`, optional integrations/visualizations moved to `backend/requirements-optional.txt`. New read-only preflight `backend/app/services/runtime_check.py` + `scripts/check_runtime.py` (`--json`) reports missing/drifted distributions and verifies Alembic imports and reports one head.
+- Live scraper edits reviewed and committed: `jobwebkenya` listing selector scoped to job-detail hrefs; new `runinga` source (`verify_tls: true`, newline content separator); `SiteSpider` honors per-site `verify_tls`/`content_separator`. Tests in `backend/tests/test_scraper_live_config.py`.
+- Known production gap: `/home/nextstep.co.ke/.venv` does not have `alembic` installed yet; production `alembic_version` still has two rows until owner-approved deploy runs `alembic upgrade heads`. `scripts/check_runtime.py` reports missing and cannot complete migration preflight there until approved.
+- Verification:
+  - `ruff check backend scripts/check_runtime.py` -> All checks passed; `ruff format --check backend scripts/check_runtime.py` -> clean
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 567 passed
+  - Fresh SQLite chain round-trip (`test_migration_chain.py`) -> pass; PG 16 fresh upgrade/downgrade/upgrade round-trip -> pass
+  - `PYTHONPATH=/tmp/opencode/alembic-deps <prod-python> scripts/check_runtime.py` -> PASS (48 requirements checked, single head b9c0d1e2f3a4)
+- Next: PIPE-04 scheduling/stage coverage (other active branch); then PIPE-06. Owner approval needed for production `alembic` install + migration run/deploy.

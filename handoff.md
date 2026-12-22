@@ -1837,3 +1837,14 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Tests: backend/tests/test_source_failure_semantics.py added (9 tests); targeted suite 9 passed; full backend suite 553 passed.
 - Checks: ruff check + format pass.
 - Next: PIPE-04 scheduling/stage coverage.
+
+## 2026-12-20 — PIPE-05
+
+- Branch: `feat/PIPE-05-migration-runtime` (stacked on PIPE-03)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe05-wt`
+- SQLite-compatible Alembic migrations through one head `b9c0d1e2f3a4`; fresh upgrade/downgrade/upgrade round-trip passes on SQLite and PG16.
+- Startup `create_all` skipped on Postgres unless `NEXTSTEP_STARTUP_CREATE_ALL=1`; scraper/migration helpers no longer create schema; `scripts/bootstrap_prod.sh` runs runtime preflight + Alembic.
+- Requirements split into runtime (`requirements.txt`, re-pinned to observed prod venv), dev (`requirements-dev.txt`), optional (`requirements-optional.txt`); added read-only `scripts/check_runtime.py` preflight.
+- Committed reviewed live scraper config edits (`jobwebkenya` selector scope, `runinga` source/URL, per-site `verify_tls`/`content_separator`).
+- Checks: ruff check + format pass; 567 backend tests pass; PG16 migration round-trip passes.
+- Pending owner approval: install `alembic` into production venv, run `alembic upgrade heads`, deploy branch. Production currently lacks `alembic` and still has two `alembic_version` rows.

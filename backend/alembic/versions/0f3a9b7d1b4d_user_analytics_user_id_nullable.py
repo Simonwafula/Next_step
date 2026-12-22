@@ -15,13 +15,25 @@ branch_labels = None
 depends_on = None
 
 
+def _alter_user_id(*, nullable: bool) -> None:
+    bind = op.get_bind()
+    if bind.dialect.name == "sqlite":
+        with op.batch_alter_table("user_analytics") as batch_op:
+            batch_op.alter_column(
+                "user_id", existing_type=sa.Integer(), nullable=nullable
+            )
+    else:
+        op.alter_column(
+            "user_analytics",
+            "user_id",
+            existing_type=sa.Integer(),
+            nullable=nullable,
+        )
+
+
 def upgrade() -> None:
-    op.alter_column(
-        "user_analytics", "user_id", existing_type=sa.Integer(), nullable=True
-    )
+    _alter_user_id(nullable=True)
 
 
 def downgrade() -> None:
-    op.alter_column(
-        "user_analytics", "user_id", existing_type=sa.Integer(), nullable=False
-    )
+    _alter_user_id(nullable=False)

@@ -56,6 +56,8 @@ class SiteSpider:
         self.list_sel = cfg["listing_selector"]
         self.title_attr = cfg["title_attribute"]
         self.content_sel = cfg["content_selector"]
+        self.content_separator = cfg.get("content_separator", "")
+        self.verify_tls = cfg.get("verify_tls", False)
 
         if use_postgres is None:
             use_postgres = USE_POSTGRES
@@ -166,7 +168,7 @@ class SiteSpider:
 
     def fetch(self, url: str):
         try:
-            resp = rate_limited_get(self.session, url, verify=False)
+            resp = rate_limited_get(self.session, url, verify=self.verify_tls)
             self._record_http(getattr(resp, "status_code", None), url)
             return resp
         except Exception as e:
@@ -187,7 +189,9 @@ class SiteSpider:
     def parse_content(self, html: str):
         soup = BeautifulSoup(html, "html.parser")
         node = soup.select_one(self.content_sel)
-        return node.get_text(strip=True) if node else ""
+        return (
+            node.get_text(separator=self.content_separator, strip=True) if node else ""
+        )
 
     def run(self) -> int:
         self._reset_stats()
