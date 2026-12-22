@@ -2,7 +2,7 @@
 
 // Use hash navigation so back/forward retains the search and page.
 window.createCompanyDirectory = ({ byId, element, count, request, refresh, catalogue }) => {
-    const { day, salary, cell, pager, link } = catalogue;
+    const { day, salary, cell, pager, link, historyChart } = catalogue;
     const form = byId('companyFilters');
     const list = byId('companyList');
     const details = byId('companyDetails');
@@ -88,25 +88,6 @@ window.createCompanyDirectory = ({ byId, element, count, request, refresh, catal
         } catch (error) {
             if (ticket === version) failure(list, error, () => route(true));
         }
-    }
-
-    function historyChart(entries) {
-        const chart = element('div', undefined, 'history-chart');
-        const peak = Math.max(1, ...entries.map(entry => entry.count));
-        for (const entry of entries) {
-            const column = element('div');
-            const [year, month] = entry.month.split('-');
-            const caption = new Date(Date.UTC(+year, +month - 1)).toLocaleDateString('en-KE',
-                { month: 'short', timeZone: 'UTC' });
-            const bar = element('div');
-            bar.style.height = (entry.count * 100 / peak) + '%';
-            const track = element('div', undefined, 'track');
-            track.append(bar);
-            column.append(element('strong', count(entry.count)), track,
-                element('span', caption), element('small', year));
-            chart.append(column);
-        }
-        return chart;
     }
 
     function drawProfile(item) {

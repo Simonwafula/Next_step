@@ -35,6 +35,7 @@ DIRECTORIES = {
     "employer_account": REQUIRED["employer_account"] | {"is_verified", "plan"},
     "title_norm": REQUIRED["title_norm"] | {"family"},
     "location": REQUIRED["location"] | {"raw"},
+    "title_adjacency": {"title_a", "title_b", "similarity"},
     "job_skill": {"job_post_id", "skill_id"},
     "skill": {"id", "name"},
     "job_entities": {"job_id", "experience"},

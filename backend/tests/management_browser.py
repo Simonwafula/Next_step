@@ -46,7 +46,7 @@ def check(origin, tokens):
         expect(page.locator("#admin")).to_be_hidden()
         expect(page.locator("#coverage progress")).to_have_count(4)
         expect(page.locator("#inventory .metric strong")).to_have_text(
-            ["18", "17", "1", "0", "28", "2"]
+            ["18", "17", "1", "3", "28", "2"]
         )
         expect(page.locator("#reconciliation")).to_contain_text("Postings indexed: 30")
         for width in (320, 390, 768, 1024, 1440):
@@ -61,6 +61,7 @@ def check(origin, tokens):
         expect(page.locator("#metric-hiring p")).to_be_visible()
         company_journey(page)
         posting_journey(page)
+        role_journey(page)
         page.click("#auditLink")
         expect(page.locator("#auditLink")).to_have_attribute("aria-current", "location")
         page.route(
@@ -77,6 +78,9 @@ def check(origin, tokens):
         expect(page.locator("#auditLink")).to_be_hidden()
         expect(page.locator("#companiesLink")).to_be_hidden()
         expect(page.locator("#vacanciesLink")).to_be_hidden()
+        expect(page.locator("#rolesLink")).to_be_hidden()
+        page.goto(origin + "/management.html#occupation/1")
+        expect(page.locator("#occupation")).to_be_hidden()
         page.goto(origin + "/management.html#posting/1")
         expect(page.locator("#posting")).to_be_hidden()
         page.goto(origin + "/management.html#companies")
@@ -100,6 +104,37 @@ def preview(page, name):
         if folder and width in (390, 1440):
             path = Path(folder) / f"{name}-{width}.png"
             page.screenshot(path=path, full_page=True)
+
+
+def role_journey(page):
+    page.get_by_role("link", name="Browse active roles").click()
+    rows = page.locator("#roleList .company-row")
+    expect(rows).to_have_count(3)
+    preview(page, "occupations")
+    page.fill('#roleFilters [name="family"]', "data")
+    page.click("#roleFilters .primary")
+    expect(rows).to_have_count(1)
+    rows.first.locator("a").click()
+    profile = page.locator("#roleDetails")
+    expect(profile.locator("h1")).to_have_text("Data Analyst")
+    expect(profile.locator(".history-chart strong")).to_have_count(12)
+    expect(profile).to_contain_text("Acacia Energy")
+    expect(profile).to_contain_text("Excel")
+    preview(page, "occupation")
+    profile.get_by_role("link", name="Accountant", exact=True).click()
+    expect(profile.locator("h1")).to_have_text("Accountant")
+    page.go_back()
+    expect(profile.locator("h1")).to_have_text("Data Analyst")
+    profile.get_by_role("link", name="View active vacancies").click()
+    expect(page.locator("#postingList .vacancy-row")).to_have_count(4)
+    page.go_back()
+    profile.get_by_role("link", name="KES", exact=True).click()
+    expect(page.locator("#postingList .vacancy-row")).to_have_count(5)
+    page.go_back()
+    page.click("#backToRoles")
+    expect(rows).to_have_count(1)
+    expect(page.locator('#roleFilters [name="family"]')).to_have_value("data")
+    page.get_by_role("link", name="Overview", exact=True).click()
 
 
 def posting_journey(page):
@@ -126,6 +161,9 @@ def posting_journey(page):
     expect(detail).to_contain_text("<em>monthly</em>")
     expect(detail.locator("em")).to_have_count(0)
     preview(page, "posting")
+    detail.get_by_role("link", name="Explore Data Analyst demand").click()
+    expect(page.locator("#roleDetails h1")).to_have_text("Data Analyst")
+    page.go_back()
     page.click("#backToPostings")
     expect(rows).to_have_count(4)
     expect(page.locator('#postingFilters [name="currency"]')).to_have_value("KES")
@@ -184,6 +222,8 @@ def run():
         Location,
         Organization,
         Skill,
+        TitleAdjacency,
+        TitleNorm,
         User,
     )
     from app.main import app
@@ -213,9 +253,21 @@ def run():
         db.add_all([company, city, skill])
         db.flush()
         db.add(EmployerAccount(org_id=company.id, plan="growth", is_verified=True))
+        titles = [
+            TitleNorm(canonical_title="Data Analyst", family="Data"),
+            TitleNorm(canonical_title="Energy Engineer", family="Engineering"),
+            TitleNorm(canonical_title="Accountant", family="Finance"),
+        ]
+        db.add_all(titles)
+        db.add(
+            TitleAdjacency(
+                title_a="Data Analyst", title_b="Accountant", similarity=0.73
+            )
+        )
         for i in range(14):
             job = JobPost(
                 title_raw=["Data Analyst", "Energy Engineer", "Accountant"][i % 3],
+                title_norm=titles[i % 3],
                 source="Company website",
                 url=f"https://example.org/acacia/{i}",
                 org_id=company.id,

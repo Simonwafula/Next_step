@@ -24,6 +24,11 @@ window.createVacancyInventory = ({ directory, element, link, cell, salary, day, 
             element('span', 'Unlinked company');
         node.append(element('p', 'Posting #' + job.id + ' · ' + status(job), 'eyebrow'),
             element('h1', title(job)), company, ' · ' + place(job));
+        if (job.title_id && !job.missing.includes('role') && job.duplicate !== 'merged') {
+            const occupation = element('p');
+            occupation.append(link('Explore ' + job.canonical_title + ' demand', '#occupation/' + job.title_id));
+            node.append(occupation);
+        }
         if (job.canonical_job_id && ['pending', 'merged'].includes(job.duplicate)) {
             const note = element('p', job.duplicate === 'pending' ? 'Possible duplicate of ' : 'Merged into ');
             note.append(link('posting #' + job.canonical_job_id, '#posting/' + job.canonical_job_id + '?' + query));

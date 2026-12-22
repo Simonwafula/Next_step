@@ -180,3 +180,9 @@ details p { margin: .6rem 0 0 1rem; }
 @media (max-width: 620px) {
     .catalogue .vacancy-row { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
+#roleDetails .employers { grid-template-columns: 1fr; }
+#roleDetails .eyebrow, #postingDetails .eyebrow { margin-top: 1.3rem; }
+#roleList .company-row { grid-template-columns: minmax(0,1fr) 5rem 7rem 6rem; }
+@media (max-width: 620px) {
+    #roleList .company-row { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
