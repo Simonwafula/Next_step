@@ -2032,3 +2032,9 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - Embedding refresh uses title + description for active usable jobs; added `embedding_coverage()` and `backfill-embeddings` CLI (`--apply` required for writes, dry-run default) to delete stray rows and re-embed pending jobs under canonical id.
 - Checks: ruff pass; full backend suite 578 passed; SQLite + PG16 migration round-trips pass; production read-only dry-run reports 100 legacy rows, 505/2801 canonical coverage (18.03%).
 - Production read-only baseline: 505/2,801 active usable jobs embedded canonically (18.0%), 100 legacy rows; 95% target needs ~2,296 more embeddings. No production changes made; owner approval required for `alembic upgrade heads` + `python -m cli backfill-embeddings --apply`.
+## 2026-12-22 — GOV-01 source expansion
+
+- Branch: `feat/GOV-01-gov-ingestion-quality`
+- Added 78 live-verified sources to `government_sources.yaml`: 7 missing counties (completing all 47), Council of Governors careers, 21 public universities, 16 public agencies/institutions, 15 banks, and 18 large Kenyan companies. Banks/corporates remain `gov_careers` with `group: bank` / `group: corporate` and `allowed_hosts` for external ATS/application portals.
+- KCB and Standard Group were added as `Unverified` placeholders because official pages returned Cloudflare 403 during live checks; all other additions are `Verified (Active)`. Config now has 268 sources (141 national, 47 county, 47 county assembly, 15 bank, 18 corporate), 193 Active/Verified, 540 URLs.
+- Checks: ruff clean; 26 focused tests passed. No production DB or deploy changes; quarantine apply and merge/deploy still require owner approval.
