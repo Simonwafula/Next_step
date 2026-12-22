@@ -1,0 +1,72 @@
+name: Management checks
+on:
+  push:
+    branches: ['checks/management-20261221-*']
+permissions:
+  contents: read
+env:
+  DATABASE_URL: 'sqlite://'
+  APP_ENV: dev
+  NEXTSTEP_DISABLE_TRANSFORMERS: '1'
+  PYTHONPATH: backend
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q ruff==0.14.14 SQLAlchemy==2.0.31
+      - run: ruff check backend && ruff format --diff backend
+      - name: Check posting counts on 100000 records
+        if: always()
+        run: |
+          python - <<'PY'
+          from datetime import datetime
+          from time import perf_counter
+          from sqlalchemy import create_engine
+          from sqlalchemy.orm import Session
+          from app.db.models import Base
+          from app.services.role_directory import directory, profile
+          from app.services.vacancy_inventory import detail, search
+          from app.services.management_metrics import catalogue_snapshot
+          engine = create_engine("sqlite://")
+          Base.metadata.create_all(engine)
+          with engine.begin() as conn:
+              conn.exec_driver_sql("""
+              WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<1001)
+              INSERT INTO organization(id,name,verified) SELECT n,'Test '||n,0 FROM ids
+              """)
+              conn.exec_driver_sql("""
+              WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<100000)
+              INSERT INTO job_post(id, org_id, source, title_raw, url, first_seen, last_seen, is_active, repost_count, attachment_flag)
+              SELECT n, 1+((n-1)%1000),'fixture','Inspector','https://example.org/'||n,datetime('now'),datetime('now'), n%2, 0, 0 FROM ids
+              """)
+              conn.exec_driver_sql("""
+              WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<101)
+              INSERT INTO title_norm(id,canonical_title,family,aliases) SELECT n,'Inspector '||n,'Inspection','{}' FROM ids
+              """)
+              conn.exec_driver_sql("UPDATE job_post SET title_norm_id=1+((id-1)%101), seniority='Entry', salary_min=1200, currency='KES'")
+          with Session(engine) as db:
+              totals = catalogue_snapshot(db,include_audit=True)["metrics"]
+              start=perf_counter()
+              params=dict(q='',family='',state='active',sort='active',limit=15,offset=0)
+              page=directory(db,**params)
+              assert page["total"]==totals["roles"]["count"]==101
+              print("Role directory", round(perf_counter()-start,3))
+              start=perf_counter()
+              result=profile(db,1)
+              assert result['active']==496 and result['total']==991 and result['entry_percent']==100
+              assert sum(m['count'] for m in result['history'])==991
+              assert result['breakdown']['pay']==[{'label':'KES','count':991}]
+              print("Role profile", round(perf_counter()-start,3))
+              assert detail(db,1)['title_id']==result['id']
+              assert result['employers']==496 and len(result['employer_list'])==10
+              rows=search(db,q='',location='',source='',sector='',seniority='',years=None,currency='KES',paid=True,since=None,until=None,title=result['title'],missing='',state='active',limit=15,offset=495)
+              assert rows['total']==496 and len(rows['items'])==1
+              print('Confirmed pay and title filters match active inventory')
+          PY
