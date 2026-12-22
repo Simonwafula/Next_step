@@ -125,6 +125,13 @@ def extract_experience_years(text: str) -> int | None:
 def classify_seniority_detailed(
     title: str, experience_years: int | None
 ) -> Dict[str, Any]:
+    """Classify seniority from title keywords and experience.
+
+    .. deprecated:: DS-06
+        Uses title keywords, which makes the label circular for a title-based
+        seniority model. Prefer :func:`seniority_from_experience` for training
+        labels; keep this only for backward-compatible display paths.
+    """
     t = (title or "").lower()
     candidates: List[Dict[str, Any]] = []
 
@@ -275,3 +282,101 @@ def extract_task_statements(text: str) -> list[dict]:
         )
 
     return candidates
+
+
+# ---------------------------------------------------------------------------
+# DS-06 / DS-12: Independent (non-circular) seniority label + unified label set
+# ---------------------------------------------------------------------------
+
+SENIORITY_LABELS = ["entry", "junior", "mid", "senior", "lead", "executive", "director"]
+
+_SENIORITY_ALIASES = {
+    "entry": "entry",
+    "entry-level": "entry",
+    "entry level": "entry",
+    "junior": "junior",
+    "graduate": "entry",
+    "intern": "entry",
+    "trainee": "entry",
+    "associate": "mid",
+    "mid-level": "mid",
+    "mid level": "mid",
+    "intermediate": "mid",
+    "senior": "senior",
+    "lead": "lead",
+    "staff": "senior",
+    "principal": "executive",
+    "director": "director",
+    "executive": "executive",
+    "c-level": "executive",
+    "vp": "executive",
+    "vice president": "executive",
+    "founder": "executive",
+    "co-founder": "executive",
+}
+
+
+def normalize_seniority_label(value: str | None) -> str | None:
+    """Map a free-form seniority string to the canonical label set.
+
+    Never uses title keywords, so the resulting label is not circular when used
+    as a training target for a seniority model.
+    """
+    if not value:
+        return None
+    v = str(value).strip().lower()
+    return _SENIORITY_ALIASES.get(v)
+
+
+def seniority_from_experience(
+    experience_years: int | None = None,
+    stated_level: str | None = None,
+) -> Dict[str, Any]:
+    """Independent seniority label derived from experience years / stated level.
+
+    This is the label source for seniority model training. It deliberately does
+    NOT inspect the job title, so a model trained on title features cannot simply
+    re-learn the labeling rule (the circularity DS-06 guards against).
+
+    Returns a dict with value, confidence, evidence, start, end, source —
+    consistent with the other extractors in this module.
+    """
+    # Employer-stated level wins when present and recognized.
+    normalized = normalize_seniority_label(stated_level)
+    if normalized is not None:
+        confidence = 0.9
+        return {
+            "value": normalized,
+            "confidence": confidence,
+            "evidence": f"stated_level={stated_level}",
+            "start": None,
+            "end": None,
+            "source": "stated_level",
+        }
+
+    if experience_years is not None:
+        if experience_years >= 8:
+            value, confidence = "executive", 0.85
+        elif experience_years >= 5:
+            value, confidence = "senior", 0.75
+        elif experience_years >= 2:
+            value, confidence = "mid", 0.65
+        else:
+            value, confidence = "entry", 0.6
+        return {
+            "value": value,
+            "confidence": confidence,
+            "evidence": f"{experience_years} years experience",
+            "start": None,
+            "end": None,
+            "source": "experience_years",
+        }
+
+    return {
+        "value": "mid",
+        "confidence": 0.4,
+        "evidence": "",
+        "start": None,
+        "end": None,
+        "source": "default",
+    }
