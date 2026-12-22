@@ -10,6 +10,7 @@ SELECT
     jp.source,
     jp.title_raw,
     COALESCE(tn.canonical_title, 'UNKNOWN') AS canonical_title,
+    COALESCE(org.name, 'UNKNOWN') AS organization,
     jp.seniority,
     jp.description_clean,
     COALESCE(org.sector, 'UNKNOWN') AS sector,
