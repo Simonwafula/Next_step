@@ -10,6 +10,7 @@ from ..db.database import get_db
 from ..db.models import User
 from ..services import (
     company_directory,
+    market_report,
     requirement_directory,
     role_directory,
     vacancy_inventory,
@@ -222,3 +223,23 @@ def requirement_profile(
     if item is None:
         raise HTTPException(status_code=404, detail="Requirement not found")
     return item
+
+
+@router.get("/market")
+def market(
+    through: str = Query("", max_length=7),
+    months: int = Query(3, ge=1, le=6),
+    location: str = Query("", max_length=100),
+    sector: str = Query("", max_length=100),
+    source: str = Query("", max_length=120),
+    sort: Literal["volume", "rising", "falling"] = "volume",
+    role: str = Depends(require_directory),
+    db: Session = Depends(get_db),
+):
+    try:
+        end = market_report.period_end(through)
+    except ValueError:
+        raise HTTPException(status_code=422, detail="Choose a completed month in YYYY-MM format") from None
+    return market_report.report(
+        db, end=end, months=months, location=location, sector=sector, source=source, sort=sort
+    )

@@ -71,6 +71,16 @@ def _contains(value, *fields):
     return or_(*(field.icontains(value.strip(), autoescape=True) for field in fields))
 
 
+def market_filters(location, sector, source):
+    for word, fields in (
+        (location, (Location.city, Location.region, Location.raw)),
+        (sector, (Organization.sector,)),
+        (source, (JobPost.source,)),
+    ):
+        if word.strip():
+            yield _contains(word, *fields)
+
+
 def search(
     db: Session,
     *,
@@ -143,14 +153,9 @@ def search(
             JobPost.first_seen < datetime.combine(until + timedelta(days=1), time.min)
         )
 
-    for word, fields in (
-        (location, (Location.city, Location.region, Location.raw)),
-        (sector, (Organization.sector,)),
-        (source, (JobPost.source,)),
-        (seniority, (JobPost.seniority,)),
-    ):
-        if word.strip():
-            stmt = stmt.where(_contains(word, *fields))
+    stmt = stmt.where(*market_filters(location, sector, source))
+    if seniority.strip():
+        stmt = stmt.where(_contains(seniority, JobPost.seniority))
     if q.strip():
         skills = (
             select(JobSkill.job_post_id)
