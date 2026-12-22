@@ -189,6 +189,30 @@ The [full suite](https://github.com/Simonwafula/Next_step/actions/runs/509731074
 
 [CI](https://github.com/Simonwafula/Next_step/actions/runs/50973244255) verified 29 management tests, Ruff, Node and the Chrome management journey. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50973210712) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
 
+## Labour market indicators · Sprint 4 (MGT-05)
+
+Open **Labour market** to compare the last three complete UTC calendar months with the three immediately before them. Choose a different period length from one to six months or set the last month of the comparison. Select **Compare periods** to apply the settings. **Reset** returns to the latest completed three months.
+
+The report measures adverts first observed by NextStep. Current tracking status does not affect the result. Confirmed duplicate merges are excluded. Later catalogue corrections can change a past result. Changes in source coverage, collection frequency, extraction quality and the number of days per month can all affect comparisons. These figures cannot establish national employment, jobs filled or how many roles were open on a past date.
+
+### Reading the report
+
+- The six cards show new adverts, distinct named companies, distinct standardized occupations and the shares of adverts with positive salary bounds, entry level seniority and a standardized role. Entry level includes junior roles. Each share uses all retained adverts in its own period, including records with missing fields.
+- A dash indicates an undefined share. A zero baseline suppresses relative growth. Absolute changes use recent count minus previous count. A warning highlights empty periods.
+- Monthly observations cover the 12 completed months ending with the selected month. A zero means the current catalogue has no matching observations for that month. Check collection coverage before concluding that hiring stopped.
+- Category tables show up to five roles, skills, qualifications, sectors, locations and sources each. **Most adverts** orders by recent volume. **Largest increases** and **Largest decreases** use signed changes in distinct advert counts, including categories present in just one period. A single advert may carry several skills. Locations prefer a recorded city and fall back to the region.
+- Select a period link to inspect its postings. Positive role, skill and qualification counts link to the exact supporting inventory. These links preserve the city or county, company sector and listing source filters. The inventory uses the same date boundaries and duplicate policy. Browser Back returns to the selected comparison.
+
+### API and verification
+
+`GET /api/management/market` accepts `through` (YYYY-MM), `months` (1–6), `sort` (volume, rising or falling), `location`, `sector` and `source`. Place, sector and source use the same literal substring matching as the vacancy inventory. The response contains inclusive calendar dates for both periods, counts, chart data and rankings. It requires directory access and disables caching. No additional packages or migrations are needed.
+
+The synthetic scale fixture split 100,000 adverts across January and February 2024. The first pass exposed a SQLite boundary issue when midnight timestamps omitted fractional seconds. Binding calendar dates consistently fixed the split of 25,000 and 75,000 and the linked inventory. Browser coverage includes changing the month while a prior request completes. Production verification still requires the directory preflight and a comparison using the same stable application snapshot.
+
+[Temporary Sprint 4 screenshots](https://github.com/Simonwafula/Next_step/actions/runs/50974372228/artifacts/17512237878) show synthetic fixtures at desktop and mobile widths. Chrome checked 320, 390, 768, 1024 and 1440 pixels.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50974372228) verified 672 passing backend tests (25 warnings), clean dependency checks, Ruff, Node, and management and seeker browser journeys. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50974377259) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
 ### Next increment
 
-MGT-05 adds labour market indicators for comparable reporting periods.
+Sprint 5 (MGT-06) covers geographic reporting for Kenya’s 47 counties.

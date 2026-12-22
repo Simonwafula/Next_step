@@ -1571,3 +1571,11 @@ Branch `feat/MGT-04-skills-qualifications` at implementation `da4edc64`. Explore
 [CI](https://github.com/Simonwafula/Next_step/actions/runs/50973244255) verified 29 management tests, Ruff, Node and the Chrome management journey. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50973210712) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
 
 Production verification BLOCKED. The shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Used GitHub for code and isolated CI. Pilot CLI unavailable. Once access returns, check the directory schema and reconcile counts on the application snapshot. MGT-05 adds labour market indicators for comparable reporting periods.
+
+## MGT-05 · Labour market indicators · 2026-12-22
+
+Branch `feat/MGT-05-labour-market` at implementation `e2ab43ee`. Compare complete periods, rank six demand categories and inspect supporting vacancies. Fixed midnight date comparisons and a race when changing the selected month.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50974372228) verified 672 passing backend tests (25 warnings), clean dependency checks, Ruff, Node, and management and seeker browser journeys. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50974377259) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
+Production verification BLOCKED. The shell failed before git status with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Used GitHub for code and isolated CI. Pilot CLI unavailable. Once access returns, check the directory schema and reconcile counts on the application snapshot. Sprint 5 (MGT-06) covers geographic reporting for Kenya’s 47 counties.

@@ -1,0 +1,11 @@
+{
+  "id": "MGT-05",
+  "title": "Labour market indicators",
+  "branch": "feat/MGT-05-labour-market",
+  "implementation": "e2ab43ee9c21721b37ad0bf7943db3d516e98b43",
+  "status": "in_progress",
+  "verification": "https://github.com/Simonwafula/Next_step/actions/runs/50974372228",
+  "remaining": [
+    "Verify the directory on the production snapshot."
+  ]
+}
