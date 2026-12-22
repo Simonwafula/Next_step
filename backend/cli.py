@@ -7,6 +7,7 @@ import typer
 # Add backend to path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from app.core.locks import job_locks  # noqa: E402
 from app.db.database import SessionLocal  # noqa: E402
 from app.ingestion.runner import (  # noqa: E402
     run_all_sources,
@@ -50,45 +51,66 @@ app = typer.Typer(help="Next Step Production Pipeline Orchestrator")
 @app.command()
 def ingest():
     """Run all active job scrapers."""
-    typer.echo("Starting ingestion...")
-    db = SessionLocal()
-    try:
-        report = run_all_sources(db, detailed=True)
-        log_processing_event(
-            db,
-            process_type="ingest_all",
-            status=report["status"],
-            message=f"Ingestion completed with status={report['status']}",
-            details=report,
-        )
-        typer.echo(
-            f"Ingestion complete (status={report['status']}). "
-            f"Added {report['ingested']} records."
-        )
-    finally:
-        db.close()
+    with job_locks("ingestion") as acquired:
+        if not acquired:
+            typer.echo("Ingestion skipped: skipped_lock_held")
+            return
+        typer.echo("Starting ingestion...")
+        db = SessionLocal()
+        try:
+            report = run_all_sources(db, detailed=True)
+            log_processing_event(
+                db,
+                process_type="ingest_all",
+                status=report["status"],
+                message=f"Ingestion completed with status={report['status']}",
+                details=report,
+            )
+            typer.echo(
+                f"Ingestion complete (status={report['status']}). "
+                f"Added {report['ingested']} records."
+            )
+        finally:
+            db.close()
 
 
 @app.command()
-def ingest_incremental():
+def ingest_incremental(
+    min_interval_seconds: int = typer.Option(
+        None,
+        "--min-interval-seconds",
+        help=(
+            "Skip sources whose IngestionState.last_run_at is newer than this "
+            "interval in seconds (defaults to NEXTSTEP_INGESTION_INTERVAL_SECONDS or 0)."
+        ),
+    ),
+):
     """Run incremental job ingestion with state tracking."""
-    typer.echo("Starting incremental ingestion...")
-    db = SessionLocal()
-    try:
-        report = run_incremental_sources(db)
-        log_processing_event(
-            db,
-            process_type="ingest_incremental",
-            status=report["status"],
-            message=f"Incremental ingestion completed with status={report['status']}",
-            details=report,
-        )
-        typer.echo(
-            f"Incremental ingestion complete (status={report['status']}). "
-            f"Added {report['ingested']} records."
-        )
-    finally:
-        db.close()
+    with job_locks("ingestion") as acquired:
+        if not acquired:
+            typer.echo("Ingest-incremental skipped: skipped_lock_held")
+            return
+        typer.echo("Starting incremental ingestion...")
+        db = SessionLocal()
+        try:
+            report = run_incremental_sources(
+                db, min_interval_seconds=min_interval_seconds
+            )
+            log_processing_event(
+                db,
+                process_type="ingest_incremental",
+                status=report["status"],
+                message=(
+                    f"Incremental ingestion completed with status={report['status']}"
+                ),
+                details=report,
+            )
+            typer.echo(
+                f"Incremental ingestion complete (status={report['status']}). "
+                f"Added {report['ingested']} records."
+            )
+        finally:
+            db.close()
 
 
 @app.command()
@@ -99,11 +121,15 @@ def scrape_sites(
     ),
 ):
     """Scrape configured HTML job boards and store results."""
-    typer.echo("Starting site scraping...")
-    result = scrape_all_sites(use_postgres=use_postgres, max_pages=max_pages)
-    typer.echo(
-        f"Scraping complete. Inserted {result.get('inserted_total', 0)} new jobs."
-    )
+    with job_locks("scrape") as acquired:
+        if not acquired:
+            typer.echo("Scrape-sites skipped: skipped_lock_held")
+            return
+        typer.echo("Starting site scraping...")
+        result = scrape_all_sites(use_postgres=use_postgres, max_pages=max_pages)
+        typer.echo(
+            f"Scraping complete. Inserted {result.get('inserted_total', 0)} new jobs."
+        )
 
 
 @app.command()
@@ -114,29 +140,33 @@ def post_process(
     limit: int = typer.Option(2000, help="Max jobs to process per run"),
 ):
     """Run deterministic post-ingestion processing (entities, skills, quality score)."""
-    typer.echo("Starting post-ingestion processing...")
-    db = SessionLocal()
-    try:
-        result = process_job_posts(
-            db,
-            source=source,
-            limit=limit,
-            only_unprocessed=True,
-            dry_run=False,
-        )
-        log_processing_event(
-            db,
-            process_type="post_process",
-            status=result["status"],
-            message=f"Processed {result.get('processed', 0)} jobs",
-            details=result,
-        )
-        typer.echo(
-            "Post-process complete: "
-            f"{result.get('processed', 0)} processed (source={source or 'all'})."
-        )
-    finally:
-        db.close()
+    with job_locks("post_process") as acquired:
+        if not acquired:
+            typer.echo("Post-process skipped: skipped_lock_held")
+            return
+        typer.echo("Starting post-ingestion processing...")
+        db = SessionLocal()
+        try:
+            result = process_job_posts(
+                db,
+                source=source,
+                limit=limit,
+                only_unprocessed=True,
+                dry_run=False,
+            )
+            log_processing_event(
+                db,
+                process_type="post_process",
+                status=result["status"],
+                message=f"Processed {result.get('processed', 0)} jobs",
+                details=result,
+            )
+            typer.echo(
+                "Post-process complete: "
+                f"{result.get('processed', 0)} processed (source={source or 'all'})."
+            )
+        finally:
+            db.close()
 
 
 @app.command("verify-admin")
@@ -184,6 +214,14 @@ def pipeline(
     analytics: bool = typer.Option(True, help="Refresh analytics baselines"),
     process_limit: int = typer.Option(2000, help="Max jobs to post-process"),
     scraper_max_pages: int = typer.Option(5, help="Max pages to scrape per site"),
+    ingestion_interval_seconds: int = typer.Option(
+        None,
+        "--ingestion-interval-seconds",
+        help=(
+            "Skip ingestion sources newer than this many seconds (defaults to "
+            "NEXTSTEP_INGESTION_INTERVAL_SECONDS or 0)."
+        ),
+    ),
 ):
     """Run the full incremental production pipeline in one command."""
     typer.echo("Starting incremental pipeline...")
@@ -194,6 +232,7 @@ def pipeline(
             scrape_sites=scrape,
             post_process=process,
             post_process_limit=process_limit,
+            ingestion_interval_seconds=ingestion_interval_seconds,
             dedupe=dedupe,
             embed=embed,
             analytics=analytics,
@@ -230,60 +269,83 @@ def process(limit: int = 100):
 @app.command()
 def dedupe(batch_size: int = 500):
     """Run incremental deduplication on new jobs."""
-    typer.echo("Running incremental deduplication...")
-    db = SessionLocal()
-    try:
-        result = run_incremental_dedup(db, batch_size=batch_size)
-        log_processing_event(
-            db,
-            process_type="dedup",
-            status=result["status"],
-            message=(
-                f"Processed {result['processed']} jobs, found "
-                f"{result['duplicates_found']} duplicates"
-            ),
-            details=result,
-        )
-        typer.echo(
-            f"Dedup complete: {result['processed']} processed, "
-            f"{result['duplicates_found']} duplicates found."
-        )
-    finally:
-        db.close()
+    with job_locks("dedupe") as acquired:
+        if not acquired:
+            typer.echo("Dedupe skipped: skipped_lock_held")
+            return
+        typer.echo("Running incremental deduplication...")
+        db = SessionLocal()
+        try:
+            result = run_incremental_dedup(db, batch_size=batch_size)
+            log_processing_event(
+                db,
+                process_type="dedup",
+                status=result["status"],
+                message=(
+                    f"Processed {result['processed']} jobs, found "
+                    f"{result['duplicates_found']} duplicates"
+                ),
+                details=result,
+            )
+            typer.echo(
+                f"Dedup complete: {result['processed']} processed, "
+                f"{result['duplicates_found']} duplicates found."
+            )
+        finally:
+            db.close()
 
 
 @app.command()
 def embed(batch_size: int = 100):
     """Generate vector embeddings for unembedded jobs."""
-    typer.echo("Running incremental embedding generation...")
-    db = SessionLocal()
-    try:
-        result = run_incremental_embeddings(db, batch_size=batch_size)
-        log_processing_event(
-            db,
-            process_type="embedding",
-            status=result["status"],
-            message=(f"Embedded {result['processed']} jobs with {result['model']}"),
-            details=result,
-        )
-        typer.echo(
-            f"Embedding complete: {result['processed']} jobs embedded "
-            f"(model: {result['model']})."
-        )
-    finally:
-        db.close()
+    with job_locks("embeddings") as acquired:
+        if not acquired:
+            typer.echo("Embedding skipped: skipped_lock_held")
+            return
+        typer.echo("Running incremental embedding generation...")
+        db = SessionLocal()
+        try:
+            result = run_incremental_embeddings(db, batch_size=batch_size)
+            log_processing_event(
+                db,
+                process_type="embedding",
+                status=result["status"],
+                message=(f"Embedded {result['processed']} jobs with {result['model']}"),
+                details=result,
+            )
+            coverage = result.get("coverage") or {}
+            typer.echo(
+                f"Embedding complete: {result['processed']} jobs embedded "
+                f"(model: {result['model']}). Coverage: "
+                f"{coverage.get('coverage_pct', result.get('coverage_pct', 0))}% "
+                f"({coverage.get('embedded_jobs', result.get('embedded_jobs', 0))}/"
+                f"{coverage.get('total_jobs', result.get('total_jobs', 0))} jobs)."
+            )
+        finally:
+            db.close()
 
 
 @app.command()
 def analytics():
     """Refresh intelligence analytics tables."""
-    typer.echo("Refreshing analytics...")
-    db = SessionLocal()
-    try:
-        results = refresh_analytics_baseline(db)
-        typer.echo(results["message"])
-    finally:
-        db.close()
+    with job_locks("analytics") as acquired:
+        if not acquired:
+            typer.echo("Analytics skipped: skipped_lock_held")
+            return
+        typer.echo("Refreshing analytics...")
+        db = SessionLocal()
+        try:
+            results = refresh_analytics_baseline(db)
+            log_processing_event(
+                db,
+                process_type="analytics",
+                status=results.get("status", "success"),
+                message=results.get("message", "Analytics baseline refreshed"),
+                details=results,
+            )
+            typer.echo(results["message"])
+        finally:
+            db.close()
 
 
 @app.command()
@@ -308,60 +370,90 @@ def data_quality_cycle(
     ),
 ):
     """Run the assignment-driven cleanup cycle in one command."""
-    typer.echo("Starting data-quality cleanup cycle...")
-    db = SessionLocal()
-    try:
-        backfill_result = backfill_normalized_entities(
-            db,
-            dry_run=dry_run,
-            limit=limit,
-            orgs_only=orgs_only,
-            locations_only=locations_only,
-        )
-        typer.echo(f"Backfill result: {backfill_result}")
+    with job_locks("data_quality") as acquired:
+        if not acquired:
+            typer.echo("Data-quality cycle skipped: skipped_lock_held")
+            return
+        typer.echo("Starting data-quality cleanup cycle...")
+        db = SessionLocal()
+        try:
+            backfill_result = backfill_normalized_entities(
+                db,
+                dry_run=dry_run,
+                limit=limit,
+                orgs_only=orgs_only,
+                locations_only=locations_only,
+            )
+            typer.echo(f"Backfill result: {backfill_result}")
 
-        if create_view:
-            create_job_post_analysis_view()
-            typer.echo("Created analysis.job_post_cleaned_mv")
+            if create_view:
+                create_job_post_analysis_view()
+                typer.echo("Created analysis.job_post_cleaned_mv")
 
-        if refresh_view:
-            refresh_job_post_analysis_view()
-            typer.echo("Refreshed analysis.job_post_cleaned_mv")
-    finally:
-        db.close()
+            if refresh_view:
+                refresh_job_post_analysis_view()
+                typer.echo("Refreshed analysis.job_post_cleaned_mv")
+        finally:
+            db.close()
 
 
 @app.command()
 def drift():
     """Run drift checks for skills, titles, and salary distributions."""
-    typer.echo("Running drift checks...")
-    db = SessionLocal()
-    try:
-        results = run_drift_checks(db)
-        typer.echo(f"Skills drift score: {results['skills']['drift_score']}")
-        typer.echo(f"Titles drift score: {results['titles']['drift_score']}")
-    finally:
-        db.close()
+    with job_locks("drift") as acquired:
+        if not acquired:
+            typer.echo("Drift skipped: skipped_lock_held")
+            return
+        typer.echo("Running drift checks...")
+        db = SessionLocal()
+        try:
+            results = run_drift_checks(db)
+            log_processing_event(
+                db,
+                process_type="drift",
+                status=results.get("status", "success"),
+                message="Drift checks completed",
+                details=results,
+            )
+            typer.echo(f"Skills drift score: {results['skills']['drift_score']}")
+            typer.echo(f"Titles drift score: {results['titles']['drift_score']}")
+        finally:
+            db.close()
 
 
 @app.command()
 def train_ranking(days_back: int = 30):
     """Train the learned ranking model on user interaction data."""
-    typer.echo(f"Training ranking model on {days_back} days of data...")
-    db = SessionLocal()
-    try:
-        result = train_ranking_model(db, days_back=days_back)
-        if result["success"]:
-            typer.echo(
-                f"✓ Training successful: {result['examples_total']} "
-                f"examples ({result['examples_positive']} positive)"
+    with job_locks("ranking_train") as acquired:
+        if not acquired:
+            typer.echo("Ranking training skipped: skipped_lock_held")
+            return
+        typer.echo(f"Training ranking model on {days_back} days of data...")
+        db = SessionLocal()
+        try:
+            result = train_ranking_model(db, days_back=days_back)
+            status = "success" if result["success"] else "error"
+            message = (
+                f"Ranking training {'completed' if result['success'] else 'failed'}"
             )
-            typer.echo(f"Model saved to: {result['model_path']}")
-        else:
-            typer.echo(f"✗ Training failed: {result['error']}", err=True)
-            raise typer.Exit(code=1)
-    finally:
-        db.close()
+            log_processing_event(
+                db,
+                process_type="ranking_train",
+                status=status,
+                message=message,
+                details=result,
+            )
+            if result["success"]:
+                typer.echo(
+                    f"✓ Training successful: {result['examples_total']} "
+                    f"examples ({result['examples_positive']} positive)"
+                )
+                typer.echo(f"Model saved to: {result['model_path']}")
+            else:
+                typer.echo(f"✗ Training failed: {result['error']}", err=True)
+                raise typer.Exit(code=1)
+        finally:
+            db.close()
 
 
 @app.command()

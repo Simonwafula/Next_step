@@ -187,6 +187,60 @@ def _insert_embeddings(db, rows: list[dict]) -> None:
             db.add(JobEmbedding(**row))
 
 
+def _embedding_coverage(db, model_name: str) -> dict:
+    """Compute coverage of active jobs by embeddings for *model_name*."""
+    from sqlalchemy import func, select
+
+    from ..db.models import JobEmbedding, JobPost
+
+    total_jobs = int(db.execute(select(func.count(JobPost.id))).scalar() or 0)
+    jobs_with_text = int(
+        db.execute(
+            select(func.count(JobPost.id)).where(JobPost.description_raw.is_not(None))
+        ).scalar()
+        or 0
+    )
+    embedded_jobs = int(
+        db.execute(
+            select(func.count(func.distinct(JobEmbedding.job_id)))
+            .select_from(JobEmbedding)
+            .join(JobPost, JobPost.id == JobEmbedding.job_id)
+            .where(JobEmbedding.model_name == model_name)
+        ).scalar()
+        or 0
+    )
+    coverage_pct = round((embedded_jobs / total_jobs) * 100.0, 1) if total_jobs else 0.0
+    return {
+        "model": model_name,
+        "total_jobs": total_jobs,
+        "embedded_jobs": embedded_jobs,
+        "missing_jobs": max(total_jobs - embedded_jobs, 0),
+        "jobs_with_text": jobs_with_text,
+        "jobs_without_text": max(total_jobs - jobs_with_text, 0),
+        "coverage_pct": coverage_pct,
+    }
+
+
+def _log_embedding_coverage(
+    coverage: dict,
+    *,
+    processed: int,
+    total_pending: int,
+) -> None:
+    logger.info(
+        "Embedding coverage: model=%s covered=%d/%d (%.1f%%) "
+        "missing=%d without_text=%d processed=%d pending_before=%d",
+        coverage["model"],
+        coverage["embedded_jobs"],
+        coverage["total_jobs"],
+        coverage["coverage_pct"],
+        coverage["missing_jobs"],
+        coverage["jobs_without_text"],
+        processed,
+        total_pending,
+    )
+
+
 def run_incremental_embeddings(
     db,
     batch_size: int = 100,
@@ -197,7 +251,9 @@ def run_incremental_embeddings(
     Queries ``JobPost`` rows whose id is not present in ``JobEmbedding``
     for the given model, generates vectors in batches, and persists them.
 
-    Returns a summary dict suitable for ProcessingLog.
+    Returns a summary dict suitable for ProcessingLog, including the
+    post-run canonical embedding coverage (logged on every run, even when
+    there was nothing pending).
     """
     from sqlalchemy import func, select
 
@@ -220,8 +276,23 @@ def run_incremental_embeddings(
     )
 
     if total_pending == 0:
+        coverage = _embedding_coverage(db, model_name)
+        processed = 0
+        _log_embedding_coverage(
+            coverage, processed=processed, total_pending=total_pending
+        )
+        summary = {
+            "status": "success",
+            "processed": processed,
+            "total_pending": total_pending,
+            "model": model_name,
+            "coverage": coverage,
+            "total_jobs": coverage["total_jobs"],
+            "embedded_jobs": coverage["embedded_jobs"],
+            "coverage_pct": coverage["coverage_pct"],
+        }
         logger.info("Incremental embeddings: nothing to process.")
-        return {"status": "success", "processed": 0, "model": model_name}
+        return summary
 
     if batch_size <= 0:
         raise ValueError("batch_size must be > 0")
@@ -259,11 +330,17 @@ def run_incremental_embeddings(
             "Incremental embeddings: %d / %d processed.", processed, total_pending
         )
 
+    coverage = _embedding_coverage(db, model_name)
+    _log_embedding_coverage(coverage, processed=processed, total_pending=total_pending)
     summary = {
         "status": "success",
         "processed": processed,
         "total_pending": total_pending,
         "model": model_name,
+        "coverage": coverage,
+        "total_jobs": coverage["total_jobs"],
+        "embedded_jobs": coverage["embedded_jobs"],
+        "coverage_pct": coverage["coverage_pct"],
     }
     logger.info("Incremental embeddings complete: %s", summary)
     return summary

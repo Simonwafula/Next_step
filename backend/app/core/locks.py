@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import logging
 import os
+import re
 import tempfile
 import uuid
 from contextlib import contextmanager
@@ -20,6 +21,18 @@ return 0
 """
 
 
+def lock_dir() -> Path:
+    """Directory containing scheduler lock files.
+
+    ``NEXTSTEP_LOCK_DIR`` lets tests and side-by-side deployments isolate all
+    scheduler locks from the production defaults in ``/tmp``.
+    """
+    configured = os.getenv("NEXTSTEP_LOCK_DIR")
+    if configured:
+        return Path(configured)
+    return Path(tempfile.gettempdir())
+
+
 def pipeline_lock_path() -> Path:
     """Path of the cross-process pipeline lock file.
 
@@ -29,7 +42,85 @@ def pipeline_lock_path() -> Path:
     configured = os.getenv("NEXTSTEP_PIPELINE_LOCK_PATH")
     if configured:
         return Path(configured)
-    return Path(tempfile.gettempdir()) / "nextstep-pipeline.lock"
+    return lock_dir() / "nextstep-pipeline.lock"
+
+
+def _normalize_job_name(job: str) -> str:
+    normalized = re.sub(r"[^a-z0-9]+", "_", str(job).strip().lower()).strip("_")
+    if not normalized:
+        raise ValueError("job name must not be empty")
+    return normalized
+
+
+def job_lock_path(job: str) -> Path:
+    """Return the per-job lock path for a scheduled job.
+
+    Each job has its own lock (``NEXTSTEP_<JOB>_LOCK_PATH`` can override it),
+    so two invocations of the same job can never overlap. The existing
+    pipeline lock path is preserved for backwards compatibility.
+    """
+    normalized = _normalize_job_name(job)
+    if normalized == "pipeline":
+        return pipeline_lock_path()
+    configured = os.getenv(f"NEXTSTEP_{normalized.upper()}_LOCK_PATH")
+    if configured:
+        return Path(configured)
+    return lock_dir() / f"nextstep-{normalized.replace('_', '-')}.lock"
+
+
+def write_lock_path() -> Path:
+    """Shared exclusive lock serializing all DB-writing scheduled jobs.
+
+    Individual jobs still take their own lock for self-overlap protection, but
+    they also take this common write lock so pipeline, ingestion, embeddings,
+    analytics, drift, and ranking training never write concurrently. Keep this
+    distinct from the pipeline per-job lock so the systemd wrapper can hold the
+    shared lock while the pipeline process acquires its own lock.
+    """
+    configured = os.getenv("NEXTSTEP_WRITE_LOCK_PATH")
+    if configured:
+        return Path(configured)
+    return lock_dir() / "nextstep-write.lock"
+
+
+@contextmanager
+def job_locks(
+    job: str,
+    *,
+    lock_path: str | Path | None = None,
+    write_lock: str | Path | None = None,
+    require_write_lock: bool = True,
+) -> Iterator[bool]:
+    """Acquire the shared write lock and per-job lock without blocking.
+
+    Yields ``True`` only when both locks are held for the duration of the
+    context and ``False`` when either lock is already held elsewhere. The
+    systemd wrapper ``scripts/run_scheduled_job.sh`` acquires the shared write
+    lock in the parent shell and exports ``NEXTSTEP_WRITE_LOCK_HELD=1`` so the
+    Python process only needs to take its per-job lock.
+    """
+    per_job_path = Path(lock_path) if lock_path else job_lock_path(job)
+    shared_held_externally = os.getenv("NEXTSTEP_WRITE_LOCK_HELD") == "1"
+    if not require_write_lock or shared_held_externally:
+        with file_lock(per_job_path, blocking=False) as job_acquired:
+            yield job_acquired
+        return
+
+    shared_path = Path(write_lock) if write_lock else write_lock_path()
+    if shared_path.resolve() == per_job_path.resolve():
+        with file_lock(shared_path, blocking=False) as acquired:
+            yield acquired
+        return
+    with file_lock(shared_path, blocking=False) as write_acquired:
+        if not write_acquired:
+            yield False
+            return
+        with file_lock(per_job_path, blocking=False) as job_acquired:
+            yield job_acquired
+
+
+# Convenience alias used by callers/tests that prefer the singular name.
+job_lock = job_locks
 
 
 @contextmanager

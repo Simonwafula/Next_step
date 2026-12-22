@@ -1837,3 +1837,15 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Tests: backend/tests/test_source_failure_semantics.py added (9 tests); targeted suite 9 passed; full backend suite 553 passed.
 - Checks: ruff check + format pass.
 - Next: PIPE-04 scheduling/stage coverage.
+
+## 2026-12-22 — PIPE-04
+
+- Branch: `feat/PIPE-04-scheduling-coverage` (stacked on PIPE-03)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe04-wt`
+- Implemented scheduling/stage coverage: dedicated timers in `deploy/systemd/` for pipeline (6h: scrape+process+dedupe), ingestion (4h at 01/05/09/13/17/21 UTC), embeddings (30m at :15/:45), analytics (daily 02:00), ranking (daily 03:00), and drift (daily 04:00); stale `nextstep-api.service` replaced with live-aligned `nextstep-backend.service`; owner-approved `scripts/install_systemd_units.sh` backs up and installs all units, daemon-reloads, enables timers, and prints `systemctl list-timers`.
+- Added shared non-blocking write lock `/tmp/nextstep-write.lock` plus per-job locks in `app/core/locks.py`; `scripts/run_scheduled_job.sh` holds the shared lock across exec and exports `NEXTSTEP_WRITE_LOCK_HELD=1`; all CLI job commands and pipeline use `job_locks()`, so overlapping jobs exit 0 with `skipped_lock_held` without overlapping writes. Scheduled job units omit `PrivateTmp=yes`.
+- Added ingestion interval gating (`min_interval_seconds` / `--min-interval-seconds` / `NEXTSTEP_INGESTION_INTERVAL_SECONDS`) using `IngestionState.last_run_at`, per-source skipped diagnostics, aggregate `skipped` status; ingestion timer uses 10,800s. Added embedding coverage reporting/logging on every run (including no-op) and CLI/log output.
+- Tests: `backend/tests/test_scheduling_coverage.py` (8 tests) covers gating, coverage, locks, systemd coverage/installer, wrapper skip. Targeted scheduling/source-failure/pipeline tests 21 passed; full backend suite 561 passed.
+- Checks: ruff check + format pass; bash -n pass.
+- Deployment note: owner-approved live install pending (`sudo scripts/install_systemd_units.sh` then verify `systemctl list-timers --all 'nextstep-*'`). Live host still only had `nextstep-pipeline.timer` with `PrivateTmp=yes` as of PIPE-04. PIPE-01/PIPE-02 migrations remain pending owner-approved deploy.
+- Next: PIPE-05 migration/runtime hygiene.

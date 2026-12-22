@@ -1,15 +1,24 @@
 [Unit]
-Description=NextStep Incremental Pipeline (one-shot)
+Description=NextStep Incremental Pipeline (scrape + process + dedupe, one-shot)
 After=network.target postgresql.service
+Wants=postgresql.service
 
 [Service]
 Type=oneshot
-User=nexts9742
-Group=nexts9742
+User=nexts6451
+Group=nexts6451
 WorkingDirectory=/home/nextstep.co.ke/public_html/backend
 EnvironmentFile=/home/nextstep.co.ke/.env
-ExecStart=/home/nextstep.co.ke/.venv/bin/python -m cli pipeline --scrape --ingest --process --dedupe --embed --analytics
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment="PGOPTIONS=-c role=nextstep_user"
+Environment=SKILL_EXTRACTOR_MODE=patterns
+Environment=JOB_RPM=45
+Environment=SCRAPER_WORKERS=2
+ExecStart=/home/nextstep.co.ke/public_html/scripts/run_scheduled_job.sh /home/nextstep.co.ke/.venv/bin/python -m cli pipeline --scrape --no-ingest --process --dedupe --no-embed --no-analytics --strict
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=nextstep-pipeline
 TimeoutStartSec=1800
+NoNewPrivileges=yes
+UMask=0077

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import os
 import time
 import uuid
 from dataclasses import dataclass
@@ -9,7 +10,11 @@ from typing import Any, Dict
 
 from sqlalchemy.orm import Session
 
-from ..core.locks import file_lock, pipeline_lock_path
+from ..core.locks import (
+    job_locks,
+    pipeline_lock_path,
+    write_lock_path as default_write_lock_path,
+)
 from ..ingestion.runner import run_incremental_sources
 from ..ml.embeddings import run_incremental_embeddings
 from ..normalization.dedupe import run_incremental_dedup
@@ -43,7 +48,9 @@ class PipelineOptions:
     scraper_use_postgres: bool | None = True
     strict: bool = True
     strict_degraded: bool = False
+    ingestion_interval_seconds: float | int | None = None
     lock_path: str | None = None
+    write_lock_path: str | None = None
 
 
 def _skipped_lock_result() -> Dict[str, Any]:
@@ -64,7 +71,18 @@ def run_incremental_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str,
     ``skipped_lock_held``.
     """
     lock_path = Path(opts.lock_path) if opts.lock_path else pipeline_lock_path()
-    with file_lock(lock_path, blocking=False) as acquired:
+    shared_lock_path: Path | None
+    if opts.write_lock_path:
+        shared_lock_path = Path(opts.write_lock_path)
+    elif opts.lock_path and not os.getenv("NEXTSTEP_WRITE_LOCK_PATH"):
+        # Isolate custom lock paths (tests/side-by-side runs) beside the
+        # pipeline lock instead of touching the host-wide default write lock.
+        shared_lock_path = lock_path.parent / default_write_lock_path().name
+    else:
+        shared_lock_path = None
+    with job_locks(
+        "pipeline", lock_path=lock_path, write_lock=shared_lock_path
+    ) as acquired:
         if not acquired:
             logger.info("Pipeline skipped: lock held at %s", lock_path)
             return _skipped_lock_result()
@@ -147,7 +165,12 @@ def _run_locked_pipeline(db: Session, *, opts: PipelineOptions) -> Dict[str, Any
     # is auditable in the log; strict mode fails the run at completion.
     if opts.ingest_incremental:
         try:
-            ingest_report = run_incremental_sources(db)
+            if opts.ingestion_interval_seconds is None:
+                ingest_report = run_incremental_sources(db)
+            else:
+                ingest_report = run_incremental_sources(
+                    db, min_interval_seconds=opts.ingestion_interval_seconds
+                )
             if isinstance(ingest_report, dict):
                 ingest_status = _normalize_status(ingest_report.get("status"))
                 ingested = int(ingest_report.get("ingested") or 0)

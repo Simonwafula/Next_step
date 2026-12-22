@@ -102,7 +102,13 @@ def _exception_http_status(exc: Exception) -> int | None:
 def _aggregate_status(results: dict[str, dict]) -> str:
     if not results:
         return "success"
-    statuses = [str(item.get("status") or "error") for item in results.values()]
+    statuses = [
+        str(item.get("status") or "error")
+        for item in results.values()
+        if str(item.get("status") or "error") != "skipped"
+    ]
+    if not statuses:
+        return "skipped"
     if all(status == "error" for status in statuses):
         return "error"
     if any(status in {"error", "degraded"} for status in statuses):
@@ -110,11 +116,47 @@ def _aggregate_status(results: dict[str, dict]) -> str:
     return "success"
 
 
+def _resolve_min_interval_seconds(
+    min_interval_seconds: float | int | None,
+    interval_seconds: float | int | None = None,
+) -> float:
+    """Resolve the minimum per-source ingestion interval in seconds.
+
+    Explicit kwargs win. Otherwise ``NEXTSTEP_INGESTION_INTERVAL_SECONDS`` (or
+    the legacy ``INGESTION_INTERVAL_SECONDS`` /
+    ``NEXTSTEP_INGESTION_MIN_INTERVAL_SECONDS`` aliases) configures it. Unset
+    or invalid values mean "run on every invocation" (0 seconds).
+    """
+    selected = (
+        min_interval_seconds if min_interval_seconds is not None else interval_seconds
+    )
+    if selected is None:
+        for env_name in (
+            "NEXTSTEP_INGESTION_INTERVAL_SECONDS",
+            "INGESTION_INTERVAL_SECONDS",
+            "NEXTSTEP_INGESTION_MIN_INTERVAL_SECONDS",
+        ):
+            raw = os.getenv(env_name)
+            if raw is not None and str(raw).strip() != "":
+                selected = raw
+                break
+    if selected is None:
+        return 0.0
+    try:
+        return max(float(selected), 0.0)
+    except (TypeError, ValueError):
+        logger.warning("Invalid ingestion interval %r; defaulting to 0", selected)
+        return 0.0
+
+
 def run_sources(
     db: Session,
     config_paths=None,
     *,
     mode: str = "all",
+    min_interval_seconds: float | int | None = None,
+    interval_seconds: float | int | None = None,
+    now: datetime | None = None,
 ) -> dict:
     """Run configured ingestion sources and return a per-source report.
 
@@ -123,11 +165,18 @@ def run_sources(
     and any captured HTTP status, and lets later sources run. HTTP 4xx/5xx
     responses from a connector that otherwise completed mark that source
     ``degraded``. Overall status is ``success``, ``degraded`` (some sources
-    failed/partially failed), or ``error`` (all sources failed).
+    failed/partially failed), ``skipped`` (every source was inside its minimum
+    interval), or ``error`` (all attempted sources failed).
+
+    When ``min_interval_seconds`` (or the env configuration) is greater than
+    zero, a source is skipped when its ``IngestionState.last_run_at`` is newer
+    than that interval; skipped sources keep their previous state untouched.
     """
     started = time.perf_counter()
     results: dict[str, dict] = {}
     total_ingested = 0
+    interval = _resolve_min_interval_seconds(min_interval_seconds, interval_seconds)
+    current_time = now or datetime.utcnow()
 
     for index, src in enumerate(_load_sources(config_paths=config_paths)):
         base_key = _source_key(src)
@@ -136,6 +185,39 @@ def run_sources(
             source_key = f"{base_key}#{index + 1}"
         src_type = src.get("type")
         started_src = time.perf_counter()
+
+        if interval > 0:
+            existing_state = (
+                db.query(IngestionState)
+                .filter(IngestionState.source_key == source_key)
+                .one_or_none()
+            )
+            if existing_state is not None and existing_state.last_run_at is not None:
+                elapsed = (current_time - existing_state.last_run_at).total_seconds()
+                if elapsed < interval:
+                    results[source_key] = {
+                        "source": source_key,
+                        "name": str(src.get("name") or source_key),
+                        "type": src_type,
+                        "status": "skipped",
+                        "reason": "interval_not_elapsed",
+                        "inserted": 0,
+                        "ingested": 0,
+                        "count": 0,
+                        "duration_seconds": 0.0,
+                        "pages": 0,
+                        "requests": 0,
+                        "http_status": None,
+                        "http_statuses": [],
+                        "http_errors": [],
+                        "error": None,
+                        "interval_seconds": interval,
+                        "elapsed_seconds": round(elapsed, 3),
+                        "remaining_seconds": round(max(interval - elapsed, 0.0), 3),
+                        "last_run_at": existing_state.last_run_at.isoformat(),
+                    }
+                    continue
+
         added = 0
         error: str | None = None
         exception_status: int | None = None
@@ -225,6 +307,7 @@ def run_sources(
         key for key, item in results.items() if item.get("status") == "degraded"
     ]
     failed = [key for key, item in results.items() if item.get("status") == "error"]
+    skipped = [key for key, item in results.items() if item.get("status") == "skipped"]
     return {
         "status": _aggregate_status(results),
         "ingested": total_ingested,
@@ -232,6 +315,8 @@ def run_sources(
         "successful_sources": successful,
         "degraded_sources": degraded,
         "failed_sources": failed,
+        "skipped_sources": skipped,
+        "min_interval_seconds": interval,
         "duration_seconds": round(time.perf_counter() - started, 3),
         "results": results,
     }
@@ -242,8 +327,16 @@ def run_all_sources(
     config_paths=None,
     *,
     detailed: bool = False,
+    min_interval_seconds: float | int | None = None,
+    interval_seconds: float | int | None = None,
 ):
-    report = run_sources(db, config_paths=config_paths, mode="all")
+    report = run_sources(
+        db,
+        config_paths=config_paths,
+        mode="all",
+        min_interval_seconds=min_interval_seconds,
+        interval_seconds=interval_seconds,
+    )
     if detailed:
         return report
     return int(report["ingested"])
@@ -259,6 +352,17 @@ def run_government_sources(db: Session, *, detailed: bool = False):
 def run_incremental_sources(
     db: Session,
     config_paths=None,
+    *,
+    min_interval_seconds: float | int | None = None,
+    interval_seconds: float | int | None = None,
+    now: datetime | None = None,
 ) -> dict:
     """Run incremental ingestion and return a detailed per-source report."""
-    return run_sources(db, config_paths=config_paths, mode="incremental")
+    return run_sources(
+        db,
+        config_paths=config_paths,
+        mode="incremental",
+        min_interval_seconds=min_interval_seconds,
+        interval_seconds=interval_seconds,
+        now=now,
+    )
