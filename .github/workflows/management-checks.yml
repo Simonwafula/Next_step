@@ -1,0 +1,70 @@
+name: Management checks
+on:
+  push:
+    branches: ['checks/management-20261221-*']
+permissions:
+  contents: read
+env:
+  DATABASE_URL: 'sqlite://'
+  APP_ENV: dev
+  NEXTSTEP_DISABLE_TRANSFORMERS: '1'
+  PYTHONPATH: backend
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -q ruff==0.14.14 SQLAlchemy==2.0.31
+      - run: ruff check backend && ruff format --diff backend
+      - name: Check posting counts on 100000 records
+        if: always()
+        run: |
+          python - <<'PY'
+          from datetime import datetime
+          from time import perf_counter
+          from sqlalchemy import create_engine
+          from sqlalchemy.orm import Session
+          from app.db.models import Base
+          from app.services.market_report import report
+          from app.services.management_metrics import catalogue_snapshot
+          engine = create_engine("sqlite://")
+          Base.metadata.create_all(engine)
+          with engine.begin() as conn:
+              conn.exec_driver_sql("""
+              WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<1001)
+              INSERT INTO organization(id,name,verified) SELECT n,'Test '||n,0 FROM ids
+              """)
+              conn.exec_driver_sql("""
+              WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<100000)
+              INSERT INTO job_post(id, org_id, source, title_raw, url, first_seen, last_seen, is_active, repost_count, attachment_flag)
+              SELECT n, 1+((n-1)%1000),'fixture','Inspector','https://example.org/'||n,datetime('now'),datetime('now'), n%2, 0, 0 FROM ids
+              """)
+              conn.exec_driver_sql("""
+              WITH RECURSIVE ids(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM ids WHERE n<101)
+              INSERT INTO title_norm(id,canonical_title,family,aliases) SELECT n,'Inspector '||n,'Inspection','{}' FROM ids
+              """)
+              conn.exec_driver_sql("UPDATE job_post SET title_norm_id=1+((id-1)%101), seniority='Entry', salary_min=1200, currency='KES'")
+              conn.exec_driver_sql("INSERT INTO skill(id,name,aliases) VALUES (1,'Excel','{}'),(2,'SQL','{}')")
+              conn.exec_driver_sql("INSERT INTO job_skill(job_post_id,skill_id,confidence) SELECT id,1,1 FROM job_post")
+              conn.exec_driver_sql("INSERT INTO job_skill(job_post_id,skill_id,confidence) SELECT id,1,1 FROM job_post WHERE id%2=1")
+              conn.exec_driver_sql("INSERT INTO job_skill(job_post_id,skill_id,confidence) SELECT id,2,1 FROM job_post WHERE id%3=0")
+              conn.exec_driver_sql("UPDATE job_post SET education='Degree'")
+              conn.exec_driver_sql("UPDATE job_post SET first_seen=CASE WHEN id%4=0 THEN '2024-01-01 00:00:00' ELSE '2024-02-01 00:00:00' END")
+          with Session(engine) as db:
+              start=perf_counter()
+              params=dict(end=datetime(2024,3,1),months=1,location='',sector='',source='fixture')
+              result=report(db,**params,sort='volume')
+              print(result['recent'], result['prior'])
+              assert result['recent']['postings']==75000 and result['prior']['postings']==25000
+              assert result['recent']['roles']==101
+              assert result['rankings']['skill'][0]==dict(label='Excel',recent=75000,prior=25000)
+              assert sum(m['count'] for m in result['history'])==100000
+              assert result['recent']['entry']==result['recent']['salary']==75000
+              print("Market comparison", round(perf_counter()-start,3))
+          PY
