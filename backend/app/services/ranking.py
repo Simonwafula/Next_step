@@ -13,7 +13,11 @@ from typing import Any
 
 import numpy as np
 
-from ..ml.model_registry import FEATURE_DIM
+from ..ml.model_registry import (
+    FEATURE_CONTRACT,
+    FEATURE_CONTRACT_VERSION,
+    FEATURE_DIM,
+)
 
 try:
     # Optional dependency: allow the app to run without scikit-learn installed.
@@ -27,6 +31,8 @@ except (
 # Keep artifacts out of the package tree: store in backend/var/.
 MODEL_PATH = Path(__file__).resolve().parents[2] / "var" / "ranking_model.pkl"
 
+FEATURE_NAMES = [spec.name for spec in FEATURE_CONTRACT]
+
 
 class RankingModel:
     """Lightweight learned-to-rank model using logistic regression."""
@@ -36,6 +42,23 @@ class RankingModel:
         self.model: Any | None = None
         # T-DS-982: dimension sourced from canonical feature contract
         self.features_dim = FEATURE_DIM
+        # DS-03: the model carries its named feature subset and contract version.
+        self.feature_names: list[str] | None = None
+        self.feature_indices: list[int] | None = None
+        self.feature_contract_version: str | None = FEATURE_CONTRACT_VERSION
+        self.metadata: dict[str, Any] = {}
+
+    def _resolve_feature_indices(self) -> list[int] | None:
+        if self.feature_names is None:
+            self.feature_indices = None
+            return None
+        indices: list[int] = []
+        for name in self.feature_names:
+            if name not in FEATURE_NAMES:
+                raise ValueError(f"Unknown ranking feature: {name}")
+            indices.append(FEATURE_NAMES.index(name))
+        self.feature_indices = indices
+        return indices
 
     def load(self) -> bool:
         """Load trained model from disk. Returns True if loaded."""
@@ -43,20 +66,51 @@ class RankingModel:
             return False
         try:
             with open(MODEL_PATH, "rb") as f:
-                self.model = pickle.load(f)
-            return True
+                artifact = pickle.load(f)
         except Exception:
             self.model = None
             return False
+        if isinstance(artifact, dict) and "model" in artifact:
+            version = artifact.get("feature_contract_version")
+            if version != FEATURE_CONTRACT_VERSION:
+                self.model = None
+                return False
+            self.model = artifact["model"]
+            self.feature_names = artifact.get("feature_names")
+            self.feature_contract_version = version
+            self.metadata = artifact.get("metadata") or {}
+            try:
+                self._resolve_feature_indices()
+            except Exception:
+                self.model = None
+                return False
+            return True
+        # Legacy artifact: a plain sklearn model on all contract features.
+        self.model = artifact
+        self.feature_names = None
+        self.feature_indices = None
+        self.feature_contract_version = FEATURE_CONTRACT_VERSION
+        self.metadata = {}
+        return True
 
     def save(self) -> None:
-        """Save trained model to disk."""
+        """Save trained model with its feature contract and metadata."""
         MODEL_PATH.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "model": self.model,
+            "feature_names": self.feature_names,
+            "feature_contract_version": self.feature_contract_version
+            or FEATURE_CONTRACT_VERSION,
+            "metadata": self.metadata,
+        }
         with open(MODEL_PATH, "wb") as f:
-            pickle.dump(self.model, f)
+            pickle.dump(payload, f)
 
     def train(self, features: np.ndarray, labels: np.ndarray) -> None:
         """Train the ranking model.
+
+        The caller saves the model after validation (DS-03 gate). This method
+        does not write the model file.
 
         Args:
             features: (N, features_dim) array of feature vectors
@@ -66,11 +120,28 @@ class RankingModel:
             raise RuntimeError(
                 "scikit-learn is not installed; cannot train ranking model"
             )
+        if self.feature_names is None and features.shape[1] == FEATURE_DIM:
+            self.feature_names = list(FEATURE_NAMES)
+        self._resolve_feature_indices()
         self.model = LogisticRegression(
             max_iter=1000, random_state=42, class_weight="balanced"
         )
         self.model.fit(features, labels)
-        self.save()
+
+    def _select_features(self, features: np.ndarray) -> np.ndarray:
+        array = np.asarray(features)
+        if array.ndim == 1:
+            array = array.reshape(1, -1)
+        if self.feature_indices is None:
+            return array
+        if array.shape[1] == FEATURE_DIM:
+            return array[:, self.feature_indices]
+        if array.shape[1] == len(self.feature_indices):
+            return array
+        raise ValueError(
+            f"Feature matrix has {array.shape[1]} columns; expected "
+            f"{FEATURE_DIM} or {len(self.feature_indices)}"
+        )
 
     def score(self, features: np.ndarray) -> np.ndarray:
         """Score results using the trained model.
@@ -83,7 +154,7 @@ class RankingModel:
         """
         if self.model is None:
             raise RuntimeError("Model not loaded. Call load() or train() first.")
-        return self.model.predict_proba(features)[:, 1]
+        return self.model.predict_proba(self._select_features(features))[:, 1]
 
 
 def _token_overlap(text_a: str, text_b: str) -> float:

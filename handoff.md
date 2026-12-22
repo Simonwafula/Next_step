@@ -1,5 +1,11 @@
 # Handoff
 
+## 2026-12-22 (DS-03 ranker features and gate)
+
+Branch `feat/DS-03-ranker-gate`, stacked on `feat/DS-15-metric-registry-live`, not merged or deployed. Search logs now store serve-time feature vectors, and the trainer evaluates served sessions with a time-based holdout (precision@10, NDCG@10, AUC), stores the metrics with `record_ranking_train`, rejects a candidate worse than the similarity sort or the current model, and records a named feature subset, contract version, and training window. The old model file stays when a candidate is rejected. No production ranker was retrained. Next open item: DS-04 retraining loop.
+
+Deploy note for DS-03: merge, pull, and restart the backend (owner-approved). Session-id joins and serve-time feature logging only fill for new searches after the DS-13 and DS-03 code is live; old logs keep `session_id=NULL` and `result_features={}`.
+
 ## 2026-12-21 (DS-15 live metric registry)
 
 Pushed to `origin/feat/DS-15-metric-registry-live` (head `8010cf1`).

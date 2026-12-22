@@ -81,22 +81,52 @@ class FeatureSpec:
 
 FEATURE_CONTRACT: list[FeatureSpec] = [
     FeatureSpec(
-        0, 0, "Normalised semantic similarity from retrieval (score/100)", "[0, 1]"
-    ),
-    FeatureSpec(1, 1, "Jaccard token overlap between query and job title", "[0, 1]"),
-    FeatureSpec(
-        2, 2, "Jaccard token overlap between query and job description", "[0, 1]"
-    ),
-    FeatureSpec(3, 3, "Normalised posting recency (1.0=today, 0.0=180d+)", "[0, 1]"),
-    FeatureSpec(
-        4, 4, "Seniority match (1 if user seniority matches job band)", "{0, 1}"
+        "semantic_similarity",
+        0,
+        "Normalised semantic similarity from retrieval (score/100)",
+        "[0, 1]",
     ),
     FeatureSpec(
-        5, 5, "Location match (1 if user preferred location in job location)", "{0, 1}"
+        "title_keyword_match",
+        1,
+        "Jaccard token overlap between query and job title",
+        "[0, 1]",
     ),
-    FeatureSpec(6, 6, "Has salary (1 if salary information is present)", "{0, 1}"),
     FeatureSpec(
-        7, 7, "Jaccard skill overlap between user skills and job skills", "[0, 1]"
+        "description_keyword_match",
+        2,
+        "Jaccard token overlap between query and job description",
+        "[0, 1]",
+    ),
+    FeatureSpec(
+        "recency_score",
+        3,
+        "Normalised posting recency (1.0=today, 0.0=180d+)",
+        "[0, 1]",
+    ),
+    FeatureSpec(
+        "seniority_match",
+        4,
+        "Seniority match (1 if user seniority matches job band)",
+        "{0, 1}",
+    ),
+    FeatureSpec(
+        "location_match",
+        5,
+        "Location match (1 if user preferred location in job location)",
+        "{0, 1}",
+    ),
+    FeatureSpec(
+        "has_salary",
+        6,
+        "Has salary (1 if salary information is present)",
+        "{0, 1}",
+    ),
+    FeatureSpec(
+        "skill_overlap",
+        7,
+        "Jaccard skill overlap between user skills and job skills",
+        "[0, 1]",
     ),
 ]
 
@@ -176,15 +206,20 @@ def update_algorithm_registry(
     return registry
 
 
-def record_ranking_train(trained_at: datetime, eval_metrics: dict[str, Any]) -> None:
-    """T-DS-983: Record a completed ranking model training run."""
-    update_algorithm_registry(
-        "ranking",
-        {
-            "trained_at": trained_at.isoformat(),
-            "eval_metrics": eval_metrics,
-        },
-    )
+def record_ranking_train(
+    trained_at: datetime, eval_metrics: dict[str, Any], **extra: Any
+) -> None:
+    """T-DS-983: Record a completed ranking model training run.
+
+    DS-03: extra fields (for example feature_names, training_window, and
+    feature_contract_version) are stored next to the metrics.
+    """
+    updates: dict[str, Any] = {
+        "trained_at": trained_at.isoformat(),
+        "eval_metrics": eval_metrics,
+    }
+    updates.update(extra)
+    update_algorithm_registry("ranking", updates)
 
 
 # ---------------------------------------------------------------------------

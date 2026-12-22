@@ -21,7 +21,7 @@ from ..normalization.companies import normalize_company_name
 from ..ml.embeddings import embed_query
 from ..ml.model_registry import is_hash_fallback_active
 from ..normalization.titles import get_careers_for_degree, normalize_title
-from .ranking import rank_results
+from .ranking import extract_ranking_features, rank_results
 from .salary_service import salary_service
 
 logger = logging.getLogger(__name__)
@@ -942,6 +942,23 @@ def log_search_serving(
             for r in results
             if r.get("id")
         ]
+        # DS-03: log the serve-time feature vectors used by ranking so training
+        # uses logged values and not features rebuilt after the fact.
+        user_context: dict[str, str] = {}
+        if filters.get("location"):
+            user_context["location"] = str(filters["location"])
+        if filters.get("seniority"):
+            user_context["seniority"] = str(filters["seniority"])
+        feature_rows: dict[str, list[float]] = {}
+        for result in results:
+            result_id = result.get("id")
+            if not result_id:
+                continue
+            try:
+                vector = extract_ranking_features(result, query or "", user_context)
+                feature_rows[str(result_id)] = [round(float(v), 6) for v in vector]
+            except Exception:
+                continue
         row = SearchServingLog(
             user_id=user_id,
             session_id=session_id,
@@ -949,7 +966,7 @@ def log_search_serving(
             filters=filters,
             result_job_ids=job_ids,
             result_scores=scores,
-            result_features={},  # populated by offline feature extraction
+            result_features=feature_rows,
             mode=mode,
         )
         db.add(row)
