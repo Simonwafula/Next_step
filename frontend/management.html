@@ -9,6 +9,7 @@
     <script defer src="js/admin/catalogue.js"></script>
     <script defer src="js/admin/vacancies.js"></script>
     <script defer src="js/admin/companies.js"></script>
+    <script defer src="js/admin/roles.js"></script>
     <script defer src="js/admin/management.js"></script>
 </head>
 <body>
@@ -33,6 +34,7 @@
                 <a href="#overview">Overview</a>
                 <a href="#companies" id="companiesLink" hidden>Companies</a>
                 <a href="#vacancies" id="vacanciesLink" hidden>Vacancies</a>
+                <a href="#roles" id="rolesLink" hidden>Roles &amp; occupations</a>
                 <a href="#audit" id="auditLink">Data quality</a>
                 <a href="#definitions">Metric definitions</a>
             </nav>
@@ -131,6 +133,33 @@
             <section id="posting" class="catalogue" tabindex="-1" hidden>
                 <a id="backToPostings" href="#vacancies">← Vacancy inventory</a>
                 <div id="postingDetails" aria-live="polite"></div>
+            </section>
+            <section id="roles" class="catalogue" tabindex="-1" hidden>
+                <p class="eyebrow">Occupational demand</p>
+                <h1>Roles &amp; occupations</h1>
+                <p>Explore standardized job titles and the employers advertising them.</p>
+                <form id="roleFilters" class="filters">
+                    <label>Job title<input name="q" type="search" maxlength="150" placeholder="Advertised or standardized"></label>
+                    <label>Role family<input name="family" maxlength="120" placeholder="Any family"></label>
+                    <label>Show<select name="state">
+                        <option value="active">With active vacancies</option>
+                        <option value="all">All recorded roles</option>
+                        <option value="historical">No active vacancies</option>
+                    </select></label>
+                    <label>Sort by<select name="sort">
+                        <option value="active">Most active vacancies</option>
+                        <option value="employers">Most hiring companies</option>
+                        <option value="total">Most vacancies ever</option>
+                        <option value="title">Title A–Z</option>
+                    </select></label>
+                    <div class="tools"><button class="primary">Search</button><button type="button" data-clear>Clear filters</button></div>
+                </form>
+                <p class="hint">Search matches any title or family in a role. Counts cover the whole role. <a href="#vacancies?missing=role">Inspect vacancies without a standardized title</a></p>
+                <div id="roleList" aria-live="polite"></div>
+            </section>
+            <section id="occupation" class="catalogue" tabindex="-1" hidden>
+                <a id="backToRoles" href="#roles">← Roles &amp; occupations</a>
+                <div id="roleDetails" aria-live="polite"></div>
             </section>
             <section id="overview" tabindex="-1">
                 <div class="heading">

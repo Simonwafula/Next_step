@@ -37,6 +37,25 @@ window.createCatalogue = ({ byId, element, count, request, refresh }) => {
         return value + ' ' + (job.currency || '(currency unavailable)');
     }
 
+    function historyChart(entries) {
+        const chart = element('div', undefined, 'history-chart');
+        const peak = Math.max(1, ...entries.map(entry => entry.count));
+        for (const entry of entries) {
+            const column = element('div');
+            const [year, month] = entry.month.split('-');
+            const caption = new Date(Date.UTC(+year, +month - 1)).toLocaleDateString('en-KE',
+                { month: 'short', timeZone: 'UTC' });
+            const bar = element('div');
+            bar.style.height = (entry.count * 100 / peak) + '%';
+            const track = element('div', undefined, 'track');
+            track.append(bar);
+            column.append(element('strong', count(entry.count)), track,
+                element('span', caption), element('small', year));
+            chart.append(column);
+        }
+        return chart;
+    }
+
     function link(text, href) {
         const node = element('a', text);
         node.href = href;
@@ -133,5 +152,5 @@ window.createCatalogue = ({ byId, element, count, request, refresh }) => {
         return { route };
     }
 
-    return { element, link, day, salary, cell, pager, count, directory };
+    return { element, link, historyChart, day, salary, cell, pager, count, directory };
 };

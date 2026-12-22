@@ -29,6 +29,7 @@
     const catalogue = window.createCatalogue({ byId, element, count, request, refresh });
     const directory = window.createCompanyDirectory({ byId, element, count, request, refresh, catalogue });
     const postings = window.createVacancyInventory(catalogue);
+    const occupations = window.createRoleDirectory(catalogue);
     let canInspect = false;
     let canBrowse = false;
 
@@ -36,8 +37,9 @@
         const id = location.hash || '#overview';
         const companies = directory.route(canBrowse);
         const jobs = postings.route(canInspect);
-        const browsing = companies || jobs;
-        const selected = companies ? '#companies' : jobs ? '#vacancies' : id;
+        const showingRoles = occupations.route(canInspect);
+        const browsing = companies || jobs || showingRoles;
+        const selected = companies ? '#companies' : jobs ? '#vacancies' : showingRoles ? '#roles' : id;
         byId('overview').hidden = byId('definitions').hidden = browsing;
         byId('audit').hidden = browsing || byId('auditLink').hidden;
         document.querySelectorAll('nav a').forEach(link => {
@@ -54,6 +56,7 @@
         canInspect = false;
         directory.route(false);
         postings.route(false);
+        occupations.route(false);
         byId('workspace').hidden = byId('admin').hidden = byId('recovery').hidden = true;
         for (const id of ['inventory', 'duplicates', 'dictionary', 'coverage', 'role',
             'freshness', 'reconciliation', 'basis']) byId(id).replaceChildren();
@@ -63,7 +66,7 @@
         const { metrics, coverage } = data;
         canBrowse = Boolean(data.can_view_companies);
         canInspect = Boolean(data.can_view_catalogue);
-        byId('vacanciesLink').hidden = !canInspect;
+        byId('rolesLink').hidden = byId('vacanciesLink').hidden = !canInspect;
         byId('companiesLink').hidden = !canBrowse;
         byId('admin').hidden = data.role !== 'admin';
         byId('role').textContent = roles[data.role] + ' · Read only';
@@ -82,9 +85,10 @@
             card.append(label, element('strong', count(item.count)));
             const group = { companies: 'all', hiring: 'hiring', employers: 'registered' }[key];
             const state = ['active', 'inactive', 'indexed', 'merged', 'pending'].includes(key);
-            if ((canBrowse && group) || (canInspect && state)) {
+            if ((canBrowse && group) || (canInspect && (state || key === 'roles'))) {
                 const browse = element('a', 'Browse →', 'browse');
-                browse.href = group ? '#companies?group=' + group : '#vacancies?state=' + key;
+                browse.href = group ? '#companies?group=' + group :
+                    key === 'roles' ? '#roles' : '#vacancies?state=' + key;
                 browse.setAttribute('aria-label', 'Browse ' + item.label.toLowerCase());
                 card.append(browse);
             }
