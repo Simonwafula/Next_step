@@ -1,17 +1,23 @@
--- Toy weekly aggregate for LMI dashboard
+-- weekly_metrics
+-- Grain: (week, role_family) — one row per ISO week per role family.
+-- Feeds the LMI weekly metrics dashboard. Every reported weekly posting count
+-- and salary median on that dashboard comes from this model.
 with base as (
   select
-    date_trunc('week', first_seen) as week,
-    title_raw,
-    tenure,
-    salary_min,
-    salary_max
-  from job_post
+    date_trunc('week', jp.first_seen) as week,
+    coalesce(tn.family, 'other') as role_family,
+    coalesce((jp.salary_min + jp.salary_max) / 2.0, jp.salary_min, jp.salary_max)
+      as salary_midpoint
+  from job_post jp
+  left join title_norm tn on tn.id = jp.title_norm_id
+  where jp.is_active = true
 )
 select
+  md5(concat_ws('|', week::text, role_family))
+    as weekly_metrics_key,
   week,
+  role_family,
   count(*) as postings,
-  percentile_cont(0.5) within group (order by salary_min) as salary_p50_min
+  percentile_cont(0.5) within group (order by salary_midpoint) as salary_p50
 from base
-group by 1
-order by 1 desc
+group by week, role_family
