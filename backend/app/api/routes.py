@@ -1,7 +1,7 @@
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
-from sqlalchemy.orm import Session
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Response
+from sqlalchemy.orm import Session, joinedload
 
 from ..db.database import get_db
 from ..ingestion.runner import run_all_sources, run_government_sources
@@ -216,6 +216,86 @@ def search(
         "guided_results": guided_payload.get("guided_results"),
         "mode": normalized_mode,
         "mode_error": None,
+    }
+
+
+@api_router.get("/jobs/{job_id}")
+def job_detail(
+    job_id: int = Path(ge=1, le=2147483647),
+    db: Session = Depends(get_db),
+):
+    """Public job detail page data. No auth required (crawlable for SEO)."""
+    from ..db.models import JobPost, JobSkill
+
+    job = (
+        db.query(JobPost)
+        .options(
+            joinedload(JobPost.organization),
+            joinedload(JobPost.location),
+            joinedload(JobPost.title_norm),
+            joinedload(JobPost.skills).joinedload(JobSkill.skill),
+        )
+        .filter(JobPost.id == job_id)
+        .first()
+    )
+    if job is None:
+        raise HTTPException(status_code=404, detail="Job not found")
+
+    skills = [
+        {"name": js.skill.name, "confidence": round(js.confidence, 2)}
+        for js in (job.skills or [])
+        if js.skill
+    ]
+
+    return {
+        "id": job.id,
+        "title": job.title_raw,
+        "source": job.source,
+        "url": job.url,
+        "source_url": job.source_url,
+        "application_url": job.application_url,
+        "first_seen": job.first_seen.isoformat() if job.first_seen else None,
+        "last_seen": job.last_seen.isoformat() if job.last_seen else None,
+        "repost_count": job.repost_count,
+        "organization": (
+            {
+                "name": job.organization.name,
+                "sector": job.organization.sector,
+                "verified": job.organization.verified,
+            }
+            if job.organization
+            else None
+        ),
+        "location": (
+            {
+                "city": job.location.city,
+                "region": job.location.region,
+                "country": job.location.country,
+                "raw": job.location.raw,
+            }
+            if job.location
+            else None
+        ),
+        "title_norm": (
+            {
+                "family": job.title_norm.family,
+                "canonical_title": job.title_norm.canonical_title,
+            }
+            if job.title_norm
+            else None
+        ),
+        "tenure": job.tenure,
+        "salary_min": job.salary_min,
+        "salary_max": job.salary_max,
+        "currency": job.currency,
+        "seniority": job.seniority,
+        "description": job.description_clean or job.description_raw,
+        "description_raw": job.description_raw,
+        "requirements": job.requirements_raw,
+        "education": job.education,
+        "quality_score": job.quality_score,
+        "is_active": job.is_active,
+        "skills": skills,
     }
 
 

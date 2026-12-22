@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Opening - NextStep Careers</title>
+    <meta name="description" content="View job details and apply for a role in Kenya on NextStep Careers.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nextstep.co.ke/job-detail.html">
+    <meta property="og:title" content="Job Opening - NextStep Careers">
+    <meta property="og:description" content="View job details and apply for a role in Kenya on NextStep Careers.">
+    <meta property="og:image" content="https://nextstep.co.ke/assets/nextstep-logo.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@nextstepke">
+    <link rel="canonical" href="https://nextstep.co.ke/job-detail.html">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/seeker.css">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+    <script defer src="js/navigation.js"></script>
+    <script id="nextstep-job-ld" type="application/ld+json"></script>
+</head>
+<body class="seeker job-detail" data-api-base="/api">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="index.html" aria-label="NextStep home">
+                <img src="assets/mark.svg" width="38" height="38" alt="">
+                <span>Next<span>Step</span></span>
+            </a>
+            <button class="menu-toggle" type="button" aria-controls="siteNav" aria-expanded="false" aria-label="Menu"><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#menu"></use></svg></button>
+            <nav class="nav-links" id="siteNav" aria-label="Main navigation">
+                <a href="index.html#jobs">Find jobs</a>
+                <a href="skills-gap-scan.html">Skills gap scan</a>
+                <a href="career-pathways.html">Career pathways</a>
+                <a href="index.html#how">How it works</a>
+                <a href="dashboard.html" id="dashboardNav" hidden>Dashboard</a>
+            </nav>
+            <div class="header-actions" id="authActions">
+                <button class="ghost-btn" data-auth-open="signin">Sign in</button>
+                <button class="solid-btn" data-auth-open="signup">Create account</button>
+            </div>
+            <div class="header-actions" id="userActions" hidden>
+                <div class="user-menu">
+                    <button class="ghost-btn" id="userMenuBtn" aria-expanded="false" aria-controls="userDropdown" type="button">
+                        <span class="user-chip" id="userGreeting"></span>
+                        <span class="chevron" aria-hidden="true">▾</span>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <button type="button" data-account-tab="profile">Profile</button>
+                        <button type="button" data-account-tab="saved">Saved roles</button>
+                        <button type="button" data-account-tab="alerts">Job alerts</button>
+                        <a class="dropdown-link" href="skills-gap-scan.html">Skills gap scan</a>
+                        <a class="dropdown-link" href="career-pathways.html">Career pathways</a>
+                        <a class="dropdown-link" id="dashboardMenuLink" href="dashboard.html">Dashboard</a>
+                        <a class="dropdown-link" id="managementMenuLink" href="management.html" hidden>Management</a>
+                        <a class="dropdown-link" id="adminMenuLink" href="admin.html" hidden>Admin console</a>
+                    </div>
+                </div>
+                <button class="ghost-btn" id="logoutBtn">Sign out</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="container">
+        <section class="hero dashboard-hero" aria-labelledby="jobHeadline">
+            <div class="container" style="max-width: 900px;">
+                <div id="jobLoading" class="panel" style="text-align:center; padding: 40px 0;">Loading job details…</div>
+                <div id="jobNotFound" class="panel" hidden style="text-align:center; padding: 40px 0;">
+                    <p>This job posting is no longer available.</p>
+                    <a href="index.html#jobs" class="solid-btn">Browse other jobs</a>
+                </div>
+                <div id="jobContent" class="panel" hidden>
+                    <h1 id="jobHeadline">Job title</h1>
+                    <div id="jobMeta" class="job-meta" style="display:flex; flex-wrap:wrap; gap: 10px 16px; margin: 12px 0; font-size: .95rem; color: #415b53;"></div>
+                    <div id="jobOrg" style="margin: 14px 0; font-size: 1rem;">
+                        <strong id="jobOrgName">Employer</strong>
+                        <span id="jobOrgSector" style="margin-left:8px; opacity:.8;"></span>
+                    </div>
+                    <div id="jobLocation" style="margin: 8px 0; font-size: .95rem;"><span aria-label="location">📍</span> <span id="jobLocationText">Location</span></div>
+                    <div id="jobSalary" style="margin: 8px 0; font-size: 1rem; color: #1a7a5a;"><strong id="jobSalaryText">Salary</strong></div>
+                    <div id="jobDescription" style="margin: 18px 0; line-height: 1.6; color: #223;"></div>
+                    <div id="jobRequirements" style="margin: 18px 0; line-height: 1.6; color: #223;"></div>
+                    <div id="jobSkills" style="margin: 18px 0;"></div>
+                    <div id="jobActions" style="margin: 24px 0; display:flex; gap: 10px; flex-wrap: wrap;"></div>
+                    <p id="jobSource" style="margin-top: 16px; font-size: .85rem; color: #6b7b72;"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+(function () {
+    const apiBase = document.body.dataset.apiBase || '/api';
+    const params = new URLSearchParams(window.location.search);
+    const jobId = params.get('id');
+    const $ = (id) => document.getElementById(id);
+
+    function setMeta(name, value) {
+        let el = document.querySelector('meta[name="' + name + '"]');
+        if (!el) {
+            el = document.createElement('meta');
+            el.name = name;
+            document.head.appendChild(el);
+        }
+        el.content = value;
+    }
+    function setOg(property, value) {
+        let el = document.querySelector('meta[property="' + property + '"]');
+        if (!el) {
+            el = document.createElement('meta');
+            el.property = property;
+            document.head.appendChild(el);
+        }
+        el.content = value;
+    }
+
+    function esc(text) {
+        return String(text).replace(/[&<>"']/g, function (c) {
+            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+        });
+    }
+
+    function buildLd(job) {
+        const org = job.organization || {};
+        const loc = job.location || {};
+        const salaryMin = job.salary_min != null ? job.salary_min : null;
+        const salaryMax = job.salary_max != null ? job.salary_max : null;
+        const currency = job.currency || 'KES';
+
+        const ld = {
+            '@context': 'https://schema.org',
+            '@type': 'JobPosting',
+            'title': job.title,
+            'description': job.description || '',
+            'identifier': {
+                '@type': 'PropertyValue',
+                'propertyID': 'job_id',
+                'value': String(job.id),
+            },
+            'datePosted': job.first_seen || null,
+            'validThrough': null,
+            'employmentType': job.tenure ? [job.tenure] : [],
+            'hiringOrganization': org.name ? {
+                '@type': 'Organization',
+                'name': org.name,
+            } : undefined,
+            'jobLocation': (loc.city || loc.country) ? {
+                '@type': 'Place',
+                'address': {
+                    '@type': 'PostalAddress',
+                    'addressLocality': loc.city || undefined,
+                    'addressRegion': loc.region || undefined,
+                    'addressCountry': loc.country || undefined,
+                },
+            } : undefined,
+            'applicantLocationRequirements': loc.country ? {
+                '@type': 'Country',
+                'name': loc.country,
+            } : undefined,
+            'baseSalary': (salaryMin != null || salaryMax != null) ? {
+                '@type': 'MonetaryAmount',
+                'currency': currency,
+                'value': {
+                    '@type': 'QuantitativeValue',
+                    'minValue': salaryMin,
+                    'maxValue': salaryMax,
+                    'unitText': 'YEAR',
+                },
+            } : undefined,
+            'url': job.url || 'https://nextstep.co.ke/job-detail.html?id=' + job.id,
+        };
+        Object.keys(ld).forEach((k) => ld[k] === undefined && delete ld[k]);
+        return ld;
+    }
+
+    function render(job) {
+        const content = $('jobContent');
+        const loading = $('jobLoading');
+        const notFound = $('jobNotFound');
+
+        loading.hidden = true;
+        content.hidden = false;
+
+        // Meta tags
+        document.title = job.title + ' - NextStep Careers';
+        setMeta('description', (job.description || job.title).slice(0, 160));
+        setOg('og:title', job.title);
+        setOg('og:description', (job.description || job.title).slice(0, 200));
+        setOg('og:url', 'https://nextstep.co.ke/job-detail.html?id=' + job.id);
+        const canon = document.querySelector('link[rel="canonical"]');
+        if (canon) canon.href = 'https://nextstep.co.ke/job-detail.html?id=' + job.id;
+
+        // Structured data
+        const ldEl = document.getElementById('nextstep-job-ld');
+        if (ldEl) ldEl.textContent = JSON.stringify(buildLd(job));
+
+        $('jobHeadline').textContent = job.title;
+        const org = job.organization || {};
+        const loc = job.location || {};
+
+        // Meta line
+        const metaParts = [];
+        if (org.name) metaParts.push(esc(org.name));
+        if (loc.city || loc.country) metaParts.push([loc.city, loc.country].filter(Boolean).join(', '));
+        if (job.seniority) metaParts.push(job.seniority);
+        if (job.tenure) metaParts.push(job.tenure);
+        $('jobMeta').innerHTML = metaParts.map(m => '<span>' + esc(m) + '</span>').join(' <span style="opacity:.5">·</span> ');
+
+        // Employer
+        const orgName = $('jobOrgName');
+        const orgSector = $('jobOrgSector');
+        if (org.name) {
+            orgName.textContent = org.name;
+            orgSector.textContent = org.sector ? ' · ' + esc(org.sector) : '';
+        } else {
+            orgName.textContent = 'Employer not disclosed';
+            orgSector.textContent = '';
+        }
+
+        // Location
+        const locText = $('jobLocationText');
+        const locRow = $('jobLocation');
+        if (loc.city || loc.country) {
+            locText.textContent = [loc.city, loc.region, loc.country].filter(Boolean).join(', ');
+            locRow.hidden = false;
+        } else {
+            locRow.hidden = true;
+        }
+
+        // Salary
+        const salaryRow = $('jobSalary');
+        const salaryText = $('jobSalaryText');
+        if (job.salary_min != null || job.salary_max != null) {
+            const fmt = (v) => new Intl.NumberFormat('en-KE', { style: 'currency', currency: job.currency || 'KES' }).format(v);
+            let s = '';
+            if (job.salary_min != null && job.salary_max != null) s = fmt(job.salary_min) + ' – ' + fmt(job.salary_max);
+            else if (job.salary_min != null) s = 'from ' + fmt(job.salary_min);
+            else s = 'up to ' + fmt(job.salary_max);
+            salaryText.textContent = s;
+            salaryRow.hidden = false;
+        } else {
+            salaryRow.hidden = true;
+        }
+
+        // Description
+        const desc = $('jobDescription');
+        if (job.description) {
+            desc.innerHTML = job.description.split(/\n\n+/).map(p => '<p>' + esc(p) + '</p>').join('');
+            desc.hidden = false;
+        } else {
+            desc.hidden = true;
+        }
+
+        // Requirements
+        const req = $('jobRequirements');
+        if (job.requirements) {
+            req.innerHTML = '<strong>Requirements:</strong><br>' + job.requirements.split(/\n+/).map(l => '• ' + esc(l)).join('<br>');
+            req.hidden = false;
+        } else {
+            req.hidden = true;
+        }
+
+        // Skills
+        const skillsRow = $('jobSkills');
+        if (job.skills && job.skills.length) {
+            skillsRow.innerHTML = '<strong>Key skills:</strong> ' + job.skills.map(s => '<span style="display:inline-block; background:#eef6f2; color:#1a7a5a; border:1px solid #b9d8d0; border-radius:14px; padding:3px 10px; margin:2px 6px 2px 0; font-size:.85rem;">' + esc(s.name) + '</span>').join('');
+            skillsRow.hidden = false;
+        } else {
+            skillsRow.hidden = true;
+        }
+
+        // Actions
+        const actions = $('jobActions');
+        actions.innerHTML = '';
+        const applyUrl = job.application_url;
+        const sourceUrl = job.url;
+        const applyPath = '/r/apply/' + job.id;
+        if (applyUrl) {
+            const btn = document.createElement('a');
+            btn.href = applyUrl;
+            btn.className = 'solid-btn';
+            btn.target = '_blank';
+            btn.rel = 'noopener noreferrer';
+            btn.textContent = 'Apply now';
+            actions.appendChild(btn);
+        } else if (sourceUrl) {
+            const btn = document.createElement('a');
+            btn.href = sourceUrl;
+            btn.className = 'solid-btn';
+            btn.target = '_blank';
+            btn.rel = 'noopener noreferrer';
+            btn.textContent = 'View listing';
+            actions.appendChild(btn);
+        }
+        const alt = document.createElement('a');
+        alt.href = applyPath;
+        alt.className = 'ghost-btn';
+        alt.textContent = applyUrl ? 'Apply via NextStep' : 'Apply via NextStep';
+        actions.appendChild(alt);
+
+        // Source
+        const src = $('jobSource');
+        const parts = [];
+        if (job.source) parts.push('Source: ' + esc(job.source));
+        if (job.first_seen) parts.push('First seen: ' + new Date(job.first_seen).toLocaleDateString());
+        if (parts.length) src.textContent = parts.join('  ·  ');
+        else src.hidden = true;
+    }
+
+    function notFoundState() {
+        $('jobLoading').hidden = true;
+        $('jobNotFound').hidden = false;
+        document.title = 'Job not found - NextStep Careers';
+    }
+
+    if (!jobId) {
+        notFoundState();
+    } else {
+        fetch(apiBase + '/jobs/' + encodeURIComponent(jobId))
+            .then(async (resp) => {
+                if (resp.status === 404) { notFoundState(); return null; }
+                if (!resp.ok) throw new Error('HTTP ' + resp.status);
+                return resp.json();
+            })
+            .then((job) => { if (job) render(job); })
+            .catch((err) => {
+                console.error(err);
+                $('jobLoading').textContent = 'Unable to load job details. Please try again later.';
+            });
+    }
+})();
+    </script>
+</body>
+</html>
