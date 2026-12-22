@@ -1,6 +1,6 @@
 """Read-only inventory, including orphan records and the duplicate review queue."""
 
-from datetime import date, datetime, time, timedelta
+from datetime import date, timedelta
 
 from sqlalchemy import String, and_, cast, func, or_, select
 from sqlalchemy.orm import Session
@@ -15,7 +15,7 @@ from ..db.models import (
     Skill,
     TitleNorm,
 )
-from .catalogue_reporting import requirement_scope, timestamp
+from .catalogue_reporting import day_boundary, requirement_scope, timestamp
 from .job_links import destination, listing_url
 from .management_metrics import coverage_checks, retained_post
 
@@ -69,6 +69,16 @@ def _record(row):
 
 def _contains(value, *fields):
     return or_(*(field.icontains(value.strip(), autoescape=True) for field in fields))
+
+
+def market_filters(location, sector, source):
+    for word, fields in (
+        (location, (Location.city, Location.region, Location.raw)),
+        (sector, (Organization.sector,)),
+        (source, (JobPost.source,)),
+    ):
+        if word.strip():
+            yield _contains(word, *fields)
 
 
 def search(
@@ -137,20 +147,15 @@ def search(
             cast(value, String) == str(years)
         )
     if since:
-        stmt = stmt.where(JobPost.first_seen >= datetime.combine(since, time.min))
+        stmt = stmt.where(JobPost.first_seen >= day_boundary(since))
     if until and until < date.max:
         stmt = stmt.where(
-            JobPost.first_seen < datetime.combine(until + timedelta(days=1), time.min)
+            JobPost.first_seen < day_boundary(until + timedelta(days=1))
         )
 
-    for word, fields in (
-        (location, (Location.city, Location.region, Location.raw)),
-        (sector, (Organization.sector,)),
-        (source, (JobPost.source,)),
-        (seniority, (JobPost.seniority,)),
-    ):
-        if word.strip():
-            stmt = stmt.where(_contains(word, *fields))
+    stmt = stmt.where(*market_filters(location, sector, source))
+    if seniority.strip():
+        stmt = stmt.where(_contains(seniority, JobPost.seniority))
     if q.strip():
         skills = (
             select(JobSkill.job_post_id)

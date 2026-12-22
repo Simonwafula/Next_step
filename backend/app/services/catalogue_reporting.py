@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 
-from sqlalchemy import distinct, extract, func, select
+from sqlalchemy import Date, distinct, extract, func, literal, select
 
 from ..db.models import JobDedupeMap, JobPost, JobSkill, Skill
 from .management_metrics import known_value, retained_post
@@ -25,15 +25,22 @@ def retained_postings(*columns):
     )
 
 
-def posting_history(db, scope):
-    now = datetime.now(timezone.utc)
+def day_boundary(value):
+    # SQLite may store midnight with or without fractional seconds. Bind a DATE
+    # so either timestamp representation falls on the correct side of the limit.
+    day = value.date() if isinstance(value, datetime) else value
+    return literal(day, type_=Date())
+
+
+def posting_history(db, scope, *, through=None):
+    now = through or datetime.now(timezone.utc)
     first = now.year * 12 + now.month - 1 - 11
     start = datetime(first // 12, first % 12 + 1, 1)
     year = extract("year", JobPost.first_seen)
     month = extract("month", JobPost.first_seen)
     rows = db.execute(
         retained_postings(year, month, func.count())
-        .where(scope, JobPost.first_seen >= start)
+        .where(scope, JobPost.first_seen >= day_boundary(start))
         .group_by(year, month)
     ).all()
     counts = {(int(y), int(m)): count for y, m, count in rows}

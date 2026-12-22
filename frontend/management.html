@@ -11,6 +11,7 @@
     <script defer src="js/admin/companies.js"></script>
     <script defer src="js/admin/roles.js"></script>
     <script defer src="js/admin/requirements.js"></script>
+    <script defer src="js/admin/market.js"></script>
     <script defer src="js/admin/management.js"></script>
 </head>
 <body>
@@ -37,6 +38,7 @@
                 <a href="#vacancies" id="vacanciesLink" hidden>Vacancies</a>
                 <a href="#roles" id="rolesLink" hidden>Roles &amp; occupations</a>
                 <a href="#requirements" id="requirementsLink" hidden>Skills &amp; qualifications</a>
+                <a href="#market" id="marketLink" hidden>Labour market</a>
                 <a href="#audit" id="auditLink">Data quality</a>
                 <a href="#definitions">Metric definitions</a>
             </nav>
@@ -196,6 +198,33 @@
             <section id="requirement" class="catalogue" tabindex="-1" hidden>
                 <a id="backToRequirements" href="#requirements">← Skills &amp; qualifications</a>
                 <div id="requirementDetails" aria-live="polite"></div>
+            </section>
+            <section id="market" class="catalogue" tabindex="-1" hidden>
+                <p class="eyebrow">Labour market</p>
+                <h1>Hiring demand</h1>
+                <p>Compare adverts first seen by NextStep in two equal periods. Both include vacancies that have since closed.</p>
+                <form id="marketFilters" class="filters">
+                    <label>Through month (UTC)<input type="month" name="through" placeholder="YYYY-MM"></label>
+                    <label>Period length<select name="months">
+                        <option value="1">1 month</option>
+                        <option value="2">2 months</option>
+                        <option value="3" selected>3 months</option>
+                        <option value="4">4 months</option>
+                        <option value="5">5 months</option>
+                        <option value="6">6 months</option>
+                    </select></label>
+                    <label>Rank by<select name="sort">
+                        <option value="volume">Most adverts</option>
+                        <option value="rising">Largest increases</option>
+                        <option value="falling">Largest decreases</option>
+                    </select></label>
+                    <label>City or county<input name="location" maxlength="100"></label>
+                    <label>Company sector<input name="sector" maxlength="100"></label>
+                    <label>Listing source<input name="source" maxlength="120"></label>
+                    <div class="tools"><button class="primary">Compare periods</button><button type="button" id="resetMarket">Reset</button></div>
+                </form>
+                <p class="hint">Leave the month blank for the latest complete month. Changes in source coverage or collection can affect the results.</p>
+                <div id="marketData" aria-live="polite"></div>
             </section>
             <section id="overview" tabindex="-1">
                 <div class="heading">
