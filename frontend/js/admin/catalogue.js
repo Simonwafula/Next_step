@@ -63,7 +63,7 @@ window.createCatalogue = ({ byId, element, count, request, refresh }) => {
     }
 
     // Each directory owns its pending request and restores the last search from the hash.
-    function directory({ index, profile, formId, listId, detailId, backId, title, row, draw, detailPath }) {
+    function directory({ index, profile, formId, listId, detailId, backId, title, row, draw, detailPath, named = false }) {
         const form = byId(formId);
         const list = byId(listId);
         const details = byId(detailId);
@@ -88,7 +88,7 @@ window.createCatalogue = ({ byId, element, count, request, refresh }) => {
 
         async function load(ticket, id, query) {
             const target = id ? details : list;
-            const path = id ? detailPath(id) : index + '?' + query;
+            const path = id ? detailPath(id, query) : index + '?' + query;
             target.textContent = 'Loading…';
             try {
                 const data = await request(path);
@@ -120,8 +120,10 @@ window.createCatalogue = ({ byId, element, count, request, refresh }) => {
             const ticket = ++version;
             const [path, params] = location.hash.slice(1).split('?');
             const show = allowed && path === index;
-            const id = allowed && path.startsWith(profile + '/') && path.slice(profile.length + 1);
-            const selected = id && /^\d{1,10}$/.test(id);
+            const filters = new URLSearchParams(params);
+            const id = named ? (path === profile && filters.get('name')) :
+                (path.startsWith(profile + '/') && path.slice(profile.length + 1));
+            const selected = allowed && id && (named || /^\d{1,10}$/.test(id));
             byId(index).hidden = !show;
             byId(profile).hidden = !selected;
             details.replaceChildren();
@@ -130,7 +132,6 @@ window.createCatalogue = ({ byId, element, count, request, refresh }) => {
             const extra = form.querySelector('details');
             if (extra) extra.open = false;
             if (!show && !selected) return false;
-            const filters = new URLSearchParams(params);
             const query = new URLSearchParams();
             for (const control of form.elements) {
                 if (!control.name || !filters.has(control.name)) continue;

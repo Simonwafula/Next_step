@@ -10,6 +10,7 @@
     <script defer src="js/admin/vacancies.js"></script>
     <script defer src="js/admin/companies.js"></script>
     <script defer src="js/admin/roles.js"></script>
+    <script defer src="js/admin/requirements.js"></script>
     <script defer src="js/admin/management.js"></script>
 </head>
 <body>
@@ -35,6 +36,7 @@
                 <a href="#companies" id="companiesLink" hidden>Companies</a>
                 <a href="#vacancies" id="vacanciesLink" hidden>Vacancies</a>
                 <a href="#roles" id="rolesLink" hidden>Roles &amp; occupations</a>
+                <a href="#requirements" id="requirementsLink" hidden>Skills &amp; qualifications</a>
                 <a href="#audit" id="auditLink">Data quality</a>
                 <a href="#definitions">Metric definitions</a>
             </nav>
@@ -115,6 +117,9 @@
                             <label>City or county<input name="location" maxlength="100"></label>
                             <label>Company sector<input name="sector" maxlength="100"></label>
                             <label>Listing source<input name="source" maxlength="120"></label>
+                            <label>Skill (exact)<input name="skill" maxlength="120"></label>
+                            <label>Second skill (exact)<input name="also_skill" maxlength="120"></label>
+                            <label>Qualification (exact)<input name="education" maxlength="120"></label>
                             <label>Seniority<input name="seniority" maxlength="50"></label>
                             <label>Experience in years (exact)<input name="years" type="number" min="0" max="99"></label>
                             <label>Standardized role (exact)<input name="title" maxlength="120"></label>
@@ -160,6 +165,37 @@
             <section id="occupation" class="catalogue" tabindex="-1" hidden>
                 <a id="backToRoles" href="#roles">← Roles &amp; occupations</a>
                 <div id="roleDetails" aria-live="polite"></div>
+            </section>
+            <section id="requirements" class="catalogue" tabindex="-1" hidden>
+                <p class="eyebrow">Employer demand</p>
+                <h1>Skills &amp; qualifications</h1>
+                <p>See which skills and education levels appear in vacancies. Each advert counts once per requirement.</p>
+                <form id="requirementFilters" class="filters">
+                    <label>Explore<select name="kind">
+                        <option value="skill">Skills</option>
+                        <option value="education">Qualifications</option>
+                    </select></label>
+                    <label>Requirement<input name="q" type="search" maxlength="120" placeholder="Search by name"></label>
+                    <label>Show<select name="state">
+                        <option value="active">With active vacancies</option>
+                        <option value="all">All recorded requirements</option>
+                        <option value="historical">No active vacancies</option>
+                    </select></label>
+                    <label>Sort by<select name="sort">
+                        <option value="active">Most active vacancies</option>
+                        <option value="employers">Most hiring companies</option>
+                        <option value="roles">Most active roles</option>
+                        <option value="total">Most vacancies ever</option>
+                        <option value="name">Name A–Z</option>
+                    </select></label>
+                    <div class="tools"><button class="primary">Search</button><button type="button" data-clear>Clear filters</button></div>
+                </form>
+                <p class="hint">Qualifications reflect the education field. Missing values may indicate incomplete extraction.</p>
+                <div id="requirementList" aria-live="polite"></div>
+            </section>
+            <section id="requirement" class="catalogue" tabindex="-1" hidden>
+                <a id="backToRequirements" href="#requirements">← Skills &amp; qualifications</a>
+                <div id="requirementDetails" aria-live="polite"></div>
             </section>
             <section id="overview" tabindex="-1">
                 <div class="heading">

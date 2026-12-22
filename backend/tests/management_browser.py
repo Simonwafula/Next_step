@@ -62,6 +62,7 @@ def check(origin, tokens):
         company_journey(page)
         posting_journey(page)
         role_journey(page)
+        requirement_journey(page)
         page.click("#auditLink")
         expect(page.locator("#auditLink")).to_have_attribute("aria-current", "location")
         page.route(
@@ -79,6 +80,9 @@ def check(origin, tokens):
         expect(page.locator("#companiesLink")).to_be_hidden()
         expect(page.locator("#vacanciesLink")).to_be_hidden()
         expect(page.locator("#rolesLink")).to_be_hidden()
+        expect(page.locator("#requirementsLink")).to_be_hidden()
+        page.goto(origin + "/management.html#requirement?kind=skill&name=Excel")
+        expect(page.locator("#requirement")).to_be_hidden()
         page.goto(origin + "/management.html#occupation/1")
         expect(page.locator("#occupation")).to_be_hidden()
         page.goto(origin + "/management.html#posting/1")
@@ -104,6 +108,33 @@ def preview(page, name):
         if folder and width in (390, 1440):
             path = Path(folder) / f"{name}-{width}.png"
             page.screenshot(path=path, full_page=True)
+
+
+def requirement_journey(page):
+    page.click("#requirementsLink")
+    rows = page.locator("#requirementList .company-row")
+    expect(rows).to_have_count(1)
+    rows.get_by_role("link", name="Excel").click()
+    profile = page.locator("#requirementDetails")
+    expect(profile.locator("h1")).to_have_text("Excel")
+    expect(profile.locator(".history-chart strong")).to_have_count(12)
+    expect(profile.locator(".profile-stats strong")).to_have_text(
+        ["12", "1", "3", "14"]
+    )
+    preview(page, "skill")
+    profile.get_by_role("link", name="Data Analyst").click()
+    expect(page.locator("#postingList .vacancy-row")).to_have_count(4)
+    expect(page.locator('#postingFilters [name="skill"]')).to_have_value("Excel")
+    page.go_back()
+    page.click("#backToRequirements")
+    page.select_option('#requirementFilters [name="kind"]', "education")
+    page.click("#requirementFilters .primary")
+    rows.get_by_role("link", name="Bachelor's degree").click()
+    expect(profile.locator("h1")).to_have_text("Bachelor's degree")
+    preview(page, "qualification")
+    profile.get_by_role("link", name="Excel").click()
+    expect(page.locator("#postingList .vacancy-row")).to_have_count(12)
+    page.get_by_role("link", name="Overview", exact=True).click()
 
 
 def role_journey(page):

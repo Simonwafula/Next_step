@@ -15,7 +15,7 @@ from ..db.models import (
     Skill,
     TitleNorm,
 )
-from .catalogue_reporting import timestamp
+from .catalogue_reporting import requirement_scope, timestamp
 from .job_links import destination, listing_url
 from .management_metrics import coverage_checks, retained_post
 
@@ -89,6 +89,9 @@ def search(
     title,
     limit,
     offset,
+    skill="",
+    also_skill="",
+    education="",
 ):
     stmt = _inventory()
     if state in ("merged", "pending"):
@@ -120,6 +123,13 @@ def search(
             func.lower(func.trim(TitleNorm.canonical_title))
             == func.lower(title.strip()),
         )
+    for kind, name in (
+        ("skill", skill),
+        ("skill", also_skill),
+        ("education", education),
+    ):
+        if name.strip():
+            stmt = stmt.where(requirement_scope(kind, name))
     if years is not None:
         # Compare the extracted integer as text to avoid casting arbitrary evidence.
         value = JobEntities.experience["value"].as_string()
