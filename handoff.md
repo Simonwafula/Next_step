@@ -2094,3 +2094,15 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - Checks: ruff check + format pass; bash -n pass.
 - Deployment note: owner-approved live install pending (`sudo scripts/install_systemd_units.sh` then verify `systemctl list-timers --all 'nextstep-*'`). Live host still only had `nextstep-pipeline.timer` with `PrivateTmp=yes` as of PIPE-04. PIPE-01/PIPE-02 migrations remain pending owner-approved deploy.
 - Next: PIPE-05 migration/runtime hygiene.
+
+## 2026-12-22 — DS-09 / DS-11 / DS-12 (branches pushed? NO — SSH key blocked)
+- `feat/DS-09-notebook-eval-hygiene` @ d5fe253: notebook picks best model by CV `best_score_` (not test table); test_ds09 (5 tests) green.
+- `feat/DS-11-dbt-grain-tests` @ 33e2ca2: dbt models have grain keys + schema.yml unique/not_null (12 tests pass on temp Postgres); temp profile/DB cleaned.
+- `feat/DS-12-unified-labels-admin-report` @ 3b3a34d: notebook uses canonical 7 labels + legacy map; test_ds12 (3 tests) green; `/api/intelligence/metric-registry` admin-only (DS-14) exposes trained_at/eval_metrics/drift.
+- All three: ruff clean, targeted tests pass. `git push` fails (`Permission denied (publickey)`). Next: AUD-09 provider checkout (Stripe `t=...,v1=` signature + real checkout URLs), then AUD-15 E2E.
+
+## 2026-12-22 — AUD-09 (partial: Stripe signature scheme)
+- Branch `feat/AUD-09-stripe-signature-scheme` @ 1647825.
+- `_verify_stripe_signature` implements Stripe `t=...,v1=...` (signs `f"{ts}."+payload`, multi-v1 rotation, 300s staleness tolerance); M-Pesa plain-HMAC unchanged. `test_aud09_stripe_signature.py` (6 tests) + updated `test_payment_webhooks.py` Stripe helper → 26 passed; ruff clean.
+- Still pending AUD-09: real Stripe/M-Pesa checkout URLs in provider test envs (needs owner credentials).
+- All local commits: DS-09 d5fe253, DS-11 33e2ca2, DS-12 3b3a34d, AUD-09 1647825. `git push` blocked (`Permission denied (publickey)`) — record local heads; push when SSH access restored.

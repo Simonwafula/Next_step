@@ -4,6 +4,7 @@ import hashlib
 import hmac
 import json
 import threading
+import time
 
 import pytest
 from fastapi import FastAPI
@@ -108,10 +109,14 @@ def _mpesa_event(order_ref, user_id, **overrides) -> dict:
 
 def _post_stripe(client, body: dict):
     payload = json.dumps(body).encode()
+    timestamp = int(time.time())
+    mac = hmac.new(
+        STRIPE_SECRET.encode(), f"{timestamp}.".encode() + payload, hashlib.sha256
+    ).hexdigest()
     return client.post(
         "/api/payments/webhooks/stripe",
         content=payload,
-        headers={"Stripe-Signature": f"sha256={_sign(STRIPE_SECRET, payload)}"},
+        headers={"Stripe-Signature": f"t={timestamp},v1={mac}"},
     )
 
 

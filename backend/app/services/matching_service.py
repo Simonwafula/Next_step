@@ -45,10 +45,12 @@ class MatchingService:
         )
 
         overall_score = max(scores.get("overall_score", 0.0), 0.0)
+        fit_score = max(scores.get("fit_score", overall_score), 0.0)
 
         return {
             "job_id": job_post.id,
             "title": job_post.title_raw,
+            "fit_score": round(fit_score, 4),
             "match_percentage": round(overall_score * 100),
             "overall_score": round(overall_score, 4),
             "skill_match": round(scores.get("skill_match", 0.0), 4),

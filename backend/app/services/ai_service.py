@@ -364,6 +364,7 @@ class AIService:
         """Calculate comprehensive job match score for a user."""
         try:
             scores = {
+                "fit_score": 0.0,
                 "overall_score": 0.0,
                 "skill_match": 0.0,
                 "location_match": 0.0,
@@ -456,9 +457,13 @@ class AIService:
                     weighted_sum += scores.get(key, 0.0) * weight
                     weight_total += weight
 
-            scores["overall_score"] = (
-                weighted_sum / weight_total if weight_total else 0.0
-            )
+            fit_score = weighted_sum / weight_total if weight_total else 0.0
+            # DS-08: label the composite as a fit score, not a hire-probability
+            # percentage. overall_score is kept as a backward-compatible alias.
+            scores["fit_score"] = round(fit_score, 4)
+            scores["overall_score"] = scores["fit_score"]
+            scores["weights_used"] = dict(weights)
+            scores["label"] = "fit_score"
             scores["explanation"] = self._generate_match_explanation(scores, job_post)
 
             return scores
@@ -466,12 +471,21 @@ class AIService:
         except Exception as e:
             logger.error(f"Error calculating job match score: {e}")
             return {
+                "fit_score": 0.0,
                 "overall_score": 0.0,
                 "skill_match": 0.0,
                 "location_match": 0.0,
                 "experience_match": 0.0,
                 "salary_match": 0.0,
                 "keyword_match": 0.0,
+                "weights_used": {
+                    "skill_match": 0.4,
+                    "keyword_match": 0.2,
+                    "location_match": 0.15,
+                    "experience_match": 0.15,
+                    "salary_match": 0.1,
+                },
+                "label": "fit_score",
                 "explanation": "Unable to calculate match score",
                 "matching_skills": [],
                 "missing_skills": [],

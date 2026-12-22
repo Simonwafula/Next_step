@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /index.html
+Allow: /skills-gap-scan.html
+Allow: /career-pathways.html
+Allow: /job-detail.html
+Allow: /auth-callback.html
+Allow: /api/jobs/
+Disallow: /dashboard.html
+Disallow: /admin.html
+Disallow: /management.html
+Disallow: /api/
+Disallow: /r/
+Sitemap: https://nextstep.co.ke/sitemap.xml

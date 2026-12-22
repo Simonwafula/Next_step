@@ -2,6 +2,7 @@ import hashlib
 import hmac
 import json
 import logging
+import time
 from urllib.parse import parse_qs
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -43,6 +44,60 @@ def _verify_webhook_signature(
     ).hexdigest()
 
     if not hmac.compare_digest(normalized_signature, expected_signature):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN)
+
+
+_STRIPE_DEFAULT_TOLERANCE_SECONDS = 300
+
+
+def _verify_stripe_signature(
+    secret: str | None,
+    payload: bytes,
+    header: str | None,
+    tolerance_seconds: int = _STRIPE_DEFAULT_TOLERANCE_SECONDS,
+) -> None:
+    """Verify a Stripe ``Stripe-Signature`` header (t=...,v1=...).
+
+    AUD-09: Stripe signs ``f"{timestamp}." + payload`` with SHA-256 and sends
+    one or more ``v1`` signatures (for secret rotation). The plain-HMAC
+    helper above is not valid for Stripe, so real Stripe events were rejected.
+    """
+    if not header:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN)
+
+    if not secret:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Webhook secret not configured",
+        )
+
+    timestamp: str | None = None
+    signatures: list[str] = []
+    for part in header.split(","):
+        key, _, value = part.strip().partition("=")
+        if key == "t":
+            timestamp = value
+        elif key == "v1":
+            signatures.append(value)
+
+    if timestamp is None or not signatures:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN)
+
+    try:
+        timestamp_int = int(timestamp)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN) from exc
+
+    if abs(int(time.time()) - timestamp_int) > tolerance_seconds:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN)
+
+    expected = hmac.new(
+        secret.encode("utf-8"),
+        f"{timestamp}.".encode("utf-8") + payload,
+        hashlib.sha256,
+    ).hexdigest()
+
+    if not any(hmac.compare_digest(expected, sig) for sig in signatures):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN)
 
 
@@ -97,7 +152,7 @@ STRIPE_SETTLEMENT_EVENTS = {
 @router.post("/webhooks/stripe")
 async def stripe_webhook(request: Request, db: Session = Depends(get_db)):
     payload = await request.body()
-    _verify_webhook_signature(
+    _verify_stripe_signature(
         settings.STRIPE_WEBHOOK_SECRET,
         payload,
         request.headers.get("Stripe-Signature"),

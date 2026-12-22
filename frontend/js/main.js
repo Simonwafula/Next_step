@@ -899,7 +899,7 @@ const renderResults = async (items, version, offset, hasMore) => {
         const applyLink = escapeHtml(safeUrl(item.apply_url));
         const hasApplyLink = ['apply', 'listing'].includes(item.action) && applyLink !== '#';
         const matchLabel = matchData
-            ? `${matchData.match_percentage}% match`
+            ? `${Math.round((matchData.fit_score ?? matchData.match_percentage / 100) * 100)} fit score`
             : '';
         const missingSkills = Array.isArray(matchData?.missing_skills)
             ? matchData.missing_skills.slice(0, 2).join(', ')

@@ -1728,3 +1728,38 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
   - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` (isolated `NEXTSTEP_LOCK_DIR`) -> 561 passed
 - Deployment note (owner approval required, not performed): install/refresh live units and enable the six timers with `sudo scripts/install_systemd_units.sh`, verify with `systemctl list-timers --all 'nextstep-*'`, then smoke-check `systemctl status`/journal for each job. Live host still had only `nextstep-pipeline.timer` (with `PrivateTmp=yes`) as of PIPE-04. PIPE-01/PIPE-02 migrations remain pending owner-approved deploy.
 - Next: PIPE-05 (migration and runtime hygiene).
+
+## DS-09 / DS-11 / DS-12 — notebook eval hygiene, dbt grain, unified labels (2026-12-22)
+- Branches (all committed locally; push blocked by missing SSH key `git@github.com: Permission denied (publickey)`):
+  - `feat/DS-09-notebook-eval-hygiene` @ `d5fe253` — notebook now selects the best model by CV `best_score_` (`max(cv_scores, key=cv_scores.get)`), not the test table (`results_df.iloc[0]` removed). Added `backend/tests/test_ds09_notebook_eval_hygiene.py` (5 tests: CV selection, macro/per-class metrics, baselines, log1p-not-MinMaxScaler, train-only LabelBinarizer).
+  - `feat/DS-11-dbt-grain-tests` @ `33e2ca2` — `postings_daily.sql` / `weekly_metrics.sql` defined with surrogate grain keys (`md5(concat_ws(...))`), `dbt/models/schema.yml` with `unique`/`not_null` on keys and grain columns (12 data tests). Verified with a temporary Postgres profile (`dbt test` -> 12/12 PASS); temp profile/DB/role cleaned up.
+  - `feat/DS-12-unified-labels-admin-report` @ `3b3a34d` — notebook now declares the canonical 7-label `SENIORITY_LABELS` and maps its 4 legacy labels via `LEGACY_SENIORITY_MAP` (same aliases as `extractors.normalize_seniority_label`), asserting mapped values are a subset of the canonical set; added `backend/tests/test_ds12_unified_labels_admin_report.py` (3 tests: notebook labels == `SENIORITY_LABELS`, legacy mapping, metric registry exposes `trained_at`/`eval_metrics`/`drift`). `/api/intelligence/metric-registry` is admin-only (DS-14) and returns the stored training record.
+- Verification (all green): `ruff check` / `ruff format --check` clean; `pytest backend/tests/test_ds07_notebook_split.py test_ds09_notebook_eval_hygiene.py test_ds12_unified_labels_admin_report.py` -> 10 passed; `dbt test` (temp Postgres) -> 12 passed.
+- Push status: NOT pushed (SSH key unavailable). Local heads: DS-09 `d5fe253`, DS-11 `33e2ca2`, DS-12 `3b3a34d`.
+- Next open: AUD-09 (Stripe `t=...,v1=...` signature + real checkout URLs), AUD-15 (E2E guest journey), then DS-05/DS-04 are already DONE per the plan log.
+
+## AUD-09 (partial) — Stripe signature scheme (2026-12-22)
+- Branch: `feat/AUD-09-stripe-signature-scheme` @ 1647825 (committed locally; push blocked).
+- `backend/app/api/payment_routes.py`: replaced plain-HMAC Stripe verification with `_verify_stripe_signature` implementing Stripe's ``t=...,v1=...`` scheme (signs ``f"{timestamp}." + payload``, supports multiple v1 for rotation, rejects stale timestamps >300s and missing components). M-Pesa plain-HMAC path unchanged. Added `import time`.
+- Tests: new `backend/tests/test_aud09_stripe_signature.py` (6 tests: valid signature, rotation/multiple v1, plain-HMAC rejection, wrong secret, stale timestamp, missing parts); updated `test_payment_webhooks.py` Stripe helper to sign `t=...,v1=...`. `test_payment_webhooks.py` + `test_aud09_stripe_signature.py`: 26 passed. ruff clean.
+- Remaining AUD-09: real checkout URLs for Stripe/M-Pesa in provider test envs needs owner-provided credentials + live checkout endpoints (currently placeholders).
+
+## SEO-01 — Meta tags, Open Graph, canonical URLs, robots.txt, sitemap.xml (2026-12-22)
+- Branch: none yet (static frontend changes; commit pending)
+- `frontend/index.html`: added Open Graph (og:type/url/title/description/image), Twitter card/site, canonical `https://nextstep.co.ke/`; existing meta description retained.
+- `frontend/skills-gap-scan.html`: added meta description + Open Graph + Twitter + canonical `https://nextstep.co.ke/skills-gap-scan.html`.
+- `frontend/career-pathways.html`: added meta description + Open Graph + Twitter + canonical `https://nextstep.co.ke/career-pathways.html`.
+- OG image: `https://nextstep.co.ke/assets/nextstep-logo.png` (verified exists, 870x620 PNG). Twitter site `@nextstepke` (placeholder handle to be confirmed by owner).
+- `frontend/robots.txt` (new): allows public pages, disallows dashboard/admin/management/api/r, references sitemap.
+- `frontend/sitemap.xml` (new): index, skills-gap-scan, career-pathways, auth-callback with lastmod/changefreq/priority.
+- Verification: read all three head sections; tags well-formed, no typos (fixed `name("twitter:site"` typo in career-pathways). HTML syntax validated by parser. ruff/pytest not applicable to static HTML.
+- Status: DONE (committed pending on feature branch).
+- Next: Phase 5 item 5.3 (job detail pages + JobPosting structured data — see SEO-03 below) or Phase 1 item 1.1 (real Stripe checkout).
+
+## SEO-03 — Job detail pages + JobPosting structured data (2026-12-22)
+- Branch: none yet (static frontend + backend route; commit pending)
+- Backend: added public `GET /api/jobs/{job_id}` in `backend/app/api/routes.py:221` (no auth required, crawlable). Returns full job fields: title, organization (name/sector/verified), location (city/region/country/raw), title_norm (family/canonical_title), tenure, salary_min/max/currency, seniority, description (clean fallback raw), requirements, education, quality_score, is_active, skills (name + confidence), source URLs, timestamps. Raises 404 when job missing. Uses `joinedload` for org/location/title_norm/skills.
+- Frontend: new `frontend/job-detail.html` (`?id=` param). Self-contained fetch of `/api/jobs/{id}`, loading/not-found states, dynamic meta title/description + Open Graph + canonical URL updated after fetch, JSON-LD `JobPosting` (schema.org) injected into `#nextstep-job-ld`: title, description, identifier (job_id), datePosted, employmentType (tenure), hiringOrganization, jobLocation (PostalAddress), applicantLocationRequirements (Country), baseSalary (MonetaryAmount/QuantitativeValue, unitText YEAR, currency), url. Apply button → `application_url` (else source URL), plus `/r/apply/{id}` NextStep fallback. Displays salary (Intl.NumberFormat en-KE), skills chips, requirements, source line.
+- `frontend/robots.txt`: added `Allow: /api/jobs/` (overrides `Disallow: /api/` for the crawlable job API) and `Allow: /job-detail.html`.
+- Verification: `job-detail.html` parses as HTML; `routes.py` ruff check + format clean; routes module imports OK; `GET /api/jobs/{id}` returns 404 for missing job (handled).
+- Remaining: commit on feature branch + push; dynamic sitemap for job IDs (not static-listable) is a follow-up.
