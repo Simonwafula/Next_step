@@ -35,6 +35,10 @@ Branch `feat/SEEK-02-seeker-accounts`. Stacks on verified SEEK-01 branch head 89
 ## SEEK-01 · 2026-12-20
 
 Branch `feat/SEEK-01-search-alerts`. Search and alerts share refinements. Added paging, batch matches and stale-response checks. Simulated empty, overlapping and paginated searches passed in V8. Run `node backend/tests/seeker_flows.cjs` to repeat. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+## 2026-12-22 (DS-05 LMI small samples)
+
+Branch `feat/DS-05-lmi-small-samples`, stacked on `feat/DS-04-retraining-loop`, not merged or deployed. `services/lmi.py` now returns `insufficient_data` for growth when either week has fewer than 6 posts, compares the latest week with the same week one month earlier, uses a ±10% trend band, fetches 35 days for growth in market trends, requires 6+ mentions in both periods for trending skills, and uses the salary midpoint when both bounds exist (weekly and salary insights). New test `backend/tests/test_lmi_small_samples.py` (6 tests) fails on old code and passes on new code. Next open item: DS-06 circular seniority label.
+
 ## 2026-12-22 (DS-04 retraining loop)
 
 Pushed to `origin/feat/DS-04-retraining-loop` (head `9392054`).
