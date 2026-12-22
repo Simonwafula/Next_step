@@ -10,7 +10,7 @@ from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, inspect, text
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
-HEAD_REVISION = "b9c0d1e2f3a4"
+HEAD_REVISION = "d5e6f7a8b9c0"
 
 
 def _alembic_config(db_url: str) -> Config:
@@ -41,6 +41,7 @@ def test_fresh_sqlite_upgrade_downgrade_round_trip(tmp_path, monkeypatch):
             "job_post",
             "job_dedupe_map",
             "job_embeddings",
+            "embedding_models",
             "payment_orders",
             "candidate_evidence",
             "assessment_session",
@@ -59,7 +60,24 @@ def test_fresh_sqlite_upgrade_downgrade_round_trip(tmp_path, monkeypatch):
         assert embedding_indexes["uq_job_embeddings_job_model"]["unique"] == 1
         assert "ix_job_embeddings_model_name" in embedding_indexes
 
+        embedding_model_indexes = {
+            idx["name"]: idx for idx in inspector.get_indexes("embedding_models")
+        }
+        assert embedding_model_indexes["uq_embedding_models_name"]["unique"] == 1
+        assert (
+            embedding_model_indexes["uq_embedding_models_single_active"]["unique"] == 1
+        )
+
         with engine.connect() as conn:
+            active_models = conn.execute(
+                text(
+                    "SELECT name, version, hf_model_id, dimension, is_active "
+                    "FROM embedding_models"
+                )
+            ).all()
+            assert active_models == [
+                ("e5-small-v2", "v1", "intfloat/e5-small-v2", 384, True)
+            ]
             versions = (
                 conn.execute(text("SELECT version_num FROM alembic_version"))
                 .scalars()
@@ -71,6 +89,7 @@ def test_fresh_sqlite_upgrade_downgrade_round_trip(tmp_path, monkeypatch):
         remaining = set(inspect(engine).get_table_names())
         assert "job_post" not in remaining
         assert "job_embeddings" not in remaining
+        assert "embedding_models" not in remaining
         assert "alembic_version" in remaining
 
         command.upgrade(cfg, "head")

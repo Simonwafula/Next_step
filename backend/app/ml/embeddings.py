@@ -1,6 +1,7 @@
 import hashlib
 import logging
 import os
+from datetime import datetime
 from functools import lru_cache
 
 import numpy as np
@@ -8,6 +9,10 @@ import numpy as np
 from .model_registry import (
     CANONICAL_EMBEDDING_DIM,
     CANONICAL_EMBEDDING_MODEL_HF,
+    CANONICAL_EMBEDDING_MODEL_SHORT,
+    CANONICAL_EMBEDDING_MODEL_VERSION,
+    LEGACY_EMBEDDING_MODEL_ALIASES,
+    get_active_embedding_model,
     set_hash_fallback_active,
 )
 
@@ -147,8 +152,6 @@ def update_embeddings_model(db=None) -> dict:
 # Incremental embedding refresh (T-601c)
 # ---------------------------------------------------------------------------
 
-from .model_registry import CANONICAL_EMBEDDING_MODEL_SHORT as _DEFAULT_MODEL_NAME  # noqa: E402
-
 
 def _insert_embeddings(db, rows: list[dict]) -> None:
     """Insert embedding rows, ignoring duplicates already present.
@@ -187,21 +190,282 @@ def _insert_embeddings(db, rows: list[dict]) -> None:
             db.add(JobEmbedding(**row))
 
 
+def build_job_embedding_text(title: str | None, description: str | None) -> str:
+    """Compose the embeddable text for a job from its title and description."""
+    parts = [
+        part.strip()
+        for part in (title, description)
+        if isinstance(part, str) and part.strip()
+    ]
+    return " ".join(parts)
+
+
+def ensure_canonical_embedding_model(db):
+    """Ensure the canonical embedding model is registered as the one active row."""
+    from sqlalchemy import select
+
+    from ..db.models import EmbeddingModel
+
+    active = (
+        db.execute(
+            select(EmbeddingModel)
+            .where(EmbeddingModel.is_active.is_(True))
+            .order_by(EmbeddingModel.id)
+        )
+        .scalars()
+        .first()
+    )
+    canonical = (
+        db.execute(
+            select(EmbeddingModel).where(
+                EmbeddingModel.name == CANONICAL_EMBEDDING_MODEL_SHORT
+            )
+        )
+        .scalars()
+        .first()
+    )
+    now = datetime.utcnow()
+    if canonical is None:
+        if active is not None:
+            active.is_active = False
+            db.flush()
+        canonical = EmbeddingModel(
+            name=CANONICAL_EMBEDDING_MODEL_SHORT,
+            version=CANONICAL_EMBEDDING_MODEL_VERSION,
+            hf_model_id=CANONICAL_EMBEDDING_MODEL_HF,
+            dimension=CANONICAL_EMBEDDING_DIM,
+            is_active=True,
+            notes=(
+                "Canonical active embedding model (EMB-01). "
+                "intfloat/e5-small-v2 via transformers; hash fallback is degraded."
+            ),
+            created_at=now,
+            activated_at=now,
+        )
+        db.add(canonical)
+        db.flush()
+        return canonical
+
+    if not canonical.is_active:
+        if active is not None and active.id != canonical.id:
+            active.is_active = False
+            db.flush()
+        canonical.is_active = True
+        canonical.activated_at = now
+        db.flush()
+    return canonical
+
+
+def _usable_active_jobs_query():
+    from sqlalchemy import func, select
+
+    from ..db.models import JobPost
+
+    return select(JobPost.id).where(
+        JobPost.is_active.is_(True),
+        JobPost.description_raw.is_not(None),
+        func.trim(JobPost.description_raw) != "",
+    )
+
+
+def embedding_coverage(db, model_name: str | None = None) -> dict:
+    """Return canonical embedding coverage/counts for active jobs with usable text."""
+    from sqlalchemy import distinct, func, select
+
+    from ..db.models import JobEmbedding, JobPost
+
+    metadata = get_active_embedding_model(db)
+    active_model = model_name or metadata["name"]
+
+    usable_sq = _usable_active_jobs_query().subquery()
+    total_active_jobs = int(
+        db.execute(
+            select(func.count(JobPost.id)).where(JobPost.is_active.is_(True))
+        ).scalar()
+        or 0
+    )
+    usable_active_jobs = int(
+        db.execute(select(func.count()).select_from(usable_sq)).scalar() or 0
+    )
+    embedded_usable = int(
+        db.execute(
+            select(func.count(distinct(JobEmbedding.job_id)))
+            .select_from(JobEmbedding)
+            .join(usable_sq, usable_sq.c.id == JobEmbedding.job_id)
+            .where(JobEmbedding.model_name == active_model)
+        ).scalar()
+        or 0
+    )
+    total_model_rows = int(
+        db.execute(
+            select(func.count(JobEmbedding.id)).where(
+                JobEmbedding.model_name == active_model
+            )
+        ).scalar()
+        or 0
+    )
+    legacy_alias_rows = int(
+        db.execute(
+            select(func.count(JobEmbedding.id)).where(
+                JobEmbedding.model_name.in_(LEGACY_EMBEDDING_MODEL_ALIASES)
+            )
+        ).scalar()
+        or 0
+    )
+    rows_by_model = {
+        str(name): int(count)
+        for name, count in db.execute(
+            select(JobEmbedding.model_name, func.count(JobEmbedding.id)).group_by(
+                JobEmbedding.model_name
+            )
+        ).all()
+    }
+    missing_usable = max(usable_active_jobs - embedded_usable, 0)
+    coverage_pct = (
+        round((embedded_usable / usable_active_jobs) * 100.0, 2)
+        if usable_active_jobs
+        else 100.0
+    )
+    return {
+        "model": {
+            "name": active_model,
+            "version": metadata.get("version"),
+            "hf_model_id": metadata.get("hf_model_id"),
+            "dimension": metadata.get("dimension"),
+            "source": metadata.get("source"),
+        },
+        "total_active_jobs": total_active_jobs,
+        "usable_active_jobs": usable_active_jobs,
+        "embedded_usable_jobs": embedded_usable,
+        "missing_usable_jobs": missing_usable,
+        "model_rows_total": total_model_rows,
+        "legacy_alias_rows": legacy_alias_rows,
+        "rows_by_model": rows_by_model,
+        "coverage_pct": coverage_pct,
+    }
+
+
+def backfill_canonical_embeddings(
+    db,
+    *,
+    apply: bool = False,
+    batch_size: int = 100,
+    limit: int | None = None,
+) -> dict:
+    """Reconcile embedding identity and backfill active jobs under the canonical model.
+
+    Dry-run by default: reports legacy alias rows and missing canonical
+    embeddings without writing. With ``apply=True`` it ensures the canonical
+    metadata row is active, removes legacy alias rows, and embeds pending active
+    jobs (up to ``limit`` if provided) under the active model id.
+    """
+    from sqlalchemy import delete, func, select
+
+    from ..db.models import JobEmbedding
+
+    if batch_size <= 0:
+        raise ValueError("batch_size must be > 0")
+    if limit is not None and limit <= 0:
+        raise ValueError("limit must be > 0")
+
+    metadata = get_active_embedding_model(db)
+    canonical_name = metadata["name"]
+    before = embedding_coverage(db, canonical_name)
+
+    legacy_rows_before = int(
+        db.execute(
+            select(func.count(JobEmbedding.id)).where(
+                JobEmbedding.model_name.in_(LEGACY_EMBEDDING_MODEL_ALIASES)
+            )
+        ).scalar()
+        or 0
+    )
+    legacy_job_ids = [
+        int(job_id)
+        for job_id in db.execute(
+            select(JobEmbedding.job_id)
+            .where(JobEmbedding.model_name.in_(LEGACY_EMBEDDING_MODEL_ALIASES))
+            .distinct()
+        )
+        .scalars()
+        .all()
+    ]
+
+    result: dict = {
+        "status": "dry_run" if not apply else "success",
+        "applied": bool(apply),
+        "model": canonical_name,
+        "model_version": metadata.get("version"),
+        "batch_size": batch_size,
+        "limit": limit,
+        "legacy_alias_rows_found": legacy_rows_before,
+        "legacy_alias_job_ids": legacy_job_ids,
+        "legacy_alias_rows_deleted": 0,
+        "processed": 0,
+        "remaining_usable_missing": before["missing_usable_jobs"],
+        "before": before,
+        "after": before,
+        "dry_run": not apply,
+    }
+    if not apply:
+        return result
+
+    ensure_canonical_embedding_model(db)
+    if legacy_rows_before:
+        deleted = db.execute(
+            delete(JobEmbedding).where(
+                JobEmbedding.model_name.in_(LEGACY_EMBEDDING_MODEL_ALIASES)
+            )
+        )
+        result["legacy_alias_rows_deleted"] = int(deleted.rowcount or 0)
+    db.commit()
+    metadata = get_active_embedding_model(db)
+    canonical_name = metadata["name"]
+
+    embed_summary = run_incremental_embeddings(
+        db,
+        batch_size=batch_size,
+        model_name=canonical_name,
+        active_only=True,
+        max_jobs=limit,
+    )
+    result["processed"] = int(embed_summary.get("processed", 0))
+    result["remaining_usable_missing"] = int(embed_summary.get("remaining", 0))
+    result["embed_summary"] = embed_summary
+    result["model"] = canonical_name
+    result["model_version"] = metadata.get("version")
+    result["after"] = embedding_coverage(db, canonical_name)
+    result["remaining_usable_missing"] = result["after"]["missing_usable_jobs"]
+    result["coverage_pct"] = result["after"]["coverage_pct"]
+    return result
+
+
 def run_incremental_embeddings(
     db,
     batch_size: int = 100,
-    model_name: str = _DEFAULT_MODEL_NAME,
+    model_name: str | None = None,
+    active_only: bool = True,
+    max_jobs: int | None = None,
 ) -> dict:
     """Generate embeddings for jobs that don't yet have one for *model_name*.
 
-    Queries ``JobPost`` rows whose id is not present in ``JobEmbedding``
-    for the given model, generates vectors in batches, and persists them.
+    Queries active ``JobPost`` rows with usable descriptions whose id is not
+    present in ``JobEmbedding`` for the given canonical model, generates vectors
+    in batches, and persists them.
 
     Returns a summary dict suitable for ProcessingLog.
     """
     from sqlalchemy import func, select
 
     from ..db.models import JobEmbedding, JobPost
+
+    if batch_size <= 0:
+        raise ValueError("batch_size must be > 0")
+    if max_jobs is not None and max_jobs <= 0:
+        raise ValueError("max_jobs must be > 0")
+
+    metadata = get_active_embedding_model(db)
+    model_name = model_name or metadata["name"]
 
     embedded_sq = (
         select(JobEmbedding.job_id)
@@ -210,32 +474,43 @@ def run_incremental_embeddings(
         .scalar_subquery()
     )
     pending_q = (
-        select(JobPost.id, JobPost.description_raw)
+        select(JobPost.id, JobPost.title_raw, JobPost.description_raw)
         .where(JobPost.description_raw.is_not(None))
+        .where(func.trim(JobPost.description_raw) != "")
         .where(JobPost.id.not_in(embedded_sq))
         .order_by(JobPost.id)
     )
+    if active_only:
+        pending_q = pending_q.where(JobPost.is_active.is_(True))
     total_pending = int(
         db.execute(select(func.count()).select_from(pending_q.subquery())).scalar() or 0
     )
 
     if total_pending == 0:
         logger.info("Incremental embeddings: nothing to process.")
-        return {"status": "success", "processed": 0, "model": model_name}
-
-    if batch_size <= 0:
-        raise ValueError("batch_size must be > 0")
+        return {
+            "status": "success",
+            "processed": 0,
+            "total_pending": 0,
+            "remaining": 0,
+            "model": model_name,
+        }
 
     processed = 0
-    while True:
+    while max_jobs is None or processed < max_jobs:
+        fetch_limit = batch_size
+        if max_jobs is not None:
+            fetch_limit = min(batch_size, max_jobs - processed)
+            if fetch_limit <= 0:
+                break
         # Don't use OFFSET-based pagination here: the pending set shrinks as we
         # insert new JobEmbedding rows, which would cause us to skip items.
-        rows = db.execute(pending_q.limit(batch_size)).all()
+        rows = db.execute(pending_q.limit(fetch_limit)).all()
         if not rows:
             break
 
         ids = [r[0] for r in rows]
-        texts = [r[1] or "" for r in rows]
+        texts = [build_job_embedding_text(r[1], r[2]) for r in rows]
 
         vectors = generate_embeddings(texts)
 
@@ -263,6 +538,7 @@ def run_incremental_embeddings(
         "status": "success",
         "processed": processed,
         "total_pending": total_pending,
+        "remaining": max(total_pending - processed, 0),
         "model": model_name,
     }
     logger.info("Incremental embeddings complete: %s", summary)

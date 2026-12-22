@@ -10,6 +10,7 @@ from sqlalchemy import (
     LargeBinary,
     String,
     Text,
+    text,
 )
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
@@ -163,6 +164,33 @@ class JobEmbedding(Base):
     model_name: Mapped[str] = mapped_column(String(100))
     # Note: vector type will be added via pgvector extension in Postgres
     vector_json: Mapped[dict] = mapped_column(JSONB, nullable=True)
+
+
+class EmbeddingModel(Base):
+    """EMB-01: explicit metadata for embedding model versions."""
+
+    __tablename__ = "embedding_models"
+    __table_args__ = (
+        Index("uq_embedding_models_name", "name", unique=True),
+        Index(
+            "uq_embedding_models_single_active",
+            "is_active",
+            unique=True,
+            sqlite_where=text("is_active = 1"),
+            postgresql_where=text("is_active"),
+        ),
+    )
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    name: Mapped[str] = mapped_column(String(100), nullable=False)
+    version: Mapped[str] = mapped_column(String(20), nullable=False, default="v1")
+    hf_model_id: Mapped[str] = mapped_column(String(255), nullable=False)
+    dimension: Mapped[int] = mapped_column(Integer, nullable=False, default=384)
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    notes: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime, nullable=False, default=datetime.utcnow
+    )
+    activated_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 
 
 class SkillTrendsMonthly(Base):

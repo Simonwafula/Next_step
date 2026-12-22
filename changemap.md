@@ -1449,3 +1449,20 @@ Added to `main.css`:
   - Fresh SQLite chain round-trip (`test_migration_chain.py`) -> pass; PG 16 fresh upgrade/downgrade/upgrade round-trip -> pass
   - `PYTHONPATH=/tmp/opencode/alembic-deps <prod-python> scripts/check_runtime.py` -> PASS (48 requirements checked, single head b9c0d1e2f3a4)
 - Next: PIPE-04 scheduling/stage coverage (other active branch); then PIPE-06. Owner approval needed for production `alembic` install + migration run/deploy.
+
+## EMB-01 — Canonical embedding identity and backfill (2026-12-22)
+
+- Branch: `feat/EMB-01-canonical-embedding-identity` (stacked on `feat/PIPE-05-migration-runtime`)
+- Status: DONE on branch (tests pass, committed and pushed; no production changes — migration/backfill need owner approval)
+- Added `embedding_models` metadata table + migration `d5e6f7a8b9c0` seeded with canonical active model `e5-small-v2` v1 (`intfloat/e5-small-v2`, dimension 384). Partial unique index enforces one active model row; unique name index. Migration removes legacy `intfloat/e5-small-v2` rows from `job_embeddings` (documented as data cleanup not restored on downgrade).
+- `get_active_embedding_model(db)` resolves the active model from DB metadata with algorithm-registry fallback. Search filters by active model name and validates vector dimension, returning explicit `embedding_model` metadata. Stray legacy model rows are never used.
+- Embedding refresh now composes title + description text, limits to active jobs with usable descriptions, and returns remaining count; optional `max_jobs` cap supports bounded backfills.
+- Added `backfill_canonical_embeddings()` and CLI `python -m cli backfill-embeddings` (dry-run default, `--apply`, `--limit`, `--batch-size`): ensures canonical metadata, deletes legacy alias rows, re-embeds active pending jobs under canonical id, reports before/after coverage. Helper `embedding_coverage()` reports usable active coverage and rows by model.
+- Updated scripts `generate_embeddings.py` (canonical metadata id + HF model id split) and `load_baseline_to_sqlite.py` (maps legacy aliases to canonical, dedupes rows) so new artifacts do not reintroduce stray names.
+- Production read-only baseline (2026-12-22): 2,930 active jobs, 2,801 with usable descriptions, 505 canonical active embeddings (18.0% coverage), 100 legacy `intfloat/e5-small-v2` rows on inactive/no-description jobs. 95% coverage target requires about 2,296 more canonical embeddings; run `backfill-embeddings --apply` only with owner approval.
+- Tests added in `backend/tests/test_embedding_identity.py` (metadata fallback, unique active index, canonical ensure/re-activation, coverage counts, dry-run no mutation, apply cleanup/re-embed/idempotence, limit, search metadata + legacy ignore, migration round trip with single active index).
+- Verification:
+  - `ruff check backend scripts/...` -> All checks passed; `ruff format --check` -> clean
+  - full backend test suite (`DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q`) -> 578 passed
+  - SQLite full-chain + EMB-01 migration round-trip -> pass; temporary PostgreSQL 16 upgrade/downgrade/re-upgrade round-trip -> pass
+- Next: deploy needs owner approval: run `alembic -c backend/alembic.ini upgrade heads`, install/use runtime with `alembic`, then `python -m cli backfill-embeddings --apply` after reviewing dry-run. EMB-02 (pgvector storage/index) follows.

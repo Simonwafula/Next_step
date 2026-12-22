@@ -9,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 MERGE_REVISION = "a8b9c0d1e2f3"
-HEAD_REVISION = "b9c0d1e2f3a4"
+HEAD_REVISION = "d5e6f7a8b9c0"
 
 
 def _alembic_config(db_url: str) -> Config:

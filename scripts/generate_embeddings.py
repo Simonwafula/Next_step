@@ -10,8 +10,19 @@ import json
 backend_path = Path(__file__).resolve().parents[1] / "backend"
 sys.path.insert(0, str(backend_path))
 
+from app.ml.model_registry import (  # noqa: E402
+    CANONICAL_EMBEDDING_MODEL_HF,
+    CANONICAL_EMBEDDING_MODEL_SHORT,
+    LEGACY_EMBEDDING_MODEL_ALIASES,
+)
 
-def generate_embeddings(input_csv, output_csv, model_name="intfloat/e5-small-v2"):
+
+def generate_embeddings(
+    input_csv,
+    output_csv,
+    model_name=CANONICAL_EMBEDDING_MODEL_SHORT,
+    hf_model_id=None,
+):
     """
     Generate embeddings for normalized jobs.
     Artifact: job_embeddings.csv
@@ -20,8 +31,16 @@ def generate_embeddings(input_csv, output_csv, model_name="intfloat/e5-small-v2"
         print(f"Error: Input CSV not found at {input_csv}")
         return
 
-    print(f"Loading model {model_name}...")
-    model = SentenceTransformer(model_name)
+    if model_name in LEGACY_EMBEDDING_MODEL_ALIASES:
+        model_name = CANONICAL_EMBEDDING_MODEL_SHORT
+    load_model_id = hf_model_id or (
+        CANONICAL_EMBEDDING_MODEL_HF
+        if model_name == CANONICAL_EMBEDDING_MODEL_SHORT
+        else model_name
+    )
+
+    print(f"Loading model {load_model_id} (canonical id {model_name})...")
+    model = SentenceTransformer(load_model_id)
 
     df = pd.read_csv(input_csv)
     print(f"Generating embeddings for {len(df)} jobs...")

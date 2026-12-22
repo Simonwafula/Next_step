@@ -12,7 +12,7 @@ from app.services import runtime_check as rc
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = BACKEND_DIR.parent
-EXPECTED_HEAD = "b9c0d1e2f3a4"
+EXPECTED_HEAD = "d5e6f7a8b9c0"
 
 
 def _fake_runner(stdout: str, code: int = 0, stderr: str = ""):

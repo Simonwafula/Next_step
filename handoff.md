@@ -1848,3 +1848,13 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Committed reviewed live scraper config edits (`jobwebkenya` selector scope, `runinga` source/URL, per-site `verify_tls`/`content_separator`).
 - Checks: ruff check + format pass; 567 backend tests pass; PG16 migration round-trip passes.
 - Pending owner approval: install `alembic` into production venv, run `alembic upgrade heads`, deploy branch. Production currently lacks `alembic` and still has two `alembic_version` rows.
+
+## 2026-12-22 — EMB-01
+
+- Branch: `feat/EMB-01-canonical-embedding-identity` (stacked on PIPE-05)
+- WORKTREE: `/home/nextstep.co.ke/.cache/emb01-wt`
+- Added `embedding_models` metadata registry + migration `d5e6f7a8b9c0`: seeds single active canonical model `e5-small-v2` v1 (`intfloat/e5-small-v2`, dim 384), enforces one active row, removes legacy `intfloat/e5-small-v2` rows from `job_embeddings`.
+- Search reads active model metadata and ignores non-matching model names or wrong-dimension vectors, returning `embedding_model` metadata.
+- Embedding refresh uses title + description for active usable jobs; added `embedding_coverage()` and `backfill-embeddings` CLI (`--apply` required for writes, dry-run default) to delete stray rows and re-embed pending jobs under canonical id.
+- Checks: ruff pass; full backend suite 578 passed; SQLite + PG16 migration round-trips pass; production read-only dry-run reports 100 legacy rows, 505/2801 canonical coverage (18.03%).
+- Production read-only baseline: 505/2,801 active usable jobs embedded canonically (18.0%), 100 legacy rows; 95% target needs ~2,296 more embeddings. No production changes made; owner approval required for `alembic upgrade heads` + `python -m cli backfill-embeddings --apply`.
