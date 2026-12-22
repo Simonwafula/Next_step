@@ -37,7 +37,9 @@
 
         // One refresh at a time; concurrent 401s share the same attempt.
         let inFlight = null;
+        let signingOut = false;
         const refresh = () => {
+            if (signingOut) return Promise.resolve(null);
             if (!inFlight) {
                 inFlight = (async () => {
                     const auth = getAuth();
@@ -51,16 +53,17 @@
                         body,
                     });
                     if (!response.ok) {
+                        if (response.status !== 401 && response.status !== 403) {
+                            throw new Error('Session renewal unavailable. Please retry.');
+                        }
                         return null;
                     }
                     const payload = await response.json().catch(() => null);
-                    if (!payload || !payload.access_token) {
-                        return null;
-                    }
+                    if (!payload?.access_token) throw new Error('Invalid session response.');
+                    if (signingOut || getAuth()?.access_token !== auth?.access_token) return null;
                     store.setItem(storageKey, JSON.stringify({ ...(auth || {}), ...payload }));
                     return payload.access_token;
                 })()
-                    .catch(() => null)
                     .finally(() => {
                         inFlight = null;
                     });
@@ -69,16 +72,29 @@
         };
 
         const requestJson = async (url, options = {}) => {
-            let response = await doFetch(url, withCurrentToken(options));
-            if (response.status === 401 && hasBearer(options)) {
-                const token = await refresh();
-                if (token) {
+            const started = getAuth();
+            if (hasBearer(options) && (signingOut || !started?.access_token)) {
+                throw Object.assign(new Error('Please sign in again.'), { status: 401 });
+            }
+            const sent = withCurrentToken(options);
+            let response = await doFetch(url, sent);
+            if (response.status === 401 && hasBearer(sent) && !signingOut) {
+                const current = getAuth();
+                if (!current || current.user?.id !== started?.user?.id) {
+                    throw Object.assign(new Error('Account changed. Reload this page.'), { status: 401 });
+                }
+                const latest = current.access_token;
+                const changed = latest && sent.headers.Authorization !== `Bearer ${latest}`;
+                if (changed || await refresh()) {
                     response = await doFetch(url, withCurrentToken(options));
                 }
             }
             const payload = await response.json().catch(() => ({}));
             if (!response.ok) {
-                const error = new Error(payload.detail || `Request failed (${response.status})`);
+                const detail = Array.isArray(payload.detail)
+                    ? payload.detail.map(item => item.msg).filter(Boolean).join('. ')
+                    : payload.detail;
+                const error = new Error(detail || `Request failed (${response.status})`);
                 error.status = response.status;
                 throw error;
             }
@@ -95,18 +111,22 @@
                 headers.Authorization = `Bearer ${auth.access_token}`;
             }
             let response;
+            signingOut = true;
             try {
+                if (inFlight) await inFlight.catch(() => null);
                 response = await doFetch(`${apiBase}/auth/logout`, {
                     method: 'POST',
                     credentials: 'same-origin',
                     headers,
                 });
             } catch (error) {
+                signingOut = false;
                 return {
                     ok: false,
                     message: 'Could not reach the server, so you are still signed in. Please try again.',
                 };
             }
+            signingOut = false;
             if (!response.ok) {
                 return {
                     ok: false,

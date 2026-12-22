@@ -173,7 +173,7 @@ def _orm_upsert_org(db: Session, name: str, extras: dict) -> int | None:
 # ---------------------------------------------------------------------------
 
 
-def upsert_skill(db: Session, name: str) -> int | None:
+def upsert_skill(db: Session, name: str, *, commit: bool = True) -> int | None:
     if not name:
         return None
     if _is_postgres(db):
@@ -190,7 +190,8 @@ def upsert_skill(db: Session, name: str) -> int | None:
         )
         row = result.fetchone()
         if row:
-            db.commit()
+            if commit:
+                db.commit()
             return row[0]
         # Already exists
         row = db.execute(
@@ -203,8 +204,11 @@ def upsert_skill(db: Session, name: str) -> int | None:
         return existing.id
     skill = Skill(name=name)
     db.add(skill)
-    db.commit()
-    db.refresh(skill)
+    if commit:
+        db.commit()
+        db.refresh(skill)
+    else:
+        db.flush()
     return skill.id
 
 

@@ -796,12 +796,25 @@ def _process_job_alerts_sync(frequency: str) -> Dict[str, Any]:
             try:
                 filters = alert.filters or {}
 
-                # Search for matching jobs
+                # Keep saved search semantics without forwarding arbitrary keys.
+                refinements = {
+                    key: filters[key]
+                    for key in (
+                        "location",
+                        "seniority",
+                        "title",
+                        "company",
+                        "role_family",
+                        "county",
+                        "sector",
+                    )
+                    if isinstance(filters.get(key), str) and filters[key].strip()
+                }
                 matching_jobs_resp = search_jobs(
                     db,
                     q=alert.query,
-                    location=filters.get("location"),
-                    seniority=filters.get("seniority"),
+                    high_confidence_only=filters.get("high_confidence_only") is True,
+                    **refinements,
                 )
 
                 if isinstance(matching_jobs_resp, dict):

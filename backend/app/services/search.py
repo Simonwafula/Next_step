@@ -21,6 +21,8 @@ from ..normalization.companies import normalize_company_name
 from ..ml.embeddings import embed_text
 from ..ml.model_registry import is_hash_fallback_active
 from ..normalization.titles import get_careers_for_degree, normalize_title
+from .guest_search import Preferences, match_reason, preferences, publication_date
+from .job_links import link_fields
 from .ranking import rank_results
 from .salary_service import salary_service
 
@@ -365,38 +367,7 @@ def search_jobs(
 ):
     """Public search (O0): jobs + title/company aggregates for filtering."""
 
-    has_more = False
-
-    # Check if query contains degree information
-    degree = extract_degree_from_query(q)
-    if degree:
-        jobs = search_by_degree(db, degree, location, seniority) or []
-        clusters = Counter()
-        companies = Counter()
-        for row in jobs:
-            title_value = row.get("title")
-            company_value = row.get("organization")
-            if title_value:
-                clusters[title_value] += 1
-            if title_value and company_value:
-                companies[(title_value, company_value)] += 1
-
-        return build_search_response(
-            jobs,
-            total=len(jobs),
-            limit=int(limit),
-            offset=int(offset),
-            has_more=False,
-            title_clusters=[
-                {"title": t, "count_ads": int(c)} for t, c in clusters.most_common(50)
-            ],
-            companies_hiring=[
-                {"title": t, "company": co, "count_ads": int(c)}
-                for (t, co), c in companies.most_common(200)
-            ],
-            selected={"title": title, "company": company},
-            meta={"degree": degree},
-        )
+    recent_order = (JobPost.first_seen.desc(), JobPost.id.desc())
 
     try:
         bind = db.get_bind()
@@ -451,6 +422,49 @@ def search_jobs(
         filters.append(JobPost.quality_score.is_not(None))
         filters.append(JobPost.quality_score >= 0.7)
 
+    # Check if query contains degree information
+    degree = extract_degree_from_query(q)
+    intent = preferences(q, degree, location or county)
+    if degree:
+        degree_query = stmt_jobs.where(*filters) if filters else stmt_jobs
+        if title:
+            degree_query = degree_query.where(
+                func.coalesce(TitleNorm.canonical_title, JobPost.title_raw) == title
+            )
+        if company:
+            degree_query = degree_query.where(Organization.name.ilike(f"%{company}%"))
+        jobs = search_by_degree(
+            db, degree, degree_query, seniority, limit + 1, offset, intent
+        )
+        has_more = len(jobs) > limit
+        jobs = jobs[:limit]
+        clusters = Counter()
+        companies = Counter()
+        for row in jobs:
+            title_value = row.get("title")
+            company_value = row.get("organization")
+            if title_value:
+                clusters[title_value] += 1
+            if title_value and company_value:
+                companies[(title_value, company_value)] += 1
+
+        return build_search_response(
+            jobs,
+            total=offset + len(jobs) + int(has_more),
+            limit=int(limit),
+            offset=int(offset),
+            has_more=has_more,
+            title_clusters=[
+                {"title": t, "count_ads": int(c)} for t, c in clusters.most_common(50)
+            ],
+            companies_hiring=[
+                {"title": t, "company": co, "count_ads": int(c)}
+                for (t, co), c in companies.most_common(200)
+            ],
+            selected={"title": title, "company": company},
+            meta={"degree": degree},
+        )
+
     normalized_family = None
     normalized_title = None
     like = None
@@ -459,15 +473,17 @@ def search_jobs(
     job_text = None
     ids_subq = None
 
-    if q:
-        normalized_family, normalized_title = normalize_title(q)
-        like = f"%{q.lower()}%"
+    keyword = intent.keyword
+    order = intent.ordering()
+    if keyword:
+        normalized_family, normalized_title = normalize_title(keyword)
+        like = f"%{keyword.lower()}%"
         like_norm = f"%{normalized_title.lower()}%"
 
         # Postgres query planning for large ORs across multiple joined tables is
         # extremely expensive (it can devolve into full table scans + hash joins).
         # Prefer a title-focused predicate that keeps queries index-friendly.
-        if is_postgres:
+        if is_postgres and not order:
             title_norm_stmt = select(TitleNorm.id)
             title_norm_clauses = [TitleNorm.canonical_title.ilike(like_norm)]
             if normalized_family and normalized_family != "other":
@@ -491,11 +507,23 @@ def search_jobs(
                 clauses.append(TitleNorm.family.ilike(f"%{normalized_family}%"))
             job_text = or_(*clauses)
 
+    elif intent.skills:
+        job_text = intent.skill_filter()
+    elif intent.place:
+        # A place-only query has no role to fall back to.
+        filters.append(
+            or_(
+                Location.city.ilike(intent.place),
+                Location.region.ilike(intent.place),
+                Location.raw.ilike(f"%{intent.place}%"),
+            )
+        )
+
     if filters:
         stmt_jobs = stmt_jobs.where(*filters)
 
     if q and job_text is not None:
-        if is_postgres:
+        if is_postgres and not order:
             # Fast probe to detect broad queries and pick a safer plan.
             probe_limit = 200
             stmt_probe = (
@@ -510,7 +538,7 @@ def search_jobs(
             if filters:
                 stmt_probe = stmt_probe.where(*filters)
             probe_rows = db.execute(
-                stmt_probe.order_by(JobPost.first_seen.desc()).limit(probe_limit)
+                stmt_probe.order_by(*recent_order).limit(probe_limit)
             ).all()
             is_broad = len(probe_rows) >= probe_limit
 
@@ -554,7 +582,7 @@ def search_jobs(
                 if filters:
                     recent_desc_subq = recent_desc_subq.where(*filters)
                 recent_desc_subq = (
-                    recent_desc_subq.order_by(JobPost.first_seen.desc())
+                    recent_desc_subq.order_by(*recent_order)
                     .limit(text_scan_limit)
                     .subquery()
                 )
@@ -574,14 +602,14 @@ def search_jobs(
                 if filters:
                     recent_req_subq = recent_req_subq.where(*filters)
                 recent_req_subq = (
-                    recent_req_subq.order_by(JobPost.first_seen.desc())
+                    recent_req_subq.order_by(*recent_order)
                     .limit(text_scan_limit)
                     .subquery()
                 )
 
                 branches = [
                     ids_base.where(JobPost.title_raw.ilike(like))
-                    .order_by(JobPost.first_seen.desc())
+                    .order_by(*recent_order)
                     .limit(candidate_limit),
                     select(recent_desc_subq.c.job_id)
                     .where(recent_desc_subq.c.text_value.ilike(like))
@@ -590,13 +618,13 @@ def search_jobs(
                     .where(recent_req_subq.c.text_value.ilike(like))
                     .limit(candidate_limit),
                     ids_base.where(TitleNorm.canonical_title.ilike(like_norm))
-                    .order_by(JobPost.first_seen.desc())
+                    .order_by(*recent_order)
                     .limit(candidate_limit),
                 ]
                 if normalized_family and normalized_family != "other":
                     branches.append(
                         ids_base.where(TitleNorm.family.ilike(f"%{normalized_family}%"))
-                        .order_by(JobPost.first_seen.desc())
+                        .order_by(*recent_order)
                         .limit(candidate_limit)
                     )
 
@@ -634,7 +662,7 @@ def search_jobs(
             stmt_facets = stmt_facets.where(JobPost.id.in_(select(ids_subq.c.job_id)))
         else:
             stmt_facets = stmt_facets.where(job_text)
-    stmt_facets = stmt_facets.order_by(JobPost.first_seen.desc()).limit(facet_limit)
+    stmt_facets = stmt_facets.order_by(*recent_order).limit(facet_limit)
 
     facet_rows = db.execute(stmt_facets).all()
     clusters = Counter()
@@ -674,7 +702,7 @@ def search_jobs(
 
     # Pagination: fetch limit+1 to compute has_more without an extra COUNT.
     page_rows = db.execute(
-        stmt_jobs.order_by(JobPost.first_seen.desc())
+        stmt_jobs.order_by(*order, *recent_order)
         .limit(int(limit) + 1)
         .offset(int(offset))
     ).all()
@@ -768,9 +796,7 @@ def search_jobs(
         entities = entities_by_job_id.get(jp.id)
 
         # Generate explanation
-        why_match = generate_match_explanation(
-            q, jp, title_norm, similarity_score, entities
-        )
+        why_match = match_reason(jp, loc, intent)
         curated_skills = extract_entity_skills(entities.skills if entities else None)
         top_skills = [item["value"] for item in curated_skills[:3]]
         quality_value = (
@@ -786,9 +812,7 @@ def search_jobs(
         )
         source_quality_score = get_source_quality_score(jp.source)
         source_quality_tier = get_source_quality_tier(source_quality_score)
-        posted_at = (
-            jp.first_seen.isoformat() if getattr(jp, "first_seen", None) else None
-        )
+        posted_at = publication_date(entities)
         county_value = None
         if loc:
             county_value = loc.region or loc.city or loc.raw
@@ -802,13 +826,11 @@ def search_jobs(
                 "location": format_location(loc),
                 "county": county_value,
                 "url": jp.url,
-                "source_url": getattr(jp, "source_url", None) or jp.url,
-                "application_url": (getattr(jp, "application_url", None) or jp.url),
                 "first_seen": jp.first_seen.isoformat()
                 if getattr(jp, "first_seen", None)
                 else None,
                 "posted_at": posted_at,
-                "apply_url": f"/r/apply/{jp.id}",
+                **link_fields(jp),
                 **build_salary_fields(jp, loc),
                 "tenure": jp.tenure,
                 "contract_type": jp.tenure,
@@ -860,14 +882,12 @@ def search_jobs(
         user_context["location"] = location
     if seniority:
         user_context["seniority"] = seniority
-    results = rank_results(results, q, user_context)
-
-    # If no results, provide suggestions
-    if not results and q:
-        return suggest_alternatives(db, q, location, seniority)
+    if not order:
+        results = rank_results(results, q, user_context)
 
     return build_search_response(
         results,
+        meta={"message": "No exact matches found"} if not results else {},
         total=int(total_jobs),
         limit=int(limit),
         offset=int(offset),
@@ -953,22 +973,16 @@ def log_search_serving(
 def search_by_degree(
     db: Session,
     degree: str,
-    location: str | None = None,
-    seniority: str | None = None,
+    stmt,
+    seniority,
+    limit: int,
+    offset: int,
+    intent: Preferences | None = None,
 ):
-    """Search jobs based on degree/field of study"""
-
-    # Get relevant career paths for the degree
+    """Apply career terms to the same filtered query as ordinary searches."""
     career_suggestions = get_careers_for_degree(degree)
-
-    # Search for jobs matching these career paths
-    stmt = (
-        select(JobPost, Organization, Location, TitleNorm)
-        .join(Organization, Organization.id == JobPost.org_id, isouter=True)
-        .join(Location, Location.id == JobPost.location_id, isouter=True)
-        .join(TitleNorm, TitleNorm.id == JobPost.title_norm_id, isouter=True)
-        .where(JobPost.is_active.is_(True))
-    )
+    if not career_suggestions:
+        return []
 
     # Build conditions for career-relevant jobs
     title_conditions = []
@@ -978,22 +992,8 @@ def search_by_degree(
 
     conditions = [or_(*title_conditions)]
 
-    # Apply location filter
-    if location:
-        like_loc = f"%{location.lower()}%"
-        conditions.append(
-            or_(
-                Location.city.ilike(like_loc),
-                Location.region.ilike(like_loc),
-                Location.country.ilike(like_loc),
-                Location.raw.ilike(like_loc),
-            )
-        )
-
-    # Apply seniority filter (default to entry level for degree searches)
-    if seniority:
-        conditions.append(JobPost.seniority.ilike(f"%{seniority.lower()}%"))
-    else:
+    # Preserve the degree search default unless the user chose a level.
+    if not seniority:
         conditions.append(
             or_(
                 JobPost.seniority.ilike("%entry%"),
@@ -1004,8 +1004,24 @@ def search_by_degree(
         )
 
     stmt = stmt.where(*conditions)
-    rows = db.execute(stmt.limit(20)).all()
+    order = intent.ordering() if intent else []
+    rows = db.execute(
+        stmt.order_by(*order, JobPost.first_seen.desc(), JobPost.id.desc())
+        .limit(limit)
+        .offset(offset)
+    ).all()
 
+    from ..db.models import JobEntities
+
+    ids = [job.id for job, *_ in rows]
+    entities = (
+        {
+            e.job_id: e
+            for e in db.scalars(select(JobEntities).where(JobEntities.job_id.in_(ids)))
+        }
+        if ids
+        else {}
+    )
     results = []
     for jp, org, loc, title_norm in rows:
         # Determine which career path this job matches
@@ -1015,7 +1031,9 @@ def search_by_degree(
                 matched_career = career
                 break
 
-        why_match = f"Matches {degree} background → {matched_career or 'relevant role'}"
+        why_match = match_reason(
+            jp, loc, intent or Preferences("", (), None), matched_career
+        )
 
         results.append(
             {
@@ -1031,140 +1049,13 @@ def search_by_degree(
                 "tenure": jp.tenure,
                 "seniority": jp.seniority,
                 "why_match": why_match,
+                **link_fields(jp),
                 "career_path": matched_career,
+                "posted_at": publication_date(entities.get(jp.id)),
             }
         )
 
     return results
-
-
-def suggest_alternatives(
-    db: Session,
-    original_query: str,
-    location: str | None = None,
-    seniority: str | None = None,
-):
-    """Suggest alternative searches when no results found"""
-
-    # Try broader search terms
-    normalized_family, normalized_title = normalize_title(original_query)
-
-    # Search by family instead of specific title
-    if normalized_family != "other":
-        stmt = (
-            select(JobPost, Organization, Location, TitleNorm)
-            .join(
-                Organization,
-                Organization.id == JobPost.org_id,
-                isouter=True,
-            )
-            .join(Location, Location.id == JobPost.location_id, isouter=True)
-            .join(
-                TitleNorm,
-                TitleNorm.id == JobPost.title_norm_id,
-                isouter=True,
-            )
-            .where(JobPost.is_active.is_(True))
-        )
-
-        conditions = [TitleNorm.family.ilike(f"%{normalized_family}%")]
-
-        if location:
-            like_loc = f"%{location.lower()}%"
-            conditions.append(
-                or_(
-                    Location.city.ilike(like_loc),
-                    Location.region.ilike(like_loc),
-                    Location.raw.ilike(like_loc),
-                )
-            )
-
-        stmt = stmt.where(*conditions)
-        rows = db.execute(stmt.limit(10)).all()
-
-        if rows:
-            results = []
-            for jp, org, loc, title_norm in rows:
-                results.append(
-                    {
-                        "id": jp.id,
-                        "title": jp.title_raw,
-                        "organization": org.name if org else "Unknown Company",
-                        "location": format_location(loc),
-                        "url": jp.url,
-                        **build_salary_fields(jp, loc),
-                        "why_match": (
-                            f"Broader match in "
-                            f"{normalized_family.replace('_', ' ')} field"
-                        ),
-                        "is_suggestion": True,
-                    }
-                )
-            return build_search_response(
-                results,
-                total=len(results),
-                limit=len(results),
-                offset=0,
-                has_more=False,
-                title_clusters=[],
-                companies_hiring=[],
-                selected={
-                    "title": None,
-                    "company": None,
-                    "role_family": normalized_family,
-                    "county": None,
-                    "sector": None,
-                    "high_confidence_only": False,
-                },
-                role_families=[],
-                seniority_buckets=[],
-                counties_hiring=[],
-                sectors_hiring=[],
-                meta={
-                    "suggestion": True,
-                    "original_query": original_query,
-                },
-            )
-
-    # Return empty with helpful message
-    return build_search_response(
-        [
-            {
-                "id": 0,
-                "title": "No exact matches found",
-                "organization": None,
-                "location": None,
-                "url": None,
-                "why_match": (
-                    f"Try broader terms like "
-                    f"'{normalized_family.replace('_', ' ')}' or check spelling"
-                ),
-                "is_suggestion": True,
-            }
-        ],
-        total=1,
-        limit=1,
-        offset=0,
-        has_more=False,
-        title_clusters=[],
-        companies_hiring=[],
-        selected={
-            "title": None,
-            "company": None,
-            "role_family": normalized_family if normalized_family != "other" else None,
-            "county": None,
-            "sector": None,
-            "high_confidence_only": False,
-        },
-        role_families=[],
-        seniority_buckets=[],
-        counties_hiring=[],
-        sectors_hiring=[],
-        meta={
-            "suggestion": True,
-            "original_query": original_query,
-        },
-    )
 
 
 def generate_match_explanation(

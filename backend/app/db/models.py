@@ -7,6 +7,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    LargeBinary,
     String,
     Text,
 )
@@ -130,6 +131,9 @@ class JobDedupeMap(Base):
     reviewed_by: Mapped[int | None] = mapped_column(
         ForeignKey("users.id"), nullable=True
     )
+    # PIPE-02: persisted 128-permutation MinHash values so incremental dedupe
+    # does not rebuild signatures from raw descriptions on every run.
+    minhash_signature: Mapped[bytes | None] = mapped_column(LargeBinary, nullable=True)
 
 
 class JobEntities(Base):
@@ -145,6 +149,15 @@ class JobEntities(Base):
 
 class JobEmbedding(Base):
     __tablename__ = "job_embeddings"
+    __table_args__ = (
+        Index(
+            "uq_job_embeddings_job_model",
+            "job_id",
+            "model_name",
+            unique=True,
+        ),
+        Index("ix_job_embeddings_model_name", "model_name"),
+    )
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     job_id: Mapped[int] = mapped_column(ForeignKey("job_post.id"))
     model_name: Mapped[str] = mapped_column(String(100))

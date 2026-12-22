@@ -87,6 +87,8 @@ def test_valid_round_trip_signs_in(client, google):
     resp = client.get("/api/auth/google/callback", params={"code": "c", "state": state})
     assert resp.status_code == 200, resp.text
     assert resp.json()["access_token"]
+    assert resp.json()["new_account"] is True
+    assert client.get("/api/auth/profile").status_code == 200
     assert google["token_request"]["redirect_uri"] == CALLBACK
     assert client.cookies.get(settings.AUTH_COOKIE_ACCESS_NAME)
     assert client.get("/api/auth/me").json()["email"] == "seeker@test.local"

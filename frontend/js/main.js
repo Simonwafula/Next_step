@@ -11,6 +11,9 @@ const saveSearchAlertBtn = document.getElementById('saveSearchAlertBtn');
 const guidedResults = document.getElementById('guidedResults');
 const guidedResultsGrid = document.getElementById('guidedResultsGrid');
 const guidedModeError = document.getElementById('guidedModeError');
+const filterToggle = document.getElementById('filterToggle');
+const filterCount = document.getElementById('filterCount');
+const clearSearch = document.getElementById('clearSearch');
 const resultsFilters = document.getElementById('resultsFilters');
 const marketPulse = document.getElementById('marketPulse');
 const marketPulseTitle = document.getElementById('marketPulseTitle');
@@ -97,7 +100,13 @@ const pendingProfileKey = 'nextstep_pending_profile';
 let selectedTitleCluster = null;
 let selectedCompany = null;
 let selectedRoleFamily = null;
-let selectedSeniority = null;
+const searchPages = document.getElementById('searchPages');
+const previousPage = document.getElementById('previousPage');
+const nextPage = document.getElementById('nextPage');
+const pageSize = 20;
+let pageOffset = 0;
+let searchVersion = 0;
+let activeQuery = '';
 let selectedCounty = null;
 let selectedSector = null;
 let highConfidenceOnly = false;
@@ -111,26 +120,18 @@ const saveAuth = (payload) => {
     localStorage.setItem(authStorageKey, JSON.stringify(payload));
 };
 
-const getAuth = () => {
-    const raw = localStorage.getItem(authStorageKey);
-    if (!raw) return null;
-    try {
-        return JSON.parse(raw);
-    } catch (error) {
-        return null;
-    }
-};
+const getAuth = () => session.getAuth();
 
 const clearAuth = () => {
     localStorage.removeItem(authStorageKey);
 };
 
 const savePendingProfile = (payload) => {
-    localStorage.setItem(pendingProfileKey, JSON.stringify(payload));
+    window.sessionStorage.setItem(pendingProfileKey, JSON.stringify(payload));
 };
 
 const clearPendingProfile = () => {
-    localStorage.removeItem(pendingProfileKey);
+    window.sessionStorage.removeItem(pendingProfileKey);
 };
 
 const resetAuthState = () => {
@@ -222,19 +223,19 @@ const redirectAfterAuth = (user) => {
 };
 
 const openAuthModal = (view) => {
-    authModal.classList.add('active');
-    authModal.setAttribute('aria-hidden', 'false');
     setAuthView(view);
+    if (!authModal.open) authModal.showModal();
+    authViews[view].querySelector('input')?.focus({ preventScroll: true });
 };
 
 const closeAuthModal = () => {
-    authModal.classList.remove('active');
-    authModal.setAttribute('aria-hidden', 'true');
+    authModal.close?.();
 };
 
 const setAuthView = (view) => {
     authTabs.forEach((tab) => {
         tab.classList.toggle('active', tab.dataset.authTab === view);
+        tab.setAttribute('aria-pressed', String(tab.dataset.authTab === view));
     });
     Object.entries(authViews).forEach(([key, element]) => {
         element.classList.toggle('active', key === view);
@@ -242,34 +243,14 @@ const setAuthView = (view) => {
     setAuthError(signinError, '');
     setAuthError(signupError, '');
     setResetMessage('');
-};
-
-const requestJson = async (url, options = {}) => {
-    const response = await fetch(url, options);
-    if (!response.ok) {
-        const errorPayload = await response.json().catch(() => ({}));
-        const message = errorPayload.detail || `Request failed (${response.status})`;
-        const error = new Error(message);
-        error.status = response.status;
-        throw error;
+    if (authModal.open) {
+        authModal.querySelector('.auth-card').scrollTop = 0;
+        authViews[view].querySelector('input')?.focus({ preventScroll: true });
     }
-    return response.json();
 };
 
-const ensureProfileData = async (token, location, skillsMap) => {
-    if (!location && (!skillsMap || !Object.keys(skillsMap).length)) return;
-    const payload = {};
-    if (location) payload.preferred_locations = [location];
-    if (skillsMap && Object.keys(skillsMap).length) payload.skills = skillsMap;
-    await requestJson(`${apiBase}/auth/profile`, {
-        method: 'PUT',
-        headers: {
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(payload),
-    });
-};
+const session = window.NEXTSTEP_SESSION.createSession({ apiBase });
+const { requestJson } = session;
 
 const parseSkills = (value) => {
     if (!value) return {};
@@ -297,6 +278,7 @@ const startGoogleAuth = async (context) => {
 
 const setAuthError = (element, message) => {
     if (!element) return;
+    element.classList.remove('success');
     element.textContent = message || '';
 };
 
@@ -458,6 +440,7 @@ const syncUserActionState = async (token, options = {}) => {
         }).catch(() => ({ applications: [] })),
     ]);
 
+    if (options.version !== undefined && options.version !== searchVersion) return;
     const savedItems = Array.isArray(savedPayload.saved_jobs)
         ? savedPayload.saved_jobs
         : [];
@@ -634,9 +617,6 @@ const loadAccountData = async (token) => {
         currentUserProfile = profile;
         const location = (profile.preferred_locations || [])[0];
         profileLocation.textContent = location || 'Not set';
-        if (location && !locationFilter.value) {
-            locationFilter.value = location;
-        }
         renderSkills(profile.skills || {});
     } catch (error) {
         currentUserProfile = null;
@@ -779,7 +759,7 @@ const renderMarketPulseList = (target, items = [], keyName, emptyMessage) => {
 const renderMarketPulseChart = (series = []) => {
     if (!marketPulseChart) return;
     if (!series.length) {
-        marketPulseChart.innerHTML = '<p class="panel-note">No signal yet.</p>';
+        marketPulseChart.innerHTML = '<p class="panel-note">No trend data yet.</p>';
         return;
     }
     const maxCount = Math.max(...series.map((item) => Number(item.job_count || 0)), 1);
@@ -807,12 +787,12 @@ const renderMarketPulse = (payload) => {
     const queryLabel = payload?.query || 'all active jobs';
     if (marketPulseTitle) {
         marketPulseTitle.textContent = payload?.query
-            ? `Hiring signal for ${payload.query}`
-            : 'Latest hiring signal';
+            ? `Hiring for ${payload.query}`
+            : 'Jobs by month';
     }
     if (marketPulseWindow) {
         marketPulseWindow.textContent = payload
-            ? `${payload.period} · ${payload.window_days} days`
+            ? `Last ${payload.window_days} days`
             : 'Unavailable';
     }
     if (marketPulseSummary) {
@@ -836,7 +816,7 @@ const renderMarketPulse = (payload) => {
     renderMarketPulseList(marketPulseCompanies, payload?.top_companies || [], 'company', 'No company data yet.');
 };
 
-const fetchMarketPulse = async (query = '') => {
+const fetchMarketPulse = async (query = '', version = searchVersion) => {
     if (!marketPulse) return;
     const params = new URLSearchParams({
         period: 'monthly',
@@ -847,54 +827,53 @@ const fetchMarketPulse = async (query = '') => {
     if (cleanedQuery) params.set('query', cleanedQuery);
     try {
         const payload = await requestJson(`${apiBase}/analytics/market-pulse?${params.toString()}`);
-        renderMarketPulse(payload);
+        if (version === searchVersion) renderMarketPulse(payload);
     } catch (error) {
+        if (version !== searchVersion) return;
         renderMarketPulse(null);
         console.error('Failed to load market pulse:', error);
     }
 };
 
-const fetchJobMatch = async (token, jobId) => {
+const fetchJobMatches = async (token, items) => {
+    const params = new URLSearchParams();
+    for (const item of items) {
+        const id = item.id || item.job_id;
+        if (id) params.append('job_ids', id);
+    }
     try {
-        return await requestJson(`${apiBase}/users/job-match/${jobId}`, {
+        const data = await requestJson(`${apiBase}/users/job-matches?${params}`, {
             headers: { Authorization: `Bearer ${token}` },
         });
-    } catch (error) {
-        return null;
+        return new Map(data.matches.map((match) => [match.job_id, match]));
+    } catch {
+        return new Map();
     }
 };
 
-const renderResults = async (items) => {
+const renderResults = async (items, version, offset, hasMore) => {
     resultsGrid.innerHTML = '';
 
     if (!items.length) {
         resultsMeta.textContent = 'No matches yet. Try another skill or course.';
         resultsTitle.textContent = 'No results';
-        if (resultsFilters) resultsFilters.hidden = true;
         return;
     }
 
-    resultsMeta.textContent = `${items.length} openings found.`;
-    resultsTitle.textContent = 'Openings you can act on';
+    resultsMeta.textContent = offset || hasMore
+        ? `Showing openings ${offset + 1}–${offset + items.length}`
+        : `${items.length} opening${items.length === 1 ? '' : 's'} found.`;
+    resultsTitle.textContent = activeQuery ? `Jobs for “${activeQuery}”` : 'Latest openings';
 
     const auth = getAuth();
     const token = auth?.access_token;
-    const matchByJobId = new Map();
-
+    let matchByJobId = new Map();
     if (token) {
-        const matchRequests = items.map(async (item) => {
-            const jobId = item.id || item.job_id;
-            if (!jobId) return;
-
-            const matchData = await fetchJobMatch(token, jobId);
-            if (matchData && typeof matchData.match_percentage === 'number') {
-                matchByJobId.set(jobId, matchData);
-            }
-        });
-        await Promise.all([
-            syncUserActionState(token),
-            Promise.all(matchRequests),
+        [matchByJobId] = await Promise.all([
+            fetchJobMatches(token, items),
+            syncUserActionState(token, { version }),
         ]);
+        if (version !== searchVersion) return;
     }
 
     items.forEach((item) => {
@@ -902,15 +881,21 @@ const renderResults = async (items) => {
         card.className = 'result-card';
         const jobId = item.id || item.job_id;
         const matchData = jobId ? matchByJobId.get(jobId) : null;
-        const org = escapeHtml(item.organization || item.org || 'Unknown organization');
+        const company = item.organization || item.org || '';
+        const hasName = company && !/^unknown/i.test(company);
+        const org = escapeHtml(hasName ? company : 'Employer not listed');
+        const initials = hasName
+            ? escapeHtml(company.trim().split(/\s+/).slice(0, 2).map(word => word[0]).join('').toUpperCase())
+            : '<svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>';
         const location = escapeHtml(
             item.location || item.location_raw || 'Location unspecified'
         );
         const salaryText = item.salary_range
             ? `${item.salary_estimated ? 'Estimated: ' : ''}${item.salary_range}`
             : 'Salary not provided';
-        const applyLink = escapeHtml(safeUrl(item.apply_url || item.url));
-        const hasApplyLink = Boolean(item.apply_url || item.url);
+        const actionLabel = item.action === 'apply' ? 'Apply' : 'View listing';
+        const applyLink = escapeHtml(safeUrl(item.apply_url));
+        const hasApplyLink = ['apply', 'listing'].includes(item.action) && applyLink !== '#';
         const matchLabel = matchData
             ? `${matchData.match_percentage}% match`
             : '';
@@ -945,19 +930,18 @@ const renderResults = async (items) => {
         const contractLabel = item.contract_type
             ? escapeHtml(item.contract_type)
             : '';
-        const postedLabel = item.posted_at
-            ? escapeHtml(new Date(item.posted_at).toLocaleDateString())
-            : '';
-        const roleFamilyLabel = item.role_family
-            ? escapeHtml(item.role_family)
-            : '';
-        const metaExtra = [contractLabel, roleFamilyLabel, postedLabel].filter(Boolean).join(' · ');
+        const published = new Date(item.posted_at || '');
+        const hasPublisherDate = !Number.isNaN(published.getTime());
+        const date = hasPublisherDate ? published : new Date(item.first_seen || '');
+        const postedLabel = Number.isNaN(date.getTime()) ? '' : date.toLocaleDateString('en-KE', {
+            day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+        });
         const canPersist = Boolean(token && Number.isInteger(jobId) && jobId > 0);
         const isSaved = canPersist && savedJobIds.has(jobId);
         const isTracked = canPersist && trackedJobIds.has(jobId);
         const actionsHtml = [
             hasApplyLink
-                ? `<a class="solid-btn btn-sm" href="${applyLink}" target="_blank" rel="noopener">Apply</a>`
+                ? `<a class="solid-btn btn-sm" href="${applyLink}" target="_blank" rel="noopener">${actionLabel} <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#external"></use></svg><span class="sr-only"> in a new tab</span></a>`
                 : '',
             canPersist
                 ? `<button type="button" class="ghost-btn btn-sm js-save-job ${isSaved ? 'btn-saved' : ''}" ${isSaved ? 'disabled' : ''}>${isSaved ? 'Saved' : 'Save'}</button>`
@@ -967,21 +951,26 @@ const renderResults = async (items) => {
                 : '',
         ].filter(Boolean).join('');
 
+        const matchReason = item.why_match && activeQuery
+            ? `<p class="reason">${escapeHtml(item.why_match)}</p>` : '';
         card.innerHTML = `
-            <div class="result-card-header">
+            <div class="monogram" aria-hidden="true">${initials}</div>
+            <div class="job-info">
                 <h3 class="result-title">${escapeHtml(item.title || 'Untitled role')}</h3>
-                ${qualityTag}
+                <p class="employer">${org}</p>
+                <div class="result-meta">
+                    <span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"></use></svg>${location}</span>
+                    ${contractLabel ? `<span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bag"></use></svg>${contractLabel}</span>` : ''}
+                    ${postedLabel ? `<span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg>${hasPublisherDate ? 'Posted' : 'First seen by NextStep'} ${postedLabel}</span>` : ''}
+                </div>
+                ${item.salary_range ? `<p class="salary">${escapeHtml(salaryText)}</p>` : ''}
+                ${matchLabel ? `<p class="result-match">${escapeHtml(matchLabel + missingLabel)}</p>` : ''}
+                ${qualityTag || skillTags ? `<div class="result-skills">${qualityTag}${skillTags}</div>` : ''}
+                ${matchReason}
+                ${qualityNotes.length ? `<p class="quality-notes">${escapeHtml(qualityNotes.join(' · '))}</p>` : ''}
             </div>
-            <div class="result-meta">${org} · ${location}</div>
-            ${metaExtra ? `<div class="result-meta">${metaExtra}</div>` : ''}
-            <div class="result-meta">${escapeHtml(salaryText)}</div>
-            ${qualityNotes.length ? `<div class="result-meta">${escapeHtml(qualityNotes.join(' · '))}</div>` : ''}
-            ${skillTags ? `<div class="result-skills">${skillTags}</div>` : ''}
-            ${matchLabel
-                ? `<div class="result-match">${escapeHtml(`${matchLabel}${missingLabel}`)}</div>`
-                : ''}
             ${actionsHtml ? `<div class="result-actions">${actionsHtml}</div>` : ''}
-            ${canPersist ? '<p class="result-action-status"></p>' : ''}
+            ${canPersist ? '<p class="result-action-status" role="status"></p>' : ''}
         `;
 
         if (canPersist) {
@@ -1013,13 +1002,10 @@ const renderAggregates = (payload) => {
     const counties = Array.isArray(payload.counties_hiring) ? payload.counties_hiring : [];
     const sectors = Array.isArray(payload.sectors_hiring) ? payload.sectors_hiring : [];
 
-    const hasFacets = roleFamilies.length || seniorityBuckets.length || counties.length || sectors.length;
-    if (!hasFacets) {
-        resultsFilters.hidden = true;
-        return;
-    }
-
-    resultsFilters.hidden = false;
+    const count = Object.keys(currentSearchFilters()).length;
+    filterCount.textContent = count ? `Filters (${count})` : 'Filters';
+    filterToggle.hidden = false;
+    resultsFilters.hidden = filterToggle.getAttribute?.('aria-expanded') !== 'true';
 
     const makeChip = ({ label, pressed, onClick }) => {
         const btn = document.createElement('button');
@@ -1034,9 +1020,12 @@ const renderAggregates = (payload) => {
     const renderFacet = (el, items, labelKey, selected, onSelect, onClear) => {
         if (!el) return;
         el.innerHTML = '';
-        if (!items.length) { el.closest('.filter-block')?.classList.add('empty'); return; }
+        if (!items.length && !selected) { el.closest('.filter-block')?.classList.add('empty'); return; }
         el.closest('.filter-block')?.classList.remove('empty');
         el.appendChild(makeChip({ label: 'All', pressed: !selected, onClick: onClear }));
+        if (selected && !items.some((row) => row[labelKey] === selected)) {
+            el.appendChild(makeChip({ label: selected, pressed: true, onClick: onClear }));
+        }
         items.slice(0, 20).forEach((row) => {
             const value = row[labelKey];
             el.appendChild(makeChip({
@@ -1051,9 +1040,15 @@ const renderAggregates = (payload) => {
         (v) => { selectedRoleFamily = v; fetchResults(); },
         () => { selectedRoleFamily = null; fetchResults(); }
     );
-    renderFacet(seniorityClustersEl, seniorityBuckets, 'seniority', selectedSeniority,
-        (v) => { selectedSeniority = v; fetchResults(); },
-        () => { selectedSeniority = null; fetchResults(); }
+    const setSeniority = (value) => {
+        if (value && !Array.from(seniorityFilter.options).some((opt) => opt.value === value)) {
+            seniorityFilter.add(new Option(value, value));
+        }
+        seniorityFilter.value = value;
+        fetchResults();
+    };
+    renderFacet(seniorityClustersEl, seniorityBuckets, 'seniority', seniorityFilter.value,
+        setSeniority, () => setSeniority('')
     );
     renderFacet(countyClustersEl, counties, 'county', selectedCounty,
         (v) => { selectedCounty = v; fetchResults(); },
@@ -1079,27 +1074,29 @@ const renderAggregates = (payload) => {
     }
 };
 
-const fetchResults = async () => {
+const fetchResults = async (offset = 0, initial = false) => {
     const query = searchInput.value.trim();
-    if (!query) return;
 
+    const version = ++searchVersion;
+    if (query !== activeQuery) {
+        selectedRoleFamily = selectedCounty = selectedSector = null;
+        highConfidenceOnly = false;
+        activeQuery = query;
+        offset = 0;
+    }
+    searchPages.hidden = true;
+    resultsGrid.innerHTML = '';
     resultsMeta.textContent = 'Searching...';
     resultsTitle.textContent = 'Finding matches';
     updateSearchAlertButtonVisibility();
-    fetchMarketPulse(query);
+    clearSearch.hidden = !(query || Object.keys(currentSearchFilters()).length);
+    resultsGrid.setAttribute('aria-busy', 'true');
+    fetchMarketPulse(query, version);
 
     const params = new URLSearchParams({
-        q: query,
+        q: query, limit: pageSize, offset, ...currentSearchFilters(),
     });
-    if (locationFilter.value) params.append('location', locationFilter.value);
-    if (seniorityFilter.value) params.append('seniority', seniorityFilter.value);
-    if (selectedTitleCluster) params.append('title', selectedTitleCluster);
-    if (selectedCompany) params.append('company', selectedCompany);
-    if (selectedRoleFamily) params.append('role_family', selectedRoleFamily);
-    if (selectedCounty) params.append('county', selectedCounty);
-    if (selectedSector) params.append('sector', selectedSector);
-    if (highConfidenceOnly) params.append('high_confidence_only', 'true');
-    if (currentGuidedMode !== 'jobs') {
+    if (currentGuidedMode !== 'jobs' && query) {
         params.append('mode', currentGuidedMode);
         if (currentUserProfile?.skills && !params.get('skills')) {
             const profileSkills = Object.keys(currentUserProfile.skills);
@@ -1114,28 +1111,66 @@ const fetchResults = async () => {
     }
 
     try {
-        const response = await fetch(`${apiBase}/search?${params.toString()}`);
-        if (!response.ok) {
-            throw new Error(`Server responded ${response.status}`);
-        }
-
-        const payload = await response.json();
-        const rawItems = Array.isArray(payload?.results) ? payload.results : [];
+        const token = getAuth()?.access_token;
+        const options = currentGuidedMode !== 'jobs' && token
+            ? { headers: { Authorization: `Bearer ${token}` } }
+            : {};
+        const payload = await requestJson(`${apiBase}/search?${params}`, options);
+        if (version !== searchVersion) return;
+        const rawItems = Array.isArray(payload?.results)
+            ? payload.results.filter((item) => item.id || item.job_id)
+            : [];
         renderGuidedResults(payload, currentGuidedMode);
         renderAggregates(payload);
-        await renderResults(rawItems);
+        await renderResults(rawItems, version, offset, payload.has_more);
+        if (version !== searchVersion) return;
+        pageOffset = offset;
+        previousPage.disabled = offset === 0;
+        nextPage.disabled = !payload.has_more;
+        searchPages.hidden = !offset && !payload.has_more;
         updateSearchAlertButtonVisibility();
-        document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        if (!initial && resultsFilters.hidden) {
+            resultsTitle.focus?.({ preventScroll: true });
+            document.getElementById('results').scrollIntoView({ block: 'start' });
+        }
     } catch (error) {
-        resultsMeta.textContent = 'We could not reach the API. Is the backend running?';
+        if (version !== searchVersion) return;
+        resultsMeta.textContent = 'We could not load jobs. Please retry your search.';
         resultsTitle.textContent = 'Search unavailable';
         resultsGrid.innerHTML = '';
         renderGuidedResults({ guided_results: null, mode_error: null }, 'jobs');
         if (resultsFilters) resultsFilters.hidden = true;
         updateSearchAlertButtonVisibility();
-        console.error(error);
+        filterToggle.hidden = true;
+        const retry = document.createElement('button');
+        retry.className = 'ghost-btn';
+        retry.textContent = 'Try again';
+        retry.addEventListener('click', () => fetchResults(offset));
+        resultsGrid.appendChild(retry);
+    } finally {
+        if (version === searchVersion) resultsGrid.setAttribute('aria-busy', 'false');
     }
 };
+
+filterToggle.addEventListener('click', () => {
+    resultsFilters.hidden = !resultsFilters.hidden;
+    filterToggle.setAttribute('aria-expanded', String(!resultsFilters.hidden));
+});
+clearSearch.addEventListener('click', () => {
+    searchInput.value = locationFilter.value = seniorityFilter.value = '';
+    selectedRoleFamily = selectedCounty = selectedSector = null;
+    highConfidenceOnly = false;
+    setGuidedMode('jobs', { refresh: false });
+    filterToggle.setAttribute('aria-expanded', 'false');
+    fetchResults();
+});
+
+previousPage.addEventListener('click', () => fetchResults(Math.max(0, pageOffset - pageSize)));
+nextPage.addEventListener('click', () => fetchResults(pageOffset + pageSize));
+seniorityFilter.addEventListener('change', () => {
+    fetchResults();
+});
+locationFilter.addEventListener('input', () => { searchPages.hidden = true; });
 
 form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -1146,18 +1181,14 @@ focusSearchBtn.addEventListener('click', () => {
     searchInput.focus();
 });
 
-// High-confidence toggle
-const highConfidenceToggle = document.getElementById('highConfidenceToggle');
-if (highConfidenceToggle) {
-    highConfidenceToggle.addEventListener('change', () => {
-        highConfidenceOnly = highConfidenceToggle.checked;
-        if (searchInput.value.trim()) {
-            fetchResults();
-        }
-    });
-}
-
-fetchMarketPulse();
+document.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    searchInput.value = params.get('q') || searchInput.value;
+    activeQuery = searchInput.value.trim();
+    selectedCounty = params.get('county');
+    selectedSector = params.get('sector');
+    fetchResults(0, !(selectedCounty || selectedSector || activeQuery));
+});
 
 const chips = document.querySelectorAll('.chips .chip');
 chips.forEach((chip) => {
@@ -1202,6 +1233,9 @@ authTabs.forEach((tab) => {
 
 signinForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submit = signinForm.querySelector('button[type="submit"]');
+    if (submit.disabled) return;
+    submit.disabled = true;
     setAuthError(signinError, '');
     const email = document.getElementById('signinEmail').value.trim();
     const password = document.getElementById('signinPassword').value;
@@ -1217,25 +1251,29 @@ signinForm.addEventListener('submit', async (event) => {
             body,
         });
         saveAuth(data);
-        setAuthState(data.user);
-        await loadAccountData(data.access_token);
         closeAuthModal();
         redirectAfterAuth(data.user);
     } catch (error) {
         setAuthError(signinError, error.message);
+    } finally {
+        submit.disabled = false;
     }
 });
 
 signupForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submit = signupForm.querySelector('button[type="submit"]');
+    if (submit.disabled) return;
+    submit.disabled = true;
     setAuthError(signupError, '');
     const payload = {
         full_name: document.getElementById('signupName').value.trim(),
         email: document.getElementById('signupEmail').value.trim(),
         password: document.getElementById('signupPassword').value,
     };
-    const location = document.getElementById('signupLocation').value;
-    const skills = parseSkills(document.getElementById('signupSkills').value);
+    const location = document.getElementById('signupLocation').value.trim();
+    payload.preferred_locations = location ? [location] : [];
+    payload.skills = parseSkills(document.getElementById('signupSkills').value);
 
     try {
         const data = await requestJson(`${apiBase}/auth/register`, {
@@ -1244,13 +1282,12 @@ signupForm.addEventListener('submit', async (event) => {
             body: JSON.stringify(payload),
         });
         saveAuth(data);
-        await ensureProfileData(data.access_token, location, skills);
-        setAuthState(data.user);
-        await loadAccountData(data.access_token);
         closeAuthModal();
         redirectAfterAuth(data.user);
     } catch (error) {
         setAuthError(signupError, error.message);
+    } finally {
+        submit.disabled = false;
     }
 });
 
@@ -1283,8 +1320,9 @@ resetConfirmForm.addEventListener('submit', async (event) => {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ token, new_password: newPassword }),
         });
-        setResetMessage('Password updated. You can sign in now.');
         setAuthView('signin');
+        signinError.classList.add('success');
+        signinError.textContent = 'Password updated. You can sign in now.';
     } catch (error) {
         setResetMessage(error.message, true);
     }
@@ -1310,17 +1348,19 @@ googleButtons.forEach((button) => {
 
 logoutBtn.addEventListener('click', async () => {
     logoutBtn.disabled = true;
-    const result = await window.NEXTSTEP_SESSION.createSession({
-        apiBase,
-        storageKey: authStorageKey,
-    }).signOut();
+    const result = await session.signOut();
     logoutBtn.disabled = false;
     if (!result.ok) {
         window.alert(result.message);
         return;
     }
+    ++searchVersion;
     resetAuthState();
-    userDropdown.classList.remove('active');
+    resultsGrid.innerHTML = '';
+    searchPages.hidden = true;
+    resultsMeta.textContent = 'Search again to see public results.';
+    resultsTitle.textContent = 'Signed out';
+    closeUserMenu();
 });
 
 const bootstrapAuth = async () => {
@@ -1334,9 +1374,11 @@ const bootstrapAuth = async () => {
         const me = await requestJson(`${apiBase}/auth/me`, {
             headers: { Authorization: `Bearer ${existingAuth.access_token}` },
         });
-        saveAuth({ ...existingAuth, user: me });
+        const current = getAuth();
+        if (!current || (current.user?.id && current.user.id !== me.id)) return;
+        saveAuth({ ...current, user: me });
         setAuthState(me);
-        await loadAccountData(existingAuth.access_token);
+        await loadAccountData(current.access_token);
     } catch (error) {
         if (error.status === 401 || error.status === 403) {
             resetAuthState();
@@ -1350,23 +1392,42 @@ const bootstrapAuth = async () => {
     }
 };
 
-bootstrapAuth();
-
-userMenuBtn.addEventListener('click', () => {
-    userDropdown.classList.toggle('active');
-});
-
-document.addEventListener('click', (event) => {
-    if (!userDropdown.contains(event.target) && !userMenuBtn.contains(event.target)) {
-        userDropdown.classList.remove('active');
+bootstrapAuth().then(() => {
+    const next = new URLSearchParams(window.location.search).get('next');
+    if (safeLocalDestination(next) && !getAuth()?.access_token) openAuthModal('signin');
+    if (window.location.hash === '#alerts' && getAuth()?.access_token) {
+        setAccountTab('alerts');
+        accountSection.scrollIntoView();
     }
 });
+
+const closeUserMenu = () => {
+    userMenuBtn.setAttribute('aria-expanded', 'false');
+    userDropdown.classList.remove('active');
+};
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && userDropdown.classList.contains('active')) {
+        closeUserMenu();
+        userMenuBtn.focus();
+    }
+});
+userMenuBtn.addEventListener('click', () => {
+    userMenuBtn.setAttribute('aria-expanded', String(userDropdown.classList.toggle('active')));
+});
+
+const closeMenuOutside = (event) => {
+    if (!userDropdown.contains(event.target) && !userMenuBtn.contains(event.target)) {
+        closeUserMenu();
+    }
+};
+document.addEventListener('click', closeMenuOutside);
+document.addEventListener('focusin', closeMenuOutside);
 
 accountTabs.forEach((button) => {
     button.addEventListener('click', () => {
         setAccountTab(button.dataset.accountTab);
         accountSection.scrollIntoView({ behavior: 'smooth' });
-        userDropdown.classList.remove('active');
+        closeUserMenu();
     });
 });
 
@@ -1374,7 +1435,7 @@ dropdownTabs.forEach((button) => {
     button.addEventListener('click', () => {
         setAccountTab(button.dataset.accountTab);
         accountSection.scrollIntoView({ behavior: 'smooth' });
-        userDropdown.classList.remove('active');
+        closeUserMenu();
     });
 });
 

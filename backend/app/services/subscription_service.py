@@ -7,6 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..db.models import PaymentOrder, User, UserNotification
+from .pesapal_service import PesapalError, pesapal_service
 
 logger = logging.getLogger(__name__)
 
@@ -41,7 +42,7 @@ class SubscriptionService:
                 ],
             },
         }
-        self._providers = {"stripe", "mpesa"}
+        self._providers = {"stripe", "mpesa", "pesapal"}
 
     def list_plans(self) -> list[dict]:
         return list(self._plans.values())
@@ -70,6 +71,12 @@ class SubscriptionService:
                 detail="Unsupported payment provider",
             )
 
+        if provider == "pesapal" and not pesapal_service.is_configured():
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Pesapal payments are not configured",
+            )
+
         # The order fixes what a later settlement must match (AUD-08).
         order = PaymentOrder(
             user_id=user.id,
@@ -83,6 +90,9 @@ class SubscriptionService:
         db.commit()
         db.refresh(order)
         checkout_id = order.order_ref
+
+        if provider == "pesapal":
+            return self._start_pesapal_checkout(db, user, order, plan)
 
         # Placeholder URLs until real provider checkout lands (AUD-09).
         if provider == "stripe":
@@ -102,6 +112,52 @@ class SubscriptionService:
             "amount": plan["amount"],
             "currency": plan["currency"],
             "checkout_url": checkout_url,
+            "user_id": user.id,
+        }
+
+    def _start_pesapal_checkout(
+        self,
+        db: Session,
+        user: User,
+        order: PaymentOrder,
+        plan: dict,
+    ) -> dict:
+        """Submit the persisted order to Pesapal and return its payment URL."""
+        try:
+            result = pesapal_service.submit_order(
+                order_ref=order.order_ref,
+                amount=order.amount,
+                currency=order.currency,
+                description=f"{plan['name']} - NextStep Careers",
+                email=user.email,
+                full_name=user.full_name,
+                phone_number=getattr(user, "phone", None),
+            )
+        except PesapalError as exc:
+            order.status = "failed"
+            order.failure_reason = str(exc)[:255]
+            db.commit()
+            logger.warning(
+                "Pesapal checkout failed for order %s: %s", order.order_ref, exc
+            )
+            raise HTTPException(
+                status_code=status.HTTP_502_BAD_GATEWAY,
+                detail="Could not start Pesapal checkout. Please try again.",
+            ) from exc
+
+        order.provider_ref = result["order_tracking_id"]
+        db.commit()
+        db.refresh(order)
+        return {
+            "checkout_id": order.order_ref,
+            "order_ref": order.order_ref,
+            "status": order.status,
+            "provider": order.provider,
+            "plan_code": order.plan_code,
+            "amount": order.amount,
+            "currency": order.currency,
+            "checkout_url": result["redirect_url"],
+            "order_tracking_id": result["order_tracking_id"],
             "user_id": user.id,
         }
 

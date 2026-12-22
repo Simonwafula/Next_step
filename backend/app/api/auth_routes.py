@@ -11,7 +11,7 @@ from fastapi import (
 )
 from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.orm import Session
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field, field_validator
 import hmac
 import secrets
 
@@ -21,10 +21,11 @@ import uuid
 from ..db.database import get_db
 from ..services.auth_service import (
     auth_service,
+    calculate_profile_completeness,
     get_current_user,
     is_admin_user,
 )
-from ..db.models import User, UserProfile
+from ..db.models import User
 from ..core.config import settings
 from ..core.rate_limiter import rate_limit
 from ..services.email_service import send_password_reset_email
@@ -35,10 +36,19 @@ router = APIRouter()
 # Pydantic models for request/response
 class UserCreate(BaseModel):
     email: EmailStr
-    password: str
-    full_name: str
+    password: str = Field(min_length=8)
+    full_name: str = Field(max_length=255)
+    skills: dict[str, float] = Field(default_factory=dict)
+    preferred_locations: list[str] = Field(default_factory=list)
     phone: str | None = None
     whatsapp_number: str | None = None
+
+    @field_validator("full_name")
+    @classmethod
+    def valid_name(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Please enter your full name")
+        return value.strip()
 
 
 class UserResponse(BaseModel):
@@ -62,17 +72,19 @@ class Token(BaseModel):
     token_type: str
     expires_in: int
     user: UserResponse
+    new_account: bool = False
 
 
 class ProfileUpdate(BaseModel):
-    current_role: str = None
-    experience_level: str = None
+    full_name: str | None = Field(default=None, max_length=255)
+    current_role: str = Field(default=None, max_length=255)
+    experience_level: str = Field(default=None, max_length=50)
     education: str = None
     skills: Dict[str, float] = None
     career_goals: str = None
-    preferred_locations: list = None
+    preferred_locations: list[str] = None
     salary_expectations: Dict[str, Any] = None
-    linkedin_url: str = None
+    linkedin_url: str = Field(default=None, max_length=500)
     portfolio_url: str = None
 
 
@@ -179,9 +191,12 @@ async def register(
             full_name=user_data.full_name,
             phone=user_data.phone,
             whatsapp_number=user_data.whatsapp_number,
+            skills=user_data.skills,
+            preferred_locations=user_data.preferred_locations,
         )
 
         payload = build_token_response(db, user)
+        payload["new_account"] = True
         _set_auth_cookies(response, payload["access_token"], payload["refresh_token"])
         return payload
 
@@ -272,7 +287,7 @@ async def forgot_password(
         token = auth_service.create_password_reset_token(user)
         reset_url = f"{settings.PASSWORD_RESET_URL}?token={token}"
         send_password_reset_email(
-            payload.email, reset_url, settings.PASSWORD_RESET_EXPIRE_MINUTES
+            user.email, reset_url, settings.PASSWORD_RESET_EXPIRE_MINUTES
         )
 
     response = {"message": "If the email exists, reset instructions were sent."}
@@ -463,6 +478,9 @@ async def google_callback(
         )
 
     user = auth_service.get_user_by_email(db, email)
+    new_account = user is None
+    if user and not user.is_active:
+        raise HTTPException(status_code=403, detail="Account is inactive")
     if not user:
         full_name = userinfo.get("name") or email.split("@")[0]
         random_password = uuid.uuid4().hex
@@ -480,6 +498,7 @@ async def google_callback(
         db.commit()
 
     payload = build_token_response(db, user)
+    payload["new_account"] = new_account
     # Google OAuth is typically used by browsers; set cookies too.
     _set_auth_cookies(response, payload["access_token"], payload["refresh_token"])
     return payload
@@ -546,7 +565,12 @@ async def update_user_profile(
         )
 
     # Update profile fields
-    update_data = profile_data.dict(exclude_unset=True)
+    update_data = profile_data.model_dump(exclude_unset=True)
+    if "full_name" in update_data:
+        name = (update_data.pop("full_name") or "").strip()
+        if not name:
+            raise HTTPException(status_code=422, detail="Please enter your full name")
+        current_user.full_name = name
     for field, value in update_data.items():
         if hasattr(profile, field):
             setattr(profile, field, value)
@@ -573,35 +597,3 @@ async def logout(response: Response):
     """
     _clear_auth_cookies(response)
     return {"message": "Successfully logged out"}
-
-
-def calculate_profile_completeness(user: User, profile: UserProfile) -> float:
-    """Calculate profile completeness percentage."""
-    total_fields = 10
-    completed_fields = 0
-
-    # Basic user info
-    if user.full_name:
-        completed_fields += 1
-    if user.email:
-        completed_fields += 1
-    if user.phone:
-        completed_fields += 1
-
-    # Profile info
-    if profile.current_role:
-        completed_fields += 1
-    if profile.experience_level:
-        completed_fields += 1
-    if profile.education:
-        completed_fields += 1
-    if profile.skills:
-        completed_fields += 1
-    if profile.career_goals:
-        completed_fields += 1
-    if profile.preferred_locations:
-        completed_fields += 1
-    if profile.salary_expectations:
-        completed_fields += 1
-
-    return (completed_fields / total_fields) * 100

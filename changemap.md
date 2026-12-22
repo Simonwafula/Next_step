@@ -1,5 +1,56 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## REPO-01 · 2026-12-20
+
+Combined the seeker interface and account work with the audit fixes for signing keys, deduplication and scoring, plus pipeline locking, logging and the embedding migration. The merge includes all 40 reviewed feature branch tips. The four guest search follow-ups use GUEST-01 through GUEST-04 because their original audit numbers overlap existing work.
+
+Ruff, Node and Chrome passed. The complete backend suite had 565 passes and 12 skips. [Combined checks](https://github.com/Simonwafula/Next_step/actions/runs/50657217427). The temporary CI workflow stays outside main.
+
+This change covers GitHub only. No server changes or production migrations were run. Before deploying, verify the production SECRET_KEY meets the new startup requirements and review the embedding migration with a database backup. Payments remain deferred.
+
+## T-SEARCH-QUEUE — Guest search follow-up (2026-12-10)
+
+Full acceptance checks are in the `AGENTS.md` issue queue. Capture the GUEST-01 baseline before starting the three fixes.
+
+- [ ] GUEST-01 — Review the first five results and vacancy destinations for ten Kenyan guest queries. Repeat after the fixes.
+- [ ] GUEST-02 — Carry degree, skills, and location through candidate selection and ranking.
+- [ ] GUEST-03 — Show an advert-backed match reason and distinguish posting and discovery dates.
+- [ ] GUEST-04 — Use consistent guest application links and distinguish source-listing fallbacks.
+
+## AUD-34 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-34-secret-key-guard`, from `main` `e86decd`; not merged or deployed). `SECRET_KEY` no longer defaults to a public placeholder: production refuses to start with a missing, placeholder, or short key; dev/test use a random per-process key. Found by an external code review (Antigravity). The production env file passes the guard, so deploying needs no env change. Tests: `backend/tests/test_secret_key_guard.py` (24). Checks: ruff check and format clean; full pytest 553 passed (529 before).
+## AUD-35 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-35-dedupe-pagination`, from `main` `e86decd`; not merged or deployed). Incremental dedup used OFFSET over a set that shrinks on each commit, skipping a batch after every batch; now keyset pagination on job id. Found by an external code review (Antigravity). Test: `backend/tests/test_incremental_processing.py::TestIncrementalDedup::test_every_new_job_processed_across_batches` (failed 4/7 before the fix). Checks: ruff check and format clean; full pytest 530 passed.
+## AUD-36 (2026-12-12)
+
+Status: DONE (branch `feat/AUD-36-match-score`, from `main` `e86decd`; not merged or deployed). Match score now weights every evaluated component (salary-only no longer gives 100%); fixed salaries match; skill extraction uses whole tokens (no more `r`/`go`/`java` substring hits). Found by an external code review (Antigravity). Users will see lower, more honest match percentages after deploy. Tests: `backend/tests/test_match_score_weights.py` (13). Checks: ruff check and format clean; full pytest 542 passed. May need a small rebase against `feat/DS-01-e5-prefixes`, which edits the imports and embedding calls in the same file.
+
+## UI-01 · 2026-12-20
+
+Branch `feat/UI-01-seeker-experience` builds on `feat/SEEK-02-seeker-accounts`. Frontend work and isolated checks are complete.
+
+Updated the homepage, account forms, dashboard, skills scan and career pathways on top of SEEK-02. Show recent openings on arrival, keep location optional, and place jobs before hiring trends. Added compact navigation, keyboard controls, dashboard tab labels, profile links and a stage selector for the application tracker. No payment changes.
+
+Ruff, Node and Chrome passed. The backend suite had 521 passes and 12 skips. Chrome checked widths of 320, 390, 768, 1024 and 1440 pixels with temporary SQLite and exercised signup, profile edits, sign-in, renewal, filters, saved jobs, alerts, moving a tracked application to Interview and logout. Screenshots use sample data. Google tests used a simulated provider. [Checks](https://github.com/Simonwafula/Next_step/actions/runs/50655509017) and [temporary screenshot archive](https://github.com/Simonwafula/Next_step/actions/runs/50655776455/artifacts/17377933607).
+
+Deployment is BLOCKED. Even pwd fails before startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Changes are on a GitHub feature branch. After workspace access is restored, review the combined branch, follow the production runbook and smoke-test on the deployed origin.
+
+## SEEK-02 verification · 2026-12-20
+
+The combined branch `feat/SEEK-02-seeker-accounts` includes SEEK-01. Closed the missing dashboard grid element so Profile opens independently of Plan, and materialized job match rows through the application database adapter. Ruff lint and format passed. The full backend suite passed with 521 tests passing and 12 skipped. Node regressions and the Playwright test with Chrome at 390 × 650 passed. CI used temporary SQLite, disabled transformer downloads and simulated the Google provider. No deployment or real payment, Google provider, or outbound mail tests. Local commands still fail before startup while bwrap tries to create the protected .git path. [CI logs](https://github.com/Simonwafula/Next_step/actions/runs/50653329573).
+
+Run `node backend/tests/seeker_flows.cjs` for the request and UI regressions. In a test environment with Playwright and Chrome, run `PYTHONPATH=backend python backend/tests/seeker_browser.py` for signup, profile editing, re-login, renewal, search, saving, tracking, alert creation and logout against a temporary SQLite database.
+
+## SEEK-02 · 2026-12-20
+
+Branch `feat/SEEK-02-seeker-accounts`. Stacks on verified SEEK-01 branch head 898a94b. Signup and profile now commit together. Edits preserve skill scores and secondary locations. Shared session renewal covers seeker pages. V8 simulations passed for search, registration, login failure and success, logout, session renewal and profile edits. Google provider round trip pending. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+
+## SEEK-01 · 2026-12-20
+
+Branch `feat/SEEK-01-search-alerts`. Search and alerts share refinements. Added paging, batch matches and stale-response checks. Simulated empty, overlapping and paginated searches passed in V8. Run `node backend/tests/seeker_flows.cjs` to repeat. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+
 ## T-AUDIT-PLAN — December 2026 audit remediation
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.
@@ -1383,6 +1434,56 @@ Added to `main.css`:
 - Merge work was performed in `/tmp/nextstep-main-clean` to avoid touching the dirty `/home/nextstep.co.ke/public_html` feature worktree.
 - `.pilot/tasks/` is absent in this checkout, so status was recorded in `changemap.md` and handoff files.
 
+## PIPE-01 — Pipeline locking, audit run IDs, and unique embeddings (2026-12-20)
+
+- Branch: `feat/PIPE-01-pipeline-lock-idempotency`
+- Status: DONE (tests pass, committed and pushed on feature branch; not deployed)
+- `run_incremental_pipeline()` now takes a non-blocking `fcntl.flock` lock on `/tmp/nextstep-pipeline.lock` (override with `NEXTSTEP_PIPELINE_LOCK_PATH`). A concurrent CLI/systemd invocation returns `status=skipped`, `reason=skipped_lock_held`, and the CLI exits 0. `PipelineOptions.lock_path` allows isolated tests.
+- Pipeline `processing_log` rows are created at start and updated after every stage with a top-level `run_id`, per-stage `run_id`/`stage`/`status`, and final status. `processing_log_service` now accepts an optional `run_id` on sync and async log/update helpers.
+- `job_embeddings` has a model-level unique index on `(job_id, model_name)` plus a `model_name` index. Migration `a8b9c0d1e2f3` merges Alembic heads `f6a7b8c9d0e1` and `7e3a2b1c8d5f`, deduplicates existing rows keeping the highest id, creates both indexes, and reverses cleanly. Incremental embedding writes use dialect upsert/on-conflict-do-nothing so concurrent refreshes cannot create duplicates or fail a batch.
+- Docs updated: `docs/deployment.md` notes the pipeline lock; `docs/runbook.md` documents the lock and run/stage audit fields.
+- Verification:
+  - `ruff check backend` -> All checks passed
+  - `ruff format --check backend` -> 252 files already formatted
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 535 passed
+  - Migration round-trip on SQLite via `backend/tests/test_job_embedding_migration.py` -> pass (dedupe, unique index rejection, downgrade, re-upgrade)
+  - Migration round-trip on a temporary PostgreSQL 16 cluster simulating production (`alembic_version` at `e5f6a7b8c9d0` + `7e3a2b1c8d5f` with existing `payment_orders`): upgrade ran `f6a7b8c9d0e1` skip then merge `a8b9c0d1e2f3`, deduplicated duplicate rows, rejected duplicate insert, downgrade/re-upgrade -> pass
+- Deployment note: production venv still lacks `alembic` (AUD-21); install/migration remains an owner-approved deploy step (PIPE-05). After merge/pull run `alembic -c alembic.ini upgrade head` before restarting timers.
+- Next: PIPE-02 (fix incremental dedupe pagination and scalability).
+## PIPE-02 — Incremental dedupe pagination, persisted signatures, duplicate policy (2026-12-20)
+
+- Branch: `feat/PIPE-02-dedupe-scalability` (stacked on `feat/PIPE-01-pipeline-lock-idempotency`)
+- Status: DONE (tests pass, committed and pushed on feature branch; not deployed)
+- `run_incremental_dedup()` now processes pending jobs with keyset pagination on `JobPost.id` bounded by a snapshot max id, so a backlog larger than `batch_size` is never skipped (1000 jobs / batch 200 -> 1000 processed; rerun processes 0).
+- MinHash signatures (128 permutations, little-endian uint64 bytes) are persisted in `job_dedupe_map.minhash_signature`; baseline runs load stored signatures without re-reading/re-hashing descriptions and backfill legacy rows once. Migration `b9c0d1e2f3a4` adds the nullable column (idempotent upgrade, reversible downgrade, SQLite round-trip tested).
+- Duplicate resolution policy added: `flag` (default, duplicates recorded `pending` for admin review) and `auto_merge` (`NEXTSTEP_DEDUPE_POLICY=auto_merge`; exact/high-confidence duplicates at or above `NEXTSTEP_DEDUPE_AUTO_MERGE_THRESHOLD`, default 0.95, are recorded `merged` and the duplicate job is deactivated; weaker matches stay pending). Eligible pre-existing `pending` rows are resolved on each run under `auto_merge`. Optional `NEXTSTEP_DEDUPE_BASELINE_LIMIT` caps recent baseline jobs in LSH. Pipeline options pass policy/threshold/limit through.
+- Benchmark on a temporary SQLite corpus (2,988 baseline jobs + 1,000-job backlog including 200 duplicates, batch 200): backlog run 16.34s with 2,988 signatures reused (0 recomputed), rerun 0.02s, 3,988 rows -> within the 5-minute budget.
+- Docs updated: `docs/deployment.md`, `docs/runbook.md`, `.env.example`.
+- Verification:
+  - `ruff check backend` -> All checks passed
+  - `ruff format --check backend` -> 254 files already formatted
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 544 passed
+  - Targeted dedupe/migration/pipeline tests -> 34 passed
+  - Benchmark above -> 16.34s backlog run, 0 skipped
+- Next: PIPE-03 (correct stage/source failure semantics).
+
+## PIPE-03 — Stage and source failure semantics (2026-12-20)
+
+- Branch: `feat/PIPE-03-failure-semantics` (stacked on `feat/PIPE-02-dedupe-scalability`)
+- Status: DONE (tests pass, committed and pushed on feature branch; not deployed)
+- Added ingestion telemetry (`app/ingestion/telemetry.py`) and rewrote `run_sources()`/`run_incremental_sources()` to return a structured report with per-source status, inserted count, duration, pages, requests, HTTP status/errors, and error message. Connectors (Greenhouse, Lever, RSS, tender RSS, gov_careers, document fetch) now check/record HTTP statuses and fail on HTTP errors instead of silently returning empty results. Failed sources roll back and update `IngestionState` without stopping later sources.
+- `scrape_site()`/`SiteSpider.run()`/`scrape_all_sites()` now report per-site/page/detail failures, duration, pages, and HTTP status. Partial detail/page failures (e.g. 429) mark the site `degraded` and are visible in results; all-site failure is `error`; aggregate status is `success`/`degraded`/`error`.
+- Pipeline stages mirror source/scraper status; overall status becomes `error` on any error and `degraded` on partial failures. Later stages still run after a failed/degraded stage for auditability; strict mode fails on `error` and optional `strict_degraded=True` fails on `degraded`. Source/scraper reports are stored in `ProcessingLog` step details. Admin ingestion routes, CLI ingestion commands, Celery gov task, and ingestion script now log/return detailed reports.
+- `process_job_posts()` processes each job inside a savepoint with `upsert_skill(..., commit=False)` (default `commit=True` preserved), flushes per job, records `failed`/`failures`, clears caches after rollback, and returns `degraded` on partial failure or `error` when all rows fail, without discarding healthy rows.
+- Tests added in `backend/tests/test_source_failure_semantics.py`: partial/all source failure reports, HTTP 429 capture, scraper detail/listing 429 degradation, pipeline strict logging, later-stage execution on degraded failures, `strict_degraded`, 2,000-job malformed-row isolation (1,999 committed), and all-failed process status.
+- Docs updated: `docs/deployment.md`, `docs/runbook.md`.
+- Verification:
+  - `ruff check backend` -> All checks passed
+  - `ruff format --check backend` -> formatted
+  - `DATABASE_URL=sqlite:// <dev-python> -m pytest backend/tests -q` -> 553 passed
+  - `backend/tests/test_source_failure_semantics.py` -> 9 passed
+- Next: PIPE-04 (complete scheduling and stage coverage).
+
 ## GOV-01 Government Ingestion Quality (2026-12-21) — DONE
 
 ### What changed
@@ -1408,3 +1509,32 @@ Added to `main.css`:
 - KCB Bank Kenya and Standard Group were added as `Unverified` placeholders because their official pages returned Cloudflare 403 during live checks; all other additions are `Verified (Active)`.
 - `government_sources.yaml` now has 268 sources (141 national, 47 county, 47 county assembly, 15 bank, 18 corporate), 193 Active/Verified, 540 URLs.
 - Verification: low-concurrency (4 workers) live URL checks; 26 focused gov/runner/quarantine/processing/pipeline tests passed; ruff clean.
+
+## PAY-01 Pesapal API 3.0 checkout (2026-12-21) — CODE COMPLETE, NOT DEPLOYED
+
+### What changed
+- Added `backend/app/services/pesapal_service.py` (auth token cache, IPN lookup/registration cache, SubmitOrderRequest, GetTransactionStatus, pending-payment handling).
+- `backend/app/services/subscription_service.py`: `pesapal` provider now creates a pending order, submits to Pesapal, stores `order_tracking_id`, and returns the real `redirect_url`; failures mark the order `failed` (502) and missing config returns 503.
+- `backend/app/api/payment_routes.py`: `GET|POST /api/payments/webhooks/pesapal` IPN handler and `GET /api/payments/pesapal/status` callback verification; both verify via GetTransactionStatus and reuse AUD-08 `fulfil_order`.
+- `backend/app/api/user_routes.py`: checkout endpoint is sync (`def`) so the sync Pesapal HTTP call runs in FastAPI's threadpool.
+- `backend/app/core/config.py` and `.env.example`: `PESAPAL_*` settings.
+- `frontend/payment-callback.html` plus default provider `pesapal` in `career-pathways.js` and `skills-gap-scan.js`.
+- `docs/payments.md`: configuration, flow, endpoints, activation.
+- `backend/tests/test_pesapal_payments.py`: checkout persistence, token/IPN caching, provider failure, IPN POST/GET, duplicate, pending/failed, amount mismatch, tracking/reference mismatch, status endpoint, frontend contract.
+
+### Verification
+- `DATABASE_URL=sqlite:// /tmp/ns-dev/bin/pytest -q backend/tests/test_pesapal_payments.py backend/tests/test_payment_webhooks.py backend/tests/test_subscription_paywall.py backend/tests/test_career_pathways_endpoint.py backend/tests/test_skills_gap_scan_endpoint.py` -> 47 passed.
+- `ruff check` and `ruff format --check` clean on changed Python files; `node --check` clean on both edited JS files.
+- Live Pesapal sandbox probe (demo Kenyan merchant): token, RegisterIPN, SubmitOrderRequest returned a redirect URL, GetTransactionStatus pending response parsed correctly.
+
+### Activation
+- Add `PESAPAL_ENV`, `PESAPAL_CONSUMER_KEY`, `PESAPAL_CONSUMER_SECRET` to `/home/nextstep.co.ke/.env`; merge/pull and restart `nextstep-backend.service`.
+- `AUD-09` remains open for Stripe/M-Pesa real checkout and AUD-15 end-to-end browser journey.
+
+## Guest search and package verification · 2026-12-21
+
+[GUEST-01 to GUEST-04](docs/guest-search.md) cover ten controlled Kenyan queries. The score moved from 0/50 exact matches to 50/50 when deliberately newer near misses competed with older results. The fixture comparison does not measure real vacancy availability. Feature tips verified on GitHub include ec6f7368, e59f1d9c, 76ac8f8c, e4032b13.
+
+The runtime declares ratelimit, requests, urllib3 and email-validator. Matplotlib uses 3.9.4. Pytest, pytest-asyncio, Ruff and Playwright belong to the development environment. [CI](https://github.com/Simonwafula/Next_step/actions/runs/50808168815) used Python 3.11, a clean virtual environment and CPU Torch 2.3.1. All 637 backend tests passed with 25 warnings. Both pip checks, Ruff, Node and Chrome passed. Embedding downloads were disabled for these isolated tests.
+
+VPS deployment remains BLOCKED. Running git status and pip check failed before shell startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. No production changes. After access is restored, inspect local edits and follow the migration runbook before switching the live checkout. Verify the runtime separately for AUD-21, then check public guest results and employer links under AUD-15.

@@ -84,7 +84,9 @@ def test_runner_records_error_when_all_fetches_fail_or_exception(
 
     monkeypatch.setattr(runner, "_run_source", fake_run_source)
     db = db_session_factory()
-    assert runner.run_incremental_sources(db, config_paths=[config]) == 0
+    report = runner.run_incremental_sources(db, config_paths=[config])
+    assert report["ingested"] == 0
+    assert report["status"] == "error"
 
     states = {state.source_key: state for state in db.query(IngestionState).all()}
     assert states["Broken Source"].status == "error"

@@ -621,7 +621,8 @@ def admin_ingest(
     """Run job ingestion from all configured sources."""
     started_at = datetime.utcnow()
     try:
-        count = run_all_sources(db)
+        ingest_report = run_all_sources(db, detailed=True)
+        count = int(ingest_report.get("ingested") or 0)
         processing_result = None
         if process_after:
             processing_result = process_job_posts(
@@ -635,16 +636,21 @@ def admin_ingest(
         log_processing_event(
             db,
             process_type="ingest_all",
-            status="success",
-            message="Ingestion completed",
+            status=ingest_report.get("status", "success"),
+            message=f"Ingestion completed with status={ingest_report.get('status')}",
             details={
                 "sources_ingested": count,
+                "ingestion": ingest_report,
                 "post_process": processing_result,
                 "duration_seconds": round(duration, 2),
                 "triggered_by": current_user.email,
             },
         )
-        return {"ingested": count, "post_process": processing_result}
+        return {
+            "ingested": count,
+            "ingestion": ingest_report,
+            "post_process": processing_result,
+        }
     except Exception as exc:
         log_processing_event(
             db,
@@ -703,7 +709,8 @@ def admin_ingest_government(
     """Run job ingestion from government sources only."""
     started_at = datetime.utcnow()
     try:
-        count = run_government_sources(db)
+        ingest_report = run_government_sources(db, detailed=True)
+        count = int(ingest_report.get("ingested") or 0)
         processing_result = None
         if process_after:
             processing_result = process_job_posts(
@@ -717,16 +724,24 @@ def admin_ingest_government(
         log_processing_event(
             db,
             process_type="ingest_government",
-            status="success",
-            message="Government ingestion completed",
+            status=ingest_report.get("status", "success"),
+            message=(
+                "Government ingestion completed with status="
+                f"{ingest_report.get('status')}"
+            ),
             details={
                 "sources_ingested": count,
+                "ingestion": ingest_report,
                 "post_process": processing_result,
                 "duration_seconds": round(duration, 2),
                 "triggered_by": current_user.email,
             },
         )
-        return {"ingested": count, "post_process": processing_result}
+        return {
+            "ingested": count,
+            "ingestion": ingest_report,
+            "post_process": processing_result,
+        }
     except Exception as exc:
         log_processing_event(
             db,

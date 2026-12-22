@@ -6,6 +6,7 @@ from fastapi import HTTPException, status, Depends, Header, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 import uuid
 import secrets
 
@@ -30,13 +31,45 @@ pwd_context = CryptContext(schemes=_password_schemes(), deprecated="auto")
 
 # JWT settings
 ALGORITHM = "HS256"
-ACCESS_TOKEN_EXPIRE_MINUTES = 30
-REFRESH_TOKEN_EXPIRE_DAYS = 7
+ACCESS_TOKEN_EXPIRE_MINUTES = settings.ACCESS_TOKEN_EXPIRE_MINUTES
+REFRESH_TOKEN_EXPIRE_DAYS = settings.REFRESH_TOKEN_EXPIRE_DAYS
 PASSWORD_RESET_EXPIRE_MINUTES = settings.PASSWORD_RESET_EXPIRE_MINUTES
 
 # Security scheme
 # auto_error=False allows get_current_user_optional to work for unauthenticated users
 security = HTTPBearer(auto_error=False)
+
+
+def calculate_profile_completeness(user: User, profile: UserProfile) -> float:
+    """Calculate profile completeness percentage."""
+    total_fields = 10
+    completed_fields = 0
+
+    # Basic user info
+    if user.full_name:
+        completed_fields += 1
+    if user.email:
+        completed_fields += 1
+    if user.phone:
+        completed_fields += 1
+
+    # Profile info
+    if profile.current_role:
+        completed_fields += 1
+    if profile.experience_level:
+        completed_fields += 1
+    if profile.education:
+        completed_fields += 1
+    if profile.skills:
+        completed_fields += 1
+    if profile.career_goals:
+        completed_fields += 1
+    if profile.preferred_locations:
+        completed_fields += 1
+    if profile.salary_expectations:
+        completed_fields += 1
+
+    return (completed_fields / total_fields) * 100
 
 
 class AuthService:
@@ -112,8 +145,13 @@ class AuthService:
 
     def get_user_by_email(self, db: Session, email: str) -> Optional[User]:
         """Get user by email."""
-        stmt = select(User).where(User.email == email)
-        return db.execute(stmt).scalar_one_or_none()
+        email = email.strip()
+        stmt = select(User).where(func.lower(User.email) == email.lower())
+        matches = db.execute(stmt.limit(2)).scalars().all()
+        if len(matches) < 2:
+            return matches[0] if matches else None
+        # Never merge distinct legacy accounts that differ only in case.
+        return db.execute(select(User).where(User.email == email)).scalar_one_or_none()
 
     def get_user_by_id(self, db: Session, user_id: int) -> Optional[User]:
         """Get user by ID."""
@@ -125,7 +163,7 @@ class AuthService:
     ) -> Optional[User]:
         """Authenticate a user with email and password."""
         user = self.get_user_by_email(db, email)
-        if not user:
+        if not user or not user.is_active:
             return None
         if not self.verify_password(password, user.hashed_password):
             return None
@@ -139,10 +177,12 @@ class AuthService:
         full_name: str,
         phone: Optional[str] = None,
         whatsapp_number: Optional[str] = None,
+        skills: dict[str, float] | None = None,
+        preferred_locations: list[str] | None = None,
     ) -> User:
         """Create a new user."""
-        # Check if user already exists
-        if self.get_user_by_email(db, email):
+        email = email.strip().lower()
+        if db.scalar(select(User.id).where(func.lower(User.email) == email)):
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Email already registered",
@@ -162,14 +202,22 @@ class AuthService:
             subscription_tier="basic",
         )
 
+        user.profile = self.new_profile(user, skills, preferred_locations)
         db.add(user)
-        db.commit()
-        db.refresh(user)
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            if self.get_user_by_email(db, email):
+                raise HTTPException(status_code=400, detail="Email already registered")
+            raise
+        return user
 
-        # Create user profile
+    @staticmethod
+    def new_profile(user: User, skills=None, preferred_locations=None) -> UserProfile:
         profile = UserProfile(
-            user_id=user.id,
-            profile_completeness=self._calculate_initial_completeness(user),
+            skills=skills or {},
+            preferred_locations=preferred_locations or [],
             job_alert_preferences={
                 "enabled": True,
                 "frequency": "daily",
@@ -186,29 +234,14 @@ class AuthService:
             },
         )
 
-        db.add(profile)
-        db.commit()
-        db.refresh(profile)
-
-        return user
-
-    def _calculate_initial_completeness(self, user: User) -> float:
-        """Calculate initial profile completeness."""
-        completeness = 0.0
-        total_fields = 8
-
-        if user.full_name:
-            completeness += 1
-        if user.email:
-            completeness += 1
-        if user.phone:
-            completeness += 1
-
-        # Other fields will be added when profile is updated
-        return (completeness / total_fields) * 100
+        profile.profile_completeness = calculate_profile_completeness(user, profile)
+        return profile
 
     def update_last_login(self, db: Session, user: User):
         """Update user's last login timestamp."""
+        # Repair accounts left without profiles by older, two-commit signups.
+        if user.profile is None:
+            user.profile = self.new_profile(user)
         user.last_login = datetime.utcnow()
         db.commit()
 

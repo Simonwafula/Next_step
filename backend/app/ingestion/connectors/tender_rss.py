@@ -6,6 +6,7 @@ import httpx
 from sqlalchemy.orm import Session
 
 from ...db.models import TenderNotice
+from ..telemetry import record_response
 
 
 def _parse_date(raw: str | None) -> datetime | None:
@@ -27,7 +28,9 @@ def ingest_tender_rss(db: Session, **src) -> int:
     category = src.get("category")
     location = src.get("location")
 
-    xml = httpx.get(url, timeout=30).text
+    resp = httpx.get(url, timeout=30)
+    record_response(resp, page=True, url=url)
+    xml = resp.text
     items = re.findall(r"<item>(.*?)</item>", xml, flags=re.DOTALL | re.IGNORECASE)
 
     added = 0

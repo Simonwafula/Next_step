@@ -6,6 +6,7 @@ import httpx
 from sqlalchemy.orm import Session
 
 from ...db.models import JobPost, Location, Organization
+from ..telemetry import record_response
 from ...normalization.companies import normalize_company_name
 from ...normalization.locations import normalize_location
 
@@ -17,7 +18,9 @@ def ingest_lever(db: Session, **src) -> int:
         return 0
 
     url = f"https://api.lever.co/v0/postings/{token}?mode=json"
-    jobs = httpx.get(url, timeout=30).json()
+    resp = httpx.get(url, timeout=30)
+    record_response(resp, page=True, url=url)
+    jobs = resp.json()
 
     if org_name:
         org_name = normalize_company_name(org_name)
@@ -35,6 +38,8 @@ def ingest_lever(db: Session, **src) -> int:
         jurl = j.get("hostedUrl")
         existing = db.query(JobPost).filter(JobPost.url == jurl).one_or_none()
         if existing:
+            if j.get("applyUrl"):
+                existing.application_url = j["applyUrl"]
             existing.last_seen = datetime.utcnow()
             db.add(existing)
             continue
@@ -70,7 +75,7 @@ def ingest_lever(db: Session, **src) -> int:
             source="lever",
             url=jurl,
             source_url=jurl,
-            application_url=jurl,
+            application_url=j.get("applyUrl") or jurl,
             title_raw=j.get("text", ""),
             org_id=org.id if org else None,
             location_id=loc.id if loc else None,

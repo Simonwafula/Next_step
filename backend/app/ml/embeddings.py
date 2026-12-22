@@ -150,6 +150,43 @@ def update_embeddings_model(db=None) -> dict:
 from .model_registry import CANONICAL_EMBEDDING_MODEL_SHORT as _DEFAULT_MODEL_NAME  # noqa: E402
 
 
+def _insert_embeddings(db, rows: list[dict]) -> None:
+    """Insert embedding rows, ignoring duplicates already present.
+
+    The unique ``(job_id, model_name)`` index makes concurrent refreshes safe:
+    whichever worker commits first wins and the other becomes a no-op instead
+    of failing the whole batch.
+    """
+    from ..db.models import JobEmbedding
+
+    if not rows:
+        return
+
+    table = JobEmbedding.__table__
+    dialect = db.get_bind().dialect.name
+    if dialect == "postgresql":
+        from sqlalchemy.dialects.postgresql import insert as pg_insert
+
+        stmt = (
+            pg_insert(table)
+            .values(rows)
+            .on_conflict_do_nothing(index_elements=["job_id", "model_name"])
+        )
+        db.execute(stmt)
+    elif dialect == "sqlite":
+        from sqlalchemy.dialects.sqlite import insert as sqlite_insert
+
+        stmt = (
+            sqlite_insert(table)
+            .values(rows)
+            .on_conflict_do_nothing(index_elements=["job_id", "model_name"])
+        )
+        db.execute(stmt)
+    else:
+        for row in rows:
+            db.add(JobEmbedding(**row))
+
+
 def run_incremental_embeddings(
     db,
     batch_size: int = 100,
@@ -202,16 +239,19 @@ def run_incremental_embeddings(
 
         vectors = generate_embeddings(texts)
 
-        for job_id, vec in zip(ids, vectors):
-            db.add(
-                JobEmbedding(
-                    job_id=job_id,
-                    model_name=model_name,
+        _insert_embeddings(
+            db,
+            [
+                {
+                    "job_id": job_id,
+                    "model_name": model_name,
                     # Store as a JSON array (list[float]) so consumers can use it
                     # directly without needing json.loads(...).
-                    vector_json=vec,
-                )
-            )
+                    "vector_json": vec,
+                }
+                for job_id, vec in zip(ids, vectors)
+            ],
+        )
 
         db.commit()
         processed += len(ids)

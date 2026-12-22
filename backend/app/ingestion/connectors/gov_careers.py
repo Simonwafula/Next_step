@@ -36,6 +36,7 @@ from ..gov_quality import (
     looks_like_job_advert,
     url_dedupe_key,
 )
+from ..telemetry import record_http_error, record_response
 
 try:
     from pypdf import PdfReader
@@ -433,6 +434,7 @@ def _safe_fetch(
                 time.sleep(max(0.0, retry_backoff_s) * (2**attempt))
                 continue
             stats["failed"] = int(stats.get("failed") or 0) + 1
+            record_http_error(url, str(exc))
             stats["network_errors"] = int(stats.get("network_errors") or 0) + 1
             _record_fetch_error(stats, f"{kind}: {type(exc).__name__}: {url}: {exc}")
             logger.warning("Gov source fetch error: %s (%s)", url, exc)
@@ -444,12 +446,14 @@ def _safe_fetch(
                 time.sleep(max(0.0, retry_backoff_s) * (2**attempt))
                 continue
             stats["failed"] = int(stats.get("failed") or 0) + 1
+            record_response(resp, page=kind == "list", url=url, check=False)
             stats["http_errors"] = int(stats.get("http_errors") or 0) + 1
             _record_status(stats, status)
             _record_fetch_error(stats, f"{kind}: HTTP {status}: {url}")
             logger.warning("Gov source fetch failed: %s (%s)", url, status)
             return resp
 
+        record_response(resp, page=kind == "list", url=url, check=False)
         stats["succeeded"] = int(stats.get("succeeded") or 0) + 1
         _record_status(stats, status)
         return resp
@@ -507,6 +511,12 @@ def _find_application_url(
         if fallback is None and _APPLY_HREF_PATTERN.search(target):
             fallback = canonical
     return fallback
+
+
+def _validate_request_target(request: httpx.Request) -> None:
+    """Check every outbound target, including redirects handled by HTTPX."""
+    if not is_safe_public_url(str(request.url), resolve=True):
+        raise ValueError("Blocked non-public government source URL")
 
 
 def ingest_gov_careers(db: Session, **src) -> int:
@@ -573,12 +583,10 @@ def ingest_gov_careers(db: Session, **src) -> int:
     retry_backoff_s = float(src.get("retry_backoff_s") or 1.0)
     user_agent = str(src.get("user_agent") or "NextStepGovMonitor/1.0")
 
-    # Government sites often have SSL certificate issues.
-    # Use verify=False as a fallback for sites with expired/invalid certs.
     client = httpx.Client(
         timeout=timeout_s,
         follow_redirects=True,
-        verify=False,  # Handle SSL cert issues common with gov sites
+        event_hooks={"request": [_validate_request_target]},
         headers={"User-Agent": user_agent},
     )
 

@@ -1,5 +1,41 @@
 # Handoff
 
+## REPO-01 · 2026-12-20
+
+Combined the seeker interface and account work with the audit fixes for signing keys, deduplication and scoring, plus pipeline locking, logging and the embedding migration. The merge includes all 40 reviewed feature branch tips. The four guest search follow-ups use GUEST-01 through GUEST-04 because their original audit numbers overlap existing work.
+
+Ruff, Node and Chrome passed. The complete backend suite had 565 passes and 12 skips. [Combined checks](https://github.com/Simonwafula/Next_step/actions/runs/50657217427). The temporary CI workflow stays outside main.
+
+This change covers GitHub only. No server changes or production migrations were run. Before deploying, verify the production SECRET_KEY meets the new startup requirements and review the embedding migration with a database backup. Payments remain deferred.
+
+## 2026-12-10 (T-SEARCH-QUEUE)
+
+The guest search findings and four open tasks are in `AGENTS.md` and `changemap.md`. Start the search work with the ten-query baseline (GUEST-01), then implement GUEST-02 through GUEST-04. Repeat the review on the same inputs. Follow the existing per-issue push and remote verification rule.
+
+## UI-01 · 2026-12-20
+
+Branch `feat/UI-01-seeker-experience` builds on `feat/SEEK-02-seeker-accounts`. Frontend work and isolated checks are complete.
+
+Updated the homepage, account forms, dashboard, skills scan and career pathways on top of SEEK-02. Show recent openings on arrival, keep location optional, and place jobs before hiring trends. Added compact navigation, keyboard controls, dashboard tab labels, profile links and a stage selector for the application tracker. No payment changes.
+
+Ruff, Node and Chrome passed. The backend suite had 521 passes and 12 skips. Chrome checked widths of 320, 390, 768, 1024 and 1440 pixels with temporary SQLite and exercised signup, profile edits, sign-in, renewal, filters, saved jobs, alerts, moving a tracked application to Interview and logout. Screenshots use sample data. Google tests used a simulated provider. [Checks](https://github.com/Simonwafula/Next_step/actions/runs/50655509017) and [temporary screenshot archive](https://github.com/Simonwafula/Next_step/actions/runs/50655776455/artifacts/17377933607).
+
+Deployment is BLOCKED. Even pwd fails before startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Changes are on a GitHub feature branch. After workspace access is restored, review the combined branch, follow the production runbook and smoke-test on the deployed origin.
+
+## SEEK-02 verification · 2026-12-20
+
+The combined branch `feat/SEEK-02-seeker-accounts` includes SEEK-01. Closed the missing dashboard grid element so Profile opens independently of Plan, and materialized job match rows through the application database adapter. Ruff lint and format passed. The full backend suite passed with 521 tests passing and 12 skipped. Node regressions and the Playwright test with Chrome at 390 × 650 passed. CI used temporary SQLite, disabled transformer downloads and simulated the Google provider. No deployment or real payment, Google provider, or outbound mail tests. Local commands still fail before startup while bwrap tries to create the protected .git path. [CI logs](https://github.com/Simonwafula/Next_step/actions/runs/50653329573).
+
+Run `node backend/tests/seeker_flows.cjs` for the request and UI regressions. In a test environment with Playwright and Chrome, run `PYTHONPATH=backend python backend/tests/seeker_browser.py` for signup, profile editing, re-login, renewal, search, saving, tracking, alert creation and logout against a temporary SQLite database.
+
+## SEEK-02 · 2026-12-20
+
+Branch `feat/SEEK-02-seeker-accounts`. Stacks on verified SEEK-01 branch head 898a94b. Signup and profile now commit together. Edits preserve skill scores and secondary locations. Shared session renewal covers seeker pages. V8 simulations passed for search, registration, login failure and success, logout, session renewal and profile edits. Google provider round trip pending. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+
+## SEEK-01 · 2026-12-20
+
+Branch `feat/SEEK-01-search-alerts`. Search and alerts share refinements. Added paging, batch matches and stale-response checks. Simulated empty, overlapping and paginated searches passed in V8. Run `node backend/tests/seeker_flows.cjs` to repeat. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+
 ## 2026-12-10 20:45 (AUD-12 Google sign-in)
 
 Branch `feat/AUD-12-google-sign-in`, pushed and not merged. The code is fixed and tested (see changemap). Next: the owner adds the three `GOOGLE_OAUTH_*` keys to `/home/nextstep.co.ke/.env`; then merge to `main`, `git pull` in the live tree, restart `nextstep-backend.service` (operator-approved), and run a real browser sign-in. Next open issue: AUD-10.
@@ -1813,6 +1849,30 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Added the `python -m cli verify-admin <email>` command (auth_service.verify_provisioned_admin). It marks an existing, active account verified only if its email is in ADMIN_EMAILS; it never creates accounts or sets passwords. Removed scripts/create_admin_user.py, which created a pre-verified owner account with the hard-coded password 'Password123!'. A read-only check showed production has 0 users, so that script was never run there.
 - 2026-12-10 19:04 Operations (owner-approved): applied the AUD-22 backfill (38 orgs linked). Set NEXTSTEP_DISABLE_TRANSFORMERS=0 in /home/nextstep.co.ke/.env (that line only; file still nexts6451:600) and restarted the backend. Search now reports degraded_mode false (semantic e5-small-v2, 611 job embeddings written by the ML setup agent). The ML agent installed torch 2.3.1+cpu, transformers, sentence-transformers, and skillNer as additions only (freeze files in private-backups). SkillNER stays off (mode=patterns) until canonicalization is fixed. The pipeline still runs --no-embed; the owner must add a systemd drop-in to schedule embeddings. GEMINI_API_KEY was added by the owner, but Google rejects calls from this server: 400 FAILED_PRECONDITION 'User location is not supported for the API use'. AI career features return 'not configured'-style fallbacks until the owner enables a supported plan/region or sets OPENAI_API_KEY with LLM_PROVIDER=openai. ADMIN_EMAILS is not set in .env, so there are no admins until the owner adds it, registers, runs verify-admin, and restarts the backend.
 
+## 2026-12-20 — PIPE-01
+
+- Branch: `feat/PIPE-01-pipeline-lock-idempotency`
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe01-wt`
+- Implemented non-blocking pipeline file lock (`skipped_lock_held`), per-run `run_id` + per-stage status persistence in `processing_log`, unique `(job_id, model_name)` index on `job_embeddings`, and Alembic merge migration `a8b9c0d1e2f3` (dedupes rows, creates indexes, reversible).
+- Checks: ruff check + format pass; backend tests 535 passed; SQLite migration test passes; PostgreSQL 16 temp-cluster migration round-trip passes.
+- Next: PIPE-02 dedupe pagination/scalability. Production deploy of PIPE-01 needs owner approval and `alembic upgrade head` (runtime venv currently lacks alembic, AUD-21/PIPE-05).
+## 2026-12-20 — PIPE-02
+
+- Branch: `feat/PIPE-02-dedupe-scalability` (stacked on PIPE-01)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe02-wt`
+- Implemented keyset pagination for incremental dedupe (no skipped backlog), persisted MinHash signatures in `job_dedupe_map.minhash_signature` with backfill (migration `b9c0d1e2f3a4`), and `flag`/`auto_merge` duplicate policy with pending-row resolution; optional baseline LSH cap.
+- Checks: ruff check + format pass; backend tests 544 passed; SQLite migration round-trip pass; benchmark 2,988 baseline + 1,000 backlog (200 dupes, batch 200) = 16.34s, signatures reused 2,988.
+- Next: PIPE-03 stage/source failure semantics. Deploy still needs owner approval + `alembic upgrade head`.
+
+## 2026-12-20 — PIPE-03
+
+- Branch: `feat/PIPE-03-failure-semantics` (stacked on PIPE-02)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe03-wt`
+- Implemented per-source ingestion telemetry/reports (status, counts, duration, pages, HTTP status, error), HTTP error propagation in connectors, per-site scraper degraded/error reporting, pipeline `error`/`degraded` status propagation into `ProcessingLog`, and per-job savepoints in `process_job_posts` (one malformed row no longer rolls back the batch). Later stages run after a failed/degraded stage; strict fails on `error`, optional `strict_degraded` fails on `degraded`.
+- Tests: backend/tests/test_source_failure_semantics.py added (9 tests); targeted suite 9 passed; full backend suite 553 passed.
+- Checks: ruff check + format pass.
+- Next: PIPE-04 scheduling/stage coverage.
+
 ## 2026-12-21 — GOV-01 Government Ingestion Quality
 
 - Branch: `feat/GOV-01-gov-ingestion-quality`
@@ -1827,3 +1887,35 @@ Branch: `feat/T-1A12-seniority-rollout`
 - Added 78 live-verified sources to `government_sources.yaml`: 7 missing counties (completing all 47), Council of Governors careers, 21 public universities, 16 public agencies/institutions, 15 banks, and 18 large Kenyan companies. Banks/corporates remain `gov_careers` with `group: bank` / `group: corporate` and `allowed_hosts` for external ATS/application portals.
 - KCB and Standard Group were added as `Unverified` placeholders because official pages returned Cloudflare 403 during live checks; all other additions are `Verified (Active)`. Config now has 268 sources (141 national, 47 county, 47 county assembly, 15 bank, 18 corporate), 193 Active/Verified, 540 URLs.
 - Checks: ruff clean; 26 focused tests passed. No production DB or deploy changes; quarantine apply and merge/deploy still require owner approval.
+
+## 2026-12-21 PAY-01 Pesapal payments
+
+- Branch: `feat/PAY-01-pesapal-checkout` (worktree `/home/nextstep.co.ke/.cache/pesapal-wt`), not merged or deployed.
+- Added real Pesapal API 3.0 checkout, IPN webhook, callback verification endpoint, `frontend/payment-callback.html`, and frontend provider default `pesapal`. See `docs/payments.md` and `AGENTS.md` operational log for details.
+- Tests: 47 passed across pesapal/payment/subscription/career-pathways/skills-gap; ruff clean; JS syntax checked; sandbox probe passed.
+- Next: owner supplies Pesapal sandbox or live consumer key/secret for `/home/nextstep.co.ke/.env` (sandbox demo keys: https://developer.pesapal.com/api3-demo-keys.txt), then merge branch, pull, restart `nextstep-backend.service`, and run a real sandbox payment journey (AUD-09/AUD-15). Stripe/M-Pesa placeholders remain.
+
+
+## GUEST-01 · 2026-12-21
+
+Baseline verified on the isolated catalogue. See [search evidence](docs/guest-search.md). GUEST-02 ranking is next. VPS shell remains unavailable.
+
+## GUEST-02 · 2026-12-21
+
+Ranked the full query before pagination. [Ranking checks](https://github.com/Simonwafula/Next_step/actions/runs/50806589119) passed for both paths including explicit overrides. Ruff formatting corrected and [verified](https://github.com/Simonwafula/Next_step/actions/runs/50806882812). [Clean CPU environment](https://github.com/Simonwafula/Next_step/actions/runs/50806341856) passed pip check before and after dev tools. Production dependency drift still needs VPS access. Next is GUEST-03.
+
+## GUEST-03 · 2026-12-21
+
+Chrome verified degree and keyword reasons and discovery dates in [the guest journey](https://github.com/Simonwafula/Next_step/actions/runs/50807217353). RSS publication dates persist across enrichment. [Formatting and Node date cases](https://github.com/Simonwafula/Next_step/actions/runs/50807573401) passed. GUEST-04 link handling is next.
+
+## GUEST-04 · 2026-12-21
+
+Guest degree and keyword cards now share destination selection with the public redirect. Chrome verified both destinations and the absent-action case as part of AUD-15. The controlled comparison and live check instructions are in [guest search evidence](docs/guest-search.md). [CI](https://github.com/Simonwafula/Next_step/actions/runs/50808079996) passed 625 backend tests with 12 skips, plus lint, formatting, Node and Chrome. AUD-15 live verification remains open.
+
+## Guest search and package verification · 2026-12-21
+
+[GUEST-01 to GUEST-04](docs/guest-search.md) cover ten controlled Kenyan queries. The score moved from 0/50 exact matches to 50/50 when deliberately newer near misses competed with older results. The fixture comparison does not measure real vacancy availability. Feature tips verified on GitHub include ec6f7368, e59f1d9c, 76ac8f8c, e4032b13.
+
+The runtime declares ratelimit, requests, urllib3 and email-validator. Matplotlib uses 3.9.4. Pytest, pytest-asyncio, Ruff and Playwright belong to the development environment. [CI](https://github.com/Simonwafula/Next_step/actions/runs/50808168815) used Python 3.11, a clean virtual environment and CPU Torch 2.3.1. All 637 backend tests passed with 25 warnings. Both pip checks, Ruff, Node and Chrome passed. Embedding downloads were disabled for these isolated tests.
+
+VPS deployment remains BLOCKED. Running git status and pip check failed before shell startup with `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. No production changes. After access is restored, inspect local edits and follow the migration runbook before switching the live checkout. Verify the runtime separately for AUD-21, then check public guest results and employer links under AUD-15.

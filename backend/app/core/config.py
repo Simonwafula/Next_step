@@ -1,5 +1,8 @@
+import logging
 import os
+import secrets
 from typing import List, Optional
+
 from pydantic import BaseModel
 from dotenv import load_dotenv
 
@@ -8,6 +11,45 @@ from dotenv import load_dotenv
 # Root is three levels up
 env_path = os.path.join(os.path.dirname(__file__), "../../../.env")
 load_dotenv(env_path)
+
+logger = logging.getLogger(__name__)
+
+# AUD-34: the JWT signing key must never fall back to a value published in the
+# repository, or anyone could forge access tokens.
+_PRODUCTION_ENVS = ("prod", "production")
+_MIN_SECRET_KEY_LENGTH = 32
+
+
+def _is_placeholder_secret(value: str) -> bool:
+    lowered = value.lower()
+    return "change-in-production" in lowered or "your-secret-key" in lowered
+
+
+def resolve_secret_key(value: Optional[str], app_env: str) -> str:
+    """Return a usable JWT signing key.
+
+    In production a missing, placeholder, or short key stops startup. Elsewhere
+    a random per-process key is used, so tokens stop working on restart instead
+    of being signed with a publicly known value.
+    """
+    value = (value or "").strip()
+    problem = None
+    if not value:
+        problem = "is not set"
+    elif _is_placeholder_secret(value):
+        problem = "is a placeholder value"
+    elif len(value) < _MIN_SECRET_KEY_LENGTH:
+        problem = f"is shorter than {_MIN_SECRET_KEY_LENGTH} characters"
+    if problem is None:
+        return value
+    if (app_env or "").strip().lower() in _PRODUCTION_ENVS:
+        raise RuntimeError(f"SECRET_KEY {problem}; refusing to start in production")
+    logger.warning(
+        "SECRET_KEY %s; using a random key for this process (APP_ENV=%s)",
+        problem,
+        app_env,
+    )
+    return secrets.token_urlsafe(48)
 
 
 class Settings(BaseModel):
@@ -43,7 +85,9 @@ class Settings(BaseModel):
         return f"postgresql://{self.POSTGRES_USER}:{self.POSTGRES_PASSWORD}@{self.POSTGRES_HOST}:{self.POSTGRES_PORT}/{self.POSTGRES_DB}"
 
     # Authentication & Security
-    SECRET_KEY: str = os.getenv("SECRET_KEY", "your-secret-key-change-in-production")
+    SECRET_KEY: str = resolve_secret_key(
+        os.getenv("SECRET_KEY"), os.getenv("APP_ENV", "dev")
+    )
     ACCESS_TOKEN_EXPIRE_MINUTES: int = int(
         os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "30")
     )
@@ -149,6 +193,40 @@ class Settings(BaseModel):
     STRIPE_SECRET_KEY: Optional[str] = os.getenv("STRIPE_SECRET_KEY")
     STRIPE_PUBLISHABLE_KEY: Optional[str] = os.getenv("STRIPE_PUBLISHABLE_KEY")
     STRIPE_WEBHOOK_SECRET: Optional[str] = os.getenv("STRIPE_WEBHOOK_SECRET")
+
+    # Pesapal API 3.0 (https://developer.pesapal.com)
+    # PESAPAL_ENV is "sandbox" (default) or "live"; PESAPAL_BASE_URL overrides both.
+    PESAPAL_ENV: str = os.getenv("PESAPAL_ENV", "sandbox")
+    PESAPAL_CONSUMER_KEY: Optional[str] = os.getenv("PESAPAL_CONSUMER_KEY")
+    PESAPAL_CONSUMER_SECRET: Optional[str] = os.getenv("PESAPAL_CONSUMER_SECRET")
+    PESAPAL_BASE_URL: str = os.getenv("PESAPAL_BASE_URL", "").rstrip("/")
+    # Optional pre-registered IPN id; otherwise the service registers and caches it.
+    PESAPAL_NOTIFICATION_ID: str = os.getenv("PESAPAL_NOTIFICATION_ID", "")
+    PESAPAL_IPN_URL: str = os.getenv(
+        "PESAPAL_IPN_URL",
+        (
+            f"{os.getenv('API_BASE_URL', 'https://nextstep.co.ke').rstrip('/')}"
+            "/api/payments/webhooks/pesapal"
+        ),
+    )
+    PESAPAL_CALLBACK_URL: str = os.getenv(
+        "PESAPAL_CALLBACK_URL",
+        (
+            f"{os.getenv('WEBSITE_URL', 'https://nextstep.co.ke').rstrip('/')}"
+            "/payment-callback.html"
+        ),
+    )
+    PESAPAL_CANCELLATION_URL: str = os.getenv(
+        "PESAPAL_CANCELLATION_URL",
+        (
+            f"{os.getenv('WEBSITE_URL', 'https://nextstep.co.ke').rstrip('/')}"
+            "/payment-callback.html?status=cancelled"
+        ),
+    )
+    PESAPAL_IPN_NOTIFICATION_TYPE: str = os.getenv(
+        "PESAPAL_IPN_NOTIFICATION_TYPE", "POST"
+    )
+    PESAPAL_TIMEOUT_SECONDS: float = float(os.getenv("PESAPAL_TIMEOUT_SECONDS", "20"))
 
     # Redis Configuration (for caching and background tasks)
     REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")

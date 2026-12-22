@@ -13,8 +13,11 @@ def _build_payload(
     status: str,
     message: Optional[str] = None,
     details: Optional[Dict[str, Any]] = None,
+    run_id: Optional[str] = None,
 ) -> Dict[str, Any]:
     payload: Dict[str, Any] = {"status": status}
+    if run_id:
+        payload["run_id"] = run_id
     if message:
         payload["message"] = message
     if details:
@@ -29,10 +32,11 @@ def log_processing_event(
     status: str,
     message: Optional[str] = None,
     details: Optional[Dict[str, Any]] = None,
+    run_id: Optional[str] = None,
 ) -> ProcessingLog:
     log = ProcessingLog(
         process_type=process_type,
-        results=_build_payload(status, message, details),
+        results=_build_payload(status, message, details, run_id=run_id),
         processed_at=datetime.utcnow(),
     )
     db.add(log)
@@ -47,11 +51,12 @@ def update_processing_event(
     status: str,
     message: Optional[str] = None,
     details: Optional[Dict[str, Any]] = None,
+    run_id: Optional[str] = None,
 ) -> Optional[ProcessingLog]:
     log = db.get(ProcessingLog, log_id)
     if not log:
         return None
-    log.results = _build_payload(status, message, details)
+    log.results = _build_payload(status, message, details, run_id=run_id)
     log.processed_at = datetime.utcnow()
     db.commit()
     db.refresh(log)
@@ -64,10 +69,11 @@ async def log_processing_event_async(
     status: str,
     message: Optional[str] = None,
     details: Optional[Dict[str, Any]] = None,
+    run_id: Optional[str] = None,
 ) -> ProcessingLog:
     log = ProcessingLog(
         process_type=process_type,
-        results=_build_payload(status, message, details),
+        results=_build_payload(status, message, details, run_id=run_id),
         processed_at=datetime.utcnow(),
     )
     db.add(log)
@@ -82,11 +88,12 @@ async def update_processing_event_async(
     status: str,
     message: Optional[str] = None,
     details: Optional[Dict[str, Any]] = None,
+    run_id: Optional[str] = None,
 ) -> Optional[ProcessingLog]:
     log = await db.get(ProcessingLog, log_id)
     if not log:
         return None
-    log.results = _build_payload(status, message, details)
+    log.results = _build_payload(status, message, details, run_id=run_id)
     log.processed_at = datetime.utcnow()
     await _maybe_await(db.commit())
     await _maybe_await(db.refresh(log))

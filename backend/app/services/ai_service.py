@@ -1,4 +1,5 @@
 import logging
+import re
 from typing import List, Dict, Any, Tuple
 import numpy as np
 from ..ml.embeddings import embed_text
@@ -18,6 +19,29 @@ from ..db.models import JobPost, UserProfile
 from ..core.config import settings
 
 logger = logging.getLogger(__name__)
+
+# AUD-36: skills are matched as whole tokens, never as substrings, so "r" no
+# longer matches every English text and "go" no longer matches "good".
+_SKILL_EDGE = r"[\w+#]"
+_SKILL_PATTERN_OVERRIDES = {
+    # The language R: an uppercase standalone R, not "R&D" or "R's".
+    "r": re.compile(r"(?<![\w+#&'.])R(?![\w+#&'])"),
+    # Go is an ordinary English word; accept only explicit language mentions.
+    "go": re.compile(
+        r"(?<![\w+#])(?:golang|go\s*(?:lang|language|programming|developer))(?![\w+#])",
+        re.IGNORECASE,
+    ),
+}
+
+
+def _skill_regex(skill: str) -> re.Pattern:
+    override = _SKILL_PATTERN_OVERRIDES.get(skill.lower())
+    if override is not None:
+        return override
+    return re.compile(
+        rf"(?<!{_SKILL_EDGE}){re.escape(skill.lower())}(?!{_SKILL_EDGE})",
+        re.IGNORECASE,
+    )
 
 
 class AIService:
@@ -184,15 +208,14 @@ class AIService:
         if not text:
             return {}
 
-        text_lower = text.lower()
         extracted_skills = {}
 
-        # Check for known skills
+        # Check for known skills as whole tokens (AUD-36)
         for category, skills in self.skill_patterns.items():
             for skill in skills:
-                if skill.lower() in text_lower:
+                count = len(_skill_regex(skill).findall(text))
+                if count:
                     # Simple confidence based on frequency and context
-                    count = text_lower.count(skill.lower())
                     confidence = min(count * 0.3 + 0.4, 1.0)
                     extracted_skills[skill] = confidence
 
@@ -358,6 +381,9 @@ class AIService:
                 job_post.requirements_raw or "",
             ]
             job_text = " ".join(part for part in job_text_parts if part).strip()
+            # AUD-36: components that had data on both sides. A component that
+            # was evaluated and scored 0 still counts in the weighted average.
+            evaluated: set[str] = set()
 
             # Skill matching
             if user_profile.skills and job_text:
@@ -365,6 +391,8 @@ class AIService:
                 skill_score, matching_skills, missing_skills = (
                     self.calculate_skill_match(user_profile.skills, job_skills)
                 )
+                if job_skills:
+                    evaluated.add("skill_match")
                 scores["skill_match"] = skill_score
                 scores["matching_skills"] = matching_skills
                 scores["missing_skills"] = missing_skills
@@ -372,6 +400,7 @@ class AIService:
             # Location matching
             if user_profile.preferred_locations and (job_location_text or job_text):
                 location_blob = f"{job_location_text or ''} {job_text}".lower()
+                evaluated.add("location_match")
                 matches = [
                     loc
                     for loc in user_profile.preferred_locations
@@ -388,6 +417,7 @@ class AIService:
                     user_profile.experience_level, job_post.seniority
                 )
                 scores["experience_match"] = exp_match
+                evaluated.add("experience_match")
 
             # Salary matching
             if (
@@ -401,12 +431,14 @@ class AIService:
                     job_post.salary_max,
                 )
                 scores["salary_match"] = salary_match
+                evaluated.add("salary_match")
 
             # Keyword matching (skills, goals, search history)
             keywords = user_keywords or self._extract_user_keywords(user_profile)
             if keywords and job_text:
                 keyword_score, _ = self._keyword_match_score(job_text, keywords)
                 scores["keyword_match"] = keyword_score
+                evaluated.add("keyword_match")
 
             # Calculate overall score (weighted average)
             weights = {
@@ -420,9 +452,8 @@ class AIService:
             weighted_sum = 0.0
             weight_total = 0.0
             for key, weight in weights.items():
-                value = scores.get(key, 0.0)
-                if value > 0:
-                    weighted_sum += value * weight
+                if key in evaluated:
+                    weighted_sum += scores.get(key, 0.0) * weight
                     weight_total += weight
 
             scores["overall_score"] = (
@@ -499,6 +530,9 @@ class AIService:
                 if user_range > 0 and job_range > 0:
                     overlap_ratio = overlap_size / min(user_range, job_range)
                     return min(overlap_ratio, 1.0)
+                # A fixed salary (or a single expected figure) inside the other
+                # range is a full match (AUD-36).
+                return 1.0
 
             return 0.0
 
