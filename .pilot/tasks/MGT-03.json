@@ -1,0 +1,11 @@
+{
+  "id": "MGT-03",
+  "title": "Occupational roles directory",
+  "branch": "feat/MGT-03-role-directory",
+  "implementation": "b74339786a368596101be8e7e665ddcbe65016a0",
+  "status": "in_progress",
+  "verification": "https://github.com/Simonwafula/Next_step/actions/runs/50971882970",
+  "remaining": [
+    "Verify the directory on the production snapshot."
+  ]
+}

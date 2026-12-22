@@ -144,6 +144,30 @@ Add `--directories` to the SQLite preflight command above to include directory t
 
 [CI](https://github.com/Simonwafula/Next_step/actions/runs/50970703625) verified 657 backend tests (25 warnings), Ruff, Node and the management and seeker browser journeys. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50970739084) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
 
+## Roles and occupations · Sprint 3 (MGT-03)
+
+Open **Roles & occupations** from the sidebar, **Browse** under Active roles, or the demand link on a retained advert with a standardized role. Search for an advertised or standardized title, narrow the results by family and select a role. A company name opens its profile. The active, all and pay links open the corresponding vacancies. Use browser Back to return to the profile. Related roles open other profiles.
+
+### Interpreting the numbers
+
+- A role is a standardized occupation in the job catalogue. Account permissions are managed separately. Verified administrators, managers, analysts and data quality officers can read both directories. Finance and viewer accounts see aggregate overview metrics.
+- The default list includes each standardized title with at least one active retained vacancy, using the overview rules for case, outer spaces and placeholders. Multiple family labels can occur for the same normalized title. Matching an advertised title or family selects the entire occupation. Only roles with retained postings appear.
+- Check the default list total against **Active roles**. The sum of active vacancies across all roles equals active vacancies with a standardized title. Inspect missing titles using the link under the search form. Pending duplicates remain until a merge is confirmed.
+- Companies hiring counts distinct named organizations with active vacancies for that role. The profile shows the top ten, ordered by active demand. The entry level percentage divides active postings marked Entry, Entry Level, Entry-Level or Junior by all active vacancies in the occupation. Missing seniority stays in the denominator. No active vacancies yields an empty percentage.
+- The chart counts first observations of retained postings over the last 12 calendar months in UTC. The current month is partial. These counts measure adverts and do not establish hiring outcomes.
+- Breakdowns use distinct postings across all dates. Each lists the five most frequent recorded labels except pay, which covers all currencies with a positive salary bound. Pay links show individual adverts because the source data lacks consistent pay periods. Experience uses extracted whole years from 0 to 99. A recorded city takes precedence over its region.
+- Related roles use the five highest stored similarity scores across either direction of a title pair. Repeated pairs collapse to the highest score. The current role and occupations without retained postings are excluded. An empty list indicates no matching relationship in this catalogue.
+
+### Requests
+
+`GET /api/management/roles` accepts `q`, `family`, `state` (active, all, historical), `sort` (active, total, employers, title), `limit` (1–100) and `offset` (nonnegative). Historical selects roles with zero active vacancies. The list returns the lowest retained title ID for each group. `GET /api/management/roles/{title_id}` resolves a title variant to its complete group and returns 404 for missing groups. Both use the directory permission check and private, non-cacheable responses.
+
+Run the SQLite preflight with `--directories` on a consistent application snapshot. It includes `title_adjacency` in the directory schema check. No new package or migration is needed.
+
+[Temporary desktop and mobile screenshots](https://github.com/Simonwafula/Next_step/actions/runs/50971882970/artifacts/17511665178) show synthetic data. The browser checks cover widths of 320, 390, 768, 1024 and 1440 pixels. The scale fixture covered 101 occupations. The sampled role had 991 retained vacancies, including 496 active vacancies. The linked filtered inventory returned the same active total.
+
+[CI](https://github.com/Simonwafula/Next_step/actions/runs/50971882970) verified 662 backend tests (25 warnings), dependency checks, Ruff, Node and management and seeker journeys in Chrome. The [scale check](https://github.com/Simonwafula/Next_step/actions/runs/50972017255) used 100,000 synthetic SQLite postings. Production counts and timings remain unverified.
+
 ### Next increment
 
-MGT-03 adds the occupational roles directory and links demand back to individual vacancies.
+Sprint 4 covers skills and qualifications (MGT-04) and labour market indicators (MGT-05).
