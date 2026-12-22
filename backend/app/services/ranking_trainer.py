@@ -16,11 +16,21 @@ DS-03:
   NDCG@10, and AUC before it may replace the saved model.
 - Features that are absent or constant in training are excluded by name and
   recorded with the model and in the algorithm registry.
+
+DS-04:
+- Scheduled retraining uses only data after the last training date.
+- Promotion also requires a drift check on label rate and feature means.
+- The previous model and registry entry are kept for one-command rollback.
 """
 
+import json
 import logging
+import os
+import shutil
+from collections import Counter
 from dataclasses import dataclass
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Callable
 
 import numpy as np
@@ -37,7 +47,10 @@ from ..db.models import (
 from ..ml.model_registry import (
     FEATURE_CONTRACT,
     FEATURE_CONTRACT_VERSION,
+    load_algorithm_registry,
     record_ranking_train,
+    replace_algorithm_entry,
+    update_algorithm_registry,
 )
 from .ranking import (
     MODEL_PATH,
@@ -51,6 +64,7 @@ FEATURE_NAMES = [spec.name for spec in FEATURE_CONTRACT]
 FALLBACK_FEATURE_NAMES = ["recency_score", "has_salary"]
 HOLDOUT_FRACTION = 0.2
 EVAL_K = 10
+BACKUP_SUFFIX = ".prev"
 
 
 @dataclass
@@ -64,6 +78,7 @@ class RankingGroup:
     labels: np.ndarray
     source: str = "serving_log"
     logged_features: bool = False
+    query: str = ""
 
 
 def _build_result_dict(job: JobPost, score: float, query: str) -> dict[str, Any]:
@@ -195,6 +210,7 @@ def _collect_serving_groups(
                 labels=np.array(labels, dtype=np.int32),
                 source="serving_log",
                 logged_features=bool(logged_flags and all(logged_flags)),
+                query=query,
             )
         )
     return groups
@@ -340,10 +356,13 @@ def _collect_funnel_group(db: Session, cutoff: datetime) -> RankingGroup | None:
 
 
 def _build_examples(
-    db: Session, days_back: int = 30, min_positives: int = 10
+    db: Session,
+    days_back: int = 30,
+    min_positives: int = 10,
+    since: datetime | None = None,
 ) -> tuple[list[RankingGroup], str] | None:
     now = datetime.utcnow()
-    cutoff = now - timedelta(days=days_back)
+    cutoff = since if since is not None else now - timedelta(days=days_back)
     stmt_apply = (
         select(UserAnalytics)
         .where(
@@ -604,6 +623,7 @@ def _train_with_holdout(
     feature_source: str,
     days_back: int,
     holdout_fraction: float,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     now = datetime.utcnow()
     train_groups, holdout_groups = _split_time_groups(groups, holdout_fraction)
@@ -618,6 +638,7 @@ def _train_with_holdout(
         "examples_positive": examples_positive,
         "examples_negative": examples_negative,
     }
+    dataset_stats = _dataset_stats(groups)
     if len(np.unique(y_train)) < 2:
         return _failure(
             "Insufficient training labels after time holdout (one class)",
@@ -672,6 +693,7 @@ def _train_with_holdout(
         "feature_source": feature_source,
         "feature_contract_version": FEATURE_CONTRACT_VERSION,
         "training_window": window,
+        "dataset_stats": dataset_stats,
         **base_counts,
     }
     logger.info("Ranker holdout metrics: %s", metrics_record)
@@ -681,9 +703,31 @@ def _train_with_holdout(
             "Model rejected by gate: " + "; ".join(gate_reasons),
             metrics=metrics_record,
             feature_names=list(subset_names),
+            feature_source=feature_source,
             gate={"passed": False, "reasons": gate_reasons},
+            promoted=False,
+            dry_run=dry_run,
             **base_counts,
         )
+
+    if dry_run:
+        logger.info(
+            "Ranker candidate evaluated in dry run: examples=%s ndcg_at_10=%s",
+            examples_total,
+            candidate_metrics.get("ndcg_at_10"),
+        )
+        return {
+            "success": True,
+            **base_counts,
+            "model_path": str(MODEL_PATH),
+            "trained_at": None,
+            "metrics": metrics_record,
+            "feature_names": list(subset_names),
+            "feature_source": feature_source,
+            "gate": {"passed": True, "reasons": []},
+            "promoted": False,
+            "dry_run": True,
+        }
 
     trained_at = datetime.utcnow()
     candidate.metadata = {
@@ -692,7 +736,11 @@ def _train_with_holdout(
         "feature_source": feature_source,
         "training_window": window,
         "trained_at": trained_at.isoformat(),
+        "label_rate": dataset_stats["label_rate"],
+        "feature_means": dataset_stats["feature_means"],
+        "dataset_stats": dataset_stats,
     }
+    _backup_current_model()
     candidate.save()
     record_ranking_train(
         trained_at,
@@ -716,10 +764,14 @@ def _train_with_holdout(
         "feature_names": list(subset_names),
         "feature_source": feature_source,
         "gate": {"passed": True, "reasons": []},
+        "promoted": True,
+        "dry_run": False,
     }
 
 
-def _train_fallback(groups: list[RankingGroup], days_back: int) -> dict[str, Any]:
+def _train_fallback(
+    groups: list[RankingGroup], days_back: int, dry_run: bool = False
+) -> dict[str, Any]:
     now = datetime.utcnow()
     X_full = np.vstack([group.features for group in groups]).astype(np.float32)
     y = np.hstack([group.labels for group in groups]).astype(np.int32)
@@ -731,6 +783,7 @@ def _train_fallback(groups: list[RankingGroup], days_back: int) -> dict[str, Any
         "examples_positive": examples_positive,
         "examples_negative": examples_negative,
     }
+    dataset_stats = _dataset_stats(groups)
     if len(np.unique(y)) < 2:
         return _failure("Insufficient training data (one class)", **base_counts)
 
@@ -767,17 +820,35 @@ def _train_fallback(groups: list[RankingGroup], days_back: int) -> dict[str, Any
         "feature_source": "job_attributes_fallback",
         "feature_contract_version": FEATURE_CONTRACT_VERSION,
         "training_window": window,
+        "dataset_stats": dataset_stats,
         **base_counts,
     }
     logger.info("Ranker fallback metrics: %s", metrics_record)
+    if dry_run:
+        return {
+            "success": True,
+            **base_counts,
+            "model_path": str(MODEL_PATH),
+            "trained_at": None,
+            "metrics": metrics_record,
+            "feature_names": subset_names,
+            "feature_source": "job_attributes_fallback",
+            "gate": {"passed": True, "reasons": [], "evaluated": False},
+            "promoted": False,
+            "dry_run": True,
+        }
     candidate.metadata = {
         "feature_contract_version": FEATURE_CONTRACT_VERSION,
         "feature_names": subset_names,
         "feature_source": "job_attributes_fallback",
         "training_window": window,
         "trained_at": trained_at.isoformat(),
+        "label_rate": dataset_stats["label_rate"],
+        "feature_means": dataset_stats["feature_means"],
+        "dataset_stats": dataset_stats,
         "note": "No serve-time sessions available; trained on job attributes only.",
     }
+    _backup_current_model()
     candidate.save()
     record_ranking_train(
         trained_at,
@@ -795,6 +866,8 @@ def _train_fallback(groups: list[RankingGroup], days_back: int) -> dict[str, Any
         "feature_names": subset_names,
         "feature_source": "job_attributes_fallback",
         "gate": {"passed": True, "reasons": [], "evaluated": False},
+        "promoted": True,
+        "dry_run": False,
     }
 
 
@@ -802,6 +875,8 @@ def train_ranking_model(
     db: Session,
     days_back: int = 30,
     holdout_fraction: float = HOLDOUT_FRACTION,
+    since: datetime | None = None,
+    dry_run: bool = False,
 ) -> dict[str, Any]:
     """Train, evaluate, gate, and save the ranking model.
 
@@ -811,18 +886,471 @@ def train_ranking_model(
     - model_path, examples_total/positive/negative
     - metrics: precision@10, NDCG@10, AUC, baselines, feature subset, window
     - error: reason when training or promotion fails
+    - promoted/dry_run: whether the model file changed
     """
     logger.info("Training ranking model on %s days of data", days_back)
-    built = _build_examples(db, days_back=days_back)
+    built = _build_examples(db, days_back=days_back, since=since)
     if built is None:
         return _failure("Insufficient training data")
     groups, feature_source = built
     serving_groups = [group for group in groups if group.source == "serving_log"]
     if serving_groups:
         return _train_with_holdout(
-            serving_groups, feature_source, days_back, holdout_fraction
+            serving_groups,
+            feature_source,
+            days_back,
+            holdout_fraction,
+            dry_run=dry_run,
         )
-    return _train_fallback(groups, days_back)
+    return _train_fallback(groups, days_back, dry_run=dry_run)
+
+
+def _parse_iso_datetime(value: Any) -> datetime | None:
+    if not value:
+        return None
+    try:
+        parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is not None:
+        parsed = parsed.astimezone(timezone.utc).replace(tzinfo=None)
+    return parsed
+
+
+def _last_training_time() -> datetime | None:
+    """Return the last promoted training time from the registry or model file."""
+    registry = load_algorithm_registry()
+    ranking = (registry.get("algorithms") or {}).get("ranking") or {}
+    trained_at = _parse_iso_datetime(ranking.get("trained_at"))
+    if trained_at is not None:
+        return trained_at
+    model = RankingModel()
+    if model.load() and model.metadata:
+        return _parse_iso_datetime(model.metadata.get("trained_at"))
+    return None
+
+
+def _dataset_stats(groups: list[RankingGroup]) -> dict[str, Any]:
+    """Summarise sample counts, label rate, features, and query mix."""
+    if not groups:
+        return {
+            "sessions": 0,
+            "serving_sessions": 0,
+            "examples_total": 0,
+            "examples_positive": 0,
+            "examples_negative": 0,
+            "label_rate": None,
+            "feature_means": {},
+            "feature_min": {},
+            "feature_max": {},
+            "mean_result_count": None,
+            "top_queries": [],
+        }
+    matrix = np.vstack([group.features for group in groups]).astype(np.float32)
+    labels = np.hstack([group.labels for group in groups]).astype(np.int32)
+    total = int(len(labels))
+    positives = int(labels.sum())
+    feature_means = {
+        FEATURE_NAMES[index]: round(float(matrix[:, index].mean()), 4)
+        for index in range(matrix.shape[1])
+    }
+    feature_min = {
+        FEATURE_NAMES[index]: round(float(matrix[:, index].min()), 4)
+        for index in range(matrix.shape[1])
+    }
+    feature_max = {
+        FEATURE_NAMES[index]: round(float(matrix[:, index].max()), 4)
+        for index in range(matrix.shape[1])
+    }
+    serving_groups = [
+        group for group in groups if group.source == "serving_log" and group.job_ids
+    ]
+    mean_result_count = None
+    top_queries: list[dict[str, Any]] = []
+    if serving_groups:
+        mean_result_count = round(
+            float(np.mean([len(group.job_ids) for group in serving_groups])), 2
+        )
+        query_counts = Counter(group.query for group in serving_groups if group.query)
+        top_queries = [
+            {"query": query, "count": count}
+            for query, count in query_counts.most_common(5)
+        ]
+    return {
+        "sessions": len(groups),
+        "serving_sessions": len(serving_groups),
+        "examples_total": total,
+        "examples_positive": positives,
+        "examples_negative": total - positives,
+        "label_rate": round(positives / total, 4) if total else None,
+        "feature_means": feature_means,
+        "feature_min": feature_min,
+        "feature_max": feature_max,
+        "mean_result_count": mean_result_count,
+        "top_queries": top_queries,
+    }
+
+
+def _read_ranking_drift_thresholds() -> dict[str, float]:
+    return {
+        "label_rate_min": float(os.getenv("RANKING_LABEL_RATE_MIN", "0.01")),
+        "label_rate_max": float(os.getenv("RANKING_LABEL_RATE_MAX", "0.90")),
+        "feature_mean_shift_max": float(
+            os.getenv("RANKING_FEATURE_MEAN_SHIFT_MAX", "0.35")
+        ),
+    }
+
+
+def evaluate_ranking_drift(
+    stats: dict[str, Any],
+    reference: dict[str, Any] | None = None,
+    thresholds: dict[str, float] | None = None,
+) -> dict[str, Any]:
+    """DS-04: Check label rate and feature shifts against set bounds."""
+    bounds = thresholds or _read_ranking_drift_thresholds()
+    checks: dict[str, Any] = {}
+    label_rate = stats.get("label_rate")
+    if label_rate is None:
+        checks["label_rate"] = {
+            "status": "fail",
+            "reason": "insufficient_data",
+            "actual": None,
+            "min": bounds["label_rate_min"],
+            "max": bounds["label_rate_max"],
+        }
+    else:
+        passed = (
+            bounds["label_rate_min"] <= float(label_rate) <= bounds["label_rate_max"]
+        )
+        checks["label_rate"] = {
+            "status": "pass" if passed else "fail",
+            "actual": label_rate,
+            "min": bounds["label_rate_min"],
+            "max": bounds["label_rate_max"],
+        }
+
+    feature_means = stats.get("feature_means") or {}
+    reference_means = (reference or {}).get("feature_means") or {}
+    max_shift = bounds["feature_mean_shift_max"]
+    if not reference_means:
+        checks["feature_distribution"] = {
+            "status": "pass",
+            "reason": "no_reference",
+            "max_shift": None,
+            "threshold": max_shift,
+            "offenders": [],
+        }
+    else:
+        shifts = {
+            name: round(abs(float(mean) - float(reference_means[name])), 4)
+            for name, mean in feature_means.items()
+            if name in reference_means
+        }
+        offenders = sorted(
+            name for name, shift in shifts.items() if shift > max_shift + 1e-9
+        )
+        worst_name = max(shifts, key=shifts.get) if shifts else None
+        checks["feature_distribution"] = {
+            "status": "fail" if offenders else "pass",
+            "actual_max_shift": shifts.get(worst_name) if worst_name else None,
+            "worst_feature": worst_name,
+            "threshold": max_shift,
+            "offenders": offenders,
+        }
+
+    return {
+        "passed": all(check["status"] == "pass" for check in checks.values()),
+        "checks": checks,
+        "thresholds": bounds,
+        "reference": {
+            "has_feature_means": bool(reference_means),
+            "label_rate": (reference or {}).get("label_rate"),
+            "trained_at": (reference or {}).get("trained_at"),
+        },
+        "metrics": {
+            "label_rate": label_rate,
+            "feature_means": feature_means,
+            "mean_result_count": stats.get("mean_result_count"),
+            "top_queries": stats.get("top_queries", []),
+        },
+    }
+
+
+def _ranking_drift_reference() -> dict[str, Any] | None:
+    """Read feature and label reference values from the current model."""
+    model = RankingModel()
+    if model.load() and model.metadata:
+        metadata = model.metadata
+        stats = metadata.get("dataset_stats") or {}
+        reference: dict[str, Any] = {
+            "trained_at": metadata.get("trained_at"),
+            "label_rate": metadata.get("label_rate", stats.get("label_rate")),
+            "feature_means": metadata.get("feature_means")
+            or stats.get("feature_means"),
+        }
+        if reference["label_rate"] is not None or reference["feature_means"]:
+            return reference
+    registry = load_algorithm_registry()
+    ranking = (registry.get("algorithms") or {}).get("ranking") or {}
+    metrics = ranking.get("eval_metrics") or {}
+    stats = metrics.get("dataset_stats") or {}
+    if stats:
+        return {
+            "trained_at": ranking.get("trained_at"),
+            "label_rate": stats.get("label_rate"),
+            "feature_means": stats.get("feature_means"),
+        }
+    return None
+
+
+def _backup_current_model() -> bool:
+    """DS-04: Keep the last good model and ranking registry entry."""
+    from .ranking import MODEL_PATH as current_model_path
+
+    current = Path(current_model_path)
+    if not current.exists():
+        return False
+    backup_model = current.with_name(f"{current.stem}{BACKUP_SUFFIX}{current.suffix}")
+    backup_meta = current.with_name(f"{current.stem}{BACKUP_SUFFIX}.json")
+    backup_model.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(current, backup_model)
+    registry = load_algorithm_registry()
+    entry = (registry.get("algorithms") or {}).get("ranking") or {}
+    with open(backup_meta, "w") as f:
+        json.dump({"ranking": entry}, f, indent=2, default=str)
+    return True
+
+
+def rollback_ranking_model() -> dict[str, Any]:
+    """DS-04: Restore the last good ranking model with one command."""
+    from .ranking import MODEL_PATH as current_model_path
+
+    current = Path(current_model_path)
+    backup_model = current.with_name(f"{current.stem}{BACKUP_SUFFIX}{current.suffix}")
+    backup_meta = current.with_name(f"{current.stem}{BACKUP_SUFFIX}.json")
+    if not backup_model.exists():
+        return {
+            "success": False,
+            "error": "No previous ranking model found for rollback.",
+        }
+    current.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(backup_model, current)
+    registry_restored = False
+    if backup_meta.exists():
+        try:
+            with open(backup_meta) as f:
+                payload = json.load(f)
+            entry = payload.get("ranking")
+            if isinstance(entry, dict) and entry:
+                replace_algorithm_entry("ranking", entry)
+                registry_restored = True
+        except Exception as exc:
+            logger.warning("Could not restore algorithm registry: %s", exc)
+    return {
+        "success": True,
+        "model_path": str(current),
+        "backup_path": str(backup_model),
+        "registry_restored": registry_restored,
+    }
+
+
+def retrain_ranking_model(
+    db: Session,
+    days_back: int = 30,
+    holdout_fraction: float = HOLDOUT_FRACTION,
+    dry_run: bool = False,
+    now: datetime | None = None,
+    use_last_trained_at: bool = True,
+    min_positives: int = 10,
+) -> dict[str, Any]:
+    """DS-04: Retrain on data after the last training date, with drift gate.
+
+    Promotion requires the DS-03 gate and the drift check. A dry run reports
+    the window, sample counts, gate result, and drift result, but changes
+    nothing on disk.
+    """
+    current_time = now or datetime.utcnow()
+    last_trained_at = _last_training_time() if use_last_trained_at else None
+    since = (
+        last_trained_at
+        if last_trained_at is not None and last_trained_at < current_time
+        else None
+    )
+    cutoff = since if since is not None else current_time - timedelta(days=days_back)
+    data_window = {
+        "source": "after_last_training" if since is not None else "last_days",
+        "since": cutoff.isoformat(),
+        "until": current_time.isoformat(),
+        "days_back": days_back,
+        "last_trained_at": last_trained_at.isoformat()
+        if last_trained_at is not None
+        else None,
+    }
+    built = _build_examples(
+        db, days_back=days_back, min_positives=min_positives, since=since
+    )
+    if built is None:
+        return {
+            "success": False,
+            "dry_run": dry_run,
+            "promoted": False,
+            "status": "insufficient_data",
+            "error": "Insufficient training data in the data window",
+            "data_window": data_window,
+            "sample_counts": {
+                "sessions": 0,
+                "serving_sessions": 0,
+                "examples_total": 0,
+                "examples_positive": 0,
+                "examples_negative": 0,
+                "label_rate": None,
+                "new_labels": 0,
+            },
+            "drift": {
+                "passed": False,
+                "checks": {},
+                "reason": "insufficient_data",
+            },
+            "gate": {
+                "passed": False,
+                "reasons": ["insufficient training data"],
+                "evaluated": False,
+            },
+            "metrics": {},
+            "feature_names": [],
+            "feature_source": None,
+        }
+
+    groups, feature_source = built
+    stats = _dataset_stats(groups)
+    reference = _ranking_drift_reference()
+    drift = evaluate_ranking_drift(stats, reference)
+    sample_counts = {
+        "sessions": stats["sessions"],
+        "serving_sessions": stats["serving_sessions"],
+        "examples_total": stats["examples_total"],
+        "examples_positive": stats["examples_positive"],
+        "examples_negative": stats["examples_negative"],
+        "label_rate": stats["label_rate"],
+        "new_labels": stats["examples_positive"],
+    }
+    min_new_labels = int(os.getenv("RANKING_MIN_NEW_LABELS", "200"))
+    promote = (not dry_run) and drift["passed"]
+    serving_groups = [group for group in groups if group.source == "serving_log"]
+    if serving_groups:
+        train_result = _train_with_holdout(
+            serving_groups,
+            feature_source,
+            days_back,
+            holdout_fraction,
+            dry_run=not promote,
+        )
+    else:
+        train_result = _train_fallback(groups, days_back, dry_run=not promote)
+
+    gate = train_result.get("gate") or {
+        "passed": bool(train_result.get("success")),
+        "reasons": [train_result["error"]] if train_result.get("error") else [],
+        "evaluated": bool(train_result.get("metrics")),
+    }
+    promoted = bool(train_result.get("promoted"))
+    if promoted:
+        status = "promoted"
+    elif dry_run:
+        status = "dry_run"
+    elif not drift["passed"]:
+        status = "blocked_by_drift"
+    elif not gate.get("passed"):
+        status = "rejected_by_gate"
+    else:
+        status = "not_promoted"
+
+    if promoted:
+        update_algorithm_registry(
+            "ranking",
+            {
+                "last_drift": drift,
+                "last_retrain_at": datetime.utcnow().isoformat(),
+                "data_window": data_window,
+                "sample_counts": sample_counts,
+            },
+        )
+
+    return {
+        "success": bool(train_result.get("success")),
+        "dry_run": dry_run,
+        "promoted": promoted,
+        "status": status,
+        "error": train_result.get("error"),
+        "data_window": data_window,
+        "sample_counts": {**sample_counts, "min_new_labels_threshold": min_new_labels},
+        "drift": drift,
+        "gate": gate,
+        "metrics": train_result.get("metrics", {}),
+        "feature_names": train_result.get("feature_names", []),
+        "feature_source": train_result.get("feature_source", feature_source),
+        "model_path": train_result.get("model_path"),
+        "trained_at": train_result.get("trained_at"),
+    }
+
+
+def format_retrain_report(result: dict[str, Any]) -> list[str]:
+    """Format the DS-04 dry-run/retrain report for the CLI."""
+    window = result.get("data_window") or {}
+    counts = result.get("sample_counts") or {}
+    gate = result.get("gate") or {}
+    drift = result.get("drift") or {}
+    lines = [
+        "Data window: source={source} since={since} until={until} days_back={days_back}".format(
+            source=window.get("source"),
+            since=window.get("since"),
+            until=window.get("until"),
+            days_back=window.get("days_back"),
+        ),
+        (
+            "Sample counts: examples={total} positive={positive} negative={negative} "
+            "label_rate={rate} sessions={sessions}"
+        ).format(
+            total=counts.get("examples_total", 0),
+            positive=counts.get("examples_positive", 0),
+            negative=counts.get("examples_negative", 0),
+            rate=counts.get("label_rate"),
+            sessions=counts.get("sessions", 0),
+        ),
+        ("Gate result: passed={passed} reasons={reasons}").format(
+            passed=bool(gate.get("passed")),
+            reasons=gate.get("reasons") or [],
+        ),
+        ("Drift result: passed={passed} checks={checks}").format(
+            passed=bool(drift.get("passed")),
+            checks=drift.get("checks") or {},
+        ),
+        "Status: {status} dry_run={dry_run} promoted={promoted}".format(
+            status=result.get("status"),
+            dry_run=bool(result.get("dry_run")),
+            promoted=bool(result.get("promoted")),
+        ),
+    ]
+    metrics = result.get("metrics") or {}
+    if metrics:
+        lines.append(
+            "Gate metrics: precision_at_10={p} ndcg_at_10={n} auc={a} "
+            "feature_names={f}".format(
+                p=metrics.get("precision_at_10"),
+                n=metrics.get("ndcg_at_10"),
+                a=metrics.get("auc"),
+                f=metrics.get("feature_names"),
+            )
+        )
+    if result.get("model_path"):
+        lines.append(
+            "Model: {path} trained_at={trained_at}".format(
+                path=result.get("model_path"), trained_at=result.get("trained_at")
+            )
+        )
+    if result.get("error"):
+        lines.append(f"Error: {result['error']}")
+    return lines
 
 
 def get_model_info() -> dict[str, Any]:

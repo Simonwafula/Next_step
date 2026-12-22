@@ -35,6 +35,14 @@ Branch `feat/SEEK-02-seeker-accounts`. Stacks on verified SEEK-01 branch head 89
 ## SEEK-01 · 2026-12-20
 
 Branch `feat/SEEK-01-search-alerts`. Search and alerts share refinements. Added paging, batch matches and stale-response checks. Simulated empty, overlapping and paginated searches passed in V8. Run `node backend/tests/seeker_flows.cjs` to repeat. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+## 2026-12-22 (DS-04 retraining loop)
+
+Pushed to `origin/feat/DS-04-retraining-loop` (head `9392054`).
+
+Branch `feat/DS-04-retraining-loop`, stacked on `feat/DS-03-ranker-gate`, not merged or deployed. Retraining now uses data after the last training date, requires the DS-03 gate and label/feature drift bounds, keeps the previous model and registry entry for `cli ranking-rollback`, and supports `cli train-ranking --dry-run` with a window/counts/gate/drift report. Ranking-train timer template is weekly Monday 03:00 UTC; all systemd unit templates now use live user `nexts6451`. Timers are still not installed live and need owner approval. No production ranker was retrained. Next open item: DS-05.
+
+Deploy note for DS-04: after merge, pull, backend restart, and owner approval, install the weekly ranking-train timer and the daily drift timer; run `cli train-ranking --dry-run` in the live service environment first to check the report.
+
 ## 2026-12-22 (DS-03 ranker features and gate)
 
 Pushed to `origin/feat/DS-03-ranker-gate` (head `272fdb6`).

@@ -1,8 +1,8 @@
 [Unit]
-Description=Run NextStep ranking model retraining daily at 03:00 UTC
+Description=Run NextStep ranking model retraining weekly on Monday at 03:00 UTC
 
 [Timer]
-OnCalendar=*-*-* 03:00:00
+OnCalendar=Mon *-*-* 03:00:00
 RandomizedDelaySec=600
 Persistent=true
 
