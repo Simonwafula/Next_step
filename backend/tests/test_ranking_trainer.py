@@ -177,6 +177,18 @@ def test_train_ranking_model_success(db_session_factory):
             timestamp=datetime.utcnow() - timedelta(days=3),
         )
         db.add(event)
+
+    # DS-10: negatives come from clicked-but-not-applied jobs. Add click
+    # events on non-applied jobs so training has both classes.
+    for i in range(15, 19):
+        event = UserAnalytics(
+            user_id=user.id,
+            session_id=f"click-session-{i}",
+            event_type="click",
+            event_data={"job_id": jobs[i].id},
+            timestamp=datetime.utcnow() - timedelta(days=3),
+        )
+        db.add(event)
     db.commit()
 
     result = train_ranking_model(db, days_back=30)
