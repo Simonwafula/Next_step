@@ -1,5 +1,5 @@
 [Unit]
-Description=NextStep Embeddings Backfill (one-shot)
+Description=NextStep Embeddings Coverage Refresh (one-shot)
 After=network.target postgresql.service
 Wants=postgresql.service
 
@@ -9,19 +9,19 @@ User=nexts6451
 Group=nexts6451
 WorkingDirectory=/home/nextstep.co.ke/public_html/backend
 EnvironmentFile=/home/nextstep.co.ke/.env
+Environment=PYTHONDONTWRITEBYTECODE=1
 Environment=PYTHONUNBUFFERED=1
+Environment="PGOPTIONS=-c role=nextstep_user"
 Environment=TOKENIZERS_PARALLELISM=false
 Environment=OMP_NUM_THREADS=1
 Environment=MKL_NUM_THREADS=1
-# Transformers are disabled in the API service to keep memory stable with multiple workers.
-# This oneshot job enables them to build semantic vectors offline.
+# Transformers are disabled for API workers; this offline job must load them.
 Environment=NEXTSTEP_DISABLE_TRANSFORMERS=0
-ExecStart=/bin/bash -lc 'flock -n /tmp/nextstep-embeddings.lock /home/nextstep.co.ke/.venv/bin/python -m cli embed --batch-size 64 || exit 0'
+ExecStart=/home/nextstep.co.ke/public_html/scripts/run_scheduled_job.sh /home/nextstep.co.ke/.venv/bin/python -m cli embed --batch-size 64
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=nextstep-embeddings
 Nice=10
 TimeoutStartSec=21600
-
-[Install]
-WantedBy=multi-user.target
+NoNewPrivileges=yes
+UMask=0077

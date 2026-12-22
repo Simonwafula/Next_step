@@ -1,0 +1,22 @@
+[Unit]
+Description=NextStep Incremental Ingestion Connectors (one-shot)
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=oneshot
+User=nexts6451
+Group=nexts6451
+WorkingDirectory=/home/nextstep.co.ke/public_html/backend
+EnvironmentFile=/home/nextstep.co.ke/.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment="PGOPTIONS=-c role=nextstep_user"
+Environment=JOB_RPM=45
+ExecStart=/home/nextstep.co.ke/public_html/scripts/run_scheduled_job.sh /home/nextstep.co.ke/.venv/bin/python -m cli ingest-incremental --min-interval-seconds 10800
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=nextstep-ingestion
+TimeoutStartSec=3600
+NoNewPrivileges=yes
+UMask=0077

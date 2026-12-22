@@ -28,22 +28,27 @@ DATABASE_URL=sqlite:// <dev-venv>/bin/pytest backend/tests
 ```bash
 cd backend
 
-# Full incremental production pipeline (recommended for scheduled runs)
+# Full incremental production pipeline (manual/one-off; scheduled pipeline
+# runs scrape+process+dedupe only and leaves ingest/embed/analytics to their
+# dedicated timers).
 python -m cli pipeline --strict
 
-# Concurrent pipeline runs are rejected by a non-blocking lock
-# (default /tmp/nextstep-pipeline.lock, override with
-# NEXTSTEP_PIPELINE_LOCK_PATH) and exit cleanly with skipped_lock_held.
-# Each acquired run writes a processing_log row with a run_id and per-stage
-# statuses.
+# Concurrent programmatic runs are rejected by non-blocking locks: the shared
+# write lock (/tmp/nextstep-write.lock, override NEXTSTEP_WRITE_LOCK_PATH) and
+# per-job locks (/tmp/nextstep-<job>.lock; pipeline uses
+# /tmp/nextstep-pipeline.lock, override NEXTSTEP_PIPELINE_LOCK_PATH). A
+# conflicting job exits cleanly with skipped_lock_held. Each acquired pipeline
+# run writes a processing_log row with a run_id and per-stage statuses.
 
 # Individual stages
-python -m cli ingest-incremental
+python -m cli ingest-incremental --min-interval-seconds 10800
 python -m cli scrape-sites --max-pages 5
 python -m cli post-process --limit 2000
 python -m cli dedupe
 python -m cli embed
 python -m cli analytics
+python -m cli drift
+python -m cli train-ranking --days-back 30
 ```
 
 ### Incremental dedupe (PIPE-02)
@@ -126,6 +131,49 @@ baseline descriptions; legacy rows are backfilled once on the next run.
   N]` only with owner approval. The apply path ensures the canonical metadata
   row is active, deletes legacy `intfloat/e5-small-v2` rows, and embeds pending
   active jobs that have usable descriptions under the canonical id.
+
+### Scheduling and stage coverage (PIPE-04)
+
+Enabled scheduled stages are defined in `deploy/systemd/` and installed with
+`sudo scripts/install_systemd_units.sh` (owner approval required on the live
+host; the script backs up existing units, reloads systemd, enables the six
+timers, and prints `systemctl list-timers`).
+
+| Timer | Cadence (UTC) | Command |
+|---|---|---|
+| `nextstep-pipeline.timer` | every 6h at 00/06/12/18 | `cli pipeline --scrape --no-ingest --process --dedupe --no-embed --no-analytics --strict` |
+| `nextstep-ingestion.timer` | every 4h at 01/05/09/13/17/21 | `cli ingest-incremental --min-interval-seconds 10800` |
+| `nextstep-embeddings.timer` | every 30m at :15/:45 | `cli embed --batch-size 64` |
+| `nextstep-analytics.timer` | daily 02:00 | `cli analytics` |
+| `nextstep-ranking-train.timer` | Monday 03:00 | `cli train-ranking --days-back 30` |
+| `nextstep-drift.timer` | daily 04:00 | `cli drift` |
+
+- Stage decision: the pipeline timer owns scrape + post-process + dedupe;
+  ingestion connectors use the dedicated ingestion timer; embeddings,
+  analytics, drift, and ranking training each have their own timer so every
+  stage has a visible last-run/exit status and is not duplicated in the
+  pipeline.
+- Every timer service runs through `scripts/run_scheduled_job.sh`, which takes
+  the shared non-blocking write lock (`/tmp/nextstep-write.lock`, override
+  `NEXTSTEP_WRITE_LOCK_PATH` or `NEXTSTEP_LOCK_DIR`) for the duration of the
+  job. Python jobs also take per-job locks and therefore also serialize direct
+  CLI invocations; a conflicting run logs `skipped_lock_held` and exits 0.
+  Do not set `PrivateTmp=yes` on scheduled job units or they will bypass the
+  shared `/tmp` lock.
+- Ingestion interval gating: `run_sources()`/`run_incremental_sources()` accept
+  `min_interval_seconds` (CLI `--min-interval-seconds`, env
+  `NEXTSTEP_INGESTION_INTERVAL_SECONDS`, pipeline
+  `--ingestion-interval-seconds`). A source whose `IngestionState.last_run_at`
+  is newer than the interval is reported `status=skipped`,
+  `reason=interval_not_elapsed` with `remaining_seconds`, and its state is not
+  modified; if all sources are skipped the report status is `skipped`. The
+  timer interval (4h) is longer than the 3h source interval so scheduled runs
+  normally ingest.
+- Embedding coverage: `run_incremental_embeddings()` computes and returns
+  `coverage` (`model`, `total_jobs`, `embedded_jobs`, `missing_jobs`,
+  `jobs_with_text`, `jobs_without_text`, `coverage_pct`), logs an
+  `Embedding coverage: ...` line on every run including no-op runs, and the CLI
+  prints coverage and stores it in the `embedding` `ProcessingLog`.
 
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).
