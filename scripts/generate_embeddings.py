@@ -10,6 +10,7 @@ import json
 backend_path = Path(__file__).resolve().parents[1] / "backend"
 sys.path.insert(0, str(backend_path))
 
+from app.ml.embeddings import passage_text
 from app.ml.model_registry import (  # noqa: E402
     CANONICAL_EMBEDDING_MODEL_HF,
     CANONICAL_EMBEDDING_MODEL_SHORT,
@@ -48,7 +49,7 @@ def generate_embeddings(
     # Combine title and description for embedding as per common practice
     # Or just use description_clean
     texts = [
-        f"query: {row['title_norm']} {row['description_clean']}"
+        passage_text(f"{row['title_norm']} {row['description_clean']}")
         for _, row in df.iterrows()
     ]
 

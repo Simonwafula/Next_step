@@ -134,6 +134,13 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 
 ### Scheduling and stage coverage (PIPE-04)
 
+Before enabling timers, create a private directory outside the web root owned
+by the application account (mode 0700). Set `NEXTSTEP_LOCK_DIR` to this same
+directory for services and manual jobs. Stop writers before changing the path.
+The installer does not repair ownership of lock files. Root-owned files in
+`/tmp` can block jobs, and services with private temporary directories cannot
+share locks there.
+
 Enabled scheduled stages are defined in `deploy/systemd/` and installed with
 `sudo scripts/install_systemd_units.sh` (owner approval required on the live
 host; the script backs up existing units, reloads systemd, enables the six

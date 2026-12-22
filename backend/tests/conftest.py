@@ -37,3 +37,21 @@ def db_engine():
 @pytest.fixture()
 def db_session_factory(db_engine):
     return sessionmaker(bind=db_engine, autocommit=False, autoflush=False)
+
+
+@pytest.fixture(autouse=True)
+def isolate_scheduler_and_ranker(monkeypatch, tmp_path):
+    """Keep tests away from shared scheduler locks and persisted ranking data."""
+    monkeypatch.setenv("NEXTSTEP_LOCK_DIR", str(tmp_path / "locks"))
+    for name in (
+        "NEXTSTEP_WRITE_LOCK_PATH",
+        "NEXTSTEP_PIPELINE_LOCK_PATH",
+        "NEXTSTEP_WRITE_LOCK_HELD",
+    ):
+        monkeypatch.delenv(name, raising=False)
+    model = tmp_path / "ranking_model.pkl"
+    monkeypatch.setattr("app.services.ranking.MODEL_PATH", model)
+    monkeypatch.setattr("app.services.ranking_trainer.MODEL_PATH", model)
+    monkeypatch.setattr(
+        "app.ml.model_registry._REGISTRY_PATH", tmp_path / "algorithm_registry.json"
+    )
