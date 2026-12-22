@@ -1,5 +1,11 @@
 # Handoff
 
+## OPS-23 · 2026-12-22
+
+Restarted `nextstep-backend.service` on the owner's request at 07:23:52 UTC with GitHub main `63958c1`. Runtime checks passed for 50 dependencies. PostgreSQL was already at Alembic head `d5e6f7a8b9c0`. The new process passed local and public health checks. HTTPS matched all 12 changed frontend assets byte for byte. Analyst and economics degree searches returned results. Market pulse returned 200. Anonymous management overview, market and account requests returned 401. No startup errors observed.
+
+Ruff lint and format passed. The application tree matches the tested OPS-22 code (755 passed and 12 spaCy skips). No migration, dependency install, timer change or re-embedding was performed. The next operator decision is the DS-01 vector rebuild and scheduled updates. Of 2,952 active jobs, 2,823 had usable descriptions. Only 505 active jobs had canonical vectors. The only installed NextStep timer was the pipeline timer.
+
 ## OPS-22 · 2026-12-22
 
 Verified `9fd262f` on `origin/feat/OPS-22-integration` including all 27 published feature tips checked on 2026-12-22. The release target is main. Backend tests passed 755 with 12 skips for en_core_web_sm. Ruff, Node and shell checks passed. Pilot CLI was unavailable. Handled session continuity in the tracked logs.

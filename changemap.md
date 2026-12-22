@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## OPS-23 · 2026-12-22
+
+Restarted `nextstep-backend.service` on the owner's request at 07:23:52 UTC with GitHub main `63958c1`. Runtime checks passed for 50 dependencies. PostgreSQL was already at Alembic head `d5e6f7a8b9c0`. The new process passed local and public health checks. HTTPS matched all 12 changed frontend assets byte for byte. Analyst and economics degree searches returned results. Market pulse returned 200. Anonymous management overview, market and account requests returned 401. No startup errors observed.
+
+Ruff lint and format passed. The application tree matches the tested OPS-22 code (755 passed and 12 spaCy skips). No migration, dependency install, timer change or re-embedding was performed. The next operator decision is the DS-01 vector rebuild and scheduled updates. Of 2,952 active jobs, 2,823 had usable descriptions. Only 505 active jobs had canonical vectors. The only installed NextStep timer was the pipeline timer.
+
 ## OPS-22 · 2026-12-22
 
 Verified the combined code at `9fd262f` on `origin/feat/OPS-22-integration`. All 27 published feature tips at review time are ancestors. The integration includes MGT-00 through MGT-05, DS-01 through DS-05, DS-13 through DS-15, PIPE-04, PIPE-05, EMB-01, GOV-01 and OPS-21. Kept the Monday ranking timer, shared write lock, guest link selection and session tracking. The two existing scraper edits match the tracked PIPE-05 versions byte for byte.
