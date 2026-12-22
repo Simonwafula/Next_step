@@ -35,6 +35,47 @@ Branch `feat/SEEK-02-seeker-accounts`. Stacks on verified SEEK-01 branch head 89
 ## SEEK-01 · 2026-12-20
 
 Branch `feat/SEEK-01-search-alerts`. Search and alerts share refinements. Added paging, batch matches and stale-response checks. Simulated empty, overlapping and paginated searches passed in V8. Run `node backend/tests/seeker_flows.cjs` to repeat. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+## 2026-12-22 (DS-03 ranker features and gate)
+
+Pushed to `origin/feat/DS-03-ranker-gate` (head `272fdb6`).
+
+Branch `feat/DS-03-ranker-gate`, stacked on `feat/DS-15-metric-registry-live`, not merged or deployed. Search logs now store serve-time feature vectors, and the trainer evaluates served sessions with a time-based holdout (precision@10, NDCG@10, AUC), stores the metrics with `record_ranking_train`, rejects a candidate worse than the similarity sort or the current model, and records a named feature subset, contract version, and training window. The old model file stays when a candidate is rejected. No production ranker was retrained. Next open item: DS-04 retraining loop.
+
+Deploy note for DS-03: merge, pull, and restart the backend (owner-approved). Session-id joins and serve-time feature logging only fill for new searches after the DS-13 and DS-03 code is live; old logs keep `session_id=NULL` and `result_features={}`.
+
+## 2026-12-21 (DS-15 live metric registry)
+
+Pushed to `origin/feat/DS-15-metric-registry-live` (head `8010cf1`).
+
+Branch `feat/DS-15-metric-registry-live`, stacked on `feat/DS-14-admin-model-reports`, not merged or deployed. The metric registry now reports live salary coverage, baseline family count, and `ranking_model_loaded` instead of an in-process snapshot that nothing filled. The drift and ranking-train timers are still not installed live. Owner approval is needed to install the drift timer; the ranking-train timer must wait for the DS-03/DS-04 gate. Next open item: DS-03 ranker features and gate.
+
+Deploy note for DS-13 to DS-15: they are live only after merge, pull, and backend restart (owner-approved). Live evaluation keeps returning zero examples until the new code records session ids and new searches and applies arrive.
+
+## 2026-12-21 (DS-14 admin-only model reports)
+
+Pushed to `origin/feat/DS-14-admin-model-reports` (head `e7141fc`).
+
+Branch `feat/DS-14-admin-model-reports`, stacked on `feat/DS-13-search-session-id`, not merged or deployed. The algorithm registry, feature contract, metric registry, embedding mode, quality dashboard, and evaluation routes now need an administrator (401 anonymous, 403 ordinary, 200 admin). Next open item: DS-15 live metric report.
+
+## 2026-12-21 (DS-13 search session id join)
+
+Pushed to `origin/feat/DS-13-search-session-id` (head `15b7e17`).
+
+Branch `feat/DS-13-search-session-id`, stacked on `feat/DS-02-salary-from-data`, not merged or deployed. Search logs now store the visitor `ns_session` cookie id (set on first search, reused on apply), so offline evaluation can join searches to applies. Next open item: DS-14 admin-only model reports.
+
+## 2026-12-12 (DS-02 salary from data)
+
+Branch `feat/DS-02-salary-from-data`, stacked on `feat/DS-01-e5-prefixes`, not merged or deployed. Salary estimates now come from stored salary rows: percentile bands (p25/p75 of posted midpoints) per role family and seniority, shrunk to the global median when the group has fewer than 8 rows, with `sample_size`, `method`, and `low_confidence` in the result. Confidence is a function of the sample size, not a fixed add-up. Search cards now include `salary_sample_size`. The old hand-set bands remain only as a fallback when the database has no salary rows (`method="heuristic"`, confidence 0.25). Next open item: DS-03 ranker features and gate.
+
+## 2026-12-12 (DS-01 e5 prefixes)
+
+Pushed to `origin/feat/DS-01-e5-prefixes` (head `b9a30ec`).
+
+Branch `feat/DS-01-e5-prefixes`, stacked on `feat/AUD-08-order-model`, not pushed. Query and document text now both carry the e5 instruction prefix through one helper pair in `backend/app/ml/embeddings.py`. Stored job vectors are old and unprefixed: after deploy, run `python -m cli embed --force` in the service environment, then restart `nextstep-backend.service` (operator-approved). The old backend already sends `query: `, so the backfill is safe to run before the restart. Next open item: DS-02 salary from data.
+
+## 2026-12-12 (T-ML-PLAN model quality plan)
+
+Docs only, not committed. Added a ranked 12-item queue (DS-01 to DS-12) and seven continual-improvement rules to `AGENTS.md`, with acceptance checks. Highest items: the missing e5 `passage:` prefix, hand-set salary confidence, and the ranker gate. Do not retrain the production ranker until DS-03 and DS-04 are done. Next open item: DS-01. Branch not created; suggested branch `feat/DS-01-e5-prefixes` for the first fix.
 
 ## 2026-12-10 20:45 (AUD-12 Google sign-in)
 

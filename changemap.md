@@ -50,6 +50,49 @@ Branch `feat/SEEK-02-seeker-accounts`. Stacks on verified SEEK-01 branch head 89
 ## SEEK-01 · 2026-12-20
 
 Branch `feat/SEEK-01-search-alerts`. Search and alerts share refinements. Added paging, batch matches and stale-response checks. Simulated empty, overlapping and paginated searches passed in V8. Run `node backend/tests/seeker_flows.cjs` to repeat. Local shell blocked by `bwrap: Can't mkdir /home/nextstep.co.ke/.git: Permission denied`. Run Ruff and pytest with isolated SQLite before release. No production change.
+## DS-03 (2026-12-22)
+
+Status: DONE (branch `feat/DS-03-ranker-gate`, stacked on `feat/DS-15-metric-registry-live`; not merged or deployed). `services/ranking_trainer.py` trained the similarity feature at `0.0` for every example, and funnel examples had the same problem. `log_search_serving` now stores serve-time feature vectors in `SearchServingLog.result_features` keyed by job id, and the trainer uses those logged values per served session. The last served sessions form a time-based holdout (last 20% of sessions, at least one relevant session). It computes precision@10, NDCG@10, and AUC, compares the candidate with the similarity sort and the current model, and stores the metrics with `ml.model_registry.record_ranking_train`. A model that is worse than either baseline is rejected and the old file stays. Absent or constant features are excluded by name; the model artifact and registry record the named feature subset, `feature_contract_version`, and training window. `RankingModel.load` refuses a contract mismatch. `FEATURE_CONTRACT` now has real feature names (`semantic_similarity`, etc.) instead of numeric names. No production ranker was retrained. Live serving logs still need the DS-13 deploy to record session ids.
+
+Tests run: new `backend/tests/test_ranking_gate.py` (6 tests: serve-time features and logged metrics; deliberately bad model rejected with old file intact; absent serve-time features use a named subset without `semantic_similarity`; fallback uses `recency_score` and `has_salary`; search log stores feature vectors; contract mismatch is refused). All 6 fail on the old code. Also `test_ranking_trainer`, `test_ranking`, `test_ranking_integration`: 16 passed; `test_model_stack`, `test_search_modes`, `test_search_session_id`: 25 passed. `ruff check` and `ruff format --check` clean on 257 files.
+
+## DS-15 (2026-12-21)
+
+Status: DONE (branch `feat/DS-15-metric-registry-live`, stacked on `feat/DS-14-admin-model-reports`; not merged or deployed). `backend/app/ml/model_registry.py` `get_metric_registry(db)` read `salary_coverage_pct` and `role_families_with_baseline` from an in-process snapshot that nothing fills, so live showed 0.0 and 0, and the ranking model state was absent. It now computes salary coverage from `job_post` salary bounds, takes the baseline family count from `get_baseline_health`, and reports `ranking_model_loaded` from the ranking model file. The drift and ranking-train systemd timers are still not installed live: the drift timer install needs owner approval, and the ranking-train timer must wait for the DS-03/DS-04 gate. The repo unit templates still name the old `nexts9742` user.
+
+Tests run: new `backend/tests/test_metric_registry_live.py` (2 tests: seeded database reports 50.0% salary coverage and 2 baseline families; the ranking model flag follows the model file); the first fails on the old code. Also `test_model_stack`: 20 passed. `ruff check` and `ruff format --check` clean.
+
+## DS-14 (2026-12-21)
+
+Status: DONE (branch `feat/DS-14-admin-model-reports`, stacked on `feat/DS-13-search-session-id`; not merged or deployed). The registry, embedding-mode, quality-dashboard, and evaluation routes in `backend/app/api/intelligence_routes.py` answered anonymously on live (200 on 2026-12-21). They now require an administrator via `Depends(require_admin())`. Updated `test_model_stack.py` and `test_evaluation_service.py` to authenticate as an admin.
+
+Tests run: new `backend/tests/test_intelligence_admin_reports.py` (8 routes x anonymous 401, ordinary 403, admin 200 = 24 tests; fails on the old code with anonymous 200). Also `test_model_stack`, `test_evaluation_service`, `test_intelligence_products`: 72 passed. `ruff check` and `ruff format --check` clean.
+
+## DS-13 (2026-12-21)
+
+Status: DONE (branch `feat/DS-13-search-session-id`, stacked on `feat/DS-02-salary-from-data`; not merged or deployed). The model review showed that live evaluation returned zero examples because `SearchServingLog.session_id` was always `NULL`: the search route passed `session_id=None`, while apply events used the `ns_session` cookie id from the redirect route. New `backend/app/api/session_cookie.py` holds the cookie name, age, `resolve_session_id`, and `set_session_cookie`. The search route reads the cookie (and sets it when missing) and logs that id; the apply redirect uses the same helper.
+
+Tests run: new `backend/tests/test_search_session_id.py` (2 tests: search then apply with one cookie logs the same id and `evaluate_search_offline` returns one example; an existing cookie is reused); both fail on the old code. Also `test_public_apply_redirect`, `test_search_modes`, `test_evaluation_service`, `test_search_response_shape`: 14 passed. `ruff check` and `ruff format --check` clean.
+
+## DS-02 (2026-12-12)
+
+Status: DONE (branch `feat/DS-02-salary-from-data`; not merged or deployed). `backend/app/services/salary_service.py` now estimates from stored salary rows: `load_market_sample` loads one currency's rows per request (`MarketSalarySample`), `estimate_salary_range` resolves the role family and seniority, uses p25/p75 of the posted salary midpoints, shrinks a group with fewer than 8 rows toward the global median (prior weight 8), and returns `min`, `max`, `median`, `sample_size`, `method`, `low_confidence`, `confidence`. Confidence comes from the sample size (`0.35 + 0.6 * min(n, 30)/30`, cap 0.95). The hand-set bands stay only as a fallback when the corpus has no salary rows (`method="heuristic"`, confidence 0.25). Search loads the sample once per request and adds `salary_sample_size` to each card. Skills gap, career pathways (per-level ladder) and intelligence products now pass `db`.
+
+Tests run: `backend/tests/test_salary_from_data.py` (6 new tests: data band, numbers move with rows, small sample low confidence and shrunk, heuristic fallback, `build_salary_fields`, search card) and `backend/tests/test_salary_service.py` updated to the new fallback contract; also `test_career_pathways_endpoint`, `test_skills_gap_scan_endpoint`, `test_intelligence_products`, `test_search_data_quality`, `test_search_response_shape`: 45 passed; `ruff check` and `ruff format --check` clean.
+
+## DS-01 (2026-12-12)
+
+Status: DONE (branch `feat/DS-01-e5-prefixes`; not merged or deployed). Added `QUERY_PREFIX`/`PASSAGE_PREFIX` and `query_text`, `passage_text`, `embed_query`, `embed_passage`, `embed_passages` to `backend/app/ml/embeddings.py`. Every embedding call now uses them: search query, job embeddings in `ai_service` and `processing_tasks`, career transitions in `recommend.py`, and dedupe in `deduplication_service.py`. `run_incremental_embeddings(force=True)` deletes the stored vectors for the model and rebuilds them; it now embeds title plus description as one passage. New `cli embed --force`. Old stored vectors have no prefix, so they must be rebuilt. Order: run the backfill, then merge and restart the backend.
+
+Tests run: `backend/tests/test_embedding_prefixes.py` 7 passed, plus the search, dedupe, and LLM tests: 31 passed in total; `ruff check` and `ruff format --check` clean. Checked in a new dev venv at `/tmp/ns-dev` (the runtime venv has no pytest). The first `force=True` version looped forever because every job stayed pending; it now pages by id, and the new force test covers it.
+
+Backfill (operator-approved, service env): `systemd-run --quiet --wait --pipe --collect -p User=nexts6451 -p WorkingDirectory=/home/nextstep.co.ke/public_html/backend -p EnvironmentFile=/home/nextstep.co.ke/.env /home/nextstep.co.ke/.venv/bin/python -m cli embed --force`
+
+## T-ML-PLAN — Statistics and model quality plan (2026-12-12)
+
+Status: DONE (docs only; not committed). Reviewed the notebook model, the ranker, salary estimates, LMI numbers, matching, embeddings, and the dbt models. Recorded 12 ranked items (DS-01 to DS-12) with acceptance checks and seven continual-improvement rules in `AGENTS.md`. Main findings: the e5 document prefix is missing, the seniority label is circular with the title feature, the ranker trains its similarity feature at zero, salary confidence is hand-set, and LMI growth uses tiny counts. Next open item: DS-01.
+
+Tests run: docs-only change; no code or test files changed; no checks run.
 
 ## T-AUDIT-PLAN — December 2026 audit remediation
 

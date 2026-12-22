@@ -1,10 +1,14 @@
 """Tests for T-DS-980: Model stack consolidation."""
 
+import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.intelligence_routes import router as intelligence_router
+from app.core.config import settings
 from app.db.database import get_db
+from app.db.models import User
+from app.services.auth_service import auth_service
 from app.ml.model_registry import (  # noqa: E402
     CANONICAL_EMBEDDING_DIM,
     CANONICAL_EMBEDDING_MODEL_HF,
@@ -34,6 +38,32 @@ def _build_app(db_session_factory):
 
     app.dependency_overrides[get_db] = override_db
     return app
+
+
+ADMIN_EMAIL = "ds-model-admin@test.local"
+
+
+@pytest.fixture()
+def admin_headers(db_session_factory, monkeypatch):
+    monkeypatch.setattr(settings, "ADMIN_EMAILS", ADMIN_EMAIL)
+    db = db_session_factory()
+    user = User(
+        uuid="ds-model-admin",
+        email=ADMIN_EMAIL,
+        hashed_password="x",
+        full_name="admin",
+        is_active=True,
+        is_verified=True,
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+    headers = {
+        "Authorization": "Bearer "
+        + auth_service.create_access_token({"sub": str(user.id)})
+    }
+    db.close()
+    return headers
 
 
 # ---------------------------------------------------------------------------
@@ -168,33 +198,33 @@ def test_hash_fallback_via_env(monkeypatch):
 # ---------------------------------------------------------------------------
 
 
-def test_algorithm_registry_endpoint(db_session_factory):
+def test_algorithm_registry_endpoint(db_session_factory, admin_headers):
     client = TestClient(_build_app(db_session_factory))
-    resp = client.get("/api/intelligence/algorithm-registry")
+    resp = client.get("/api/intelligence/algorithm-registry", headers=admin_headers)
     assert resp.status_code == 200
     assert "algorithms" in resp.json()
 
 
-def test_feature_contract_endpoint(db_session_factory):
+def test_feature_contract_endpoint(db_session_factory, admin_headers):
     client = TestClient(_build_app(db_session_factory))
-    resp = client.get("/api/intelligence/feature-contract")
+    resp = client.get("/api/intelligence/feature-contract", headers=admin_headers)
     assert resp.status_code == 200
     data = resp.json()
     assert data["dimension"] == 8
 
 
-def test_metric_registry_endpoint(db_session_factory):
+def test_metric_registry_endpoint(db_session_factory, admin_headers):
     client = TestClient(_build_app(db_session_factory))
-    resp = client.get("/api/intelligence/metric-registry")
+    resp = client.get("/api/intelligence/metric-registry", headers=admin_headers)
     assert resp.status_code == 200
     data = resp.json()
     assert "embedding" in data
 
 
-def test_embedding_mode_endpoint(db_session_factory):
+def test_embedding_mode_endpoint(db_session_factory, admin_headers):
     set_hash_fallback_active(False)
     client = TestClient(_build_app(db_session_factory))
-    resp = client.get("/api/intelligence/embedding-mode")
+    resp = client.get("/api/intelligence/embedding-mode", headers=admin_headers)
     assert resp.status_code == 200
     data = resp.json()
     assert data["mode"] in ("semantic", "hash_fallback")

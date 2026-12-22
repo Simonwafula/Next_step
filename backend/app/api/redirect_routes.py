@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
 from fastapi.responses import RedirectResponse
@@ -11,6 +10,7 @@ from ..db.database import get_db
 from ..db.models import JobPost, UserAnalytics
 from ..services.auth_service import get_current_user_optional
 from ..services.job_links import destination
+from .session_cookie import resolve_session_id, set_session_cookie
 
 router = APIRouter()
 
@@ -43,12 +43,8 @@ def apply_redirect(
             detail="Job does not have a valid application URL",
         )
 
-    # Minimal session identifier for anonymous analytics.
-    session_id = request.cookies.get("ns_session")
-    set_session_cookie = False
-    if not session_id:
-        session_id = str(uuid.uuid4())
-        set_session_cookie = True
+    # Minimal session identifier for anonymous analytics (DS-13).
+    session_id, is_new_session = resolve_session_id(request)
 
     event = UserAnalytics(
         user_id=getattr(current_user, "id", None),
@@ -70,12 +66,6 @@ def apply_redirect(
     redirect = RedirectResponse(
         url=target, status_code=status.HTTP_307_TEMPORARY_REDIRECT
     )
-    if set_session_cookie:
-        redirect.set_cookie(
-            key="ns_session",
-            value=session_id,
-            httponly=True,
-            samesite="lax",
-            max_age=60 * 60 * 24 * 30,
-        )
+    if is_new_session:
+        set_session_cookie(redirect, session_id)
     return redirect

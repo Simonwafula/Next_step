@@ -22,6 +22,7 @@ from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
 from ..db.database import get_db
+from ..db.models import User
 from ..ml.model_registry import (
     get_feature_contract_dict,
     get_metric_registry,
@@ -39,6 +40,7 @@ from ..services.intelligence_products import (
     get_salary_low_confidence_log,
     get_salary_with_market_context,
 )
+from ..services.auth_service import require_admin
 from ..services.evaluation_service import (
     build_intelligence_quality_dashboard,
     evaluate_ranking_quality,
@@ -55,25 +57,28 @@ router = APIRouter(prefix="/api/intelligence", tags=["intelligence"])
 
 
 @router.get("/algorithm-registry")
-def algorithm_registry():
+def algorithm_registry(current_user: User = Depends(require_admin())):
     """T-DS-983: Algorithm registry with versioning and eval metadata."""
     return load_algorithm_registry()
 
 
 @router.get("/feature-contract")
-def feature_contract():
+def feature_contract(current_user: User = Depends(require_admin())):
     """T-DS-982: Canonical feature contract for the ranking model."""
     return get_feature_contract_dict()
 
 
 @router.get("/metric-registry")
-def metric_registry(db: Session = Depends(get_db)):
+def metric_registry(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_admin()),
+):
     """T-DS-984: Live intelligence metric registry snapshot."""
     return get_metric_registry(db)
 
 
 @router.get("/embedding-mode")
-def embedding_mode_status():
+def embedding_mode_status(current_user: User = Depends(require_admin())):
     """T-DS-985: Current embedding mode — semantic or hash_fallback (degraded)."""
     degraded = is_hash_fallback_active()
     return {
@@ -103,6 +108,7 @@ def intelligence_quality_dashboard(
     window_days: int = Query(180, ge=30, le=365),
     top_role_families: int = Query(10, ge=3, le=25),
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_admin()),
 ):
     """T-DS-915: Intelligence quality dashboard for stability and coverage."""
     return build_intelligence_quality_dashboard(
@@ -230,6 +236,7 @@ def search_offline_evaluation(
     days_back: int = Query(30, ge=7, le=365),
     k: int = Query(10, ge=1, le=50),
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_admin()),
 ):
     """T-DS-914: Offline search evaluation from logged serving events."""
     return evaluate_search_offline(db, days_back=days_back, k=k)
@@ -240,6 +247,7 @@ def recommendation_offline_evaluation(
     days_back: int = Query(30, ge=7, le=365),
     k: int = Query(10, ge=1, le=50),
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_admin()),
 ):
     """T-DS-914: Offline recommendation evaluation from stored outcomes."""
     return evaluate_recommendations_offline(db, days_back=days_back, k=k)
@@ -251,6 +259,7 @@ def ranking_quality_evaluation(
     k: int = Query(10, ge=1, le=50),
     holdout_fraction: float = Query(0.2, ge=0.1, le=0.5),
     db: Session = Depends(get_db),
+    current_user: User = Depends(require_admin()),
 ):
     """T-DS-918: Held-out ranking-quality metrics over logged search sessions."""
     return evaluate_ranking_quality(

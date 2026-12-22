@@ -18,12 +18,12 @@ from ..db.models import (
     TitleNorm,
 )
 from ..normalization.companies import normalize_company_name
-from ..ml.embeddings import embed_text
+from ..ml.embeddings import embed_query
 from ..ml.model_registry import is_hash_fallback_active
 from ..normalization.titles import get_careers_for_degree, normalize_title
 from .guest_search import Preferences, match_reason, preferences, publication_date
 from .job_links import link_fields
-from .ranking import rank_results
+from .ranking import extract_ranking_features, rank_results
 from .salary_service import salary_service
 
 logger = logging.getLogger(__name__)
@@ -725,7 +725,8 @@ def search_jobs(
     # Hash vectors are not semantically meaningful; using them for cosine similarity
     # would randomise ranking. Only embed when the real model is active.
     _degraded = is_hash_fallback_active()
-    query_embedding = embed_text(f"query: {q}") if (q and not _degraded) else None
+    # DS-01: query text needs the e5 "query: " prefix; embed_query adds it.
+    query_embedding = embed_query(q) if (q and not _degraded) else None
     # T-DS-981: canonical model name from registry
     from ..ml.model_registry import CANONICAL_EMBEDDING_MODEL_SHORT
 
@@ -771,6 +772,9 @@ def search_jobs(
         )
         for emb in emb_rows:
             embeddings_by_job_id.setdefault(emb.job_id, emb)
+
+    # DS-02: load stored salary rows once for all result cards.
+    salary_market = salary_service.load_market_sample(db) if rows else None
 
     for jp, org, loc, title_norm in rows:
         # Calculate semantic similarity
@@ -831,7 +835,12 @@ def search_jobs(
                 else None,
                 "posted_at": posted_at,
                 **link_fields(jp),
-                **build_salary_fields(jp, loc),
+                **build_salary_fields(
+                    jp,
+                    loc,
+                    role_family=title_norm.family if title_norm else None,
+                    market=salary_market,
+                ),
                 "tenure": jp.tenure,
                 "contract_type": jp.tenure,
                 "seniority": jp.seniority,
@@ -953,6 +962,23 @@ def log_search_serving(
             for r in results
             if r.get("id")
         ]
+        # DS-03: log the serve-time feature vectors used by ranking so training
+        # uses logged values and not features rebuilt after the fact.
+        user_context: dict[str, str] = {}
+        if filters.get("location"):
+            user_context["location"] = str(filters["location"])
+        if filters.get("seniority"):
+            user_context["seniority"] = str(filters["seniority"])
+        feature_rows: dict[str, list[float]] = {}
+        for result in results:
+            result_id = result.get("id")
+            if not result_id:
+                continue
+            try:
+                vector = extract_ranking_features(result, query or "", user_context)
+                feature_rows[str(result_id)] = [round(float(v), 6) for v in vector]
+            except Exception:
+                continue
         row = SearchServingLog(
             user_id=user_id,
             session_id=session_id,
@@ -960,7 +986,7 @@ def log_search_serving(
             filters=filters,
             result_job_ids=job_ids,
             result_scores=scores,
-            result_features={},  # populated by offline feature extraction
+            result_features=feature_rows,
             mode=mode,
         )
         db.add(row)
@@ -1022,6 +1048,8 @@ def search_by_degree(
         if ids
         else {}
     )
+    # DS-02: load stored salary rows once for all result cards.
+    salary_market = salary_service.load_market_sample(db) if rows else None
     results = []
     for jp, org, loc, title_norm in rows:
         # Determine which career path this job matches
@@ -1045,7 +1073,12 @@ def search_by_degree(
                 "first_seen": jp.first_seen.isoformat()
                 if getattr(jp, "first_seen", None)
                 else None,
-                **build_salary_fields(jp, loc),
+                **build_salary_fields(
+                    jp,
+                    loc,
+                    role_family=title_norm.family if title_norm else None,
+                    market=salary_market,
+                ),
                 "tenure": jp.tenure,
                 "seniority": jp.seniority,
                 "why_match": why_match,
@@ -1141,7 +1174,12 @@ def format_salary(
     return None
 
 
-def build_salary_fields(job_post: JobPost, location: Location | None) -> dict:
+def build_salary_fields(
+    job_post: JobPost,
+    location: Location | None,
+    role_family: str | None = None,
+    market=None,
+) -> dict:
     salary_range = format_salary(
         job_post.salary_min,
         job_post.salary_max,
@@ -1152,6 +1190,7 @@ def build_salary_fields(job_post: JobPost, location: Location | None) -> dict:
             "salary_range": salary_range,
             "salary_estimated": False,
             "salary_confidence": None,
+            "salary_sample_size": None,
         }
 
     estimate = salary_service.estimate_salary_range(
@@ -1159,6 +1198,8 @@ def build_salary_fields(job_post: JobPost, location: Location | None) -> dict:
         seniority=job_post.seniority,
         location_text=format_location(location),
         currency=job_post.currency or "KES",
+        role_family=role_family,
+        market=market,
     )
     return {
         "salary_range": salary_service.format_salary_range(
@@ -1168,4 +1209,5 @@ def build_salary_fields(job_post: JobPost, location: Location | None) -> dict:
         ),
         "salary_estimated": bool(estimate["estimated"]),
         "salary_confidence": float(estimate["confidence"]),
+        "salary_sample_size": int(estimate["sample_size"]),
     }

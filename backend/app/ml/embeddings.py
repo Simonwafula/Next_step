@@ -13,6 +13,23 @@ from .model_registry import (
 
 logger = logging.getLogger(__name__)
 
+# DS-01: e5 models are trained with an instruction prefix. Documents need
+# "passage: " and queries need "query: ". Vectors made without the prefix do
+# not line up with vectors made with it, so every call must use these helpers.
+QUERY_PREFIX = "query: "
+PASSAGE_PREFIX = "passage: "
+
+
+def query_text(text: str) -> str:
+    """Return search query text with the e5 query prefix."""
+    return f"{QUERY_PREFIX}{(text or '').strip()}"
+
+
+def passage_text(text: str) -> str:
+    """Return document text with the e5 passage prefix."""
+    return f"{PASSAGE_PREFIX}{(text or '').strip()}"
+
+
 # Global model instances (lazy loaded)
 _tokenizer = None
 _transformer_model = None
@@ -135,6 +152,21 @@ def generate_embeddings(texts: list[str]) -> list[list[float]]:
     return [embed_text(t) for t in texts]
 
 
+def embed_query(text: str) -> list[float]:
+    """Embed a search query with the e5 query prefix."""
+    return embed_text(query_text(text))
+
+
+def embed_passage(text: str) -> list[float]:
+    """Embed one document with the e5 passage prefix."""
+    return embed_text(passage_text(text))
+
+
+def embed_passages(texts: list[str]) -> list[list[float]]:
+    """Embed documents with the e5 passage prefix."""
+    return generate_embeddings([passage_text(t) for t in texts])
+
+
 def update_embeddings_model(db=None) -> dict:
     """Placeholder for updating embedding model; no-op for now.
 
@@ -191,53 +223,85 @@ def run_incremental_embeddings(
     db,
     batch_size: int = 100,
     model_name: str = _DEFAULT_MODEL_NAME,
+    force: bool = False,
 ) -> dict:
     """Generate embeddings for jobs that don't yet have one for *model_name*.
 
     Queries ``JobPost`` rows whose id is not present in ``JobEmbedding``
     for the given model, generates vectors in batches, and persists them.
 
+    DS-01: text goes through ``passage_text``, so the stored vectors match the
+    prefixed query vectors used at search time. Existing vectors made without
+    the prefix must be rebuilt: ``force=True`` deletes them for *model_name*
+    first. Run it once after deploying the prefix change.
+
     Returns a summary dict suitable for ProcessingLog.
     """
-    from sqlalchemy import func, select
+    from sqlalchemy import delete, func, select
 
     from ..db.models import JobEmbedding, JobPost
 
-    embedded_sq = (
-        select(JobEmbedding.job_id)
-        .where(JobEmbedding.model_name == model_name)
-        .correlate(None)
-        .scalar_subquery()
-    )
+    deleted = 0
+    if force:
+        deleted = int(
+            db.execute(
+                delete(JobEmbedding).where(JobEmbedding.model_name == model_name)
+            ).rowcount
+            or 0
+        )
+        db.commit()
+        logger.info(
+            "Force re-embed: deleted %d existing rows for %s", deleted, model_name
+        )
+
     pending_q = (
-        select(JobPost.id, JobPost.description_raw)
+        select(JobPost.id, JobPost.title_raw, JobPost.description_raw)
         .where(JobPost.description_raw.is_not(None))
-        .where(JobPost.id.not_in(embedded_sq))
         .order_by(JobPost.id)
     )
+    if not force:
+        embedded_sq = (
+            select(JobEmbedding.job_id)
+            .where(JobEmbedding.model_name == model_name)
+            .correlate(None)
+            .scalar_subquery()
+        )
+        pending_q = pending_q.where(JobPost.id.not_in(embedded_sq))
+
     total_pending = int(
         db.execute(select(func.count()).select_from(pending_q.subquery())).scalar() or 0
     )
 
     if total_pending == 0:
         logger.info("Incremental embeddings: nothing to process.")
-        return {"status": "success", "processed": 0, "model": model_name}
+        return {
+            "status": "success",
+            "processed": 0,
+            "model": model_name,
+            "replaced": deleted,
+        }
 
     if batch_size <= 0:
         raise ValueError("batch_size must be > 0")
 
     processed = 0
+    last_id = 0
     while True:
-        # Don't use OFFSET-based pagination here: the pending set shrinks as we
-        # insert new JobEmbedding rows, which would cause us to skip items.
-        rows = db.execute(pending_q.limit(batch_size)).all()
+        # In incremental mode the pending set shrinks as we insert rows, so a
+        # plain LIMIT works. In force mode every job stays pending, so page by
+        # id to avoid looping over the same rows forever.
+        run_q = pending_q
+        if force:
+            run_q = pending_q.where(JobPost.id > last_id)
+        rows = db.execute(run_q.limit(batch_size)).all()
         if not rows:
             break
 
         ids = [r[0] for r in rows]
-        texts = [r[1] or "" for r in rows]
+        last_id = ids[-1]
+        texts = [f"{r[1] or ''} {r[2] or ''}".strip() for r in rows]
 
-        vectors = generate_embeddings(texts)
+        vectors = embed_passages(texts)
 
         _insert_embeddings(
             db,
@@ -264,6 +328,7 @@ def run_incremental_embeddings(
         "processed": processed,
         "total_pending": total_pending,
         "model": model_name,
+        "replaced": deleted,
     }
     logger.info("Incremental embeddings complete: %s", summary)
     return summary

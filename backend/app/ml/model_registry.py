@@ -81,22 +81,52 @@ class FeatureSpec:
 
 FEATURE_CONTRACT: list[FeatureSpec] = [
     FeatureSpec(
-        0, 0, "Normalised semantic similarity from retrieval (score/100)", "[0, 1]"
-    ),
-    FeatureSpec(1, 1, "Jaccard token overlap between query and job title", "[0, 1]"),
-    FeatureSpec(
-        2, 2, "Jaccard token overlap between query and job description", "[0, 1]"
-    ),
-    FeatureSpec(3, 3, "Normalised posting recency (1.0=today, 0.0=180d+)", "[0, 1]"),
-    FeatureSpec(
-        4, 4, "Seniority match (1 if user seniority matches job band)", "{0, 1}"
+        "semantic_similarity",
+        0,
+        "Normalised semantic similarity from retrieval (score/100)",
+        "[0, 1]",
     ),
     FeatureSpec(
-        5, 5, "Location match (1 if user preferred location in job location)", "{0, 1}"
+        "title_keyword_match",
+        1,
+        "Jaccard token overlap between query and job title",
+        "[0, 1]",
     ),
-    FeatureSpec(6, 6, "Has salary (1 if salary information is present)", "{0, 1}"),
     FeatureSpec(
-        7, 7, "Jaccard skill overlap between user skills and job skills", "[0, 1]"
+        "description_keyword_match",
+        2,
+        "Jaccard token overlap between query and job description",
+        "[0, 1]",
+    ),
+    FeatureSpec(
+        "recency_score",
+        3,
+        "Normalised posting recency (1.0=today, 0.0=180d+)",
+        "[0, 1]",
+    ),
+    FeatureSpec(
+        "seniority_match",
+        4,
+        "Seniority match (1 if user seniority matches job band)",
+        "{0, 1}",
+    ),
+    FeatureSpec(
+        "location_match",
+        5,
+        "Location match (1 if user preferred location in job location)",
+        "{0, 1}",
+    ),
+    FeatureSpec(
+        "has_salary",
+        6,
+        "Has salary (1 if salary information is present)",
+        "{0, 1}",
+    ),
+    FeatureSpec(
+        "skill_overlap",
+        7,
+        "Jaccard skill overlap between user skills and job skills",
+        "[0, 1]",
     ),
 ]
 
@@ -176,15 +206,20 @@ def update_algorithm_registry(
     return registry
 
 
-def record_ranking_train(trained_at: datetime, eval_metrics: dict[str, Any]) -> None:
-    """T-DS-983: Record a completed ranking model training run."""
-    update_algorithm_registry(
-        "ranking",
-        {
-            "trained_at": trained_at.isoformat(),
-            "eval_metrics": eval_metrics,
-        },
-    )
+def record_ranking_train(
+    trained_at: datetime, eval_metrics: dict[str, Any], **extra: Any
+) -> None:
+    """T-DS-983: Record a completed ranking model training run.
+
+    DS-03: extra fields (for example feature_names, training_window, and
+    feature_contract_version) are stored next to the metrics.
+    """
+    updates: dict[str, Any] = {
+        "trained_at": trained_at.isoformat(),
+        "eval_metrics": eval_metrics,
+    }
+    updates.update(extra)
+    update_algorithm_registry("ranking", updates)
 
 
 # ---------------------------------------------------------------------------
@@ -223,11 +258,42 @@ def update_metric_snapshot(**kwargs: Any) -> IntelligenceMetricSnapshot:
     return _current_metric_snapshot
 
 
+def _salary_coverage_pct(db) -> float:
+    """Share of job rows with a salary bound, in percent (DS-15)."""
+    from sqlalchemy import func, or_, select
+
+    from ..db.models import JobPost
+
+    total = db.execute(select(func.count(JobPost.id))).scalar() or 0
+    if not total:
+        return 0.0
+    with_salary = (
+        db.execute(
+            select(func.count(JobPost.id)).where(
+                or_(JobPost.salary_min.is_not(None), JobPost.salary_max.is_not(None))
+            )
+        ).scalar()
+        or 0
+    )
+    return round(with_salary / total * 100, 1)
+
+
+def _ranking_model_loaded() -> bool:
+    """True when a trained ranking model file exists (DS-15)."""
+    try:
+        from ..services.ranking import MODEL_PATH
+
+        return MODEL_PATH.exists()
+    except Exception:
+        return False
+
+
 def get_metric_registry(db=None) -> dict[str, Any]:
     """T-DS-984: Return full intelligence metric registry snapshot.
 
     Combines: embedding mode, algorithm registry, baseline health summary.
-    Optionally accepts a db session to pull live baseline health.
+    Optionally accepts a db session to pull live baseline health, salary
+    coverage, and baseline family count (DS-15).
     """
     registry = load_algorithm_registry()
     snapshot = _current_metric_snapshot
@@ -250,6 +316,22 @@ def get_metric_registry(db=None) -> dict[str, Any]:
         except Exception:
             pass
 
+    salary_coverage_pct = snapshot.salary_coverage_pct if snapshot else 0.0
+    role_families_with_baseline = (
+        snapshot.role_families_with_baseline if snapshot else 0
+    )
+    if db is not None:
+        try:
+            salary_coverage_pct = _salary_coverage_pct(db)
+        except Exception:
+            pass
+        if "role_families_covered" in baseline_summary:
+            role_families_with_baseline = baseline_summary["role_families_covered"]
+
+    ranking_model_loaded = _ranking_model_loaded() or bool(
+        snapshot and snapshot.ranking_model_loaded
+    )
+
     return {
         "captured_at": datetime.utcnow().isoformat(),
         "embedding": {
@@ -260,11 +342,10 @@ def get_metric_registry(db=None) -> dict[str, Any]:
         },
         "feature_contract": get_feature_contract_dict(),
         "algorithms": registry.get("algorithms", {}),
+        "ranking_model_loaded": ranking_model_loaded,
         "baseline_health": baseline_summary
         or ({"status": snapshot.baseline_health_status} if snapshot else {}),
-        "salary_coverage_pct": snapshot.salary_coverage_pct if snapshot else 0.0,
-        "role_families_with_baseline": snapshot.role_families_with_baseline
-        if snapshot
-        else 0,
+        "salary_coverage_pct": salary_coverage_pct,
+        "role_families_with_baseline": role_families_with_baseline,
         "extra": snapshot.extra if snapshot else {},
     }

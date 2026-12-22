@@ -2,7 +2,7 @@ import logging
 import re
 from typing import List, Dict, Any, Tuple
 import numpy as np
-from ..ml.embeddings import embed_text
+from ..ml.embeddings import embed_passage, embed_query
 from .llm_client import chat, llm_configured
 
 try:
@@ -159,8 +159,8 @@ class AIService:
                     logger.error(
                         f"Error generating embedding with sentence-transformers: {e}; falling back"
                     )
-            # Fallback to internal embedding implementation
-            embedding = embed_text(combined_text)
+            # Fallback to internal embedding implementation (DS-01: passage prefix)
+            embedding = embed_passage(combined_text)
             return embedding
 
         except Exception as e:
@@ -180,8 +180,8 @@ class AIService:
                     logger.error(
                         f"Error generating query embedding with sentence-transformers: {e}; falling back"
                     )
-            # Fallback
-            embedding = embed_text(query)
+            # Fallback (DS-01: query prefix)
+            embedding = embed_query(query)
             return embedding
         except Exception as e:
             logger.error(f"Error generating query embedding: {e}")
