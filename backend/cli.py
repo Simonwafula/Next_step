@@ -303,6 +303,11 @@ def dedupe(batch_size: int = 500):
 @app.command()
 def embed(
     batch_size: int = 100,
+    require_semantic: bool = typer.Option(
+        False,
+        "--require-semantic",
+        help="Stop before persisting fallback or invalid vectors.",
+    ),
     force: bool = typer.Option(
         False,
         "--force",
@@ -321,7 +326,12 @@ def embed(
         typer.echo("Running incremental embedding generation...")
         db = SessionLocal()
         try:
-            result = run_incremental_embeddings(db, batch_size=batch_size, force=force)
+            result = run_incremental_embeddings(
+                db,
+                batch_size=batch_size,
+                force=force,
+                require_semantic=require_semantic,
+            )
             log_processing_event(
                 db,
                 process_type="embedding",

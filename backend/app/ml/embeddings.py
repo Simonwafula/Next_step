@@ -125,7 +125,9 @@ def embed_text(text: str) -> list[float]:
     return vec.tolist()
 
 
-def generate_embeddings(texts: list[str]) -> list[list[float]]:
+def generate_embeddings(
+    texts: list[str], *, require_semantic: bool = False
+) -> list[list[float]]:
     """Generate embeddings for a list of texts."""
     tokenizer, model = _get_model()
     if tokenizer is not None and model is not None:
@@ -151,7 +153,12 @@ def generate_embeddings(texts: list[str]) -> list[list[float]]:
 
             return embeddings.tolist()
         except Exception as e:
+            if require_semantic:
+                raise RuntimeError("Semantic embedding batch failed") from e
             logger.warning(f"Batch encoding failed: {e}")
+
+    if require_semantic:
+        raise RuntimeError("Semantic embedding model unavailable")
 
     # Fallback to hash-based
     return [embed_text(t) for t in texts]
@@ -167,9 +174,14 @@ def embed_passage(text: str) -> list[float]:
     return embed_text(passage_text(text))
 
 
-def embed_passages(texts: list[str]) -> list[list[float]]:
+def embed_passages(
+    texts: list[str], *, require_semantic: bool = False
+) -> list[list[float]]:
     """Embed documents with the e5 passage prefix."""
-    return generate_embeddings([passage_text(t) for t in texts])
+    passages = [passage_text(t) for t in texts]
+    if require_semantic:
+        return generate_embeddings(passages, require_semantic=True)
+    return generate_embeddings(passages)
 
 
 def update_embeddings_model(db=None) -> dict:
@@ -533,6 +545,7 @@ def run_incremental_embeddings(
     force: bool = False,
     active_only: bool = True,
     max_jobs: int | None = None,
+    require_semantic: bool = False,
 ) -> dict:
     """Generate embeddings for jobs that don't yet have one for *model_name*.
 
@@ -599,7 +612,15 @@ def run_incremental_embeddings(
         ids = [r[0] for r in rows]
         texts = [build_job_embedding_text(r[1], r[2]) for r in rows]
 
-        vectors = embed_passages(texts)
+        vectors = embed_passages(texts, require_semantic=require_semantic)
+        if require_semantic:
+            batch = np.asarray(vectors)
+            if (
+                batch.shape != (len(ids), CANONICAL_EMBEDDING_DIM)
+                or not np.isfinite(batch).all()
+                or not np.allclose(np.linalg.norm(batch, axis=1), 1, atol=1e-4)
+            ):
+                raise ValueError("Invalid semantic embedding batch")
         last_id = ids[-1]
         if force:
             deleted += db.execute(

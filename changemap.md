@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## OPS-24 · 2026-12-22
+
+Rebuilt 2,823 active job vectors with e5-small-v2 and the passage prefix in batches of eight. The service role now has SELECT on the embedding model registry. A private PostgreSQL archive of the prior registry and vectors passed checksum and archive read checks before replacement. The rebuild replaced 505 existing vectors. Read-only verification found 2,823 distinct eligible jobs with finite 384-dimensional unit vectors and zero missing. Another 129 active jobs had no usable description.
+
+The embedding timer uses offline inference and `--require-semantic` so a failed model load or invalid batch cannot write fallback data. The installer leaves shared temporary files alone. The wrapper preserves lock file contents. Initial regression checks failed as expected before the fix. Ruff check and format, shell syntax, 50 targeted tests, systemd verification and production CLI help passed. The isolated SQLite suite passed 757 tests with 12 skips for the missing spaCy English model. Next step is timer activation and verification.
+
 ## OPS-23 · 2026-12-22
 
 Restarted `nextstep-backend.service` on the owner's request at 07:23:52 UTC with GitHub main `63958c1`. Runtime checks passed for 50 dependencies. PostgreSQL was already at Alembic head `d5e6f7a8b9c0`. The new process passed local and public health checks. HTTPS matched all 12 changed frontend assets byte for byte. Analyst and economics degree searches returned results. Market pulse returned 200. Anonymous management overview, market and account requests returned 401. No startup errors observed.

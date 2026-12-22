@@ -78,18 +78,6 @@ if [[ ! -f "$REPO_ROOT/scripts/run_scheduled_job.sh" ]]; then
     echo "Warning: $REPO_ROOT/scripts/run_scheduled_job.sh is missing" >&2
 fi
 
-if [[ "$SYSTEMD_DIR" == "/etc/systemd/system" && "$DRY_RUN" != "1" ]]; then
-    # Existing lock files created by another user (for example during tests run
-    # as root) would block the unprivileged scheduler user from opening them.
-    # Fix ownership/permissions only when installing into the live unit dir, and
-    # without disrupting any currently held flock.
-    for lock_file in /tmp/nextstep-*.lock; do
-        [[ -e "$lock_file" ]] || continue
-        chown "${APP_USER}:${APP_GROUP}" "$lock_file" 2>/dev/null || true
-        chmod u+rw "$lock_file" 2>/dev/null || true
-    done
-fi
-
 if [[ "$SKIP_SYSTEMCTL" == "1" || "$DRY_RUN" == "1" ]]; then
     echo "Skipping systemctl calls (SKIP_SYSTEMCTL=$SKIP_SYSTEMCTL DRY_RUN=$DRY_RUN)."
     exit 0

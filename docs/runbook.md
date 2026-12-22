@@ -141,6 +141,24 @@ The installer does not repair ownership of lock files. Root-owned files in
 `/tmp` can block jobs, and services with private temporary directories cannot
 share locks there.
 
+On the NextStep host, set `NEXTSTEP_LOCK_DIR=/home/nextstep.co.ke/.nextstep-locks`
+in the shared service environment. The wrapper and the Python jobs must use
+the same value. Check the directory is writable as `nexts6451` before enabling
+timers. The installer leaves other users' files in `/tmp` alone.
+
+For the scheduled embedding job, `--require-semantic` loads e5 from the local
+cache with network downloads disabled by the unit. It rejects missing models,
+encoding failures, incomplete batches and vectors that are nonfinite, have the
+wrong dimension or lack unit length. Earlier successful batches stay committed.
+Fix the cache or runtime before retrying the incremental job. For a one-time
+rebuild, back up the embedding tables and sequences, then run
+`python -m cli embed --force --batch-size 8 --require-semantic` as the application
+user with the service environment. Verify coverage with
+`python -m cli backfill-embeddings` (dry run). Check that the database role has
+SELECT on `public.embedding_models` and that the report uses the active
+registry row. Coverage for all rows includes inactive jobs and blank descriptions.
+Use the active jobs with usable text to assess the rebuild.
+
 Enabled scheduled stages are defined in `deploy/systemd/` and installed with
 `sudo scripts/install_systemd_units.sh` (owner approval required on the live
 host; the script backs up existing units, reloads systemd, enables the six
@@ -150,7 +168,7 @@ timers, and prints `systemctl list-timers`).
 |---|---|---|
 | `nextstep-pipeline.timer` | every 6h at 00/06/12/18 | `cli pipeline --scrape --no-ingest --process --dedupe --no-embed --no-analytics --strict` |
 | `nextstep-ingestion.timer` | every 4h at 01/05/09/13/17/21 | `cli ingest-incremental --min-interval-seconds 10800` |
-| `nextstep-embeddings.timer` | every 30m at :15/:45 | `cli embed --batch-size 64` |
+| `nextstep-embeddings.timer` | every 30m at :15/:45 | `cli embed --batch-size 8 --require-semantic` |
 | `nextstep-analytics.timer` | daily 02:00 | `cli analytics` |
 | `nextstep-ranking-train.timer` | Monday 03:00 | `cli train-ranking --days-back 30` |
 | `nextstep-drift.timer` | daily 04:00 | `cli drift` |

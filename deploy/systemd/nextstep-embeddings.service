@@ -15,9 +15,11 @@ Environment="PGOPTIONS=-c role=nextstep_user"
 Environment=TOKENIZERS_PARALLELISM=false
 Environment=OMP_NUM_THREADS=1
 Environment=MKL_NUM_THREADS=1
-# Transformers are disabled for API workers; this offline job must load them.
+# Use the cached model. A failed load must leave the batch pending.
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
 Environment=NEXTSTEP_DISABLE_TRANSFORMERS=0
-ExecStart=/home/nextstep.co.ke/public_html/scripts/run_scheduled_job.sh /home/nextstep.co.ke/.venv/bin/python -m cli embed --batch-size 64
+ExecStart=/home/nextstep.co.ke/public_html/scripts/run_scheduled_job.sh /home/nextstep.co.ke/.venv/bin/python -m cli embed --batch-size 8 --require-semantic
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=nextstep-embeddings

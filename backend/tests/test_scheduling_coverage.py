@@ -308,7 +308,7 @@ def test_systemd_units_cover_all_scheduled_jobs_and_installer_renders(tmp_path):
     expected = {
         "nextstep-pipeline.timer": ["pipeline", "--scrape", "--process", "--dedupe"],
         "nextstep-ingestion.timer": ["ingest-incremental", "--min-interval-seconds"],
-        "nextstep-embeddings.timer": ["embed"],
+        "nextstep-embeddings.timer": ["embed", "--require-semantic", "--batch-size 8"],
         "nextstep-analytics.timer": ["analytics"],
         "nextstep-drift.timer": ["drift"],
         "nextstep-ranking-train.timer": ["train-ranking"],
@@ -401,3 +401,41 @@ def test_scheduled_wrapper_skips_when_shared_lock_held(tmp_path):
         )
     assert skipped.returncode == 0
     assert "skipped_lock_held" in skipped.stdout
+
+
+def test_scheduled_embedding_refuses_hash_fallback(db_session_factory, monkeypatch):
+    with db_session_factory() as db:
+        _add_job(db, 1)
+        db.commit()
+    monkeypatch.setattr(cli, "SessionLocal", db_session_factory)
+    monkeypatch.setattr(embeddings_module, "_get_model", lambda: (None, None))
+    result = CliRunner().invoke(cli.app, ["embed", "--require-semantic"])
+    assert result.exit_code != 0
+    assert "Semantic embedding" in str(result.exception)
+    with db_session_factory() as db:
+        assert db.query(JobEmbedding).count() == 0
+
+
+def test_strict_rebuild_validates_before_replacing(db_session_factory, monkeypatch):
+    import pytest
+
+    with db_session_factory() as db:
+        job = _add_job(db, 1)
+        db.commit()
+        vector = [1.0] + [0.0] * 383
+        monkeypatch.setattr(
+            embeddings_module, "embed_passages", lambda texts, **kwargs: [vector]
+        )
+        run_incremental_embeddings(db, require_semantic=True)
+        for bad in ([], [[1.0]], [[0.0] * 384], [[float("nan")] * 384]):
+            monkeypatch.setattr(
+                embeddings_module,
+                "embed_passages",
+                lambda texts, bad=bad, **kwargs: bad,
+            )
+            with pytest.raises(ValueError, match="Invalid semantic"):
+                run_incremental_embeddings(db, force=True, require_semantic=True)
+            assert (
+                db.query(JobEmbedding).filter_by(job_id=job.id).one().vector_json
+                == vector
+            )

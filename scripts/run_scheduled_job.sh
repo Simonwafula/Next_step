@@ -16,7 +16,7 @@ fi
 
 lock_path="${NEXTSTEP_WRITE_LOCK_PATH:-${NEXTSTEP_LOCK_DIR:-/tmp}/nextstep-write.lock}"
 
-if ! exec 9>"$lock_path"; then
+if ! exec 9>>"$lock_path"; then
     echo "Failed to open lock file: $lock_path" >&2
     exit 1
 fi
