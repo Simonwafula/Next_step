@@ -1,5 +1,11 @@
 # Handoff
 
+## PLAN-25 · 2026-12-22 · Draft for review
+
+[Staff and seeker navigation plan](docs/plans/2026-12-22-management-and-seeker-navigation.md) on `feat/PLAN-25-management-navigation`. Reviewed current permissions, screens and normalization logic against a read-only aggregate snapshot. Proposed starting with the missing-company queue and one reversible correction, followed by title mapping and source history. Preserve MGT-06 for county reporting. Next decision is the first walkthrough and who may publish corrections. No application, data or permission changes.
+
+Ruff lint and format passed. All 35 management tests passed against isolated SQLite. The backend and frontend match the OPS-24 suite baseline of 757 passed and 12 spaCy skips. Pilot CLI unavailable. Task state recorded in the tracked planning file.
+
 ## OPS-24 · 2026-12-22
 
 Rebuilt 2,823 active job vectors with e5-small-v2 and the passage prefix in batches of eight. The service role now has SELECT on the embedding model registry. A private PostgreSQL archive of the prior registry and vectors passed checksum and archive read checks before replacement. The rebuild replaced 505 existing vectors. Read-only verification found 2,823 distinct eligible jobs with finite 384-dimensional unit vectors and zero missing. Another 129 active jobs had no usable description.
