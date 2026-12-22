@@ -40,8 +40,10 @@ from app.services.processing_log_service import (  # noqa: E402
     log_processing_event,
 )
 from app.services.ranking_trainer import (  # noqa: E402
-    train_ranking_model,
+    format_retrain_report,
     get_model_info,
+    retrain_ranking_model,
+    rollback_ranking_model,
 )
 
 app = typer.Typer(help="Next Step Production Pipeline Orchestrator")
@@ -329,23 +331,48 @@ def drift():
 
 
 @app.command()
-def train_ranking(days_back: int = 30):
-    """Train the learned ranking model on user interaction data."""
-    typer.echo(f"Training ranking model on {days_back} days of data...")
+def train_ranking(
+    days_back: int = 30,
+    dry_run: bool = typer.Option(
+        False,
+        "--dry-run",
+        help="Evaluate and print the report without changing the model or registry.",
+    ),
+):
+    """Retrain the ranking model on data after the last training date."""
+    typer.echo(
+        f"Retraining ranking model (days_back={days_back}, dry_run={dry_run})..."
+    )
     db = SessionLocal()
     try:
-        result = train_ranking_model(db, days_back=days_back)
-        if result["success"]:
-            typer.echo(
-                f"✓ Training successful: {result['examples_total']} "
-                f"examples ({result['examples_positive']} positive)"
-            )
+        result = retrain_ranking_model(db, days_back=days_back, dry_run=dry_run)
+        for line in format_retrain_report(result):
+            typer.echo(line)
+        if dry_run:
+            return
+        if result.get("promoted"):
             typer.echo(f"Model saved to: {result['model_path']}")
+            return
+        if result.get("success"):
+            typer.echo(f"Model not promoted: {result.get('status')}", err=True)
         else:
-            typer.echo(f"✗ Training failed: {result['error']}", err=True)
-            raise typer.Exit(code=1)
+            typer.echo(f"Training failed: {result.get('error')}", err=True)
+        raise typer.Exit(code=1)
     finally:
         db.close()
+
+
+@app.command()
+def ranking_rollback():
+    """Restore the last good ranking model and its registry entry."""
+    result = rollback_ranking_model()
+    if result.get("success"):
+        typer.echo(f"Restored ranking model: {result['model_path']}")
+        if result.get("registry_restored"):
+            typer.echo("Restored algorithm registry entry.")
+    else:
+        typer.echo(f"Rollback failed: {result.get('error')}", err=True)
+        raise typer.Exit(code=1)
 
 
 @app.command()

@@ -10,6 +10,7 @@ Covers T-DS-981 through T-DS-985:
 
 from __future__ import annotations
 
+import copy
 import json
 import logging
 import os
@@ -186,7 +187,17 @@ def load_algorithm_registry() -> dict[str, Any]:
             return data
         except Exception as exc:
             logger.warning("Could not load algorithm registry: %s", exc)
-    return dict(_DEFAULT_REGISTRY)
+    return copy.deepcopy(_DEFAULT_REGISTRY)
+
+
+def _save_algorithm_registry(registry: dict[str, Any]) -> None:
+    registry["last_updated"] = datetime.utcnow().isoformat()
+    _REGISTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with open(_REGISTRY_PATH, "w") as f:
+            json.dump(registry, f, indent=2, default=str)
+    except Exception as exc:
+        logger.warning("Could not persist algorithm registry: %s", exc)
 
 
 def update_algorithm_registry(
@@ -196,13 +207,18 @@ def update_algorithm_registry(
     """T-DS-983: Persist updated metadata for an algorithm entry."""
     registry = load_algorithm_registry()
     registry.setdefault("algorithms", {}).setdefault(algorithm, {}).update(updates)
-    registry["last_updated"] = datetime.utcnow().isoformat()
-    _REGISTRY_PATH.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        with open(_REGISTRY_PATH, "w") as f:
-            json.dump(registry, f, indent=2, default=str)
-    except Exception as exc:
-        logger.warning("Could not persist algorithm registry: %s", exc)
+    _save_algorithm_registry(registry)
+    return registry
+
+
+def replace_algorithm_entry(
+    algorithm: str,
+    entry: dict[str, Any],
+) -> dict[str, Any]:
+    """DS-04: Replace an algorithm entry (used by one-command rollback)."""
+    registry = load_algorithm_registry()
+    registry.setdefault("algorithms", {})[algorithm] = entry
+    _save_algorithm_registry(registry)
     return registry
 
 
