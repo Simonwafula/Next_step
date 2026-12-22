@@ -1,0 +1,65 @@
+name: Management verification
+on:
+  push:
+    branches: ['checks/management-20261221-*']
+permissions:
+  contents: read
+env:
+  DATABASE_URL: 'sqlite://'
+  APP_ENV: dev
+  NEXTSTEP_DISABLE_TRANSFORMERS: '1'
+  PYTHONPATH: backend
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install full requirements in a clean CPU environment
+        run: |
+          python -m venv /tmp/runtime
+          source /tmp/runtime/bin/activate
+          pip install -q --upgrade pip
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch==2.3.1
+          pip install -q -r backend/requirements.txt
+          pip check
+          python -c 'import app.scrapers.utils, email_validator, torch, spacy, sentence_transformers, twilio, alembic, datasketch; spacy.load("en_core_web_sm")'
+          pip install -q -r backend/requirements-dev.txt
+          pip check
+          python -c 'import playwright.sync_api, pytest'
+      - name: Management journey
+        run: |
+          source /tmp/runtime/bin/activate
+          MANAGEMENT_PREVIEW_DIR=/tmp/preview python backend/tests/management_browser.py
+      - name: Full environment lint and tests
+        if: always()
+        run: |
+          source /tmp/runtime/bin/activate
+          ruff check backend
+          python -m pytest -q backend/tests --tb=short --disable-warnings
+      - name: Guest and account browser journey
+        if: always()
+        run: |
+          source /tmp/runtime/bin/activate
+          node --check frontend/js/main.js
+          node backend/tests/seeker_flows.cjs
+          node --check frontend/js/admin/management.js
+          for file in frontend/js/admin/*.js; do node --check "$file"; done
+          python backend/tests/seeker_browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sprint-4-management-preview
+          path: /tmp/preview/*.png
+          retention-days: 14
+          if-no-files-found: error
+      - name: Check formatting
+        if: always()
+        run: |
+          source /tmp/runtime/bin/activate
+          ruff format --diff backend
