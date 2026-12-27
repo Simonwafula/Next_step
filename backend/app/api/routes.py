@@ -437,7 +437,7 @@ def get_career_pathway(
 
 @api_router.get("/trending-transitions")
 def trending_transitions(
-    days: int = Query(30, description="Days to analyze"),
+    days: int = Query(30, ge=1, le=365, description="Days to analyze"),
     db: Session = Depends(get_db),
 ):
     """Get trending career transitions based on recent job market activity."""
@@ -474,7 +474,7 @@ def weekly_insights(
 
 @api_router.get("/lmi/market-trends")
 def market_trends(
-    days: int = Query(30, description="Days to analyze"),
+    days: int = Query(30, ge=1, le=365, description="Days to analyze"),
     location: str | None = Query(None, description="Location filter"),
     db: Session = Depends(get_db),
 ):
@@ -507,7 +507,7 @@ def salary_insights(
 
 @api_router.get("/lmi/trending-skills")
 def trending_skills(
-    days: int = Query(7, description="Days to analyze"),
+    days: int = Query(7, ge=1, le=365, description="Days to analyze"),
     db: Session = Depends(get_db),
 ):
     """Get trending skills with week-over-week growth rates."""
