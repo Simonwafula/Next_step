@@ -1,14 +1,11 @@
-# Feature To-Do (from legacy claims and deferred ideas)
+# Feature specifications and acceptance cases
 
-Created: 2026-12-27 during the `FEAT-01` review (`docs/feature-review.md`).
-Purpose: turn the legacy product claims and deferred ideas that still have value into an
-actionable backlog. Each item states why it is worth doing, what it reuses, and the
-acceptance bar so it can be picked up as its own branch/task.
+Use the [master task register](../PLAN.md) for status, priority and sequencing. These specifications retain the original TODO-F01 through TODO-F12 identifiers from the [feature review](feature-review.md).
 
-## P0 — Close visible gaps in promises already shown to users
+## Profile and alerts
 
 ### TODO-F01 — CV upload and structured import into profile/evidence
-- **Status (2026-12-27):** **Implemented on `feat/TODO-F01-cv-upload-import`** (committed locally; not merged or deployed). Signed-in `POST /api/users/cv/preview` and `POST /api/users/cv/apply` plus a dashboard Profile tab "Import your CV" panel. PDF/DOCX/TXT files up to 2 MB are extracted in memory (no raw file or text stored), parsed deterministically, shown for editing/selection before any write, and applied idempotently to `UserProfile` + deduplicated `CandidateEvidence` with `VerificationProvenance`. Scanned/encrypted PDFs and malformed/oversized files fail cleanly. Tests: `backend/tests/test_cv_import.py` (10 tests). Remaining limitation: no OCR/scanned-PDF support and heuristic parsing; see `docs/feature-review.md` row 15.
+- **Status (2026-12-27):** **Deployed in OPS-27** (`a3b4345`). Signed-in `POST /api/users/cv/preview` and `POST /api/users/cv/apply` plus a dashboard Profile tab "Import your CV" panel. PDF/DOCX/TXT files up to 2 MB are extracted in memory (no raw file or text stored), parsed deterministically, shown for editing/selection before any write, and applied idempotently to `UserProfile` + deduplicated `CandidateEvidence` with `VerificationProvenance`. Scanned/encrypted PDFs and malformed/oversized files fail cleanly. Tests: `backend/tests/test_cv_import.py` (10 tests). Remaining limitation: no OCR/scanned-PDF support and heuristic parsing; see `docs/feature-review.md` row 15.
 - **Legacy claim:** "Resume import (PDF/Doc) with structured profile extraction" and the CV/CV builder claims in old guides.
 - **Verdict:** **Adopted first.** Highest-value missing seeker feature; it feeds profile, matching, skills-gap scan, and the existing `CandidateEvidence` model/endpoints.
 - **Why now:** Previously there was no CV upload at all. `POST /api/users/evidence/ingest-cv` only re-reads `cv_data`, which no UI writes. A CV import is self-contained and does not need OAuth.
@@ -48,7 +45,7 @@ acceptance bar so it can be picked up as its own branch/task.
 - **Scope:** add a "Preview matches" call on the alert form showing count and top results for the current query/filters without saving.
 - **Acceptance:** preview uses the same matching rules as delivery; no DB row created on preview; empty state explains why nothing matches.
 
-## P1 — High-value legacy features that fit the current foundation
+## Tracking and career insights
 
 ### TODO-F05 — Application tracker follow-ups and lightweight calendar export
 - **Legacy claim:** "Google/Outlook calendar integration", interview reminders, and saved application details.
@@ -87,7 +84,7 @@ acceptance bar so it can be picked up as its own branch/task.
 - **Scope:** let users record outcome/rejection reason and notes after an application; surface simple follow-up nudges; keep it optional and private.
 - **Acceptance:** feedback saves/loads per owned application; users cannot read another user's feedback; UI sends no duplicate submissions.
 
-## P2 — Worth keeping on the roadmap after the P0/P1 loop
+## Assessments, employers and data quality
 
 ### TODO-F09 — Seeker-side assessments and verification badges
 - **Legacy claim:** assessment/verification trust layer and "verified skills" positioning.
@@ -120,9 +117,3 @@ acceptance bar so it can be picked up as its own branch/task.
 | Full B2B university/employer LMI report product | **Defer** | Existing report APIs can wait until core seeker retention and data coverage improve. |
 | Old `later_features` ATS module | **Do not restore as-is** | Code is stale/broken outside the import path; rebuild narrowly if F10 is validated. |
 | Priority-paid alerts tier | **Do not promise yet** | Only meaningful after F03 delivery exists; then measure whether faster cadence is actually valued. |
-
-## Suggested order
-
-1. F01 CV upload/extraction, F02 profile completion, F04 alert preview, F03 alert delivery + notification center.
-2. F05 tracker details/`.ics`, F06 interview prep/negotiation, F07 role insights.
-3. F08 outcome feedback, then validate before F09/F10/F11/F12.

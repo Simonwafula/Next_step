@@ -1,0 +1,9 @@
+{
+  "id": "OPS-28",
+  "title": "Consolidate the Next Step master task register",
+  "branch": "feat/OPS-28-master-register",
+  "status": "done",
+  "register": "PLAN.md",
+  "remaining": [],
+  "checks": "46 unique open IDs, 11 feature items, 8 in-progress Pilot records, local links and anchors, Ruff lint and format, 977 SQLite tests passed"
+}

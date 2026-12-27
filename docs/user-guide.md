@@ -1,6 +1,6 @@
 # NextStep User Guide
 
-Status: reviewed 2026-12-27 against `main` commit `7ae2732`; updated for the TODO-F01 CV import branch (pending merge/deploy).
+CV upload and reviewed import shipped on 27 December 2026 in [OPS-27](../PLAN.md#completed-work).
 This guide describes what the live product actually does. For the detailed evidence and gaps, see
 [`docs/feature-review.md`](feature-review.md). Earlier versions of this guide described planned or mock tools (CV builder, cover letters, WhatsApp alerts, Career Insights page) as if they were live; those claims have been removed.
 

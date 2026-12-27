@@ -1,4 +1,13 @@
 # ChangeMap (Tasks, Subtasks, Logs)
+
+**[Master task register](PLAN.md)** tracks current work. This log preserves dated implementation notes, including earlier push and deployment results that later releases superseded.
+
+## OPS-28 · 2026-12-27 · DONE
+
+Consolidated current work in [PLAN.md](PLAN.md) with 46 unique open items across P0 (8), P1 (30) and P2 (8). Reconciled OPS-27, guest search, runtime, model tasks and CV deployment. Linked the older checklists to the register and preserved dated logs and detailed acceptance criteria. Recorded the M-08 build draft, two migration dependencies and a government scheduling decision without changing those branches.
+
+Checked IDs, counts, local links and anchors, all 11 open feature IDs and all eight in-progress Pilot records. Ruff lint and format passed on 333 files. The separate development environment passed all 977 backend tests with SQLite and transformer loading disabled. Documentation and task records only.
+
 ## OPS-25 · 2026-12-27 · DONE
 
 Combined the remaining entity extraction, scraper application links, pipeline reporting, ranking sample, dbt, audit and payment verification work with live main at `14bd0d5`. Kept the catalogue walkthroughs under `docs/design/` for review. AUD-37 is published separately at `9aa9748` and needs a coordinated migration for session revocation and salary reporting.
@@ -81,12 +90,12 @@ This change covers GitHub only. No server changes or production migrations were 
 
 ## T-SEARCH-QUEUE — Guest search follow-up (2026-12-10)
 
-Full acceptance checks are in the `AGENTS.md` issue queue. Capture the GUEST-01 baseline before starting the three fixes.
+The [controlled guest checks](docs/guest-search.md) are complete. [AUD-15](PLAN.md#p0-first-priorities) tracks live destination verification.
 
-- [ ] GUEST-01 — Review the first five results and vacancy destinations for ten Kenyan guest queries. Repeat after the fixes.
-- [ ] GUEST-02 — Carry degree, skills, and location through candidate selection and ranking.
-- [ ] GUEST-03 — Show an advert-backed match reason and distinguish posting and discovery dates.
-- [ ] GUEST-04 — Use consistent guest application links and distinguish source-listing fallbacks.
+- [x] GUEST-01 — Review the first five results and vacancy destinations for ten Kenyan guest queries. Repeat after the fixes.
+- [x] GUEST-02 — Carry degree, skills, and location through candidate selection and ranking.
+- [x] GUEST-03 — Show an advert-backed match reason and distinguish posting and discovery dates.
+- [x] GUEST-04 — Use consistent guest application links and distinguish source-listing fallbacks.
 
 ## AUD-34 (2026-12-12)
 
@@ -415,9 +424,9 @@ Tests run: ruff clean; pytest backend/tests 479 passed (3 new in test_verify_adm
 - [x] (T-UI-080) Admin: add section nav (`<nav class="admin-section-nav">`) with 9 anchor links
 - [x] (T-UI-081) Admin: add scroll-spy active-state logic in admin.js
 - [x] (T-UI-082) CSS: admin section-nav active/hover states, result-card-header, result-skills, skill-chip, filter-block.empty styles
-- [ ] (T-UI-090) TODO: delete obsolete `frontend/assets/nextstep-logo.svg`
-- [ ] (T-UI-100) TODO: institutional portal view (new page)
-- [ ] (T-UI-110) TODO: student/professional dashboard enhancements
+- [T-UI-090](PLAN.md#p2-later-work) delete obsolete `frontend/assets/nextstep-logo.svg`
+- [T-UI-100](PLAN.md#scope-and-history) institutional portal view (new page)
+- [T-UI-110](PLAN.md#seeker-features) student/professional dashboard enhancements
 - [x] (T-UI-120) Admin moderation queue, audit log, dedup review endpoints + frontend wiring
 
 ## Phase-1b: Admin & Dashboard Backend Endpoints (2026-02-17)
@@ -438,7 +447,7 @@ Tests run: ruff clean; pytest backend/tests 479 passed (3 new in test_verify_adm
   - [x] (T-000b) Detect implemented vs missing
   - [x] (T-000c) Update changemap tasks to match reality
   - [x] (T-000d) Update agents.md with repo-specific conventions found
-  - [ ] (T-000e) Commit + push scan baseline
+  - [T-000e](PLAN.md#scope-and-history) Commit + push scan baseline
 
 ## 1. Ingestion & Normalization (Partially Implemented)
 - [x] (T-100) Database Implementation (Alembic/Postgres)
@@ -453,7 +462,7 @@ Tests run: ruff clean; pytest backend/tests 479 passed (3 new in test_verify_adm
   - [x] (T-108) Tests for parsers + dedupe (`backend/test_processors.py`, etc.)
 
 ## 1.1 Assignment-Driven Data Quality Backlog (2026-04-08)
-- [/] (T-1A0) Assignment-driven app hardening from PostgreSQL data-mining review
+- [T-1A0](PLAN.md#scope-and-history) Assignment-driven app hardening from PostgreSQL data-mining review
   - [x] (T-1A1) Extend normalization rules for obvious company/title/location artifacts affecting search and analytics
   - [x] (T-1A2) Extend deduplication to support `title + company + first_seen_date` composite matching in addition to URL/content checks
   - [x] (T-1A3) Add reproducible analysis materialized view script for cleaned job-post exploration
@@ -492,7 +501,7 @@ Tests run: ruff clean; pytest backend/tests 479 passed (3 new in test_verify_adm
   - BLOCKED 2026-04-08: validating `backend/scripts/create_job_post_analysis_view.py` via `sudo -u postgres ... python3 ...create_job_post_analysis_view.py` failed with `Permission denied` because the `postgres` OS user cannot read files under `/home/nextstep.co.ke/public_html/backend/scripts/`; use direct `psql` SQL execution or relax read permissions before script-based validation.
 
 ## 2. NLP extraction (Implemented; hardening pending)
-- [/] (T-200) description_clean builder
+- [T-200](PLAN.md#scope-and-history) description_clean builder
   - [x] (T-201) skills taxonomy + matcher (`backend/app/normalization/skills.py`)
   - [x] (T-202) tools taxonomy (integrated in skills matcher)
   - [x] (T-203) education extractor
@@ -501,13 +510,13 @@ Tests run: ruff clean; pytest backend/tests 479 passed (3 new in test_verify_adm
   - [x] (T-206) entity storage job_entities (`backend/app/db/models.py`)
   - [x] (T-207) evaluation harness on labeled sample
   - [x] (T-208) extraction confidence reporting
-  - [ ] (T-209) extraction hardening (coverage thresholds + stricter regression gates)
+  - [T-209](PLAN.md#search-data-and-model-quality) extraction hardening (coverage thresholds + stricter regression gates)
 
 ## 3. Embeddings + matching (Partially Implemented)
-- [/] (T-300) embedding builder (batch + resume)
+- [T-300](PLAN.md#scope-and-history) embedding builder (batch + resume)
   - [x] (T-301) vector index abstraction (`backend/app/ml/embeddings.py`)
   - [x] (T-302) profile embedding builder (integrated in `generate_embeddings.py`)
-  - [/] (T-303) matching (`backend/app/services/search.py`, `backend/app/services/recommend.py`)
+  - [T-303](PLAN.md#scope-and-history) matching (`backend/app/services/search.py`, `backend/app/services/recommend.py`)
   - [x] (T-304) explanation generator (`backend/app/services/search.py`)
   - [x] (T-305) tests for deterministic retrieval (`backend/test_integration.py`)
   - [x] (T-306) learned ranking/classification pipeline (LTR/classifier) for production relevance tuning
@@ -522,18 +531,18 @@ Tests run: ruff clean; pytest backend/tests 479 passed (3 new in test_verify_adm
     - Status: PRODUCTION — All tests passing (21 total), integrated with search, CLI, and admin APIs
 
 ## 3.1 Content Generation + RAG (Planned)
-- [ ] (T-800) production content generation with grounded retrieval
-  - [/] (T-801) prompt-based content generation service (`backend/app/services/career_tools_service.py`)
-  - [ ] (T-802) retrieval layer over verified labor market corpus (RAG context builder)
-  - [ ] (T-803) grounded generation with source attribution/citations
-  - [ ] (T-804) safety + factual guardrails (policy filters, hallucination checks)
-  - [ ] (T-805) evaluation suite (faithfulness + relevance + style) and regression tests
+- [T-800](PLAN.md#p2-later-work) production content generation with grounded retrieval
+  - [T-801](PLAN.md#p2-later-work) prompt-based content generation service (`backend/app/services/career_tools_service.py`)
+  - [T-802](PLAN.md#p2-later-work) retrieval layer over verified labor market corpus (RAG context builder)
+  - [T-803](PLAN.md#p2-later-work) grounded generation with source attribution/citations
+  - [T-804](PLAN.md#p2-later-work) safety + factual guardrails (policy filters, hallucination checks)
+  - [T-805](PLAN.md#p2-later-work) evaluation suite (faithfulness + relevance + style) and regression tests
 
 ## 4. Intelligence analytics (planned)
 - [x] (T-400) skill trends (`backend/app/services/analytics.py`)
 - [x] (T-401) role evolution (`backend/app/services/analytics.py`)
 - [x] (T-402) adjacency roles (`backend/app/services/analytics.py`)
-- [/] (T-403) dashboards endpoints
+- [T-403](PLAN.md#scope-and-history) dashboards endpoints
   - [x] (T-403a) define analytics read models + API contracts (`backend/app/services/analytics.py`)
   - [x] (T-403b) add dashboard endpoints (`backend/app/api/admin_routes.py`, `backend/app/api/analytics_routes.py`)
   - [x] (T-403c) wire admin/user dashboard UI to analytics endpoints (`frontend/js/dashboard-ui.js`, `frontend/js/admin.js`)
@@ -1552,9 +1561,9 @@ Added to `main.css`:
 - [x] (T-UX-321) Add end-to-end job-alerts UI or remove the implied promise from seeker-facing surfaces until it exists
   - Added a real seeker-facing alerts flow on the homepage: authenticated users can save the current search as an alert, review alerts in the account area, and delete alerts from the same UI.
   - Wired the new UI directly to the existing `/api/users/job-alerts` CRUD routes instead of leaving alerts as an implied capability.
-- [ ] (T-UX-330) Expand premium pathways and skills-gap coverage beyond the narrow fixed role set
-  - Pair this with existing `T-DS-924` to replace hardcoded roadmap content with market-derived baselines.
-- [ ] (T-UX-340) Decide employer / recruiter scope explicitly
+- [T-UX-330](PLAN.md#search-data-and-model-quality) Expand premium pathways and skills-gap coverage beyond the narrow fixed role set
+  - T-DS-924 supplied market-derived baselines. T-UX-330 tracks wider role coverage.
+- [T-UX-340](PLAN.md#p2-later-work) Decide employer / recruiter scope explicitly
   - Either cut it from near-term product claims or ship a narrow MVP; current code coverage is minimal.
 
 ### Audit Notes

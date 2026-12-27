@@ -1,4 +1,11 @@
 # Handoff
+
+## OPS-28 · 2026-12-27
+
+Use the [master task register](PLAN.md) for current work. It contains 46 open rows, including 11 feature items and eight management and design tasks. Start with the AUD-01 analysis download decision. Continue the existing TODO-F02 draft while that decision is pending. Review the [migration dependencies](PLAN.md#draft-migration-dependencies) before integrating TODO-F02 or EMB-02. The M-08 changes at `8b8ef80` are separate from this documentation update.
+
+All 977 isolated backend tests, both Ruff checks, register reconciliation and link checks passed. No application, production data or service changes were made. Keep the prior working directories, stashes and site-local files intact.
+
 ## OPS-27 · 2026-12-27
 
 Deployed `a3b4345` to GitHub and live main. The backend restarted at 18:11 UTC. Production is on `d0e1f2a3b4c5`. No account lacked a token version, and the migration preserved all 3,991 jobs and 1,743 stored fingerprints. All 17 public HTTPS checks passed, including frontend parity, protected routes, query limits, semantic analyst search and the economics, Excel and Nairobi journey. The scheduled pipeline at 18:11 completed successfully after seven JobWebKenya detail fetches failed on the noon run.

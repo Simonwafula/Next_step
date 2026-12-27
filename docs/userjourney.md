@@ -1,7 +1,7 @@
 # User Journey
 
-Status reviewed: 2026-12-27; updated for the TODO-F01 CV import branch (pending merge/deploy). This reflects the current pages and APIs; see
-`docs/feature-review.md` for evidence and known gaps.
+CV upload and reviewed import shipped on 27 December 2026 in [OPS-27](../PLAN.md#completed-work).
+See the [feature review](feature-review.md) for evidence and known gaps.
 
 ## 1) Visitor / Guest
 

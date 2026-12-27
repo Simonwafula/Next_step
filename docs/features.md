@@ -1,6 +1,6 @@
 # Features
 
-Status reviewed: 2026-12-27 against `main` commit `7ae2732`; updated for TODO-F01 CV import (branch pending merge/deploy).
+CV upload and reviewed import shipped on 27 December 2026 in [OPS-27](../PLAN.md#completed-work).
 For the full feature-by-feature matrix, evidence, gaps, and operator verification list, see
 [`docs/feature-review.md`](feature-review.md).
 
@@ -37,4 +37,4 @@ For the full feature-by-feature matrix, evidence, gaps, and operator verificatio
 - `docs/product.md` describes the legacy CareerSearch design.
 - `docs/integrations.md` describes unimplemented `/api/v1/integrations/*` endpoints.
 - Older payment-provider paths are retired; current checkout is Paystack only (see `docs/payments.md`).
-- See `docs/feature-review.md` for the retired/deferred inventory and `docs/feature-todo.md` for the prioritized backlog of legacy aspirations worth adopting.
+- See the [feature review](feature-review.md) for the historical inventory and the [master task register](../PLAN.md) for current priorities.

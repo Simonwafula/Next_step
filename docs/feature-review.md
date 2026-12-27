@@ -1,10 +1,10 @@
 # NextStep User-Facing Feature Review
 
-Date: 2026-12-27 (updated after TODO-F01 implementation on `feat/TODO-F01-cv-upload-import`, pending merge/deploy)
+Reviewed 27 December 2026. Updated for the OPS-27 release of TODO-F01 at `a3b4345`.
 Reviewed commit: `7ae2732` (`main`, read-only worktree branch `feat/FEAT-01-user-feature-review`)
 Method: source review of the live HTML/JS pages, mounted FastAPI routers (`backend/app/main.py`), services, database models, and regression tests. No production data was changed and no external provider was contacted. Live/provider-dependent behavior is marked **needs operator verification**.
 
-This is the canonical status list for current user-facing capabilities. `docs/features.md`, `docs/user-guide.md`, `docs/integrations.md`, and the beta documents are historical or summaries and defer to this file where they disagree.
+This review records product capabilities and supporting evidence. The [master task register](../PLAN.md) tracks unfinished work, decisions and release status.
 
 ## Status legend
 
@@ -35,7 +35,7 @@ This is the canonical status list for current user-facing capabilities. `docs/fe
 | 12 | Market fit overview | `GET /api/users/market-fit`; dashboard "Market" tab | **Implemented** | Distribution, missing skills, counties, industries; covered by dashboard tests. |
 | 13 | Activity feed and momentum | `GET /api/users/activity`, `/momentum`; dashboard Plan tab | **Implemented** | Composed from searches, saves, applications; 7-day momentum chart. |
 | 14 | Profile editing | Dashboard profile form; `GET/PUT /api/auth/profile` | **Partial** | Live fields: full name, current/target role, experience level, education, comma-separated skills, primary preferred location, career goals, LinkedIn URL. Missing: phone, certifications, direct portfolio URL field, multiple preferred locations UI, salary expectations (API accepts some of these), and real LinkedIn import. CV-derived profile fields/portfolio URL are available through the separate CV import flow (#15). |
-| 15 | CV upload / import | Dashboard Profile tab "Import your CV"; `POST /api/users/cv/preview`, `POST /api/users/cv/apply` | **Implemented** (TODO-F01; branch pending merge/deploy) | Signed-in users upload PDF/DOCX/TXT (max 2 MB) processed in memory; deterministic parser returns editable profile fields and selectable work/project/certification evidence with confidence/evidence spans; applying merges profile data and deduplicates `CandidateEvidence` with `VerificationProvenance` in one transaction. Rejects malformed/oversized/encrypted PDFs and scanned PDFs (no OCR). Raw files/text are not stored. Covered by `test_cv_import.py` (10 tests). The older premium `/api/users/evidence/ingest-cv` route remains for stored `cv_data` only. |
+| 15 | CV upload / import | Dashboard Profile tab "Import your CV"; `POST /api/users/cv/preview`, `POST /api/users/cv/apply` | **Deployed** (TODO-F01, OPS-27) | Signed-in users upload PDF/DOCX/TXT (max 2 MB) processed in memory; deterministic parser returns editable profile fields and selectable work/project/certification evidence with confidence/evidence spans; applying merges profile data and deduplicates `CandidateEvidence` with `VerificationProvenance` in one transaction. Rejects malformed/oversized/encrypted PDFs and scanned PDFs (no OCR). Raw files/text are not stored. Covered by `test_cv_import.py` (10 tests). The older premium `/api/users/evidence/ingest-cv` route remains for stored `cv_data` only. |
 | 16 | LinkedIn import / sync | Dashboard "LinkedIn URL" text field only | **Absent** | URL is stored in `UserProfile.linkedin_url`; no OAuth, fetch, or sync. `later_features/services/linkedin_service.py` is outside the app import path. |
 | 17 | Skills gap scan | `/skills-gap-scan.html`, `POST /api/users/skills-gap-scan` | **Implemented** (Professional) | Requires sign-in + Professional plan (paywall UI on rejection); returns gap, projects, 30/60/90 plan, provenance/salary sample notes. |
 | 18 | Career pathways | `/career-pathways.html`, `GET /api/career-pathways/{role_slug}` | **Implemented** (Professional) | Role ladder, skills, certs, employers, resources, projects; curated editorial fallback plus baseline provenance; tests cover route + paywall. |
@@ -60,14 +60,14 @@ This is the canonical status list for current user-facing capabilities. `docs/fe
 
 ## Main gaps and risks
 
-1. **LinkedIn promises still exceed the product; CV upload was addressed by TODO-F01.** CV upload now exists on `feat/TODO-F01-cv-upload-import` (pending merge/deploy) with in-memory PDF/DOCX/TXT extraction, review before write, and evidence import; scanned PDFs/OCR and full LinkedIn import are still absent. Only a stored LinkedIn URL and a premium endpoint that reads existing `cv_data` exist on `main`.
+1. **LinkedIn import remains deferred.** Users can save a LinkedIn URL and import a CV. Scanned PDFs and LinkedIn account synchronization remain unsupported.
 2. **Job alerts look complete but deliver nothing.** Alert creation persists rows, but `process_job_alerts` is a Celery task with no production scheduler/worker, and `notification_service.py` is never imported. This is the largest "silent promise" gap in the seeker journey.
 3. **Notifications are storage, not delivery.** In-app rows are listed in the dashboard, but email/WhatsApp delivery is unimplemented and read-state controls are not wired in the UI.
 4. **Profile editing is partial.** Useful fields are editable and TODO-F01 adds a CV import path for profile fields/portfolio/evidence, but the form still does not expose phone, direct portfolio URL, certifications, salary expectations, or multiple locations. Experience choices in the UI (entry/mid/senior/executive) also differ from the canonical production seniority labels (TODO-F02).
 5. **Career tools are mock/unrouted.** `career_tools_service.py` has placeholder generation and no callers; only `career-advice` is wired to a real provider-backed service, and it can degrade to an unconfigured message.
 6. **Beta program communications/rewards are stubs.** Signup and tracking are real, but no confirmation email/WhatsApp, no lifecycle nudges, no `jobs_secured` reporting, and no automated lifetime-premium reward.
 7. **Backend-only surfaces are easy to mistake for live features.** Assessments, employer shortlisting/ratings, candidate evidence, Career Insights API, and most `/api/intelligence/*` reports are mounted and tested but have no current UI.
-8. **Docs and dead files drift.** `docs/features.md`, `docs/user-guide.md`, `docs/integrations.md`, `docs/BETA_PROGRAM_SUMMARY.md`, and `docs/beta-program-guide.md` still describe retired or mock capabilities as done; five old JS modules remain loaded nowhere.
+8. **Legacy assets and feature claims need review.** Verify actual callers and compare public claims with the deployed features before removing old files.
 9. **Runtime claims need external verification.** Paystack, Google OAuth, SMTP reset delivery, LLM provider keys/region, Twilio, admin provisioning, and systemd timer state depend on the production environment and were not externally exercised here.
 
 ## Quality and test evidence (source review)
@@ -82,7 +82,9 @@ Regression coverage exists for the live paths reviewed:
 
 No code behavior was changed by this review, so these checks were read rather than used to claim new live verification.
 
-## Needs operator / live verification before claiming completion
+## Operator verification checklist
+
+These are repeatable checks. See the [register](../PLAN.md) and [release evidence](../handoff.md) for the latest results.
 
 - Paystack test-mode (card + M-Pesa) checkout, cancel, decline, retry, webhook redelivery, and one entitlement per paid order in the deployed environment; also confirm production callback/webhook URLs and keys.
 - Google OAuth real browser round trip with production credentials and registered redirect URI.
@@ -100,7 +102,7 @@ No code behavior was changed by this review, so these checks were read rather th
 | `docs/product.md` CareerSearch design | Marked legacy at top; describes WhatsApp bot, CV/cover-letter tools, notification loop, LinkedIn card | Keep as historical design; do not treat as current feature list. |
 | `later_features/` (LinkedIn, calendar, ATS) | Moved out of the app import path; README says non-MVP; routes reference missing `integration_models` | Deferred, not routable. Re-evaluate per idea below before any restoration. |
 | Old payment providers (Stripe/Pesapal/M-Pesa direct) | Retired webhook paths; current `main` uses Paystack only, `docs/payments.md` matches. `PAY-01` Pesapal branch work is not merged/deployed. | Keep history; do not mix provider implementations into current `main` without a decision. |
-| Legacy frontend JS: `api.js`, `auth.js`, `config.js`, `dashboard.js`, `search.js` | No HTML references | Safe to remove in a cleanup change after confirming no external bookmarks/scripts depend on them. |
+| Legacy frontend JS: `api.js`, `auth.js`, `config.js`, `search.js` | `dashboard.js` was retired in OPS-27. | Check references and external callers before removing any remaining scripts. |
 | Unused services: `notification_service.py`, `career_tools_service.py`, `beta_notifications.py`, `company_directory.py`, `market_report.py`, `requirement_directory.py`, `role_directory.py`, `runtime_check.py` | Imported by no route (or only test/static references) | Keep `beta_notifications`/`career_tools_service` only if they become bases for near-term work; otherwise archive/remove rather than document as features. |
 | `docs/BETA_PROGRAM_SUMMARY.md`, `docs/beta-program-guide.md` | Mix implemented signup/metrics with mock notifications and reward promises | Corrected with status banners; retain as historical campaign material. |
 | `docs/integrations.md` | Describes OAuth/ATS endpoints that do not exist in the mounted app | Marked historical/unimplemented. |
@@ -124,17 +126,10 @@ These come from `later_features/README.md`, the archived/deferred sections of `d
 | Geo-aware commute filters / county salary depth | Low incremental value; location and county filters already work and AUD-28 gazetteer separates towns/counties. | Low-medium. | **Keep as small search improvement after core gaps**, not a separate program. |
 | Resume parsing / saved-search UI polish / application feedback reminders | Covered above by CV upload, alert delivery, and lightweight reminders. | — | Fold into the CV + alerts + tracker workstreams. |
 
-## Suggested priorities (if implementation follows)
-
-1. **Truth-in-marketing cleanup** (docs touched here): make every reachable page/doc match the matrix; hide or remove references to CV builder, WhatsApp alerts, AI interview prep, and lifetime beta rewards.
-2. **CV/profile completion:** CV upload + review into profile/evidence is implemented in TODO-F01 (pending merge/deploy); expand the direct profile form fields (phone, portfolio, certifications, salary expectations, multiple locations) and reuse one experience-level list (TODO-F02).
-3. **Make job alerts actually deliver:** schedule `_process_job_alerts_sync` in the existing systemd timer pattern, add an in-app notification center with read state, then email provider integration; retire Celery-only assumption.
-4. **Seeker surface cleanup:** remove dead JS and unused mock services; wire or delete Career Insights API references; document backend-only assessment/employer surfaces as internal until UI exists.
-5. **Provider verification pass:** test Paystack, Google OAuth, SMTP reset, LLM advice, admin login, and timer state in staging/production before promising them to users.
-
 ## Related docs
 
-- Actionable backlog from this review: `docs/feature-todo.md` (adopted priorities, deferred/dropped legacy aspirations, acceptance bars)
+- [Master task register](../PLAN.md)
+- [Feature specifications and deferred ideas](feature-todo.md)
 - Search evidence: `docs/guest-search.md`
 - Payments: `docs/payments.md`
 - Deployment and timers: `docs/deployment.md`, `docs/runbook.md`

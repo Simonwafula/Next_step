@@ -2,7 +2,7 @@
 
 Purpose: turn the current assignment-grade seniority classifier into a production-safe capability for `nextstep.co.ke` clientele without leaking secrets, without skipping logs, and without collapsing multiple risky changes into one push.
 
-Status: `IN_PROGRESS`
+See [T-1A12 in the master task register](PLAN.md#p2-later-work) for current status and [DS-06](PLAN.md#search-data-and-model-quality) for independent labels. Actions 0–2 are recorded below.
 Owner: `codex`
 Suggested branch when implementation starts: `feat/T-1A12-seniority-rollout`
 
@@ -422,7 +422,7 @@ For every action blocked:
 
 ## Start Condition For Future Work
 
-Before starting Action 1 or later:
+Before starting the next unfinished action:
 - create branch `feat/T-1A12-seniority-rollout`
 - confirm current worktree state to avoid mixing with unrelated dirty changes
 - restate the exact action number being executed

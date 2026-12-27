@@ -1,5 +1,7 @@
 # Next Step
 
+**[Master task register](PLAN.md)** · Priorities, open decisions, acceptance checks and completed releases.
+
 Next Step is a job-matching and labour market intelligence platform built around:
 
 - a FastAPI backend for search, recommendation, ingestion, and admin workflows
@@ -26,14 +28,14 @@ live in the canonical documents listed below.
 - Checkout and payment verification: `docs/payments.md`
 - Guest search: `docs/guest-search.md`
 - Feature status review: `docs/feature-review.md`
-- Feature to-do backlog: `docs/feature-todo.md`
+- [Feature specifications and acceptance cases](docs/feature-todo.md)
 - Features: `docs/features.md`
 - User journey: `docs/userjourney.md`
 
 ## Workflow Docs
 
 - Repo/agent operating rules: `AGENTS.md`
-- Change tracking: `changemap.md`
+- [Dated implementation and test history](changemap.md)
 - Session handoff log: `handoff.md`
 
 ## Production Summary
