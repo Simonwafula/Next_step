@@ -85,16 +85,18 @@ rate_limiter = RateLimiter()
 def get_client_identifier(request: Request) -> str:
     """
     Get a unique identifier for the client.
-    Uses X-Forwarded-For if behind a proxy, otherwise client host.
+
+    Only honours ``X-Forwarded-For`` when the direct peer is a configured,
+    trusted proxy; otherwise the socket peer address is used so callers cannot
+    rotate the header to obtain fresh rate-limit buckets.
     """
+    client_host = request.client.host if request.client else None
+    trusted = getattr(settings, "TRUSTED_PROXIES", []) or []
     forwarded = request.headers.get("X-Forwarded-For")
-    if forwarded:
-        return forwarded.split(",")[0].strip()
-
-    if request.client:
-        return request.client.host
-
-    return "unknown"
+    if forwarded and trusted and client_host in trusted:
+        first = forwarded.split(",")[0].strip()
+        return first or (client_host or "unknown")
+    return client_host or "unknown"
 
 
 def rate_limit(

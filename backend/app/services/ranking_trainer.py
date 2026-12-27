@@ -772,7 +772,6 @@ def _train_with_holdout(
 def _train_fallback(
     groups: list[RankingGroup], days_back: int, dry_run: bool = False
 ) -> dict[str, Any]:
-    now = datetime.utcnow()
     X_full = np.vstack([group.features for group in groups]).astype(np.float32)
     y = np.hstack([group.labels for group in groups]).astype(np.int32)
     examples_total = int(len(y))
@@ -799,8 +798,6 @@ def _train_fallback(
     except Exception as exc:
         return _failure(f"Model training failed: {exc}", **base_counts)
 
-    trained_at = datetime.utcnow()
-    window = _training_window(days_back, HOLDOUT_FRACTION, now, groups, [])
     metrics_record = {
         "k": EVAL_K,
         "precision_at_10": None,
@@ -819,56 +816,43 @@ def _train_fallback(
         ],
         "feature_source": "job_attributes_fallback",
         "feature_contract_version": FEATURE_CONTRACT_VERSION,
-        "training_window": window,
         "dataset_stats": dataset_stats,
         **base_counts,
     }
-    logger.info("Ranker fallback metrics: %s", metrics_record)
+    logger.info("Ranker fallback metrics (not promoted): %s", metrics_record)
     if dry_run:
         return {
-            "success": True,
+            "success": False,
             **base_counts,
             "model_path": str(MODEL_PATH),
             "trained_at": None,
             "metrics": metrics_record,
             "feature_names": subset_names,
             "feature_source": "job_attributes_fallback",
-            "gate": {"passed": True, "reasons": [], "evaluated": False},
+            "gate": {
+                "passed": False,
+                "reasons": ["no serve-time holdout available"],
+                "evaluated": False,
+            },
             "promoted": False,
             "dry_run": True,
         }
-    candidate.metadata = {
-        "feature_contract_version": FEATURE_CONTRACT_VERSION,
-        "feature_names": subset_names,
-        "feature_source": "job_attributes_fallback",
-        "training_window": window,
-        "trained_at": trained_at.isoformat(),
-        "label_rate": dataset_stats["label_rate"],
-        "feature_means": dataset_stats["feature_means"],
-        "dataset_stats": dataset_stats,
-        "note": "No serve-time sessions available; trained on job attributes only.",
-    }
-    _backup_current_model()
-    candidate.save()
-    record_ranking_train(
-        trained_at,
-        metrics_record,
-        feature_names=subset_names,
-        feature_contract_version=FEATURE_CONTRACT_VERSION,
-        training_window=window,
-    )
-    return {
-        "success": True,
+    return _failure(
+        "Refusing to promote fallback model without serve-time holdout evaluation",
         **base_counts,
-        "model_path": str(MODEL_PATH),
-        "trained_at": trained_at.isoformat(),
-        "metrics": metrics_record,
-        "feature_names": subset_names,
-        "feature_source": "job_attributes_fallback",
-        "gate": {"passed": True, "reasons": [], "evaluated": False},
-        "promoted": True,
-        "dry_run": False,
-    }
+        model_path=str(MODEL_PATH),
+        trained_at=None,
+        metrics=metrics_record,
+        feature_names=subset_names,
+        feature_source="job_attributes_fallback",
+        gate={
+            "passed": False,
+            "reasons": ["no serve-time holdout available"],
+            "evaluated": False,
+        },
+        promoted=False,
+        dry_run=False,
+    )
 
 
 def train_ranking_model(
