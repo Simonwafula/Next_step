@@ -256,16 +256,18 @@ def test_fallback_uses_job_attribute_subset(db_session_factory, tmp_path, monkey
 
     result = train_ranking_model(db, days_back=30)
 
-    assert result["success"] is True
-    assert model_path.exists()
+    assert result["success"] is False
+    assert result["promoted"] is False
     assert result["feature_names"] == ["recency_score", "has_salary"]
     assert result["feature_source"] == "job_attributes_fallback"
-    assert result["metrics"]["holdout_evaluated"] is False
-    assert "semantic_similarity" in result["metrics"]["excluded_features"]
-    registry = load_algorithm_registry()
-    ranking = registry["algorithms"]["ranking"]
-    assert ranking["eval_metrics"]["feature_names"] == ["recency_score", "has_salary"]
-    assert ranking["eval_metrics"]["feature_source"] == "job_attributes_fallback"
+    metrics = result["metrics"]
+    assert metrics["holdout_evaluated"] is False
+    assert metrics["gate_passed"] is False
+    assert metrics["gate_reasons"] == result["gate"]["reasons"]
+    assert metrics["dataset_stats"]["negatives_formed"] == {"clicked_not_applied": 1}
+    assert "semantic_similarity" in metrics["excluded_features"]
+    assert not model_path.exists()
+    assert not _registry_path.exists()
     db.close()
 
 

@@ -225,7 +225,7 @@ def _collect_fallback_group(
     apply_events: list[UserAnalytics],
     cutoff: datetime,
 ) -> RankingGroup | None:
-    """Collect fallback examples from apply events and recent jobs."""
+    """Collect applied jobs and observed clicks without an application."""
     feature_rows: list[np.ndarray] = []
     job_ids: list[int] = []
     labels: list[int] = []
@@ -281,13 +281,11 @@ def _collect_fallback_group(
         if job_id not in applied_job_ids:
             clicked_not_applied.add(job_id)
 
-    negatives_formed = "clicked_not_applied" if clicked_not_applied else "none"
-    for job_id in clicked_not_applied:
-        job = db.execute(
-            select(JobPost).where(JobPost.id == job_id)
-        ).scalar_one_or_none()
-        if not job:
-            continue
+    negatives_formed = "none"
+    for job in db.scalars(
+        select(JobPost).where(JobPost.id.in_(clicked_not_applied)).order_by(JobPost.id)
+    ):
+        negatives_formed = "clicked_not_applied"
         result = _build_result_dict(job, score=0.0, query="")
         feature_rows.append(extract_ranking_features(result, ""))
         job_ids.append(job.id)
@@ -835,8 +833,8 @@ def _train_fallback(
         "evaluated_sessions": 0,
         "holdout_examples": 0,
         "baselines": {},
-        "gate_passed": True,
-        "gate_reasons": [],
+        "gate_passed": False,
+        "gate_reasons": ["no serve-time holdout available"],
         "holdout_evaluated": False,
         "feature_names": subset_names,
         "excluded_features": [
@@ -951,6 +949,7 @@ def _dataset_stats(groups: list[RankingGroup]) -> dict[str, Any]:
             "examples_total": 0,
             "examples_positive": 0,
             "examples_negative": 0,
+            "negatives_formed": {},
             "label_rate": None,
             "feature_means": {},
             "feature_min": {},
@@ -994,6 +993,9 @@ def _dataset_stats(groups: list[RankingGroup]) -> dict[str, Any]:
         "examples_total": total,
         "examples_positive": positives,
         "examples_negative": total - positives,
+        "negatives_formed": dict(
+            Counter(group.negatives_formed or group.source for group in groups)
+        ),
         "label_rate": round(positives / total, 4) if total else None,
         "feature_means": feature_means,
         "feature_min": feature_min,

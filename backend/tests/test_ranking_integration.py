@@ -84,12 +84,14 @@ def test_training_pipeline_integration(db_session_factory):
     assert len(labels) == len(features)
     assert sum(labels) == 10  # Exactly 10 positive labels (apply events)
 
-    # Train model (should succeed with 10 positive samples and negatives)
+    # Clicks supply negatives, but without serving logs there is no holdout.
     result = train_ranking_model(db_session, days_back=30)
 
-    assert result["success"] is True
+    assert result["success"] is False
+    assert result["promoted"] is False
+    assert not result["gate"]["evaluated"]
     assert result["examples_positive"] == 10
-    assert result["examples_total"] >= 10
+    assert result["examples_total"] == 14
     assert "model_path" in result
 
 

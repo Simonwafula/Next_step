@@ -421,7 +421,9 @@ def _can_view_verification(viewer: User, target_user_id: int, db: Session) -> bo
         return False
 
     employer = db.execute(
-        select(EmployerAccount).where(EmployerAccount.id == employer_user.employer_account_id)
+        select(EmployerAccount).where(
+            EmployerAccount.id == employer_user.employer_account_id
+        )
     ).scalar_one_or_none()
     if employer is None:
         return False
@@ -453,9 +455,7 @@ def _can_view_verification(viewer: User, target_user_id: int, db: Session) -> bo
     return applied is not None
 
 
-def get_verification_summary(
-    user_id: int, db: Session, viewer: User
-) -> dict:
+def get_verification_summary(user_id: int, db: Session, viewer: User) -> dict:
     """Return a verification bundle suitable for employer review.
 
     Aggregates: completed assessments (with level/percentile/certification),

@@ -6,8 +6,9 @@ with base as (
   select
     date_trunc('week', jp.first_seen) as week,
     coalesce(tn.family, 'other') as role_family,
-    coalesce((jp.salary_min + jp.salary_max) / 2.0, jp.salary_min, jp.salary_max)
-      as salary_midpoint
+    case when coalesce(jp.currency, 'KES') = 'KES'
+      then coalesce((jp.salary_min + jp.salary_max) / 2.0, jp.salary_min, jp.salary_max)
+    end as salary_midpoint
   from job_post jp
   left join title_norm tn on tn.id = jp.title_norm_id
   where jp.is_active = true

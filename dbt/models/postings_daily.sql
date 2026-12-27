@@ -7,7 +7,7 @@ with base as (
   select
     date_trunc('day', jp.first_seen) as date,
     coalesce(tn.family, 'other') as role_family,
-    coalesce(loc.city, 'unknown') as location_key,
+    coalesce(lower(nullif(trim(loc.city), '')), 'unknown') as location_key,
     coalesce(jp.currency, 'KES') as currency,
     coalesce((jp.salary_min + jp.salary_max) / 2.0, jp.salary_min, jp.salary_max)
       as salary_midpoint
@@ -24,6 +24,6 @@ select
   location_key,
   currency,
   count(*) as postings,
-  avg(salary_midpoint) as salary_p50
+  percentile_cont(0.5) within group (order by salary_midpoint) as salary_p50
 from base
 group by date, role_family, location_key, currency

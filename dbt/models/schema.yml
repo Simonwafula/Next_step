@@ -5,8 +5,7 @@ models:
     description: >-
       Daily job posting counts by role family, location, and currency.
       Grain: (date, role_family, location_key, currency). Feeds the LMI
-      daily posting-counts dashboard; each posting count and salary median
-      shown there is derived from this model.
+      daily posting-counts dashboard.
     columns:
       - name: postings_daily_key
         description: Surrogate key for the (date, role_family, location_key, currency) grain.
@@ -39,9 +38,7 @@ models:
   - name: weekly_metrics
     description: >-
       Weekly job posting counts by role family.
-      Grain: (week, role_family). Feeds the LMI weekly metrics dashboard;
-      each weekly posting count and salary median shown there is derived from
-      this model.
+      Grain: (week, role_family). Feeds the LMI weekly metrics dashboard.
     columns:
       - name: weekly_metrics_key
         description: Surrogate key for the (week, role_family) grain.
@@ -61,4 +58,4 @@ models:
         tests:
           - not_null
       - name: salary_p50
-        description: Median of posting salary midpoints in this bucket (nullable when no salary data).
+        description: Median of KES posting salary midpoints in this bucket (nullable when no salary data).

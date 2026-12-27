@@ -4,7 +4,7 @@ from datetime import UTC, datetime, timedelta
 
 import numpy as np
 import pytest
-from app.db.models import JobPost, User, UserAnalytics
+from app.db.models import JobPost, SearchServingLog, User, UserAnalytics
 from app.services.ranking_trainer import (
     FEATURE_NAMES,
     RankingGroup,
@@ -181,17 +181,18 @@ def test_train_ranking_model_success(db_session_factory):
         )
         db.add(event)
 
-    # DS-10: negatives come from clicked-but-not-applied jobs. Add click
-    # events on non-applied jobs so training has both classes.
-    for i in range(15, 19):
-        event = UserAnalytics(
-            user_id=user.id,
-            session_id=f"click-session-{i}",
-            event_type="click",
-            event_data={"job_id": jobs[i].id},
-            timestamp=datetime.utcnow() - timedelta(days=3),
+    # Promotion requires independent served sessions for the time holdout.
+    for i in range(15):
+        db.add(
+            SearchServingLog(
+                user_id=user.id,
+                session_id=f"session-{i}",
+                query="Engineer",
+                result_job_ids=[jobs[i].id, jobs[-1].id],
+                result_scores=[0.95, 0.1],
+                served_at=datetime.utcnow() - timedelta(days=3, minutes=20 - i),
+            )
         )
-        db.add(event)
     db.commit()
 
     result = train_ranking_model(db, days_back=30)

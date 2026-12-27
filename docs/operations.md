@@ -1240,5 +1240,5 @@ This is a tiny dbt project to generate simple aggregates (weekly postings, top s
   - `dbt test`
 
 ### Models
-- `models/postings_daily.sql`: fact table copied from raw job posts (example).
-- `models/weekly_metrics.sql`: weekly aggregates for Metabase.
+- `models/postings_daily.sql`: daily active postings and median salary by role, city and currency.
+- `models/weekly_metrics.sql`: weekly active postings by role with a KES-only median salary.
