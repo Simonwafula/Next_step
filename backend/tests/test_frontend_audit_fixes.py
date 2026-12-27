@@ -160,7 +160,8 @@ def test_auth_callback_honors_safe_next_and_uses_external_script():
 
     main_js = (FRONTEND / "js" / "main.js").read_text(encoding="utf-8")
     assert "nextstep_auth_next" in main_js
-    assert "params.get('auth') === 'signup'" in main_js
+    assert "params.get('auth')" in main_js
+    assert "authView === 'signin' || authView === 'signup' || next" in main_js
 
 
 def test_job_detail_page_has_no_inline_handlers_and_loads_shared_helpers():
@@ -309,3 +310,11 @@ def test_career_tool_upgrade_errors_stay_visible_and_ladder_shows_salary_provena
     # session/requestJson must be defined before getAuth uses them
     assert skills_js.index("const session =") < skills_js.index("const getAuth")
     assert "salary_sample_size" in skills_js
+
+
+def test_search_cards_link_titles_to_public_job_detail():
+    main_js = (FRONTEND / "js" / "main.js").read_text(encoding="utf-8")
+    assert "job-detail.html?id=" in main_js
+    assert "result-title" in main_js
+    seeker = (FRONTEND / "styles" / "seeker.css").read_text(encoding="utf-8")
+    assert ".result-card .result-title a" in seeker

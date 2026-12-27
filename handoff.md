@@ -1,5 +1,11 @@
 # Handoff
 
+## PAY-03 · 2026-12-27
+
+Integrated the Paystack-only checkout from `9a64da4` with the FE-01 follow-up from `5a1f5cf` on `feat/PAY-03-live-integration`. Kept the job detail links and sign-in fixes. Resolved the handoff log by keeping the latest FE-01 record and the PAY-02 record. The combined backend and frontend match the isolated run with 799 passing tests. Ruff lint and formatting, Node payment callback, frontend audit and seeker flows passed again.
+
+Production preflight found no orders to reconcile. The service has a test key and production mode. Checkout remains disabled until live activation. Preserve the audit branch in its own worktree because its pending sign-in code requires a new user column. No schema change belongs in this payment release. After the main branch update, verify the public callback and script, the signed-event route, authentication and health.
+
 ## PAY-02 · 2026-12-27
 
 `feat/PAY-02-paystack-only` on `e12408b` replaces all payment integrations with Paystack hosted card and mobile money checkout. No deployment or production payment was performed. A sandbox checkout initialized and a separate successful M-Pesa test settled once through two verification calls. The local callback passed. Paystack's browser verification page prevented automated hosted checkout completion.
@@ -12,9 +18,9 @@ Use a public HTTPS staging deployment and isolated database to verify the hosted
 
 Committed the pending frontend audit fixes on `feat/FE-01-frontend-audit-fixes`, stacked on SEO-03 `e0178ef`. The public job detail API returns `posted_at` and safe action links (`action`, `apply_url`) from `services/job_links`; career pathways and skills-gap scan return provenance and salary sample fields; auth callback, job detail, dashboard and payment callback use external scripts and event listeners; Google sign-in keeps a same-site `?next=` across the round trip; upgrade buttons call `/users/subscription/checkout` with `professional_monthly` and Pesapal.
 
-Checks: Ruff check and format clean (303 files formatted); 17 targeted tests passed (`test_frontend_audit_fixes.py`, `test_career_pathways_endpoint.py`, `test_skills_gap_scan_endpoint.py`, `test_dashboard_boot_integration.py`); `node --check` on all edited JS; `node backend/tests/frontend_audit_ui.cjs` passed. Not merged and not deployed. No live browser check.
+Follow-up commit on the same branch: search cards link titles to the public `job-detail.html?id=` page; `beta-admin.html` authenticates through `session.js`/`/api/auth/me` admin check with refresh, surfaces errors and removes inline handlers; `beta.html` resets its submit state and matches server confirmation copy; reset/error/private pages gain metadata, `noindex` and accessible labels; `main.js` opens the auth modal for `?auth=signin|signup` without requiring `?next`; `403.html` points to `?auth=signin`; career-pathway salary ladder rows expose sample size and low-confidence notes.
 
-Pushed the unpublished branches to origin (first origin fetch done; main and the current branch were already up to date with origin/main): DS-06, DS-07, DS-08, DS-09, DS-10, DS-11, DS-12, AUD-09, SEO-03, FE-01, DES-27, AUD-26, AUD-27, PIPE-06, PIPE-04-scheduling-integration, and the GOV-01 update. Root `.htaccess`, root `index.html` (inert AUD-01 stopgaps) and `.kilo/` were left out of the commit. Next open queue items: DS-06 notebook label wiring, EMB-02, AUD-21 runtime check.
+Checks: Ruff check and format clean (303 files formatted); targeted tests green (`test_frontend_audit_fixes.py`, `test_career_pathways_endpoint.py`, `test_skills_gap_scan_endpoint.py`, `test_dashboard_boot_integration.py`, `test_pesapal_payments.py`, `test_beta_admin_ui.py`, `test_beta_signup.py`, `test_google_oauth.py` -> 46 passed; final four-module run -> 18 passed); `node --check` on all frontend JS; `node backend/tests/frontend_audit_ui.cjs` and `node backend/tests/seeker_flows.cjs` pass. Push is blocked by missing GitHub SSH key (`Permission denied (publickey)`), so commits `5fb6ac6` and the follow-up remain local. Not merged and not deployed; no live browser check because Chrome/Playwright is unavailable. Root `.htaccess`, root `index.html` (inert AUD-01 stopgaps), `.kilo/` and unrelated docs remain uncommitted. Next open queue items: DS-06 notebook label wiring, EMB-02, AUD-21 runtime check.
 
 ## OPS-24 · 2026-12-22
 

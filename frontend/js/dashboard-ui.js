@@ -43,6 +43,9 @@ const { escapeHtml, safeUrl } = window.NEXTSTEP_SANITIZE || {
     safeUrl: (value) => (value ? String(value) : '#'),
 };
 
+const session = window.NEXTSTEP_SESSION.createSession({ apiBase });
+const { requestJson } = session;
+
 const getAuth = () => session.getAuth();
 
 const setPaidVisibility = (isPaid) => {
@@ -53,9 +56,6 @@ const setPaidVisibility = (isPaid) => {
         el.hidden = isPaid;
     });
 };
-
-const session = window.NEXTSTEP_SESSION.createSession({ apiBase });
-const { requestJson } = session;
 
 const showGate = (message) => {
     dashboardGate.hidden = false;

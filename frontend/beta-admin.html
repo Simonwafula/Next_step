@@ -238,6 +238,19 @@
             padding: 4px 8px;
             font-size: 12px;
         }
+        .notice {
+            max-width: 1400px;
+            margin: 16px auto 0;
+            padding: 12px 20px;
+            border-radius: 8px;
+            background: #edf2f7;
+            color: #2d3748;
+            font-size: 14px;
+        }
+        .notice.auth-error {
+            background: #fff5f5;
+            color: #c53030;
+        }
         .bulk-actions-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -296,15 +309,15 @@
 
             <!-- Search and Filter -->
             <div class="control-row">
-                <input type="text" id="searchInput" placeholder="🔍 Search by name, email, or university...">
-                <select id="statusFilter">
+                <input type="search" id="searchInput" aria-label="Search beta participants by name, email, or university" placeholder="🔍 Search by name, email, or university...">
+                <select id="statusFilter" aria-label="Filter by status">
                     <option value="">All Statuses</option>
                     <option value="pending">Pending (Trial)</option>
                     <option value="active">Active (Free)</option>
                     <option value="paid">Paid (Converted)</option>
                     <option value="churned">Churned</option>
                 </select>
-                <select id="universityFilter">
+                <select id="universityFilter" aria-label="Filter by university">
                     <option value="">All Universities</option>
                 </select>
                 <button class="btn btn-outline" type="button" data-admin-clear>Clear Filters</button>
