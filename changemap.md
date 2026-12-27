@@ -1,11 +1,13 @@
 # ChangeMap (Tasks, Subtasks, Logs)
-## OPS-25 · 2026-12-27 · Integration
+## OPS-25 · 2026-12-27 · DONE
 
 Combined the remaining entity extraction, scraper application links, pipeline reporting, ranking sample, dbt, audit and payment verification work with live main at `14bd0d5`. Kept the catalogue walkthroughs under `docs/design/` for review. AUD-37 is published separately at `9aa9748` and needs a coordinated migration for session revocation and salary reporting.
 
 The earlier integration run failed three ranking tests. Fallback training now reports the failed promotion gate consistently. The positive promotion fixture uses independent served sessions. The PostgreSQL scraper defers employer and location extraction to post-processing. Administrator status reads pipeline data and retired scheduling requests return 410. The bootstrap uses the same six timers as the VPS. Historical instructions moved to `docs/archive/`.
 
-Ruff lint and formatting, 48 focused SQLite checks, all three Node harnesses and the disposable PostgreSQL grain and median checks passed. The runtime preflight passed 50 requirements. The database and release both report `d5e6f7a8b9c0`. Full SQLite verification in progress.
+Ruff lint and formatting, 48 focused SQLite checks, all three Node harnesses and the disposable PostgreSQL grain and median checks passed. The runtime preflight passed 50 requirements. The database and release both report `d5e6f7a8b9c0`. The integrated SQLite suite passed 900 tests. The focused run covered the subsequent workflow and ingestion changes. Both scraper row formats passed separately after removing unused organization creation. Public smoke response fixtures and shell syntax passed.
+
+Fast-forwarded GitHub and live main to `ab52d6e`. The site account could not append the root-owned stash log. Saved the matching ingestion edit as a named OPS-25 stash with its existing owner, then deployed as the site account. Restarted the backend without a migration, backfill or timer change. Public health, search and static files passed. Anonymous ingestion metrics changed from 200 to 401 and the pipeline status route from 404 to 401. The degree query returned two rows.
 
 ## PAY-04 · 2026-12-27
 

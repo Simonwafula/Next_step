@@ -1,4 +1,11 @@
 # Handoff
+## OPS-25 · 2026-12-27
+
+Released `ab52d6e` to GitHub and live main. The backend restarted at 09:26 UTC. The production schema is still `d5e6f7a8b9c0`. The six timers will use the new pipeline on their next runs. Check the first scheduled pipeline audit through the administrator report. No catalogue backfill ran.
+
+Ruff passed. The integrated SQLite run passed 900 tests. Later changes passed 48 focused tests and two scraper tests. The three Node harnesses, synthetic PostgreSQL aggregates and public response fixtures passed. All 11 HTTPS checks passed. The guest economics, Excel and Nairobi query also returned two results. The admin pipeline and ingestion reports both require authentication.
+
+The site deployment identity works for GitHub SSH. AUD-37 is separate at `9aa9748` and needs review and an approved migration window for session revocation and salary events. The catalogue walkthroughs are design documents. Preserve the named OPS-25 stash and unrelated untracked files. The Pilot CLI was unavailable, so the task record and both handoffs were updated directly.
 
 ## PAY-04 · 2026-12-27
 
