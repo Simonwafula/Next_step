@@ -193,6 +193,18 @@ def ingestion_status(
     db: Session = Depends(get_db),
 ):
     """Get current ingestion status and metrics (administrator only)."""
+    try:
+        return _ingestion_metrics(db)
+    except Exception as exc:
+        logger.error("Ingestion status failed: %s", type(exc).__name__)
+        return {
+            "status": "error",
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "error": "Ingestion status is unavailable",
+        }
+
+
+def _ingestion_metrics(db: Session) -> dict:
     now = datetime.now(timezone.utc)
     last_24h = now - timedelta(hours=24)
     last_7d = now - timedelta(days=7)

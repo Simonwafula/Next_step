@@ -153,6 +153,13 @@ def test_rotation_rejects_replay_but_keeps_other_logins(
     assert client.post("/api/auth/refresh").status_code == 200
     second = client.cookies.get(settings.AUTH_COOKIE_REFRESH_NAME)
     assert first != second
+    stale = _make_client(db_session_factory, monkeypatch)
+    assert (
+        stale.post(
+            "/api/auth/logout", headers={"Authorization": f"Bearer {first}"}
+        ).status_code
+        == 200
+    )
     assert (
         client.post("/api/auth/refresh", data={"refresh_token": first}).status_code
         == 401

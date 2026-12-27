@@ -100,7 +100,6 @@ def test_ingestion_status_requires_admin_and_hides_errors(monkeypatch):
 
 
 def test_ingestion_status_error_does_not_echo_exception(monkeypatch):
-    from app import main as main_module
     from app.services.auth_service import get_current_user
 
     class _Broken:
@@ -122,7 +121,7 @@ def test_ingestion_status_error_does_not_echo_exception(monkeypatch):
         )
 
     monkeypatch.setattr(settings, "ADMIN_EMAILS", ADMIN_EMAIL)
-    monkeypatch.setattr(main_module, "SessionLocal", lambda: _Broken())
+    main_app.dependency_overrides[get_db] = lambda: _Broken()
     main_app.dependency_overrides[get_current_user] = fake_admin
     try:
         with TestClient(main_app) as client:

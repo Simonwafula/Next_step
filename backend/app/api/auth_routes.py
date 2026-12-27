@@ -639,6 +639,12 @@ async def logout(
             user_id = int(payload.get("sub"))
         except (TypeError, ValueError):
             continue
+        if payload["type"] == "refresh":
+            try:
+                auth_service.consume_refresh(db, token, payload["exp"])
+            except HTTPException:
+                # A rotated refresh credential cannot revoke the replacement.
+                continue
         if auth_service.revoke_user_tokens(db, user_id, int(payload.get("tv", 0))):
             break
 
