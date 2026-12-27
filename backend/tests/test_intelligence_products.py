@@ -374,8 +374,8 @@ def test_salary_confidence_summary(seeded_db):
     assert "overall_salary_coverage_pct" in result
 
 
-def test_salary_low_confidence_log_returns_list():
-    result = get_salary_low_confidence_log(limit=10)
+def test_salary_low_confidence_log_returns_list(db):
+    result = get_salary_low_confidence_log(db, limit=10)
     assert isinstance(result, list)
 
 

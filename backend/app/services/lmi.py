@@ -15,6 +15,9 @@ from collections import Counter
 MIN_TREND_SAMPLE = 6
 # Changes inside this band (percent) are reported as stable, not a trend.
 TREND_THRESHOLD_PCT = 10.0
+# AUD-37: a weekly median needs this many salary rows so one posting cannot set it.
+MIN_SALARY_SAMPLE = 3
+WEEKLY_CURRENCY = "KES"
 
 
 def get_weekly_insights(db: Session, location: str | None = None) -> dict:
@@ -76,7 +79,7 @@ def get_weekly_insights(db: Session, location: str | None = None) -> dict:
         current_roles[role_family] += 1
 
         salary = salary_midpoint(job.salary_min, job.salary_max)
-        if salary is not None:
+        if salary is not None and _is_weekly_currency(job):
             current_salaries.append(salary)
 
         if job.tenure:
@@ -100,7 +103,12 @@ def get_weekly_insights(db: Session, location: str | None = None) -> dict:
         "period": "Past 7 days",
         "location": location or "All locations",
         "total_postings": len(current_week_jobs),
-        "week_over_week_change": len(current_week_jobs) - len(prev_week_jobs),
+        "week_over_week_change": len(current_week_jobs) - len(prev_week_jobs)
+        if min(len(current_week_jobs), len(prev_week_jobs)) >= MIN_TREND_SAMPLE
+        else None,
+        "week_over_week_status": "ok"
+        if min(len(current_week_jobs), len(prev_week_jobs)) >= MIN_TREND_SAMPLE
+        else "insufficient_data",
         "top_hiring_companies": [
             {"company": company, "postings": count}
             for company, count in current_companies.most_common(10)
@@ -114,7 +122,7 @@ def get_weekly_insights(db: Session, location: str | None = None) -> dict:
             for role, count in current_roles.most_common(10)
         ],
         "median_salary": calculate_median(current_salaries)
-        if current_salaries
+        if len(current_salaries) >= MIN_SALARY_SAMPLE
         else None,
         "salary_coverage": f"{len(current_salaries)}/{len(current_week_jobs)} postings ({len(current_salaries) / len(current_week_jobs) * 100:.0f}%)"
         if current_week_jobs
@@ -131,6 +139,11 @@ def get_weekly_insights(db: Session, location: str | None = None) -> dict:
         else [],
         "trending_skills": trending_skills,
     }
+
+
+def _is_weekly_currency(job) -> bool:
+    currency = (getattr(job, "currency", None) or WEEKLY_CURRENCY).upper()
+    return currency == WEEKLY_CURRENCY
 
 
 def get_market_trends(db: Session, days: int = 30, location: str | None = None) -> dict:

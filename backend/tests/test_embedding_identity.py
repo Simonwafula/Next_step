@@ -25,7 +25,7 @@ from app.ml.model_registry import (
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PREVIOUS_REVISION = "b9c0d1e2f3a4"
-HEAD_REVISION = "a7b8c9d0e1f2"
+HEAD_REVISION = "b8c9d0e1f2a3"
 
 
 def _alembic_config(db_url: str) -> Config:

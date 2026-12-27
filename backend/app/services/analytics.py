@@ -19,17 +19,45 @@ from ..db.models import (
 )
 
 
-def aggregate_skill_trends(db: Session):
+SKILL_TREND_MONTHS_BACK = 2
+
+
+def _window_start_month(now: datetime, months_back: int) -> datetime:
+    year, month = now.year, now.month - months_back
+    while month <= 0:
+        month += 12
+        year -= 1
+    return datetime(year, month, 1)
+
+
+def aggregate_skill_trends(
+    db: Session,
+    *,
+    full: bool = False,
+    months_back: int = SKILL_TREND_MONTHS_BACK,
+    now: datetime | None = None,
+):
     """
     Populate SkillTrendsMonthly from JobEntities.
     Aggregation: count occurrences of skills per role family per month.
+
+    AUD-37: by default only the months from ``months_back`` ago onward are
+    recomputed. A month's shares depend only on that month's postings, so the
+    recomputed rows are exact and older months are left as they are. Pass
+    ``full=True`` to rebuild the whole table.
     """
+    window_start = None
+    if not full:
+        window_start = _window_start_month(now or datetime.utcnow(), months_back)
+
     # 1. Fetch raw entity data
     stmt = (
         select(JobPost.first_seen, TitleNorm.family, JobEntities.skills)
         .join(TitleNorm, JobPost.title_norm_id == TitleNorm.id)
         .join(JobEntities, JobPost.id == JobEntities.job_id)
     )
+    if window_start is not None:
+        stmt = stmt.where(JobPost.first_seen >= window_start)
 
     rows = db.execute(stmt).all()
     if not rows:
@@ -61,7 +89,13 @@ def aggregate_skill_trends(db: Session):
     counts["share"] = (counts["count"] / counts["total"]).round(4)
 
     # 4. Save to SkillTrendsMonthly
-    db.execute(text("DELETE FROM skill_trends_monthly"))
+    if window_start is None:
+        db.execute(text("DELETE FROM skill_trends_monthly"))
+    else:
+        db.execute(
+            text("DELETE FROM skill_trends_monthly WHERE month >= :start"),
+            {"start": window_start},
+        )
 
     for _, row in counts.iterrows():
         trend = SkillTrendsMonthly(
@@ -74,7 +108,11 @@ def aggregate_skill_trends(db: Session):
         db.add(trend)
 
     db.commit()
-    return {"status": "success", "count": len(counts)}
+    return {
+        "status": "success",
+        "count": len(counts),
+        "window_start": window_start.date().isoformat() if window_start else None,
+    }
 
 
 def generate_role_evolution(db: Session, top_k: int = 10):

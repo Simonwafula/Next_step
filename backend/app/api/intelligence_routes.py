@@ -213,11 +213,13 @@ def salary_confidence_summary(
 
 @router.get("/salary/low-confidence-log")
 def salary_low_confidence_log(
-    current_user: User = Depends(require_admin()),
     limit: int = Query(50, ge=1, le=200),
+    current_user: User = Depends(require_admin()),
+    db: Session = Depends(get_db),
 ):
     """Recent low-confidence salary estimate calls (T-DS-973)."""
-    return {"entries": get_salary_low_confidence_log(limit=limit), "count": limit}
+    entries = get_salary_low_confidence_log(db, limit=limit)
+    return {"entries": entries, "count": len(entries)}
 
 
 @router.get("/salary/{role_family}")

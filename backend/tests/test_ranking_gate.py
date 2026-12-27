@@ -244,16 +244,15 @@ def test_fallback_uses_job_attribute_subset(db_session_factory, tmp_path, monkey
 
     result = train_ranking_model(db, days_back=30)
 
-    assert result["success"] is True
-    assert model_path.exists()
+    # Fallback data has no serve-time holdout, so the gate refuses promotion
+    # (fail-closed policy from AUDIT-2026-12-27). The named subset is still reported.
+    assert result["success"] is False
+    assert result["promoted"] is False
+    assert not model_path.exists()
     assert result["feature_names"] == ["recency_score", "has_salary"]
     assert result["feature_source"] == "job_attributes_fallback"
     assert result["metrics"]["holdout_evaluated"] is False
     assert "semantic_similarity" in result["metrics"]["excluded_features"]
-    registry = load_algorithm_registry()
-    ranking = registry["algorithms"]["ranking"]
-    assert ranking["eval_metrics"]["feature_names"] == ["recency_score", "has_salary"]
-    assert ranking["eval_metrics"]["feature_source"] == "job_attributes_fallback"
     db.close()
 
 
