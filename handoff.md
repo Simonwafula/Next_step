@@ -1,6 +1,10 @@
 # Handoff
 ## OPS-27 · 2026-12-27
 
+Deployed `a3b4345` to GitHub and live main. The backend restarted at 18:11 UTC. Production is on `d0e1f2a3b4c5`. No account lacked a token version, and the migration preserved all 3,991 jobs and 1,743 stored fingerprints. All 17 public HTTPS checks passed, including frontend parity, protected routes, query limits, semantic analyst search and the economics, Excel and Nairobi journey. The scheduled pipeline at 18:11 completed successfully after seven JobWebKenya detail fetches failed on the noon run.
+
+Private rollback files are under `/home/nextstep.co.ke/private-backups/OPS-27-78VhLHBP`. The verified bundle and manifest cover all 54 fully merged, unattached local branches removed. Eight missing worktree registrations were pruned. No existing working directory, stash or site-local untracked file was removed. The next scheduled pipeline starts with the new dedupe code. Check its audit before considering any historical backfill.
+
 Integrated the ten pending main commits, nullable user fields, AUD-37, FEAT-01 and TODO-F01 on `feat/OPS-27-audit-sync`. TODO-F02 pointed at the same commit as TODO-F01 and supplied no separate profile-completion implementation. Preserve the unpublished local files, prior stashes and independent working directories.
 
 Release checks covered all 977 backend tests across the full run and corrected retests, Ruff, the frontend harnesses, PostgreSQL migration rehearsal and simultaneous refresh/reset claims. See [deployment](docs/deployment.md) for the four revisions and rollback constraints.

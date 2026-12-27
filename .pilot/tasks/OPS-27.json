@@ -2,7 +2,16 @@
   "id": "OPS-27",
   "title": "Integrate audit and CV changes, migrate and synchronize production main",
   "branch": "feat/OPS-27-audit-sync",
-  "status": "in_progress",
-  "scope": ["AUD-37", "M-07", "M-10", "FEAT-01", "TODO-F01"],
-  "schema": "d0e1f2a3b4c5"
+  "status": "done",
+  "scope": [
+    "AUD-37",
+    "M-07",
+    "M-10",
+    "FEAT-01",
+    "TODO-F01"
+  ],
+  "schema": "d0e1f2a3b4c5",
+  "deployed": "a3b4345",
+  "checks": "970 passed on full run, all 7 failures passed in 67 retests, Ruff, Node, PostgreSQL rehearsal and races, 17 public HTTPS checks",
+  "remaining": []
 }
