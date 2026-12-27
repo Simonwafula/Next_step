@@ -1,4 +1,10 @@
 # Handoff
+## OPS-27 · 2026-12-27
+
+Integrated the ten pending main commits, nullable user fields, AUD-37, FEAT-01 and TODO-F01 on `feat/OPS-27-audit-sync`. TODO-F02 pointed at the same commit as TODO-F01 and supplied no separate profile-completion implementation. Preserve the unpublished local files, prior stashes and independent working directories.
+
+Release checks covered all 977 backend tests across the full run and corrected retests, Ruff, the frontend harnesses, PostgreSQL migration rehearsal and simultaneous refresh/reset claims. See [deployment](docs/deployment.md) for the four revisions and rollback constraints.
+
 ## OPS-25 · 2026-12-27
 
 Released `ab52d6e` to GitHub and live main. The backend restarted at 09:26 UTC. The production schema is still `d5e6f7a8b9c0`. The six timers will use the new pipeline on their next runs. Check the first scheduled pipeline audit through the administrator report. No catalogue backfill ran.

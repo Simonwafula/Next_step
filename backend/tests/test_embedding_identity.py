@@ -25,7 +25,6 @@ from app.ml.model_registry import (
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PREVIOUS_REVISION = "b9c0d1e2f3a4"
-HEAD_REVISION = "b8c9d0e1f2a3"
 
 
 def _alembic_config(db_url: str) -> Config:
@@ -378,7 +377,9 @@ def test_search_uses_metadata_model_and_ignores_legacy_vectors(
     db.close()
 
 
-def test_embedding_identity_migration_round_trip(tmp_path, monkeypatch):
+def test_embedding_identity_migration_round_trip(
+    expected_alembic_head, tmp_path, monkeypatch
+):
     db_file = tmp_path / "embedding_identity_migration.sqlite"
     con = sqlite3.connect(db_file)
     con.executescript(
@@ -434,7 +435,7 @@ def test_embedding_identity_migration_round_trip(tmp_path, monkeypatch):
             version = conn.execute(
                 text("SELECT version_num FROM alembic_version")
             ).scalar_one()
-            assert version == HEAD_REVISION
+            assert version == expected_alembic_head
 
         with pytest.raises(IntegrityError):
             with engine.begin() as conn:
@@ -495,7 +496,7 @@ def test_embedding_identity_migration_round_trip(tmp_path, monkeypatch):
                 conn.execute(
                     text("SELECT version_num FROM alembic_version")
                 ).scalar_one()
-                == HEAD_REVISION
+                == expected_alembic_head
             )
     finally:
         engine.dispose()

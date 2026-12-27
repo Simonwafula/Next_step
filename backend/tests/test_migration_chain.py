@@ -10,7 +10,6 @@ from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, inspect, text
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
-HEAD_REVISION = "d0e1f2a3b4c5"
 
 
 def _alembic_config(db_url: str) -> Config:
@@ -20,13 +19,17 @@ def _alembic_config(db_url: str) -> Config:
     return cfg
 
 
-def test_script_directory_has_one_head():
+def test_script_directory_has_one_head(
+    expected_alembic_head,
+):
     cfg = _alembic_config("sqlite://")
     script = ScriptDirectory.from_config(cfg)
-    assert script.get_heads() == [HEAD_REVISION]
+    assert script.get_heads() == [expected_alembic_head]
 
 
-def test_fresh_sqlite_upgrade_downgrade_round_trip(tmp_path, monkeypatch):
+def test_fresh_sqlite_upgrade_downgrade_round_trip(
+    expected_alembic_head, tmp_path, monkeypatch
+):
     db_file = tmp_path / "fresh_chain.sqlite"
     db_url = f"sqlite:///{db_file}"
     monkeypatch.setenv("DATABASE_URL", db_url)
@@ -89,7 +92,7 @@ def test_fresh_sqlite_upgrade_downgrade_round_trip(tmp_path, monkeypatch):
                 .scalars()
                 .all()
             )
-            assert versions == [HEAD_REVISION]
+            assert versions == [expected_alembic_head]
 
         command.downgrade(cfg, "base")
         remaining = set(inspect(engine).get_table_names())
@@ -105,6 +108,6 @@ def test_fresh_sqlite_upgrade_downgrade_round_trip(tmp_path, monkeypatch):
             version = conn.execute(
                 text("SELECT version_num FROM alembic_version")
             ).scalar_one()
-            assert version == HEAD_REVISION
+            assert version == expected_alembic_head
     finally:
         engine.dispose()

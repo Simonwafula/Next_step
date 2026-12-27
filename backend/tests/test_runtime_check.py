@@ -12,7 +12,6 @@ from app.services import runtime_check as rc
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 REPO_ROOT = BACKEND_DIR.parent
-EXPECTED_HEAD = "d0e1f2a3b4c5"
 
 
 def _fake_runner(stdout: str, code: int = 0, stderr: str = ""):
@@ -115,13 +114,15 @@ def test_alembic_check_single_and_multiple_heads(tmp_path):
     assert "last line" in broken["detail"]
 
 
-def test_actual_alembic_cli_reports_one_head_and_script_json(capsys, monkeypatch):
+def test_actual_alembic_cli_reports_one_head_and_script_json(
+    expected_alembic_head, capsys, monkeypatch
+):
     pytest.importorskip("alembic")
     report = rc.check_alembic()
     assert report["status"] == "ok", report
     assert report["import_ok"] is True
     assert report["single_head"] is True
-    assert report["heads"] == [EXPECTED_HEAD]
+    assert report["heads"] == [expected_alembic_head]
 
     # The CLI script exits cleanly when runtime dependencies and Alembic pass.
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -144,7 +145,7 @@ def test_actual_alembic_cli_reports_one_head_and_script_json(capsys, monkeypatch
     assert check_runtime.main(["--json"]) == 0
     payload = json.loads(capsys.readouterr().out)
     assert payload["ok"] is True
-    assert payload["alembic"]["heads"] == [EXPECTED_HEAD]
+    assert payload["alembic"]["heads"] == [expected_alembic_head]
 
 
 def test_run_runtime_checks_combines_requirements_and_alembic(tmp_path):

@@ -20,6 +20,12 @@ from sqlalchemy.pool import StaticPool
 from app.db.models import Base
 
 
+@pytest.fixture(scope="session")
+def expected_alembic_head() -> str:
+    """The release revision expected by both the runtime and migration tests."""
+    return "d0e1f2a3b4c5"
+
+
 @pytest.fixture()
 def db_engine():
     engine = create_engine(

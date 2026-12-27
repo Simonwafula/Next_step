@@ -9,7 +9,6 @@ from sqlalchemy.exc import IntegrityError
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 MERGE_REVISION = "a8b9c0d1e2f3"
-HEAD_REVISION = "d0e1f2a3b4c5"
 
 
 def _alembic_config(db_url: str) -> Config:
@@ -19,7 +18,9 @@ def _alembic_config(db_url: str) -> Config:
     return cfg
 
 
-def test_embedding_unique_migration_round_trip(tmp_path, monkeypatch):
+def test_embedding_unique_migration_round_trip(
+    expected_alembic_head, tmp_path, monkeypatch
+):
     db_file = tmp_path / "embedding_migration.sqlite"
     con = sqlite3.connect(db_file)
     con.executescript(
@@ -76,7 +77,7 @@ def test_embedding_unique_migration_round_trip(tmp_path, monkeypatch):
                 .scalars()
                 .all()
             )
-            assert versions == [HEAD_REVISION]
+            assert versions == [expected_alembic_head]
 
         with pytest.raises(IntegrityError):
             with engine.begin() as conn:

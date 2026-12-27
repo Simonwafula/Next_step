@@ -7,7 +7,6 @@ from sqlalchemy import create_engine, inspect, text
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PREVIOUS_REVISION = "a8b9c0d1e2f3"
-HEAD_REVISION = "d0e1f2a3b4c5"
 
 
 def _alembic_config(db_url: str) -> Config:
@@ -17,7 +16,9 @@ def _alembic_config(db_url: str) -> Config:
     return cfg
 
 
-def test_dedupe_minhash_signature_migration_round_trip(tmp_path, monkeypatch):
+def test_dedupe_minhash_signature_migration_round_trip(
+    expected_alembic_head, tmp_path, monkeypatch
+):
     db_file = tmp_path / "dedupe_signature_migration.sqlite"
     con = sqlite3.connect(db_file)
     con.executescript(
@@ -54,7 +55,7 @@ def test_dedupe_minhash_signature_migration_round_trip(tmp_path, monkeypatch):
             version = conn.execute(
                 text("SELECT version_num FROM alembic_version")
             ).scalar_one()
-            assert version == HEAD_REVISION
+            assert version == expected_alembic_head
             existing = conn.execute(
                 text("SELECT job_id, minhash_signature FROM job_dedupe_map")
             ).one()
