@@ -68,6 +68,11 @@ LOW_CONFIDENCE_LOCATION_TERMS = {
 _SOURCE_QUALITY_CACHE: dict[str, float] | None = None
 
 
+def escape_like(value: str) -> str:
+    """Escape LIKE wildcards in user-provided values (M-07)."""
+    return value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
+
 def build_search_response(
     results: list[dict],
     **extra: object,
@@ -435,7 +440,9 @@ def search_jobs(
                 func.coalesce(TitleNorm.canonical_title, JobPost.title_raw) == title
             )
         if company:
-            degree_query = degree_query.where(Organization.name.ilike(f"%{company}%"))
+            degree_query = degree_query.where(
+                Organization.name.ilike(f"%{escape_like(company)}%", escape="\\")
+            )
         jobs = search_by_degree(
             db, degree, degree_query, seniority, limit + 1, offset, intent
         )
@@ -518,7 +525,7 @@ def search_jobs(
             or_(
                 Location.city.ilike(intent.place),
                 Location.region.ilike(intent.place),
-                Location.raw.ilike(f"%{intent.place}%"),
+                Location.raw.ilike(f"%{escape_like(intent.place)}%", escape="\\"),
             )
         )
 
@@ -701,7 +708,9 @@ def search_jobs(
     if title:
         stmt_jobs = stmt_jobs.where(cluster_title_expr == title)
     if company:
-        stmt_jobs = stmt_jobs.where(Organization.name.ilike(f"%{company}%"))
+        stmt_jobs = stmt_jobs.where(
+            Organization.name.ilike(f"%{escape_like(company)}%", escape="\\")
+        )
 
     # Pagination: fetch limit+1 to compute has_more without an extra COUNT.
     page_rows = db.execute(
@@ -1022,8 +1031,12 @@ def search_by_degree(
     # Build conditions for career-relevant jobs
     title_conditions = []
     for career in career_suggestions:
-        title_conditions.append(JobPost.title_raw.ilike(f"%{career}%"))
-        title_conditions.append(TitleNorm.canonical_title.ilike(f"%{career}%"))
+        title_conditions.append(
+            JobPost.title_raw.ilike(f"%{escape_like(career)}%", escape="\\")
+        )
+        title_conditions.append(
+            TitleNorm.canonical_title.ilike(f"%{escape_like(career)}%", escape="\\")
+        )
 
     conditions = [or_(*title_conditions)]
 
