@@ -55,6 +55,34 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+MAX_REQUEST_BODY = 1024 * 1024  # 1 MB
+
+
+@app.middleware("http")
+async def security_headers_and_body_limit(request: Request, call_next):
+    """Set security headers and reject oversized request bodies (M-07, L-05)."""
+    if request.headers.get("content-length") is not None:
+        try:
+            length = int(request.headers["content-length"])
+        except ValueError:
+            length = 0
+        if length > MAX_REQUEST_BODY:
+            return JSONResponse(
+                status_code=413,
+                content={"detail": "Request body too large"},
+            )
+
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    env = (settings.APP_ENV or "dev").strip().lower()
+    if env in ("prod", "production"):
+        response.headers.setdefault(
+            "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
+        )
+    return response
+
 
 @app.on_event("startup")
 def startup_event():
