@@ -8,9 +8,10 @@ acceptance bar so it can be picked up as its own branch/task.
 ## P0 — Close visible gaps in promises already shown to users
 
 ### TODO-F01 — CV upload and structured import into profile/evidence
+- **Status (2026-12-27):** **Implemented on `feat/TODO-F01-cv-upload-import`** (committed locally; not merged or deployed). Signed-in `POST /api/users/cv/preview` and `POST /api/users/cv/apply` plus a dashboard Profile tab "Import your CV" panel. PDF/DOCX/TXT files up to 2 MB are extracted in memory (no raw file or text stored), parsed deterministically, shown for editing/selection before any write, and applied idempotently to `UserProfile` + deduplicated `CandidateEvidence` with `VerificationProvenance`. Scanned/encrypted PDFs and malformed/oversized files fail cleanly. Tests: `backend/tests/test_cv_import.py` (10 tests). Remaining limitation: no OCR/scanned-PDF support and heuristic parsing; see `docs/feature-review.md` row 15.
 - **Legacy claim:** "Resume import (PDF/Doc) with structured profile extraction" and the CV/CV builder claims in old guides.
-- **Verdict:** **Adopt first.** Highest-value missing seeker feature; it feeds profile, matching, skills-gap scan, and the existing `CandidateEvidence` model/endpoints.
-- **Why now:** There is no CV upload at all today. `POST /api/users/evidence/ingest-cv` only re-reads `cv_data`, which no UI writes. A CV import is self-contained and does not need OAuth.
+- **Verdict:** **Adopted first.** Highest-value missing seeker feature; it feeds profile, matching, skills-gap scan, and the existing `CandidateEvidence` model/endpoints.
+- **Why now:** Previously there was no CV upload at all. `POST /api/users/evidence/ingest-cv` only re-reads `cv_data`, which no UI writes. A CV import is self-contained and does not need OAuth.
 - **Scope:**
   - Upload endpoint with strict file type/size limits (PDF/DOCX/TXT), text extraction, and safe temporary handling; no storing raw files publicly.
   - Parse skills, education, experience, and evidence items; return a review payload before writing.

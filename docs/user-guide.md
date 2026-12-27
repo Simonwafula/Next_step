@@ -1,6 +1,6 @@
 # NextStep User Guide
 
-Status: reviewed 2026-12-27 against `main` commit `7ae2732`.
+Status: reviewed 2026-12-27 against `main` commit `7ae2732`; updated for the TODO-F01 CV import branch (pending merge/deploy).
 This guide describes what the live product actually does. For the detailed evidence and gaps, see
 [`docs/feature-review.md`](feature-review.md). Earlier versions of this guide described planned or mock tools (CV builder, cover letters, WhatsApp alerts, Career Insights page) as if they were live; those claims have been removed.
 
@@ -39,7 +39,7 @@ The dashboard has five sections:
 - **Matches**: recommended jobs, saved roles, and quick counts.
 - **Tracker**: applications by stage (saved, applied, interview, offer, rejected), with cards you can move between stages.
 - **Plan**: profile completion checklist, activity feed, 7-day momentum chart, notifications, AI career advice field, and the upgrade button if you are on the free plan.
-- **Profile**: your profile summary and inline editing form.
+- **Profile**: your profile summary, inline editing form, and **Import your CV** panel.
 
 ### Profile editing
 
@@ -53,7 +53,18 @@ You can edit:
 - career goals,
 - LinkedIn profile **URL** (stored as text only).
 
-Not currently in the profile form: phone number, portfolio URL, certifications, multiple locations, salary expectations, and CV upload/import. There is **no CV upload** or **LinkedIn import/sync** yet.
+Not currently in the profile form: phone number, portfolio URL, certifications, multiple locations, and salary expectations. There is **no LinkedIn import/sync** yet.
+
+### CV upload and import
+
+On the dashboard **Profile** tab, use **Import your CV** to upload a PDF, DOCX, or TXT file (maximum 2 MB):
+
+- The file is read in memory only. The raw file and full text are not stored or published.
+- You review and can edit the extracted full name, current/target role, experience level, education, skills, preferred locations, career goals, LinkedIn URL, and portfolio URL before saving.
+- Detected work experience, projects, and certifications are listed as evidence suggestions. Tick the ones you want and choose **Apply to profile**.
+- Applying updates your profile, adds new evidence items with a review provenance record, and skips evidence already on your profile (so retrying is safe). **Discard preview** writes nothing.
+- Scanned PDFs (no text layer), password-protected PDFs, malformed files, unsupported types, and files over 2 MB are rejected with a message; no OCR is available.
+- The upload is available to any signed-in seeker. The older manual `/api/users/evidence` endpoints remain Professional-gated backend-only routes.
 
 ### Saved roles and applications
 
@@ -98,11 +109,10 @@ AI **CV builder**, **cover-letter generator**, and **interview question** tools 
 
 ## What is not a seeker-facing feature yet
 
-- CV upload and structured resume extraction.
 - LinkedIn import/sync or OAuth.
 - Google/Outlook calendar scheduling or interview reminders.
 - WhatsApp job alerts or WhatsApp bot interaction (the inbound webhook is not publicly proxied; outbound is limited to configured admin alerts).
-- Assessment tests, candidate evidence upload, verification badges, and employer shortlist/rating tools (backend APIs exist without seeker/employer pages).
+- Assessment tests, manual candidate evidence management (evidence is added through CV import, but the separate evidence endpoints have no UI), verification badges, and employer shortlist/rating tools (backend APIs exist without seeker/employer pages).
 - The old "Career Insights" chart page (backend `/api/career-insights/*` routes remain, but no page links to them).
 - Public API keys or partner integrations.
 

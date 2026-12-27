@@ -2168,3 +2168,11 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - Checks: ruff check pass; ruff format --check pass (315 files); full backend suite 905 passed (615s). No code changed.
 - Push: blocked (`git@github.com: Permission denied (publickey)`); local commit on `feat/FEAT-01-user-feature-review`, push when SSH access is restored.
 - Next: review the matrix and F01–F12 priorities with the owner, then merge/start with F01 (CV upload → profile/evidence) and F03 (alert delivery + notification center); live-provider verification still pending.
+
+## 2026-12-27 — TODO-F01 CV upload and structured import
+
+- Branch: `feat/TODO-F01-cv-upload-import` in `/tmp/opencode/todo-f01-wt` (stacked on `feat/FEAT-01-user-feature-review` @ `76e9ab8`; based on older `main`, docs commit included as ancestor).
+- Added `POST /api/users/cv/preview` and `POST /api/users/cv/apply` (signed-in `get_current_user`), `backend/app/services/cv_import_service.py` (in-memory PDF/DOCX/TXT extraction, deterministic parser with confidence/evidence spans, idempotent profile + `CandidateEvidence` + `VerificationProvenance` apply), and a dashboard Profile-tab "Import your CV" review UI (`frontend/dashboard.html`, `frontend/js/dashboard-ui.js`). No raw file/text stored; evidence rendered with DOM `textContent`; existing profile form left unchanged for F02.
+- Tests: `backend/tests/test_cv_import.py` (10 tests) plus existing dashboard/boot/evidence suites; full backend suite 915 passed; ruff check + format pass (317 files); `node --check` pass.
+- Docs updated: `docs/feature-todo.md`, `docs/feature-review.md` (CV row now Implemented on branch), `docs/features.md`, `docs/user-guide.md`, `docs/userjourney.md`, `changemap.md`, `.pilot/tasks/TODO-F01.json`.
+- Push: attempted `git push -u origin feat/TODO-F01-cv-upload-import`; failed with `git@github.com: Permission denied (publickey)` (exit 128). Branch/commit remain local; push pending until SSH access is restored. Not merged/deployed. Next backlog item: TODO-F02 profile completion fields; coordinate merging/deploying FEAT-01, TODO-F02 etc. when push access and deploy window are available.

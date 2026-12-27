@@ -1,9 +1,9 @@
 from collections import Counter
 from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
-from fastapi import APIRouter, Depends, HTTPException, status, Query
+from fastapi import APIRouter, Depends, HTTPException, status, Query, UploadFile, File
 from sqlalchemy.orm import Session, joinedload
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from ..db.database import get_db
 from ..services.auth_service import (
@@ -24,6 +24,14 @@ from ..services.candidate_evidence_service import (
     add_evidence,
     ingest_cv_data,
     get_evidence,
+)
+from ..services.cv_import_service import (
+    CvImportError,
+    MAX_CV_BYTES,
+    apply_cv_import,
+    extract_cv_text,
+    parse_cv_text,
+    safe_upload_filename,
 )
 from ..db.models import (
     User,
@@ -1212,3 +1220,80 @@ async def ingest_cv_evidence(
             for i in created
         ],
     }
+
+
+# ---------------------------------------------------------------------------
+# TODO-F01: CV upload preview and reviewed import
+# ---------------------------------------------------------------------------
+
+
+class CvEvidenceImportItem(BaseModel):
+    evidence_type: str = Field(max_length=40)
+    title: str = Field(min_length=1, max_length=255)
+    description: str | None = Field(default=None, max_length=2000)
+    url: str | None = Field(default=None, max_length=2000)
+    skills_demonstrated: list[str] = Field(default_factory=list, max_length=20)
+    start_date: str | None = Field(default=None, max_length=20)
+    end_date: str | None = Field(default=None, max_length=20)
+    confidence: float = Field(default=0.65, ge=0.0, le=1.0)
+
+
+class CvImportApplyRequest(BaseModel):
+    full_name: str | None = Field(default=None, max_length=255)
+    current_role: str | None = Field(default=None, max_length=255)
+    experience_level: str | None = Field(default=None, max_length=50)
+    education: str | None = Field(default=None, max_length=5000)
+    skills: dict[str, float] | None = None
+    preferred_locations: list[str] | None = Field(default=None, max_length=20)
+    career_goals: str | None = Field(default=None, max_length=5000)
+    linkedin_url: str | None = Field(default=None, max_length=500)
+    portfolio_url: str | None = Field(default=None, max_length=500)
+    evidence: list[CvEvidenceImportItem] = Field(default_factory=list, max_length=50)
+
+
+@router.post("/cv/preview")
+async def preview_cv_upload(
+    file: UploadFile = File(...),
+    current_user: User = Depends(get_current_user),
+):
+    """Extract editable profile suggestions from an uploaded CV without saving."""
+    filename = file.filename or "cv"
+    try:
+        content = await file.read(MAX_CV_BYTES + 1)
+    finally:
+        await file.close()
+    try:
+        text, file_type = extract_cv_text(filename, content)
+        parsed = parse_cv_text(text)
+    except CvImportError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail)
+    return {
+        "filename": safe_upload_filename(filename),
+        "file_type": file_type,
+        "text_length": len(text),
+        "profile": parsed["profile"],
+        "field_evidence": parsed["field_evidence"],
+        "evidence": parsed["evidence"],
+        "warnings": parsed["warnings"],
+    }
+
+
+@router.post("/cv/apply")
+async def apply_cv_upload(
+    request: CvImportApplyRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Apply the reviewed CV fields and evidence to the current user's profile."""
+    payload = request.model_dump(exclude_unset=True)
+    evidence_items = payload.pop("evidence", []) or []
+    try:
+        return apply_cv_import(
+            current_user,
+            db,
+            fields=payload,
+            evidence_items=evidence_items,
+        )
+    except CvImportError as exc:
+        db.rollback()
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail)

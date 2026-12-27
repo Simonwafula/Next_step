@@ -505,7 +505,6 @@ const initProfileEditForm = (profile, me, token) => {
         return;
     }
 
-    // Pre-fill from existing data
     const nameEl = document.getElementById('profileFullName');
     const roleEl = document.getElementById('profileCurrentRole');
     const expEl = document.getElementById('profileExperience');
@@ -516,24 +515,35 @@ const initProfileEditForm = (profile, me, token) => {
     const linkedinEl = document.getElementById('profileLinkedin');
     const statusEl = document.getElementById('profileSaveStatus');
 
-    if (nameEl) nameEl.value = me?.full_name || '';
-    roleEl.value = profile.current_role || '';
-    expEl.value = profile.experience_level || '';
-    eduEl.value = profile.education || '';
-    skillsEl.value = Object.keys(profile.skills || {}).join(', ');
-    locationEl.value = profile.preferred_locations?.[0] || '';
-    goalsEl.value = profile.career_goals || '';
-    linkedinEl.value = profile.linkedin_url || '';
-
     const fields = {
         full_name: nameEl, current_role: roleEl, experience_level: expEl,
         education: eduEl, career_goals: goalsEl, linkedin_url: linkedinEl,
-        skills: skillsEl, preferred_locations: locationEl,
+        skills: skillsEl,
+        preferred_locations: locationEl,
     };
     const readFields = () => Object.fromEntries(
-        Object.entries(fields).map(([key, field]) => [key, field.value.trim()])
+        Object.entries(fields).map(([key, field]) => [key, field ? field.value.trim() : ''])
     );
     let saved = readFields();
+
+    const fillFromProfile = (sourceProfile, sourceMe) => {
+        if (!sourceProfile) return;
+        if (nameEl) nameEl.value = sourceMe?.full_name || sourceProfile.full_name || '';
+        roleEl.value = sourceProfile.current_role || '';
+        expEl.value = sourceProfile.experience_level || '';
+        eduEl.value = sourceProfile.education || '';
+        skillsEl.value = Object.keys(sourceProfile.skills || {}).join(', ');
+        locationEl.value = sourceProfile.preferred_locations?.[0] || '';
+        goalsEl.value = sourceProfile.career_goals || '';
+        linkedinEl.value = sourceProfile.linkedin_url || '';
+        saved = readFields();
+    };
+
+    fillFromProfile(profile, me);
+    form.addEventListener('profile-updated', (event) => {
+        const detail = event.detail || {};
+        fillFromProfile(detail.profile || profile, detail.me || me);
+    });
 
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -594,6 +604,235 @@ const initProfileEditForm = (profile, me, token) => {
             if (btn) { btn.disabled = false; btn.textContent = 'Save profile'; }
         }
     });
+};
+
+let currentCvPreview = null;
+
+const setCvStatus = (message, isError = false) => {
+    const statusEl = document.getElementById('cvImportStatus');
+    if (!statusEl) return;
+    statusEl.textContent = message || '';
+    statusEl.className = isError ? 'panel-note auth-error' : 'panel-note';
+};
+
+const renderCvEvidence = (evidence) => {
+    const list = document.getElementById('cvEvidenceList');
+    const note = document.getElementById('cvEvidenceNote');
+    if (!list) return;
+    list.replaceChildren();
+    if (note) {
+        note.textContent = evidence.length
+            ? 'Tick the items you want to add to your profile evidence.'
+            : 'No work, project, or certification items were detected.';
+    }
+    if (!evidence.length) {
+        const empty = document.createElement('p');
+        empty.className = 'panel-note';
+        empty.textContent = 'No evidence suggestions.';
+        list.appendChild(empty);
+        return;
+    }
+    evidence.forEach((item, index) => {
+        const row = document.createElement('label');
+        row.className = 'data-row';
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = true;
+        checkbox.dataset.evidenceIndex = String(index);
+        const text = document.createElement('span');
+        const typeLabel = String(item.evidence_type || 'evidence').replace(/_/g, ' ');
+        const title = item.title || 'Untitled';
+        const description = item.description ? ` — ${item.description}` : '';
+        const dates = [item.start_date, item.end_date].filter(Boolean).join(' to ');
+        text.textContent = `${typeLabel}: ${title}${dates ? ` (${dates})` : ''}${description}`;
+        row.appendChild(checkbox);
+        row.appendChild(text);
+        list.appendChild(row);
+    });
+};
+
+const renderCvPreview = (preview) => {
+    currentCvPreview = preview;
+    const profileData = preview.profile || {};
+    const panel = document.getElementById('cvPreviewPanel');
+    if (!panel) return;
+    const setValue = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.value = value ?? '';
+    };
+    setValue('cvFullName', profileData.full_name || '');
+    setValue('cvCurrentRole', profileData.current_role || '');
+    const expEl = document.getElementById('cvExperience');
+    if (expEl) {
+        const level = profileData.experience_level || '';
+        expEl.value = level;
+        if (expEl.value !== level) expEl.value = '';
+    }
+    setValue('cvEducation', profileData.education || '');
+    setValue('cvSkills', Object.keys(profileData.skills || {}).join(', '));
+    setValue('cvLocation', (profileData.preferred_locations || []).join(', '));
+    setValue('cvCareerGoals', profileData.career_goals || '');
+    setValue('cvLinkedin', profileData.linkedin_url || '');
+    setValue('cvPortfolio', profileData.portfolio_url || '');
+    const summary = document.getElementById('cvPreviewSummary');
+    if (summary) {
+        const warnings = preview.warnings || [];
+        summary.textContent = warnings.length
+            ? warnings.join(' ')
+            : 'Check the details below and edit anything that looks wrong before applying.';
+    }
+    renderCvEvidence(preview.evidence || []);
+    panel.hidden = false;
+    setCvStatus(`Parsed ${preview.filename || 'your CV'}. Review the suggestions below.`);
+};
+
+const applyCvPreview = async ({ profile, me }) => {
+    if (!currentCvPreview) throw new Error('Upload a CV first.');
+    const valueOf = (id) => (document.getElementById(id)?.value || '').trim();
+    const fullName = valueOf('cvFullName');
+    if (!fullName) throw new Error('Please enter your full name.');
+
+    const previewSkills = currentCvPreview.profile?.skills || {};
+    const skills = {};
+    valueOf('cvSkills').split(',').map(name => name.trim()).filter(Boolean).forEach((name) => {
+        const matchKey = Object.keys(previewSkills).find(key => key.toLowerCase() === name.toLowerCase());
+        skills[name] = matchKey ? previewSkills[matchKey] : 0.7;
+    });
+    const locations = valueOf('cvLocation').split(',').map(loc => loc.trim()).filter(Boolean);
+    const evidence = [];
+    document.querySelectorAll('#cvEvidenceList input[type="checkbox"]:checked').forEach((checkbox) => {
+        const item = (currentCvPreview.evidence || [])[Number(checkbox.dataset.evidenceIndex)];
+        if (!item) return;
+        evidence.push({
+            evidence_type: item.evidence_type,
+            title: item.title,
+            description: item.description,
+            url: item.url,
+            skills_demonstrated: item.skills_demonstrated || [],
+            start_date: item.start_date,
+            end_date: item.end_date,
+            confidence: item.confidence,
+        });
+    });
+
+    const applyBtn = document.getElementById('cvApplyBtn');
+    if (applyBtn) { applyBtn.disabled = true; applyBtn.textContent = 'Importing…'; }
+    try {
+        const activeAuth = getAuth();
+        if (!activeAuth?.access_token) throw new Error('Please sign in again.');
+        const result = await requestJson(`${apiBase}/users/cv/apply`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${activeAuth.access_token}`,
+            },
+            body: JSON.stringify({
+                full_name: fullName,
+                current_role: valueOf('cvCurrentRole'),
+                experience_level: valueOf('cvExperience') || null,
+                education: valueOf('cvEducation'),
+                skills,
+                preferred_locations: locations,
+                career_goals: valueOf('cvCareerGoals'),
+                linkedin_url: valueOf('cvLinkedin'),
+                portfolio_url: valueOf('cvPortfolio'),
+                evidence,
+            }),
+        });
+        const updatedProfile = await requestJson(`${apiBase}/auth/profile`, {
+            headers: { Authorization: `Bearer ${getAuth()?.access_token || ''}` },
+        }).catch(() => result.profile || null);
+        if (profile && updatedProfile) Object.assign(profile, updatedProfile);
+        if (me && result.full_name) me.full_name = result.full_name;
+        if (me && me.full_name) {
+            dashboardGreeting.textContent = `Welcome back, ${me.full_name}.`;
+            dashboardUserChip.textContent = me.full_name;
+            dashboardUserChip.title = me.full_name;
+        }
+        if (updatedProfile) {
+            profileCompleteness.textContent = `${Math.round(updatedProfile.profile_completeness || 0)}%`;
+            const location = (updatedProfile.preferred_locations || [])[0];
+            profileLocationHint.textContent = `Location: ${location || 'Not set'}`;
+            renderProfileChecklist(updatedProfile, me);
+            const profileForm = document.getElementById('profileEditForm');
+            if (profileForm) {
+                profileForm.dispatchEvent(new CustomEvent('profile-updated', {
+                    detail: { profile: updatedProfile, me },
+                }));
+            }
+        }
+        const previewPanel = document.getElementById('cvPreviewPanel');
+        if (previewPanel) previewPanel.hidden = true;
+        currentCvPreview = null;
+        const fileInput = document.getElementById('cvFileInput');
+        if (fileInput) fileInput.value = '';
+        const importedParts = [];
+        if (Array.isArray(result.updated_fields) && result.updated_fields.length) {
+            importedParts.push(`updated ${result.updated_fields.length} profile field(s)`);
+        }
+        if (result.evidence_created) importedParts.push(`added ${result.evidence_created} evidence item(s)`);
+        if (result.evidence_skipped) importedParts.push(`skipped ${result.evidence_skipped} duplicate(s)`);
+        setCvStatus(importedParts.length ? `CV imported: ${importedParts.join(', ')}.` : 'CV details checked; nothing changed.');
+        if (!profile) window.location.reload();
+    } catch (err) {
+        setCvStatus(err.message || 'Could not import the CV.', true);
+    } finally {
+        if (applyBtn) { applyBtn.disabled = false; applyBtn.textContent = 'Apply to profile'; }
+    }
+};
+
+const initCvImport = (profile, me) => {
+    const uploadForm = document.getElementById('cvUploadForm');
+    if (!uploadForm) return;
+    const fileInput = document.getElementById('cvFileInput');
+    const uploadBtn = document.getElementById('cvUploadBtn');
+    const applyBtn = document.getElementById('cvApplyBtn');
+    const cancelBtn = document.getElementById('cvCancelBtn');
+    const previewPanel = document.getElementById('cvPreviewPanel');
+
+    uploadForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const file = fileInput?.files?.[0];
+        if (!file) { setCvStatus('Choose a PDF, DOCX, or TXT file first.', true); return; }
+        if (file.size > 2 * 1024 * 1024) {
+            setCvStatus('CV file is too large (maximum 2 MB).', true);
+            return;
+        }
+        if (uploadBtn) { uploadBtn.disabled = true; uploadBtn.textContent = 'Reading CV…'; }
+        setCvStatus('Reading your CV…');
+        try {
+            const activeAuth = getAuth();
+            if (!activeAuth?.access_token) throw new Error('Please sign in again.');
+            const body = new FormData();
+            body.append('file', file);
+            const preview = await requestJson(`${apiBase}/users/cv/preview`, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${activeAuth.access_token}` },
+                body,
+            });
+            renderCvPreview(preview);
+        } catch (err) {
+            if (previewPanel) previewPanel.hidden = true;
+            currentCvPreview = null;
+            setCvStatus(err.message || 'Could not read that CV.', true);
+        } finally {
+            if (uploadBtn) { uploadBtn.disabled = false; uploadBtn.textContent = 'Review CV suggestions'; }
+        }
+    });
+
+    if (applyBtn) {
+        applyBtn.addEventListener('click', () => {
+            applyCvPreview({ profile, me }).catch((err) => setCvStatus(err.message || 'Could not import the CV.', true));
+        });
+    }
+    if (cancelBtn) {
+        cancelBtn.addEventListener('click', () => {
+            currentCvPreview = null;
+            if (previewPanel) previewPanel.hidden = true;
+            if (fileInput) fileInput.value = '';
+            setCvStatus('CV preview discarded.');
+        });
+    }
 };
 
 // Delegated handlers keep inline JS off the dashboard markup.
@@ -661,6 +900,7 @@ const boot = async () => {
         }).catch(() => null);
         renderProfileChecklist(profile, me);
         initProfileEditForm(profile, me, auth.access_token);
+        initCvImport(profile, me);
         if (profile) {
             profileCompleteness.textContent = `${Math.round(profile.profile_completeness || 0)}%`;
             const location = (profile.preferred_locations || [])[0];
