@@ -70,3 +70,14 @@ async def test_hybrid_session_awaits_refresh_get_and_flush(db_session_factory):
     await session.refresh(row)
     assert (await session.get(BetaSignup, row.id)).email == PAYLOAD["email"]
     session.close()
+
+
+def test_email_normalized_to_lowercase(client, db_session_factory):
+    mixed = {**PAYLOAD, "email": "Wanjiku@Example.COM"}
+    first = client.post("/api/beta/signup", json=mixed)
+    assert first.status_code == 200, first.text
+    # Case-variant of the same address is rejected as a duplicate.
+    retry = client.post("/api/beta/signup", json=PAYLOAD)
+    assert retry.status_code == 400
+    assert "already registered" in retry.json()["detail"]
+    assert _rows(db_session_factory) == 1

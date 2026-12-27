@@ -1,5 +1,6 @@
 """Beta program API endpoints for guerrilla pilot."""
 
+import json
 import logging
 from datetime import datetime
 
@@ -11,7 +12,7 @@ from app.services.auth_service import (
     require_admin,
 )
 from fastapi import APIRouter, Depends, HTTPException, Query
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -31,12 +32,12 @@ TRACKABLE_EVENTS = {
 class BetaSignupRequest(BaseModel):
     """Beta program signup payload."""
 
-    full_name: str
+    full_name: str = Field(max_length=255)
     email: EmailStr
-    phone: str
-    university: str
-    year_of_study: str
-    field_of_study: str
+    phone: str = Field(max_length=20)
+    university: str = Field(max_length=255)
+    year_of_study: str = Field(max_length=50)
+    field_of_study: str = Field(max_length=255)
     skills: str = ""
     career_goals: str = ""
 
@@ -60,8 +61,9 @@ async def beta_signup(
     - Sends confirmation via email + WhatsApp
     - Tracks signup for analytics
     """
+    email = signup.email.strip().lower()
     existing = await session.execute(
-        select(BetaSignup).where(BetaSignup.email == signup.email)
+        select(BetaSignup).where(BetaSignup.email == email)
     )
     if existing.scalar_one_or_none():
         raise HTTPException(
@@ -78,14 +80,14 @@ async def beta_signup(
         )
 
     beta_user = BetaSignup(
-        full_name=signup.full_name,
-        email=signup.email,
-        phone=signup.phone,
-        university=signup.university,
-        year_of_study=signup.year_of_study,
-        field_of_study=signup.field_of_study,
-        skills=signup.skills,
-        career_goals=signup.career_goals,
+        full_name=signup.full_name.strip(),
+        email=email,
+        phone=signup.phone.strip(),
+        university=signup.university.strip(),
+        year_of_study=signup.year_of_study.strip(),
+        field_of_study=signup.field_of_study.strip(),
+        skills=signup.skills.strip(),
+        career_goals=signup.career_goals.strip(),
         signed_up_at=datetime.utcnow(),
         status="pending",
     )
@@ -239,6 +241,13 @@ async def track_beta_activity(
     """
     if event_type not in TRACKABLE_EVENTS:
         raise HTTPException(status_code=422, detail="Unknown event_type")
+
+    if event_data is not None:
+        if len(json.dumps(event_data)) > 4096:
+            raise HTTPException(
+                status_code=422,
+                detail="event_data exceeds the 4 KB limit",
+            )
 
     # Participants may only record their own activity; administrators (the
     # trusted operator path) may record activity for a given beta_id.
