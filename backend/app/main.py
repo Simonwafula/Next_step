@@ -1,3 +1,5 @@
+import uuid
+
 from datetime import datetime, timedelta, timezone
 
 from fastapi import Depends, FastAPI, Request, Response
@@ -74,6 +76,11 @@ async def security_headers_and_body_limit(request: Request, call_next):
 
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    request_id = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+    response.headers.setdefault("X-Request-ID", request_id)
+    logger.info(
+        "request_id=%s method=%s path=%s", request_id, request.method, request.url.path
+    )
     response.headers.setdefault("X-Frame-Options", "DENY")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     env = (settings.APP_ENV or "dev").strip().lower()
