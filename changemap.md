@@ -4,7 +4,9 @@
 
 Integrated the Paystack-only checkout from `9a64da4` with the FE-01 follow-up from `5a1f5cf` on `feat/PAY-03-live-integration`. Kept the job detail links and sign-in fixes. Resolved the handoff log by keeping the latest FE-01 record and the PAY-02 record. The combined backend and frontend match the isolated run with 799 passing tests. Ruff lint and formatting, Node payment callback, frontend audit and seeker flows passed again.
 
-Production preflight found no orders to reconcile. The service has a test key and production mode. Checkout remains disabled until live activation. Preserve the audit branch in its own worktree because its pending sign-in code requires a new user column. No schema change belongs in this payment release. After the main branch update, verify the public callback and script, the signed-event route, authentication and health.
+Deployed `7352c0e` on GitHub and live `main`. Restarted `nextstep-backend.service` without a migration. The database preflight found zero payment orders. All 17 HTTPS checks passed. The served payment page and four payment scripts match the release. The Paystack webhook rejected an unsigned ping with 401 and all three retired webhooks returned 404. The owner status endpoint and account endpoint required sign-in. Health, dashboard, homepage and search returned 200. Chromium confirmed the cancelled and missing-reference views over public HTTPS.
+
+Production checkout remains disabled with the test key. No live charge or production order was created. A hosted staging checkout and provider-signed delivery remain open under AUD-09. Follow [payments](docs/payments.md) for separate live credentials and webhook configuration.
 
 ## PAY-02 · 2026-12-27
 
