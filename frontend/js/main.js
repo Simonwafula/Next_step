@@ -77,7 +77,20 @@ const jobAlertStatus = document.getElementById('jobAlertStatus');
 const jobAlertsList = document.getElementById('jobAlertsList');
 const jobAlertsEmpty = document.getElementById('jobAlertsEmpty');
 
-const { escapeHtml, safeUrl } = window.NEXTSTEP_SANITIZE || {
+const {
+    escapeHtml,
+    safeUrl,
+    safeLocalDestination = (next) => {
+        if (!next) return null;
+        try {
+            const target = new URL(String(next), window.location.href);
+            if (target.origin !== window.location.origin) return null;
+            return `${target.pathname}${target.search}${target.hash}`;
+        } catch (error) {
+            return null;
+        }
+    },
+} = window.NEXTSTEP_SANITIZE || {
     escapeHtml: (value) => String(value ?? ''),
     safeUrl: (value) => (value ? String(value) : '#'),
 };
@@ -193,23 +206,6 @@ const setGuidedMode = (mode, options = {}) => {
     }
 };
 
-// Only follow ?next= to a page on this site; anything else (other hosts,
-// protocol-relative or javascript: URLs) falls back to the default page.
-const safeLocalDestination = (next) => {
-    if (!next) {
-        return null;
-    }
-    try {
-        const target = new URL(next, window.location.href);
-        if (target.origin !== window.location.origin) {
-            return null;
-        }
-        return `${target.pathname}${target.search}${target.hash}`;
-    } catch (error) {
-        return null;
-    }
-};
-
 const redirectAfterAuth = (user) => {
     const params = new URLSearchParams(window.location.search);
     const next = safeLocalDestination(params.get('next'));
@@ -266,11 +262,22 @@ const parseSkills = (value) => {
         }, {});
 };
 
+const authNextKey = 'nextstep_auth_next';
+
 const startGoogleAuth = async (context) => {
     if (context) {
         savePendingProfile(context);
     } else {
         clearPendingProfile();
+    }
+    // Google only returns to the registered auth-callback page, so remember a
+    // same-site destination from ?next= across the provider round trip.
+    const params = new URLSearchParams(window.location.search);
+    const next = safeLocalDestination(params.get('next'));
+    if (next) {
+        window.sessionStorage.setItem(authNextKey, next);
+    } else {
+        window.sessionStorage.removeItem(authNextKey);
     }
     // The backend uses the callback registered with Google
     // (GOOGLE_OAUTH_REDIRECT_URI) and sets the state cookie.
@@ -1395,8 +1402,11 @@ const bootstrapAuth = async () => {
 };
 
 bootstrapAuth().then(() => {
-    const next = new URLSearchParams(window.location.search).get('next');
-    if (safeLocalDestination(next) && !getAuth()?.access_token) openAuthModal('signin');
+    const params = new URLSearchParams(window.location.search);
+    const next = params.get('next');
+    if (safeLocalDestination(next) && !getAuth()?.access_token) {
+        openAuthModal(params.get('auth') === 'signup' ? 'signup' : 'signin');
+    }
     if (window.location.hash === '#alerts' && getAuth()?.access_token) {
         setAccountTab('alerts');
         accountSection.scrollIntoView();

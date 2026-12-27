@@ -174,7 +174,7 @@ const renderProfileChecklist = (profile, me) => {
     if (pctEl) pctEl.textContent = `${percentage}% complete`;
 
     const html = checklist.map(item => `
-        <button type="button" class="checklist-row" onclick="editProfile()">
+        <button type="button" class="checklist-row" data-edit-profile>
             <strong>${escapeHtml(item.label)}</strong>
             <span>${item.completed ? 'Completed' : 'Add details'}</span>
         </button>
@@ -300,10 +300,10 @@ dashboardTabs.forEach(tab => {
 
 // Restore last active tab on page load
 const restoreActiveTab = () => {
-    const lastTab = localStorage.getItem('dashboard_active_tab') || 'smart-feed';
+    const lastTab = localStorage.getItem('dashboard_active_tab') || 'market-fit';
     const requested = window.location.hash?.slice(1);
     const valid = name => Array.from(dashboardTabs).some(tab => tab.dataset.tab === name);
-    switchDashboardTab(valid(requested) ? requested : valid(lastTab) ? lastTab : 'smart-feed');
+    switchDashboardTab(valid(requested) ? requested : valid(lastTab) ? lastTab : 'market-fit');
 };
 
 // Render enhanced job recommendations with badges
@@ -350,7 +350,7 @@ const renderEnhancedRecommendations = (container, recommendations) => {
                 ${badges.length > 0 ? `<div class="job-badges">${badgeHtml}</div>` : ''}
                 <div class="job-card-actions">
                     <a href="${url}" target="_blank" rel="noopener" class="solid-btn btn-sm">View job</a>
-                    <button class="ghost-btn btn-sm" onclick="saveJob(${rec.job_id}, this)">Save</button>
+                    <button class="ghost-btn btn-sm" type="button" data-save-job="${escapeHtml(rec.job_id)}">Save</button>
                 </div>
             </div>
         `;
@@ -405,7 +405,10 @@ window.refreshRecommendations = async () => {
             if (recCountFeed) recCountFeed.textContent = data.recommendations.length;
         }
     } catch (error) {
-        console.error('Failed to load recommendations:', error);
+        const container = document.getElementById('recommendationsList');
+        if (container) {
+            container.innerHTML = `<p class="panel-placeholder">${escapeHtml(error.message || 'Could not load recommendations. Please retry.')}</p>`;
+        }
     }
 };
 
@@ -480,7 +483,15 @@ const loadMarketFit = async (token) => {
             targetRolesSelector.innerHTML = '<p class="panel-placeholder">Set your target role in your profile</p>';
         }
     } catch (error) {
-        console.error('Failed to load market fit data:', error);
+        const message = error.message || 'Could not load market fit data. Please reload and try again.';
+        const targetRolesSelector = document.getElementById('targetRolesSelector');
+        if (targetRolesSelector) {
+            targetRolesSelector.innerHTML = `<p class="panel-placeholder">${escapeHtml(message)}</p>`;
+        }
+        ['missingSkillsList', 'topCountiesList', 'topIndustriesList'].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.innerHTML = `<p class="panel-placeholder">${escapeHtml(message)}</p>`;
+        });
     }
 };
 
@@ -584,6 +595,36 @@ const initProfileEditForm = (profile, me, token) => {
         }
     });
 };
+
+// Delegated handlers keep inline JS off the dashboard markup.
+document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+    const edit = target.closest('[data-edit-profile]');
+    if (edit) {
+        editProfile();
+        return;
+    }
+    const jobButton = target.closest('[data-save-job]');
+    if (jobButton) {
+        window.saveJob(Number(jobButton.dataset.saveJob), jobButton);
+        return;
+    }
+    const link = target.closest('[data-dashboard-href]');
+    if (link) {
+        window.location.href = link.dataset.dashboardHref;
+        return;
+    }
+    const action = target.closest('[data-dashboard-action]');
+    if (!action) return;
+    if (action.dataset.dashboardAction === 'refresh-recommendations') {
+        window.refreshRecommendations();
+    } else if (action.dataset.dashboardAction === 'setup-alerts') {
+        setupAlerts();
+    } else if (action.dataset.dashboardAction === 'view-activity') {
+        viewActivity();
+    }
+});
 
 const boot = async () => {
     let auth = getAuth();
@@ -768,8 +809,38 @@ const boot = async () => {
         }
 
         if (upgradeBtn) {
-            upgradeBtn.addEventListener('click', () => {
-                window.location.href = 'index.html#results';
+            upgradeBtn.addEventListener('click', async () => {
+                const current = getAuth();
+                if (!current?.access_token) {
+                    window.location.href = 'index.html?next=dashboard.html';
+                    return;
+                }
+                const messageEl = document.getElementById('upgradeMessage');
+                upgradeBtn.disabled = true;
+                if (messageEl) {
+                    messageEl.textContent = 'Opening secure checkout...';
+                    messageEl.classList.remove('auth-error');
+                }
+                try {
+                    const checkout = await requestJson(`${apiBase}/users/subscription/checkout`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            Authorization: `Bearer ${current.access_token}`,
+                        },
+                        body: JSON.stringify({ plan_code: 'professional_monthly', provider: 'pesapal' }),
+                    });
+                    if (!checkout?.checkout_url) {
+                        throw new Error('Checkout link was not returned. Please try again.');
+                    }
+                    window.location.href = checkout.checkout_url;
+                } catch (error) {
+                    if (messageEl) {
+                        messageEl.textContent = error.message || 'Could not start checkout. Please try again.';
+                        messageEl.classList.add('auth-error');
+                    }
+                    upgradeBtn.disabled = false;
+                }
             });
         }
 
@@ -793,7 +864,12 @@ const boot = async () => {
 
     } catch (error) {
         if (!dashboardApp.hidden) {
-            console.error('Optional dashboard data unavailable', error);
+            const message = error.message || 'Some dashboard data could not be loaded. Reload to retry.';
+            const banner = document.getElementById('dashboardDataNotice');
+            if (banner) {
+                banner.textContent = message;
+                banner.hidden = false;
+            }
             return;
         }
         if (error.status === 401 || error.status === 403) {
@@ -839,7 +915,10 @@ const loadApplicationsKanban = async (token) => {
         });
 
     } catch (error) {
-        console.error('Failed to load applications:', error);
+        const target = document.getElementById('applicationsList');
+        if (target) {
+            target.innerHTML = `<p class="panel-placeholder">${escapeHtml(error.message || 'Could not load applications. Please retry.')}</p>`;
+        }
     }
 };
 

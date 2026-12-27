@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, HTTPException, Path, Query, Request, Res
 from sqlalchemy.orm import Session, joinedload
 
 from ..db.database import get_db
+from ..db.models import JobEntities, JobPost, JobSkill, Skill
 from ..ingestion.runner import run_all_sources, run_government_sources
 from ..normalization.titles import get_careers_for_degree, normalize_title
 from ..services.auth_service import (
@@ -18,6 +19,8 @@ from ..services.lmi import (
     get_trending_skills,
     get_weekly_insights,
 )
+from ..services.guest_search import publication_date
+from ..services.job_links import link_fields
 from ..services.guided_search import (
     advance_transitions,
     explore_careers,
@@ -225,15 +228,12 @@ def job_detail(
     db: Session = Depends(get_db),
 ):
     """Public job detail page data. No auth required (crawlable for SEO)."""
-    from ..db.models import JobPost, JobSkill
-
     job = (
         db.query(JobPost)
         .options(
             joinedload(JobPost.organization),
             joinedload(JobPost.location),
             joinedload(JobPost.title_norm),
-            joinedload(JobPost.skills).joinedload(JobSkill.skill),
         )
         .filter(JobPost.id == job_id)
         .first()
@@ -241,10 +241,18 @@ def job_detail(
     if job is None:
         raise HTTPException(status_code=404, detail="Job not found")
 
+    entity = db.query(JobEntities).filter(JobEntities.job_id == job_id).first()
+    links = link_fields(job)
+
+    skill_rows = (
+        db.query(Skill.name, JobSkill.confidence)
+        .join(JobSkill, JobSkill.skill_id == Skill.id)
+        .filter(JobSkill.job_post_id == job_id)
+        .all()
+    )
     skills = [
-        {"name": js.skill.name, "confidence": round(js.confidence, 2)}
-        for js in (job.skills or [])
-        if js.skill
+        {"name": name, "confidence": round(confidence or 0.5, 2)}
+        for name, confidence in skill_rows
     ]
 
     return {
@@ -252,8 +260,11 @@ def job_detail(
         "title": job.title_raw,
         "source": job.source,
         "url": job.url,
-        "source_url": job.source_url,
-        "application_url": job.application_url,
+        "source_url": links["source_url"],
+        "application_url": links["application_url"],
+        "apply_url": links["apply_url"],
+        "action": links["action"],
+        "posted_at": publication_date(entity),
         "first_seen": job.first_seen.isoformat() if job.first_seen else None,
         "last_seen": job.last_seen.isoformat() if job.last_seen else None,
         "repost_count": job.repost_count,

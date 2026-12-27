@@ -239,7 +239,7 @@ def test_dashboard_boot_contract_matches_shipped_html_and_js():
     assert content_tabs == EXPECTED_DASHBOARD_TABS
     assert 'button class="dashboard-tab active" data-tab="market-fit"' in dashboard_html
     assert (
-        "const lastTab = localStorage.getItem('dashboard_active_tab') || 'smart-feed';"
+        "const lastTab = localStorage.getItem('dashboard_active_tab') || 'market-fit';"
         in dashboard_js
     )
     assert "requestJson(`${apiBase}/users/market-fit`" in dashboard_js

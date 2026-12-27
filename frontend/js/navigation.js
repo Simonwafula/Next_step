@@ -22,8 +22,17 @@
     document.addEventListener('focusin', event => {
         if (!nav.contains(event.target) && !menu.contains(event.target)) close();
     });
+    const token = window.NEXTSTEP_SESSION?.createSession
+        ? window.NEXTSTEP_SESSION.createSession({ apiBase: '/api' }).getAuth()?.access_token || null
+        : null;
     const signIn = document.querySelector('.tool-signin');
     if (signIn) {
-        signIn.hidden = Boolean(window.NEXTSTEP_SESSION.createSession({apiBase: '/api'}).getAuth()?.access_token);
+        signIn.hidden = Boolean(token);
     }
+    document.querySelectorAll('[data-auth-guest]').forEach((el) => {
+        el.hidden = Boolean(token);
+    });
+    document.querySelectorAll('[data-auth-user]').forEach((el) => {
+        el.hidden = !token;
+    });
 })();

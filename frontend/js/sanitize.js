@@ -25,6 +25,19 @@
         return '#';
     };
 
-    window.NEXTSTEP_SANITIZE = { escapeHtml, safeUrl };
+    // Only follow ?next= to a page on this site; anything else (other hosts,
+    // protocol-relative or javascript: URLs) is rejected.
+    const safeLocalDestination = (next) => {
+        if (!next) return null;
+        try {
+            const target = new URL(String(next), window.location.href);
+            if (target.origin !== window.location.origin) return null;
+            return `${target.pathname}${target.search}${target.hash}`;
+        } catch (_error) {
+            return null;
+        }
+    };
+
+    window.NEXTSTEP_SANITIZE = { escapeHtml, safeUrl, safeLocalDestination };
 })();
 

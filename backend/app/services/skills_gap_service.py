@@ -104,6 +104,9 @@ class SkillsGapService:
                 salary_estimate["max"],
                 salary_estimate["currency"],
             ),
+            "salary_sample_size": salary_estimate.get("sample_size", 0),
+            "salary_low_confidence": bool(salary_estimate.get("low_confidence", True)),
+            "salary_method": salary_estimate.get("method"),
             "action_plan_30_60_90": {
                 "30_days": "Close 1-2 missing core skills with focused learning and practice.",
                 "60_days": "Ship at least one portfolio project demonstrating target-role capabilities.",

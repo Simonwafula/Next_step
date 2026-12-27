@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Your Dashboard - NextStep Careers</title>
+    <meta name="description" content="Track your saved jobs, applications, profile and career recommendations.">
+    <meta name="robots" content="noindex">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="stylesheet" href="styles/seeker.css">
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -45,24 +47,25 @@
             <div class="container">
 
                 <!-- Dashboard Tab Navigation -->
+                <p class="auth-message" id="dashboardDataNotice" role="status" hidden></p>
                 <nav class="dashboard-tabs" id="dashboardTabs" aria-label="Dashboard sections">
-                    <button class="dashboard-tab active" data-tab="market-fit">
+                    <button class="dashboard-tab active" data-tab="market-fit" aria-pressed="true">
                         <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#chart"></use></svg>
                         <span class="tab-label">Market</span>
                     </button>
-                    <button class="dashboard-tab" data-tab="smart-feed">
+                    <button class="dashboard-tab" data-tab="smart-feed" aria-pressed="false">
                         <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#target"></use></svg>
                         <span class="tab-label">Matches</span>
                     </button>
-                    <button class="dashboard-tab" data-tab="applications">
+                    <button class="dashboard-tab" data-tab="applications" aria-pressed="false">
                         <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#file"></use></svg>
                         <span class="tab-label">Tracker</span>
                     </button>
-                    <button class="dashboard-tab" data-tab="plan">
+                    <button class="dashboard-tab" data-tab="plan" aria-pressed="false">
                         <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#map"></use></svg>
                         <span class="tab-label">Plan</span>
                     </button>
-                    <button class="dashboard-tab" data-tab="profile">
+                    <button class="dashboard-tab" data-tab="profile" aria-pressed="false">
                         <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#person"></use></svg>
                         <span class="tab-label">Profile</span>
                     </button>
@@ -191,12 +194,12 @@
 
                     <!-- Quick Actions for this tab -->
                     <div class="quick-actions-grid">
-                        <button class="quick-action-card" onclick="window.location.href='index.html'">
+                        <button class="quick-action-card" type="button" data-dashboard-href="index.html">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#search"></use></svg>
                             <span class="quick-action-title">Find jobs</span>
                             <span class="quick-action-desc">Find opportunities</span>
                         </button>
-                        <button class="quick-action-card" onclick="refreshRecommendations()">
+                        <button class="quick-action-card" type="button" data-dashboard-action="refresh-recommendations">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#refresh"></use></svg>
                             <span class="quick-action-title">Refresh</span>
                             <span class="quick-action-desc">Get latest matches</span>
@@ -304,12 +307,12 @@
 
                     <!-- Quick Actions -->
                     <div class="quick-actions-grid">
-                        <button class="quick-action-card" onclick="window.location.href='skills-gap-scan.html'">
+                        <button class="quick-action-card" type="button" data-dashboard-href="skills-gap-scan.html">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#target"></use></svg>
                             <span class="quick-action-title">Skills Gap Scan</span>
                             <span class="quick-action-desc">Get a 30/60/90-day plan</span>
                         </button>
-                        <button class="quick-action-card" onclick="window.location.href='career-pathways.html'">
+                        <button class="quick-action-card" type="button" data-dashboard-href="career-pathways.html">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#map"></use></svg>
                             <span class="quick-action-title">Career Pathways</span>
                             <span class="quick-action-desc">View role roadmaps</span>
@@ -321,7 +324,7 @@
                     <article class="panel">
                         <div class="panel-header">
                             <h3>Profile checklist</h3>
-                            <span class="panel-note" id="profileCompletionPctPlan">--% complete</span>
+                            <span class="panel-note" id="profileCompletionPctPlan">--%</span>
                         </div>
                         <div class="data-list" id="profileChecklistList">
                             <div class="panel-placeholder">Loading checklist...</div>
@@ -431,12 +434,12 @@
 
                     <!-- Quick Actions -->
                     <div class="quick-actions-grid">
-                        <button class="quick-action-card" onclick="setupAlerts()">
+                        <button class="quick-action-card" type="button" data-dashboard-action="setup-alerts">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#bell"></use></svg>
                             <span class="quick-action-title">Job Alerts</span>
                             <span class="quick-action-desc">Create or review alerts</span>
                         </button>
-                        <button class="quick-action-card" onclick="viewActivity()">
+                        <button class="quick-action-card" type="button" data-dashboard-action="view-activity">
                             <svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#clock"></use></svg>
                             <span class="quick-action-title">My Activity</span>
                             <span class="quick-action-desc">Track progress</span>
@@ -484,7 +487,8 @@
                         </div>
                         <div class="panel-body">
                             <p class="panel-note">Upgrade to access AI career advice, deeper salary insights, and priority alerts.</p>
-                            <button class="solid-btn" type="button" id="upgradeBtn">Browse jobs</button>
+                            <button class="solid-btn" type="button" id="upgradeBtn">Upgrade to Professional</button>
+                            <p class="auth-message" id="upgradeMessage" role="status"></p>
                         </div>
                     </article>
                 </div>

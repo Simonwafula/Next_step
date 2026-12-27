@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Beta Program Dashboard - NextStep Admin</title>
+    <meta name="description" content="NextStep beta program administration dashboard.">
+    <meta name="robots" content="noindex">
     <link rel="stylesheet" href="styles/main.css">
     <style>
         .admin-container {
@@ -255,10 +257,12 @@
                 </div>
             </div>
             <nav class="nav-links">
-                <button class="refresh-btn" onclick="loadDashboard()">🔄 Refresh Data</button>
+                <button class="refresh-btn" type="button" data-admin-refresh>🔄 Refresh Data</button>
             </nav>
         </div>
     </header>
+
+    <p class="notice" id="adminNotice" role="status" aria-live="polite" hidden></p>
 
     <main class="admin-container">
 
@@ -292,26 +296,26 @@
 
             <!-- Search and Filter -->
             <div class="control-row">
-                <input type="text" id="searchInput" placeholder="🔍 Search by name, email, or university..." onkeyup="filterUsers()">
-                <select id="statusFilter" onchange="filterUsers()">
+                <input type="text" id="searchInput" placeholder="🔍 Search by name, email, or university...">
+                <select id="statusFilter">
                     <option value="">All Statuses</option>
                     <option value="pending">Pending (Trial)</option>
                     <option value="active">Active (Free)</option>
                     <option value="paid">Paid (Converted)</option>
                     <option value="churned">Churned</option>
                 </select>
-                <select id="universityFilter" onchange="filterUsers()">
+                <select id="universityFilter">
                     <option value="">All Universities</option>
                 </select>
-                <button class="btn btn-outline" onclick="clearFilters()">Clear Filters</button>
+                <button class="btn btn-outline" type="button" data-admin-clear>Clear Filters</button>
             </div>
 
             <!-- Bulk Actions -->
             <div class="bulk-actions-grid">
-                <button class="btn btn-primary" onclick="exportToCSV()">📥 Export All to CSV</button>
-                <button class="btn btn-secondary" onclick="sendBulkWhatsApp('pending')">📱 WhatsApp All Pending</button>
-                <button class="btn btn-secondary" onclick="sendBulkWhatsApp('active')">📱 WhatsApp All Active</button>
-                <button class="btn btn-outline" onclick="showEngagementReport()">📊 Engagement Report</button>
+                <button class="btn btn-primary" type="button" data-admin-export>📥 Export All to CSV</button>
+                <button class="btn btn-secondary" type="button" data-admin-bulk="pending">📱 WhatsApp All Pending</button>
+                <button class="btn btn-secondary" type="button" data-admin-bulk="active">📱 WhatsApp All Active</button>
+                <button class="btn btn-outline" type="button" data-admin-report>📊 Engagement Report</button>
             </div>
         </div>
 
@@ -411,17 +415,51 @@
 
     </main>
 
+    <script src="js/session.js"></script>
     <script>
         const API_BASE = document.body.getAttribute('data-api-base') || '/api';
+        const adminSession = window.NEXTSTEP_SESSION.createSession({ apiBase: API_BASE });
+        const adminNotice = document.getElementById('adminNotice');
+        let adminAuthorized = false;
+
+        const showAdminNotice = (message, isError = false) => {
+            if (!adminNotice) return;
+            adminNotice.hidden = !message;
+            adminNotice.textContent = message || '';
+            adminNotice.classList.toggle('auth-error', Boolean(isError));
+        };
+
+        const adminRequest = async (path) => {
+            const auth = adminSession.getAuth();
+            if (!auth || !auth.access_token) {
+                throw Object.assign(new Error('Sign in with an administrator account to view the beta dashboard.'), { status: 401 });
+            }
+            return adminSession.requestJson(`${API_BASE}${path}`, {
+                headers: { Authorization: `Bearer ${auth.access_token}` },
+                credentials: 'same-origin',
+            });
+        };
+
+        const ensureAdmin = async () => {
+            const auth = adminSession.getAuth();
+            const me = await adminRequest('/auth/me');
+            const admin = Boolean(me && me.is_admin);
+            if (!admin) {
+                adminAuthorized = false;
+                throw Object.assign(new Error('Administrator access is required for the beta dashboard.'), { status: 403 });
+            }
+            adminAuthorized = true;
+            return me;
+        };
 
         let allUsers = []; // Store all users for filtering
         let filteredUsers = []; // Currently filtered users
 
         async function loadDashboard() {
             try {
-                // Load stats
-                const statsResponse = await fetch(`${API_BASE}/beta/stats`);
-                const stats = await statsResponse.json();
+                await ensureAdmin();
+                adminNotice.hidden = true;
+                const stats = await adminRequest('/beta/stats');
 
                 // Update key metrics
                 document.getElementById('totalSignups').textContent = stats.total_signups;
@@ -431,8 +469,7 @@
                 document.getElementById('activationRate').textContent = `${stats.activation_rate}% activation rate`;
 
                 // Load detailed metrics
-                const detailsResponse = await fetch(`${API_BASE}/beta/metrics`);
-                const details = await detailsResponse.json();
+                const details = await adminRequest('/beta/metrics');
 
                 // Profile completion
                 document.getElementById('profilesComplete').textContent = details.profiles_completed || 0;
@@ -475,8 +512,7 @@
                 renderUniversityBreakdown(stats.by_university);
 
                 // Load recent users
-                const usersResponse = await fetch(`${API_BASE}/beta/users?limit=50`);
-                const users = await usersResponse.json();
+                const users = await adminRequest('/beta/users?limit=50');
                 allUsers = users.users || [];
                 filteredUsers = allUsers;
 
@@ -484,9 +520,17 @@
                 populateUniversityFilter(allUsers);
 
                 renderUsersTable(allUsers);
-
+                showAdminNotice(`Loaded ${allUsers.length} beta participants.`);
             } catch (error) {
-                console.error('Dashboard load error:', error);
+                if (error.status === 401 || error.status === 403) {
+                    adminAuthorized = false;
+                    allUsers = [];
+                    filteredUsers = [];
+                    renderUsersTable([]);
+                    showAdminNotice(error.message, true);
+                } else {
+                    showAdminNotice(error.message || 'Could not load the beta dashboard.', true);
+                }
             }
         }
 
@@ -504,20 +548,22 @@
             const appPct = signups > 0 ? Math.round((firstApplication / signups) * 100) : 0;
 
             // Update funnel bars
-            document.getElementById('funnelSignup').innerHTML = `<span>${signups} users (100%)</span>`;
-            document.getElementById('funnelSignup').style.width = '100%';
-
-            document.getElementById('funnelActivate').innerHTML = `<span>${activated} users (${activatedPct}%)</span>`;
-            document.getElementById('funnelActivate').style.width = `${activatedPct}%`;
-
-            document.getElementById('funnelProfile').innerHTML = `<span>${profileComplete} users (${profilePct}%)</span>`;
-            document.getElementById('funnelProfile').style.width = `${profilePct}%`;
-
-            document.getElementById('funnelSearch').innerHTML = `<span>${firstSearch} users (${searchPct}%)</span>`;
-            document.getElementById('funnelSearch').style.width = `${searchPct}%`;
-
-            document.getElementById('funnelApplication').innerHTML = `<span>${firstApplication} users (${appPct}%)</span>`;
-            document.getElementById('funnelApplication').style.width = `${appPct}%`;
+            const setFunnel = (id, label, pct) => {
+                const bar = document.getElementById(id);
+                if (!bar) return;
+                let span = bar.querySelector('span');
+                if (!span) {
+                    span = document.createElement('span');
+                    bar.appendChild(span);
+                }
+                span.textContent = label;
+                bar.style.width = `${pct}%`;
+            };
+            setFunnel('funnelSignup', `${signups} users (100%)`, 100);
+            setFunnel('funnelActivate', `${activated} users (${activatedPct}%)`, activatedPct);
+            setFunnel('funnelProfile', `${profileComplete} users (${profilePct}%)`, profilePct);
+            setFunnel('funnelSearch', `${firstSearch} users (${searchPct}%)`, searchPct);
+            setFunnel('funnelApplication', `${firstApplication} users (${appPct}%)`, appPct);
         }
 
         // AUD-07: participant-supplied fields are rendered as text only.
@@ -637,14 +683,17 @@
 
         // Filter functions
         function populateUniversityFilter(users) {
-            const universities = [...new Set(users.map(u => u.university))].sort();
+            const universities = [...new Set(users.map(u => u.university).filter(Boolean))].sort();
             const select = document.getElementById('universityFilter');
+            const current = select.value;
+            while (select.options.length > 1) select.remove(1);
             universities.forEach(uni => {
                 const option = document.createElement('option');
                 option.value = uni;
                 option.textContent = uni;
                 select.appendChild(option);
             });
+            select.value = universities.includes(current) ? current : '';
         }
 
         function filterUsers() {
@@ -798,10 +847,10 @@ Conversion Rate: ${conversionRate}%
 Monthly Revenue: KES ${mrr.toLocaleString()}
 
 ENGAGEMENT BREAKDOWN:
-🔥 High (75%+): ${high} users (${Math.round(high/allUsers.length*100)}%)
-⚡ Medium (50-74%): ${medium} users (${Math.round(medium/allUsers.length*100)}%)
-💤 Low (25-49%): ${low} users (${Math.round(low/allUsers.length*100)}%)
-❌ None (<25%): ${none} users (${Math.round(none/allUsers.length*100)}%)
+🔥 High (75%+): ${high} users (${Math.round(high/(allUsers.length||1)*100)}%)
+⚡ Medium (50-74%): ${medium} users (${Math.round(medium/(allUsers.length||1)*100)}%)
+💤 Low (25-49%): ${low} users (${Math.round(low/(allUsers.length||1)*100)}%)
+❌ None (<25%): ${none} users (${Math.round(none/(allUsers.length||1)*100)}%)
 
 Average Engagement: ${avgEngagement}%
 
@@ -813,11 +862,44 @@ NEXT MILESTONE: ${allUsers.length < 50 ? `Get ${50 - allUsers.length} more signu
             alert(report);
         }
 
-        // Load dashboard on page load
-        loadDashboard();
+        // Wire controls without inline handlers.
+        const bindAdminControls = () => {
+            document.querySelectorAll('[data-admin-refresh]').forEach((button) => {
+                button.addEventListener('click', () => loadDashboard());
+            });
+            const search = document.getElementById('searchInput');
+            if (search) search.addEventListener('input', filterUsers);
+            ['statusFilter', 'universityFilter'].forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.addEventListener('change', filterUsers);
+            });
+            document.querySelectorAll('[data-admin-clear]').forEach((button) => {
+                button.addEventListener('click', clearFilters);
+            });
+            document.querySelectorAll('[data-admin-export]').forEach((button) => {
+                button.addEventListener('click', exportToCSV);
+            });
+            document.querySelectorAll('[data-admin-bulk]').forEach((button) => {
+                button.addEventListener('click', () => sendBulkWhatsApp(button.dataset.adminBulk));
+            });
+            document.querySelectorAll('[data-admin-report]').forEach((button) => {
+                button.addEventListener('click', showEngagementReport);
+            });
+        };
 
-        // Auto-refresh every 30 seconds
-        setInterval(loadDashboard, 30000);
+        const startAdminDashboard = () => {
+            bindAdminControls();
+            const auth = adminSession.getAuth();
+            if (!auth || !auth.access_token) {
+                renderUsersTable([]);
+                showAdminNotice('Sign in with an administrator account to view the beta dashboard.', true);
+                return;
+            }
+            loadDashboard();
+            setInterval(loadDashboard, 30000);
+        };
+
+        startAdminDashboard();
     </script>
 </body>
 </html>

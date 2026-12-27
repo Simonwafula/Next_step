@@ -156,6 +156,10 @@ def test_skills_gap_scan_returns_gap_analysis(
     assert isinstance(payload["recommended_projects"], list)
     assert payload["match_percentage"] >= 0
     assert payload["match_percentage"] <= 100
+    assert payload["intelligence_provenance"]["sample_size"] == 40
+    assert payload["intelligence_provenance"]["confidence_note"] == "market-derived"
+    assert "salary_sample_size" in payload
+    assert "salary_low_confidence" in payload
 
 
 def test_skills_gap_scan_requires_professional_subscription(

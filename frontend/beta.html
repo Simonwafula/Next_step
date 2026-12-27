@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VIP Beta Program - NextStep Careers</title>
+    <meta name="description" content="Join the NextStep Careers VIP beta program. Register your interest for early access to career intelligence tools.">
     <link rel="stylesheet" href="styles/main.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,11 +261,11 @@
 
                     <button type="submit" class="submit-btn" id="submitBtn">🚀 Start Free Trial</button>
 
-                    <div class="success-message" id="successMessage">
-                        ✅ <strong>You're in!</strong> Your beta spot is reserved. We'll contact you with next steps.
+                    <div class="success-message" id="successMessage" role="status" aria-live="polite">
+                        ✅ <strong>You're registered!</strong> We'll contact you with next steps.
                     </div>
 
-                    <div class="error-message" id="errorMessage">
+                    <div class="error-message" id="errorMessage" role="alert" aria-live="assertive">
                         ❌ Something went wrong. Please try again or contact hello@nextstep.co.ke
                     </div>
                 </form>
@@ -273,10 +274,9 @@
             <div style="text-align: center; margin-top: 48px; color: #718096;">
                 <p><strong>What happens next?</strong></p>
                 <p style="max-width: 600px; margin: 16px auto;">
-                    1️⃣ Get instant access to all premium features (30 days free)<br>
-                    2️⃣ Explore salary data, AI recommendations, and custom tools<br>
-                    3️⃣ After 30 days: Keep premium at KES 200/month (50% founding member discount)<br>
-                    4️⃣ Or downgrade to free tier anytime - no questions asked
+                    1️⃣ Submit your details to register for the beta program.<br>
+                    2️⃣ We'll contact you with next steps and access details.<br>
+                    3️⃣ Beta access is limited to 50 participants.
                 </p>
             </div>
 
@@ -331,6 +331,10 @@
                 const data = await response.json();
 
                 if (response.ok) {
+                    const spots = typeof data.spots_remaining === 'number'
+                        ? ` ${data.spots_remaining} ${data.spots_remaining === 1 ? 'spot remains' : 'spots remain'}.`
+                        : '';
+                    successMsg.textContent = `✅ ${data.message || "You're registered for the beta program. We'll contact you with next steps."}${spots}`;
                     successMsg.style.display = 'block';
                     document.getElementById('betaForm').reset();
 
@@ -343,8 +347,7 @@
                 console.error('Beta signup error:', error);
                 errorMsg.style.display = 'block';
                 errorMsg.textContent = `❌ ${error.message || 'Something went wrong. Please try again.'}`;
-
-                // Re-enable button
+            } finally {
                 submitBtn.disabled = false;
                 submitBtn.textContent = '🚀 Join Beta Program';
             }

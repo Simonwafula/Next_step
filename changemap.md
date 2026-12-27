@@ -1751,3 +1751,42 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - `frontend/robots.txt`: added `Allow: /api/jobs/` (overrides `Disallow: /api/` for the crawlable job API) and `Allow: /job-detail.html`.
 - Verification: `job-detail.html` parses as HTML; `routes.py` ruff check + format clean; routes module imports OK; `GET /api/jobs/{id}` returns 404 for missing job (handled).
 - Remaining: commit on feature branch + push; dynamic sitemap for job IDs (not static-listable) is a follow-up.
+- Update 2026-12-27: committed at `e0178ef` on `feat/SEO-03-public-jobs` and `feat/FE-01-frontend-audit-fixes`; pushed to origin.
+
+## DS-06 — independent seniority label (2026-12-22)
+- Branch: `feat/DS-06-seniority-independent-label` @ `150f3da`
+- `normalization/extractors.py`: added `SENIORITY_LABELS` (the canonical 7 labels), `normalize_seniority_label`, and `seniority_from_experience(experience_years, stated_level)`. Marked `classify_seniority_detailed` deprecated for training use.
+- Check: `backend/tests/test_ds06_seniority_label_non_circular.py` (passes).
+- Caveat: the notebook does not call `seniority_from_experience` yet; it still trains on the keyword-derived `seniority` field, so the circularity remains in the trained model. Acceptance not fully met; keep the item open until the notebook uses the independent label or drops title features and reports the keyword baseline.
+- Push: recorded 2026-12-27 (branch pushed to origin).
+
+## DS-07 — notebook group split (2026-12-22)
+- Branch: `feat/DS-07-notebook-group-split` @ `972f07e`
+- Notebook splits by group (organisation plus normalised title) or time and moves `description_length` clipping inside the pipeline (train-only).
+- Check: `backend/tests/test_ds07_notebook_split.py` (passes).
+- Push: recorded 2026-12-27 (branch pushed to origin).
+
+## DS-08 — fit score wording (2026-12-22)
+- Branch: `feat/DS-08-fit-score-wording` @ `5f7efa0`
+- `services/ai_service.py` returns `fit_score` with `label: fit_score` and `weights_used`; `overall_score` kept as an alias. `frontend/js/main.js` card wording updated.
+- Check: `backend/tests/test_ds08_fit_score.py` (passes).
+- Caveat: `frontend/js/dashboard.js`, `frontend/js/dashboard-ui.js`, and `frontend/skills-gap-scan.html` still show "% match" wording. Push: recorded 2026-12-27.
+
+## DS-10 — clicked-not-applied negatives (2026-12-22)
+- Branch: `feat/DS-10-clicked-negative-sampling` @ `4960181` (also in `feat/DES-27-catalogue-editor`)
+- `services/ranking_trainer.py` forms negatives from clicked-not-applied rows and reports `negatives_formed`; shown-but-never-clicked rows do not add negatives.
+- Check: `backend/tests/test_ds10_negative_sampling.py` (passes).
+- Push: recorded 2026-12-27.
+
+## FE-01 — Frontend audit fixes (2026-12-27)
+- Branch: `feat/FE-01-frontend-audit-fixes` (stacked on SEO-03 `e0178ef`; also pushed as `feat/SEO-03-public-jobs`)
+- Backend: public `GET /api/jobs/{job_id}` now returns `posted_at` (publisher date), `action`, `apply_url`, safe `source_url`/`application_url` via `services/job_links.link_fields`, and skills via the `JobSkill` join (`confidence` default 0.5). A copied listing URL is not treated as an application form; with no usable destination `action` is `null`.
+- Career pathways: adds `intelligence_provenance` (`baseline_updated_at`, `sample_size`, `confidence_note`) from `RoleSkillBaseline` rows; UI shows data notes and the editorial-guidance note when `market_data` is false.
+- Skills gap scan: adds `salary_sample_size`, `salary_low_confidence`, `salary_method`; UI shows the salary sample note or the fallback-estimate note.
+- Auth: new `frontend/js/auth-callback.js` (external script, no inline code, `noindex`); `sanitize.js` exports `safeLocalDestination`; `main.js` stores only a same-site `?next=` in `sessionStorage` (`nextstep_auth_next`) across the Google round trip; post-login routes to safe next, then admin/management/dashboard; `?auth=signup` opens the signup modal.
+- Job detail: new `frontend/js/job-detail.js` uses shared `sanitize.js` and `session.js`, no inline handlers; shows publisher date or "First seen by NextStep"; uses `job.apply_url` for the action label.
+- Dashboard: upgrade button calls `/users/subscription/checkout` with `plan_code: professional_monthly` and `provider: pesapal`; actions use `data-dashboard-action` listeners; last tab persists.
+- Career tools: guest/user gates (`data-auth-guest`/`data-auth-user`), plan details from `/users/subscription/plans`, "Upgrade to Professional" with Pesapal default; `navigation.js` toggles header actions for guest/user.
+- Payment callback: description/Open Graph/canonical, `noindex`, order reference and Pesapal tracking id, retries `/payments/pesapal/status`, support email `hello@nextstep.co.ke`.
+- Checks (2026-12-27): `ruff check backend` clean; `ruff format --check backend` 303 files formatted; `pytest` on `test_frontend_audit_fixes.py`, `test_career_pathways_endpoint.py`, `test_skills_gap_scan_endpoint.py`, `test_dashboard_boot_integration.py` -> 17 passed; `node --check` on edited JS; `node backend/tests/frontend_audit_ui.cjs` -> "frontend audit UI checks passed".
+- Status: DONE on branch (committed and push recorded 2026-12-27). Not merged and not deployed. No live browser check done.

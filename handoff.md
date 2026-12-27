@@ -1,5 +1,13 @@
 # Handoff
 
+## FE-01 · 2026-12-27
+
+Committed the pending frontend audit fixes on `feat/FE-01-frontend-audit-fixes`, stacked on SEO-03 `e0178ef`. The public job detail API returns `posted_at` and safe action links (`action`, `apply_url`) from `services/job_links`; career pathways and skills-gap scan return provenance and salary sample fields; auth callback, job detail, dashboard and payment callback use external scripts and event listeners; Google sign-in keeps a same-site `?next=` across the round trip; upgrade buttons call `/users/subscription/checkout` with `professional_monthly` and Pesapal.
+
+Checks: Ruff check and format clean (303 files formatted); 17 targeted tests passed (`test_frontend_audit_fixes.py`, `test_career_pathways_endpoint.py`, `test_skills_gap_scan_endpoint.py`, `test_dashboard_boot_integration.py`); `node --check` on all edited JS; `node backend/tests/frontend_audit_ui.cjs` passed. Not merged and not deployed. No live browser check.
+
+Pushed the unpublished branches to origin (first origin fetch done; main and the current branch were already up to date with origin/main): DS-06, DS-07, DS-08, DS-09, DS-10, DS-11, DS-12, AUD-09, SEO-03, FE-01, DES-27, AUD-26, AUD-27, PIPE-06, PIPE-04-scheduling-integration, and the GOV-01 update. Root `.htaccess`, root `index.html` (inert AUD-01 stopgaps) and `.kilo/` were left out of the commit. Next open queue items: DS-06 notebook label wiring, EMB-02, AUD-21 runtime check.
+
 ## OPS-24 · 2026-12-22
 
 Rebuilt 2,823 active job vectors with e5-small-v2 and the passage prefix in batches of eight. The service role now has SELECT on the embedding model registry. A private PostgreSQL archive of the prior registry and vectors passed checksum and archive read checks before replacement. The rebuild replaced 505 existing vectors. Read-only verification found 2,823 distinct eligible jobs with finite 384-dimensional unit vectors and zero missing. Another 129 active jobs had no usable description.

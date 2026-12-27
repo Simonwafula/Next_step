@@ -110,6 +110,11 @@ def test_career_pathway_returns_role_specific_roadmap_for_professional_user(
     assert len(payload["required_skills"]) > 0
     assert "SQL" in payload["required_skills"]
     assert payload["market_data"] is True
+    assert payload["intelligence_provenance"]["sample_size"] == 50
+    assert payload["intelligence_provenance"]["confidence_note"] == "market-derived"
+    ladder = payload["experience_ladder"]
+    assert all("salary_sample_size" in row for row in ladder)
+    assert all("salary_low_confidence" in row for row in ladder)
     assert isinstance(payload["experience_ladder"], list)
     assert len(payload["experience_ladder"]) >= 3
     assert isinstance(payload["learning_resources"], list)

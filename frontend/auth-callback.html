@@ -3,88 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Signing you in</title>
+    <title>Signing you in - NextStep Careers</title>
+    <meta name="description" content="Complete Google sign-in to your NextStep Careers account.">
+    <meta name="robots" content="noindex">
     <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/seeker.css">
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 </head>
-<body data-api-base="/api">
-    <main class="hero">
+<body class="seeker" data-api-base="/api">
+    <a href="#main" class="skip-link">Skip to content</a>
+    <main id="main" class="hero">
         <div class="container">
             <div class="auth-card" style="margin: 0 auto;">
                 <h2>Signing you in</h2>
-                <p class="auth-subtext" id="status" role="status">Completing Google sign-in...</p>
-                <a href="/index.html" class="ghost-btn">Return to NextStep</a>
+                <p class="auth-subtext" id="status" role="status" aria-live="polite">Completing Google sign-in...</p>
+                <a href="index.html" class="ghost-btn" id="returnLink">Return to NextStep</a>
             </div>
         </div>
     </main>
 
-    <script>
-        const apiBase = document.body.dataset.apiBase || `${window.location.origin}/api`;
-        const params = new URLSearchParams(window.location.search);
-        const code = params.get('code');
-        const state = params.get('state');
-        const providerError = params.get('error');
-        const statusEl = document.getElementById('status');
-        const pendingKey = 'nextstep_pending_profile';
-
-        const goHome = (isAdmin) => {
-            window.location.href = isAdmin ? '/admin.html' : '/dashboard.html';
-        };
-
-        if (providerError) {
-            statusEl.textContent = 'Google sign-in was cancelled or denied.';
-        } else if (!code || !state) {
-            statusEl.textContent = 'Missing authorization code or state.';
-        } else {
-            const query = new URLSearchParams({ code, state });
-            fetch(`${apiBase}/auth/google/callback?${query}`, { credentials: 'same-origin' })
-                .then((response) => response.json().then((data) => ({ ok: response.ok, data })))
-                .then(({ ok, data }) => {
-                    if (!ok) {
-                        throw new Error(data.detail || 'Google sign-in failed');
-                    }
-                    localStorage.setItem('nextstep_auth', JSON.stringify(data));
-                    const isAdmin = Boolean(data.user && data.user.is_admin);
-                    const pendingRaw = sessionStorage.getItem(pendingKey);
-                    sessionStorage.removeItem(pendingKey);
-                    let pending = null;
-                    if (pendingRaw) {
-                        try {
-                            pending = JSON.parse(pendingRaw);
-                        } catch (error) {
-                            pending = null;
-                        }
-                    }
-                    // A returning user may have clicked Google on the signup tab.
-                    // Never overwrite an existing profile with a signup draft.
-                    if (data.new_account && (pending?.location || Object.keys(pending?.skills || {}).length)) {
-                        fetch(`${apiBase}/auth/profile`, {
-                            method: 'PUT',
-                            headers: {
-                                'Content-Type': 'application/json',
-                                Authorization: `Bearer ${data.access_token}`,
-                            },
-                            body: JSON.stringify({
-                                preferred_locations: pending.location ? [pending.location] : undefined,
-                                skills: pending.skills || undefined,
-                            }),
-                        }).then(response => {
-                            if (!response.ok) throw new Error('Profile setup failed');
-                            goHome(isAdmin);
-                        }).catch(() => {
-                            statusEl.textContent = 'Signed in. Add your skills and location on your profile.';
-                            const link = document.querySelector('.auth-card a');
-                            link.href = '/dashboard.html';
-                            link.textContent = 'Open dashboard';
-                        });
-                    } else {
-                        statusEl.textContent = 'Signed in. Redirecting...';
-                        setTimeout(() => goHome(isAdmin), 800);
-                    }
-                })
-                .catch((error) => {
-                    statusEl.textContent = error.message;
-                });
-        }
-    </script>
+    <script src="js/sanitize.js"></script>
+    <script src="js/session.js"></script>
+    <script src="js/auth-callback.js"></script>
 </body>
 </html>

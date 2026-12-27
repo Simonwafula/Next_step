@@ -34,6 +34,13 @@
                 <a href="index.html#how">How it works</a>
                 <a href="dashboard.html">Dashboard</a>
             </nav>
+            <div class="header-actions" data-auth-guest>
+                <a class="ghost-btn" href="index.html?next=skills-gap-scan.html&amp;auth=signin">Sign in</a>
+                <a class="solid-btn" href="index.html?next=skills-gap-scan.html&amp;auth=signup">Create account</a>
+            </div>
+            <div class="header-actions" data-auth-user hidden>
+                <a class="ghost-btn" href="dashboard.html">Dashboard</a>
+            </div>
         </div>
     </header>
 
@@ -63,6 +70,7 @@
                 </form>
 
                 <section id="scanResults" class="dashboard" hidden>
+                    <p class="panel-note" id="scanProvenance" role="status"></p>
                     <div class="kpi-grid">
                         <article class="kpi-card">
                             <p class="kpi-label">Target role</p>
