@@ -1822,4 +1822,4 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - Test adjustments: `test_ranking_integration.py::test_training_pipeline_integration` now asserts the DS-03 fallback gate refusal introduced by `2d0cdd3` (was asserting promotion). `test_embedding_identity.py` HEAD_REVISION -> `a7b8c9d0e1f2`.
 - Migration note: `users.token_version` is a column add. Startup `create_all` does not alter existing tables, so run `alembic upgrade head` before deploy.
 - Checks: ruff check and format clean on backend; targeted suites green (auth, assessment, route protection, intelligence, search, salary, ranking, embedding; see handoff).
-- Status: PARTIAL. Fixes 1-3 and the search pagination part of 5 done on branch. Not merged or deployed. Push status recorded in handoff.
+- Status: PARTIAL. Fixes 1-3 and the search pagination part of 5 done on branch. Local commit `65e1c93`; push BLOCKED by SSH (`Permission denied (publickey)`). Not merged or deployed.
