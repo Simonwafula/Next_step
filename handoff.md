@@ -34,6 +34,18 @@ Follow-up commit on the same branch: search cards link titles to the public `job
 
 Checks: Ruff check and format clean (303 files formatted); targeted tests green (`test_frontend_audit_fixes.py`, `test_career_pathways_endpoint.py`, `test_skills_gap_scan_endpoint.py`, `test_dashboard_boot_integration.py`, `test_pesapal_payments.py`, `test_beta_admin_ui.py`, `test_beta_signup.py`, `test_google_oauth.py` -> 46 passed; final four-module run -> 18 passed); `node --check` on all frontend JS; `node backend/tests/frontend_audit_ui.cjs` and `node backend/tests/seeker_flows.cjs` pass. Push is blocked by missing GitHub SSH key (`Permission denied (publickey)`), so commits `5fb6ac6` and the follow-up remain local. Not merged and not deployed; no live browser check because Chrome/Playwright is unavailable. Root `.htaccess`, root `index.html` (inert AUD-01 stopgaps), `.kilo/` and unrelated docs remain uncommitted. Next open queue items: DS-06 notebook label wiring, EMB-02, AUD-21 runtime check.
 
+## DES-26 · 2026-12-22 · Design review
+
+[Workspace walkthrough](docs/design/README.md) on `feat/DES-26-workspace-walkthrough`, based on PLAN-25. The standalone mockup uses synthetic data, simulated edits and a short seeker path. No production implementation or deployment. Next decision is whether the overview, evidence and correction scope are clear on both desktop and mobile.
+
+Chromium passed at 320, 390, 736 and 1024 pixels. Checked company linking and creation, mapping, undo, simulated read-only mode, source drafts, saved jobs, search, Back and Forward, failed save and retry, and absence of external requests. Ruff lint and format passed. Backend and frontend files match the OPS-24 test baseline (757 passed, 12 spaCy skips). Pilot CLI unavailable.
+
+## PLAN-25 · 2026-12-22 · Draft for review
+
+[Staff and seeker navigation plan](docs/plans/2026-12-22-management-and-seeker-navigation.md) on `feat/PLAN-25-management-navigation`. Reviewed current permissions, screens and normalization logic against a read-only aggregate snapshot. Proposed starting with the missing-company queue and one reversible correction, followed by title mapping and source history. Preserve MGT-06 for county reporting. Next decision is the first walkthrough and who may publish corrections. No application, data or permission changes.
+
+Ruff lint and format passed. All 35 management tests passed against isolated SQLite. The backend and frontend match the OPS-24 suite baseline of 757 passed and 12 spaCy skips. Pilot CLI unavailable. Task state recorded in the tracked planning file.
+
 ## OPS-24 · 2026-12-22
 
 Rebuilt 2,823 active job vectors with e5-small-v2 and the passage prefix in batches of eight. The service role now has SELECT on the embedding model registry. A private PostgreSQL archive of the prior registry and vectors passed checksum and archive read checks before replacement. The rebuild replaced 505 existing vectors. Read-only verification found 2,823 distinct eligible jobs with finite 384-dimensional unit vectors and zero missing. Another 129 active jobs had no usable description.

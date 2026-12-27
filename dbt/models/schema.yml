@@ -1,0 +1,64 @@
+version: 2
+
+models:
+  - name: postings_daily
+    description: >-
+      Daily job posting counts by role family, location, and currency.
+      Grain: (date, role_family, location_key, currency). Feeds the LMI
+      daily posting-counts dashboard; each posting count and salary median
+      shown there is derived from this model.
+    columns:
+      - name: postings_daily_key
+        description: Surrogate key for the (date, role_family, location_key, currency) grain.
+        tests:
+          - not_null
+          - unique
+      - name: date
+        description: Calendar day the posting was first seen.
+        tests:
+          - not_null
+      - name: role_family
+        description: Normalized title role family; 'other' when unmapped.
+        tests:
+          - not_null
+      - name: location_key
+        description: City normalized to lowercase, or 'unknown'.
+        tests:
+          - not_null
+      - name: currency
+        description: Posting currency, defaulted to KES.
+        tests:
+          - not_null
+      - name: postings
+        description: Count of active postings in this grain bucket.
+        tests:
+          - not_null
+      - name: salary_p50
+        description: Median of posting salary midpoints in this bucket (nullable when no salary data).
+
+  - name: weekly_metrics
+    description: >-
+      Weekly job posting counts by role family.
+      Grain: (week, role_family). Feeds the LMI weekly metrics dashboard;
+      each weekly posting count and salary median shown there is derived from
+      this model.
+    columns:
+      - name: weekly_metrics_key
+        description: Surrogate key for the (week, role_family) grain.
+        tests:
+          - not_null
+          - unique
+      - name: week
+        description: ISO week start the postings were first seen.
+        tests:
+          - not_null
+      - name: role_family
+        description: Normalized title role family; 'other' when unmapped.
+        tests:
+          - not_null
+      - name: postings
+        description: Count of active postings in this grain bucket.
+        tests:
+          - not_null
+      - name: salary_p50
+        description: Median of posting salary midpoints in this bucket (nullable when no salary data).

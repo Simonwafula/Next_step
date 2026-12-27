@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 import numpy as np
-from sqlalchemy import and_, func, select
+from sqlalchemy import and_, select
 from sqlalchemy.orm import Session
 
 from ..db.models import (
@@ -79,6 +79,9 @@ class RankingGroup:
     source: str = "serving_log"
     logged_features: bool = False
     query: str = ""
+    # How the negative examples were formed (DS-10): "clicked_not_applied",
+    # "shown_not_applied", or "none" when no usable negatives exist.
+    negatives_formed: str | None = None
 
 
 def _build_result_dict(job: JobPost, score: float, query: str) -> dict[str, Any]:
@@ -211,6 +214,7 @@ def _collect_serving_groups(
                 source="serving_log",
                 logged_features=bool(logged_flags and all(logged_flags)),
                 query=query,
+                negatives_formed="shown_not_applied",
             )
         )
     return groups
@@ -250,22 +254,45 @@ def _collect_fallback_group(
     if not feature_rows:
         return None
 
-    neg_stmt = (
-        select(JobPost)
-        .where(
-            and_(
-                JobPost.first_seen > cutoff,
-                JobPost.id.notin_(applied_job_ids) if applied_job_ids else True,
+    # DS-10: negatives are jobs the user clicked but did not apply to (they
+    # saw the listing and rejected it). Never treat every non-applied job as a
+    # negative — shown-but-never-clicked jobs must not add negatives.
+    clicked_not_applied: set[int] = set()
+    click_events = (
+        db.execute(
+            select(UserAnalytics).where(
+                and_(
+                    UserAnalytics.event_type == "click",
+                    UserAnalytics.timestamp > cutoff,
+                )
             )
         )
-        .order_by(func.random())
-        .limit(max(len(feature_rows) * 2, 20))
+        .scalars()
+        .all()
     )
-    for job in db.execute(neg_stmt).scalars().all():
+    for event in click_events:
+        raw_job_id = (event.event_data or {}).get("job_id")
+        if not raw_job_id:
+            continue
+        try:
+            job_id = int(raw_job_id)
+        except (TypeError, ValueError):
+            continue
+        if job_id not in applied_job_ids:
+            clicked_not_applied.add(job_id)
+
+    negatives_formed = "clicked_not_applied" if clicked_not_applied else "none"
+    for job_id in clicked_not_applied:
+        job = db.execute(
+            select(JobPost).where(JobPost.id == job_id)
+        ).scalar_one_or_none()
+        if not job:
+            continue
         result = _build_result_dict(job, score=0.0, query="")
         feature_rows.append(extract_ranking_features(result, ""))
         job_ids.append(job.id)
         labels.append(0)
+
     return RankingGroup(
         session_key="fallback:job_attributes",
         timestamp=max(timestamps) if timestamps else datetime.utcnow(),
@@ -274,6 +301,7 @@ def _collect_fallback_group(
         labels=np.array(labels, dtype=np.int32),
         source="fallback",
         logged_features=False,
+        negatives_formed=negatives_formed,
     )
 
 

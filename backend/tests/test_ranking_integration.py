@@ -59,6 +59,18 @@ def test_training_pipeline_integration(db_session_factory):
         )
         db_session.add(analytics)
 
+    # DS-10: negatives come from clicked-but-not-applied jobs. Click the
+    # remaining jobs so training has both classes.
+    for i in range(10, 14):
+        analytics = UserAnalytics(
+            user_id=user.id,
+            session_id=f"click-session-{i}",
+            event_type="click",
+            event_data={"job_id": jobs[i].id},
+            timestamp=datetime.utcnow() - timedelta(hours=i),
+        )
+        db_session.add(analytics)
+
     db_session.commit()
 
     # Collect training data (returns tuple: (features, labels) or None)

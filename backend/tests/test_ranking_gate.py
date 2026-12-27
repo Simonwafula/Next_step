@@ -240,6 +240,18 @@ def test_fallback_uses_job_attribute_subset(db_session_factory, tmp_path, monkey
                 timestamp=datetime.utcnow() - timedelta(days=2),
             )
         )
+    # DS-10: negatives come from clicked-but-not-applied jobs. Click the
+    # remaining jobs so the fallback has both classes.
+    for index in range(12, 15):
+        db.add(
+            UserAnalytics(
+                user_id=user.id,
+                session_id=f"fallback-click-{index}",
+                event_type="click",
+                event_data={"job_id": jobs[index].id},
+                timestamp=datetime.utcnow() - timedelta(days=2),
+            )
+        )
     db.commit()
 
     result = train_ranking_model(db, days_back=30)
