@@ -828,7 +828,7 @@ const boot = async () => {
                             'Content-Type': 'application/json',
                             Authorization: `Bearer ${current.access_token}`,
                         },
-                        body: JSON.stringify({ plan_code: 'professional_monthly', provider: 'pesapal' }),
+                        body: JSON.stringify({ plan_code: 'professional_monthly', provider: 'paystack' }),
                     });
                     if (!checkout?.checkout_url) {
                         throw new Error('Checkout link was not returned. Please try again.');

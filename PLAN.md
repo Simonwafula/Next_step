@@ -14,11 +14,10 @@ insights available (free + paid tiers).
   `SearchServingLog`, MVIL baselines, ranking trainer + gate, retraining loop,
   LMI salary-from-data, skills-gap scan, career pathways, admin guardrails.
 - DS-07/DS-08/DS-09/DS-12 committed on `feat/DS-12-unified-labels-admin-report`
-  (not merged/deployed). AUD-08 order model + fulfilment done. AUD-09 Stripe
-  signature verification done (code + test); real Stripe Checkout Session
-  creation still a placeholder URL. Pesapal checkout works in sandbox.
-- Gaps blocking users from getting insights: (a) premium tools gated behind an
-  incomplete Stripe checkout, (b) salary coverage thin (~2/3,072 jobs have
+  (not merged/deployed). AUD-08 order model + fulfilment done. PAY-02 uses Paystack for hosted
+  card and M-Pesa payments. See [payment setup](docs/payments.md).
+- Gaps blocking users from getting insights: (a) production payment activation
+  and browser verification, (b) salary coverage thin (~2/3,072 jobs have
   salary), (c) no SEO (no meta descriptions on tool pages, no robots.txt/
   sitemap.xml, no job-detail/role/county landing pages), (d) ODPC legal pages
   missing, (e) admin not yet bootstrapped in production (ADMIN_EMAILS unset).
@@ -27,7 +26,7 @@ insights available (free + paid tiers).
 
 | # | Item | Why | Owner |
 |---|------|-----|-------|
-| 1.1 | AUD-09: real Stripe Checkout Session creation (replace placeholder URL) | Paid access to skills-gap/career-pathways can't complete for Stripe users | Kilo |
+| 1.1 | AUD-09: verify Paystack checkout and webhook delivery in staging | Confirm a single paid upgrade per successful order | Operator |
 | 1.2 | Admin bootstrap: set ADMIN_EMAILS, each admin signs in with Google, run `verify-admin`, restart | No verified admins → admin routes unreachable | Operator |
 | 1.3 | AUD-01: decide on `frontend/assets/analysis_outputs/` (15 recruiter emails + 3 phones) | Privacy/data-exposure decision | Operator |
 | 1.4 | AUD-10: live browser sign-out check (sign out → reload → /api/auth/me = 401) | Verify sign-out works in production | Kilo + operator |
@@ -47,7 +46,7 @@ insights available (free + paid tiers).
 | # | Item | Why |
 |---|------|-----|
 | 3.1 | Homepage: show value on load (featured/recent jobs render without requiring a search) | First-time guests see "Loading jobs…" then nothing until they search |
-| 3.2 | Pesapal live checkout end-to-end with real merchant credentials | Kenya's primary payment rail; go live after AUD-08 |
+| 3.2 | Paystack live checkout end-to-end with real merchant credentials | Kenya's primary payment rail; go live after AUD-08 |
 | 3.3 | Job-alert delivery: verify email/WhatsApp send + county/sector dedupe | "Get notified when a qualifying role appears" |
 
 ## Phase 4 — Ops & compliance
@@ -77,4 +76,4 @@ insights available (free + paid tiers).
 
 ## Execution order
 
-Start with Phase 5 item 5.1 (SEO foundation) — concrete, no credentials required, unblocks discoverability. Then 1.1 (Stripe checkout). Then 2.1/2.2 (embedding + salary deploy). Then 3.1 (homepage value on load).
+Start with Phase 5 item 5.1 (SEO foundation) — concrete, no credentials required, unblocks discoverability. Then 1.1 (Paystack verification). Then 2.1/2.2 (embedding + salary deploy). Then 3.1 (homepage value on load).

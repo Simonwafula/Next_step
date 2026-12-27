@@ -6,6 +6,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import joinedload
 
 from app.api.user_routes import router as user_router
+from app.core.config import settings
+from app.services import paystack_service
 from app.db.database import get_db
 from app.db.models import User
 from app.services.auth_service import get_current_user
@@ -69,20 +71,26 @@ def test_subscription_plans_returns_catalog(db_session_factory):
     assert any(plan["code"] == "professional_monthly" for plan in payload["plans"])
 
 
-def test_subscription_checkout_returns_checkout_url(db_session_factory):
+def test_subscription_checkout_returns_checkout_url(db_session_factory, monkeypatch):
+    monkeypatch.setattr(settings, "PAYSTACK_SECRET_KEY", "sk_test_synthetic")
+    monkeypatch.setattr(
+        paystack_service,
+        "initialize",
+        lambda order, email: "https://checkout.paystack.com/test",
+    )
     user_id = _create_basic_user(db_session_factory)
     app = _create_test_app(db_session_factory, user_id)
 
     with TestClient(app) as client:
         response = client.post(
             "/api/users/subscription/checkout",
-            json={"plan_code": "professional_monthly", "provider": "stripe"},
+            json={"plan_code": "professional_monthly"},
         )
 
     assert response.status_code == 200
     payload = response.json()
     assert payload["plan_code"] == "professional_monthly"
-    assert payload["provider"] == "stripe"
+    assert payload["provider"] == "paystack"
     assert payload["status"] == "pending"
     assert payload["checkout_url"].startswith("https://")
 

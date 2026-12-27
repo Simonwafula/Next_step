@@ -6,6 +6,7 @@ import json
 import threading
 import time
 
+import httpx
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
@@ -14,18 +15,41 @@ from sqlalchemy.orm import sessionmaker
 
 from app.api.payment_routes import router as payment_router
 from app.core.config import settings
+from app.services.auth_service import get_current_user
+from app.services import paystack_service as paystack
 from app.db.database import get_db
 from app.db.models import Base, PaymentOrder, User, UserNotification
 from app.services.subscription_service import subscription_service
 
-STRIPE_SECRET = "stripe-test-secret"
-MPESA_SECRET = "mpesa-test-secret"
+SECRET = "sk_test_synthetic"
+HOOK = "/api/payments/webhooks/paystack"
+STATUS = "/api/payments/paystack/status"
 
 
 @pytest.fixture(autouse=True)
-def _webhook_secrets(monkeypatch):
-    monkeypatch.setattr(settings, "STRIPE_WEBHOOK_SECRET", STRIPE_SECRET)
-    monkeypatch.setattr(settings, "MPESA_WEBHOOK_SECRET", MPESA_SECRET)
+def gateway(monkeypatch):
+    monkeypatch.setattr(settings, "PAYSTACK_SECRET_KEY", SECRET)
+    monkeypatch.setattr(settings, "PAYSTACK_WEBHOOK_SECRET", "")
+    monkeypatch.setattr(settings, "APP_ENV", "dev")
+    requests = []
+
+    def request(method, url, **kw):
+        requests.append((method, url, kw))
+        assert method == "POST"
+        return httpx.Response(
+            200,
+            request=httpx.Request(method, url),
+            json={
+                "status": True,
+                "data": {
+                    "reference": kw["json"]["reference"],
+                    "authorization_url": "https://checkout.paystack.com/abc123",
+                },
+            },
+        )
+
+    monkeypatch.setattr(paystack.httpx, "request", request)
+    return requests
 
 
 @pytest.fixture()
@@ -74,61 +98,6 @@ def _create_order(
     return order_ref
 
 
-def _sign(secret: str, payload: bytes) -> str:
-    return hmac.new(secret.encode(), payload, hashlib.sha256).hexdigest()
-
-
-def _stripe_event(order_ref, user_id, **overrides) -> dict:
-    session = {
-        "id": f"cs_test_{order_ref}",
-        "client_reference_id": order_ref,
-        "payment_status": "paid",
-        "amount_total": 30000,
-        "currency": "kes",
-        "metadata": {"user_id": str(user_id), "plan_code": "professional_monthly"},
-    }
-    session.update(overrides)
-    return {"type": "checkout.session.completed", "data": {"object": session}}
-
-
-def _mpesa_event(order_ref, user_id, **overrides) -> dict:
-    event = {
-        "status": "SUCCESS",
-        "amount": 300,
-        "currency": "KES",
-        "receipt": f"RCPT{order_ref[:8].upper()}",
-        "reference": {
-            "order_ref": order_ref,
-            "user_id": user_id,
-            "plan_code": "professional_monthly",
-        },
-    }
-    event.update(overrides)
-    return event
-
-
-def _post_stripe(client, body: dict):
-    payload = json.dumps(body).encode()
-    timestamp = int(time.time())
-    mac = hmac.new(
-        STRIPE_SECRET.encode(), f"{timestamp}.".encode() + payload, hashlib.sha256
-    ).hexdigest()
-    return client.post(
-        "/api/payments/webhooks/stripe",
-        content=payload,
-        headers={"Stripe-Signature": f"t={timestamp},v1={mac}"},
-    )
-
-
-def _post_mpesa(client, body: dict):
-    payload = json.dumps(body).encode()
-    return client.post(
-        "/api/payments/webhooks/mpesa",
-        content=payload,
-        headers={"X-Mpesa-Signature": _sign(MPESA_SECRET, payload)},
-    )
-
-
 def _state(factory, user_id: int, order_ref: str | None = None):
     db = factory()
     user = db.get(User, user_id)
@@ -148,208 +117,6 @@ def _state(factory, user_id: int, order_ref: str | None = None):
     return tier, expires, notes, order
 
 
-def test_stripe_webhook_rejects_missing_signature(client):
-    resp = client.post(
-        "/api/payments/webhooks/stripe",
-        json={"type": "checkout.session.completed", "data": {"object": {}}},
-    )
-    assert resp.status_code == 403
-
-
-def test_checkout_persists_pending_order(db_session_factory):
-    user_id = _create_user(db_session_factory)
-    order_ref = _create_order(db_session_factory, user_id, "stripe")
-    _, _, _, order = _state(db_session_factory, user_id, order_ref)
-    assert (order.user_id, order.plan_code, order.provider) == (
-        user_id,
-        "professional_monthly",
-        "stripe",
-    )
-    assert (order.amount, order.currency, order.status) == (300, "KES", "pending")
-
-
-def test_stripe_settled_order_grants_plan(client, db_session_factory):
-    user_id = _create_user(db_session_factory)
-    order_ref = _create_order(db_session_factory, user_id, "stripe")
-
-    resp = _post_stripe(client, _stripe_event(order_ref, user_id))
-
-    assert resp.status_code == 200
-    assert resp.json()["status"] == "processed"
-    tier, expires, notes, order = _state(db_session_factory, user_id, order_ref)
-    assert tier == "professional" and expires is not None and notes == 1
-    assert order.status == "fulfilled"
-    assert order.provider_ref == f"cs_test_{order_ref}"
-    assert order.fulfilled_at is not None
-
-
-def test_mpesa_settled_order_grants_plan(client, db_session_factory):
-    user_id = _create_user(db_session_factory)
-    order_ref = _create_order(db_session_factory, user_id, "mpesa")
-
-    resp = _post_mpesa(client, _mpesa_event(order_ref, user_id))
-
-    assert resp.status_code == 200
-    assert resp.json()["status"] == "processed"
-    tier, _, notes, order = _state(db_session_factory, user_id, order_ref)
-    assert tier == "professional" and notes == 1
-    assert order.status == "fulfilled"
-
-
-@pytest.mark.parametrize(
-    "provider, overrides",
-    [
-        ("stripe", {"payment_status": "unpaid"}),
-        ("mpesa", {"status": "FAILED"}),
-    ],
-)
-def test_unpaid_order_grants_nothing(client, db_session_factory, provider, overrides):
-    user_id = _create_user(db_session_factory)
-    order_ref = _create_order(db_session_factory, user_id, provider)
-    if provider == "stripe":
-        resp = _post_stripe(client, _stripe_event(order_ref, user_id, **overrides))
-    else:
-        resp = _post_mpesa(client, _mpesa_event(order_ref, user_id, **overrides))
-
-    assert resp.json()["status"] == "not_settled"
-    tier, expires, notes, order = _state(db_session_factory, user_id, order_ref)
-    assert (tier, expires, notes) == ("basic", None, 0)
-    assert order.status == "pending"
-
-
-@pytest.mark.parametrize(
-    "overrides, reason",
-    [
-        ({"amount_total": 100}, "amount mismatch"),
-        ({"amount_total": 30050}, "amount mismatch"),
-        ({"amount_total": None}, "amount mismatch"),
-        ({"currency": "usd"}, "currency mismatch"),
-        (
-            {"metadata": {"user_id": "999999", "plan_code": "professional_monthly"}},
-            "user mismatch",
-        ),
-        (
-            {"metadata": {"plan_code": "enterprise_monthly"}},
-            "plan mismatch",
-        ),
-        ({"id": None}, "missing provider reference"),
-    ],
-)
-def test_settlement_mismatch_rejects_order(
-    client, db_session_factory, overrides, reason
-):
-    user_id = _create_user(db_session_factory)
-    order_ref = _create_order(db_session_factory, user_id, "stripe")
-
-    resp = _post_stripe(client, _stripe_event(order_ref, user_id, **overrides))
-
-    body = resp.json()
-    assert body["status"] == "rejected" and reason in body["reason"]
-    tier, expires, notes, order = _state(db_session_factory, user_id, order_ref)
-    assert (tier, expires, notes) == ("basic", None, 0)
-    assert order.status == "rejected" and reason in order.failure_reason
-
-    # A later, correct notification cannot revive a rejected order.
-    retry = _post_stripe(client, _stripe_event(order_ref, user_id))
-    assert retry.json()["status"] == "duplicate"
-    assert _state(db_session_factory, user_id)[0] == "basic"
-
-
-def test_mpesa_amount_mismatch_rejects_order(client, db_session_factory):
-    user_id = _create_user(db_session_factory)
-    order_ref = _create_order(db_session_factory, user_id, "mpesa")
-
-    resp = _post_mpesa(client, _mpesa_event(order_ref, user_id, amount=1))
-
-    assert resp.json()["status"] == "rejected"
-    assert _state(db_session_factory, user_id)[0] == "basic"
-
-
-def test_enterprise_price_cannot_be_paid_with_professional_amount(
-    client, db_session_factory
-):
-    user_id = _create_user(db_session_factory)
-    order_ref = _create_order(
-        db_session_factory, user_id, "stripe", plan_code="enterprise_monthly"
-    )
-    event = _stripe_event(
-        order_ref,
-        user_id,
-        metadata={"user_id": str(user_id), "plan_code": "enterprise_monthly"},
-    )
-
-    resp = _post_stripe(client, event)
-
-    assert resp.json()["status"] == "rejected"
-    assert _state(db_session_factory, user_id)[0] == "basic"
-
-
-def test_forged_payload_without_order_grants_nothing(client, db_session_factory):
-    """The pre-AUD-08 shape (user_id + plan_code only) no longer grants."""
-    user_id = _create_user(db_session_factory)
-    stripe_body = {
-        "type": "checkout.session.completed",
-        "data": {
-            "object": {
-                "metadata": {
-                    "user_id": str(user_id),
-                    "plan_code": "enterprise_monthly",
-                }
-            }
-        },
-    }
-    mpesa_body = {
-        "status": "SUCCESS",
-        "reference": {"user_id": user_id, "plan_code": "enterprise_monthly"},
-    }
-
-    assert _post_stripe(client, stripe_body).json()["status"] == "unknown_order"
-    assert _post_mpesa(client, mpesa_body).json()["status"] == "unknown_order"
-    tier, expires, notes, _ = _state(db_session_factory, user_id)
-    assert (tier, expires, notes) == ("basic", None, 0)
-
-
-def test_order_for_other_provider_is_unknown(client, db_session_factory):
-    user_id = _create_user(db_session_factory)
-    order_ref = _create_order(db_session_factory, user_id, "stripe")
-
-    resp = _post_mpesa(client, _mpesa_event(order_ref, user_id))
-
-    assert resp.json()["status"] == "unknown_order"
-    _, _, _, order = _state(db_session_factory, user_id, order_ref)
-    assert order.status == "pending"
-
-
-def test_duplicate_notification_grants_once(client, db_session_factory):
-    user_id = _create_user(db_session_factory)
-    order_ref = _create_order(db_session_factory, user_id, "stripe")
-    event = _stripe_event(order_ref, user_id)
-
-    assert _post_stripe(client, event).json()["status"] == "processed"
-    _, first_expiry, _, _ = _state(db_session_factory, user_id)
-    second = _post_stripe(client, event)
-
-    assert second.status_code == 200
-    assert second.json()["status"] == "duplicate"
-    tier, expires, notes, _ = _state(db_session_factory, user_id)
-    assert tier == "professional" and expires == first_expiry and notes == 1
-
-
-def test_provider_reference_cannot_settle_two_orders(client, db_session_factory):
-    user_id = _create_user(db_session_factory)
-    first = _create_order(db_session_factory, user_id, "mpesa")
-    second = _create_order(db_session_factory, user_id, "mpesa")
-
-    ok = _post_mpesa(client, _mpesa_event(first, user_id, receipt="RCPTSAME"))
-    replay = _post_mpesa(client, _mpesa_event(second, user_id, receipt="RCPTSAME"))
-
-    assert ok.json()["status"] == "processed"
-    assert replay.json()["status"] == "rejected"
-    assert replay.json()["reason"] == "provider reference already used"
-    _, _, notes, order = _state(db_session_factory, user_id, second)
-    assert notes == 1 and order.status == "pending"
-
-
 def test_concurrent_delivery_grants_once(tmp_path):
     """Several workers deliver the same settlement at once: one grant."""
     engine = create_engine(
@@ -359,7 +126,7 @@ def test_concurrent_delivery_grants_once(tmp_path):
     Base.metadata.create_all(bind=engine)
     factory = sessionmaker(bind=engine, autocommit=False, autoflush=False)
     user_id = _create_user(factory)
-    order_ref = _create_order(factory, user_id, "stripe")
+    order_ref = _create_order(factory, user_id, "paystack")
 
     workers = 6
     barrier = threading.Barrier(workers)
@@ -372,9 +139,9 @@ def test_concurrent_delivery_grants_once(tmp_path):
             barrier.wait()
             outcome = subscription_service.fulfil_order(
                 db,
-                provider="stripe",
+                provider="paystack",
                 order_ref=order_ref,
-                provider_ref=f"cs_test_{order_ref}",
+                provider_ref="123",
                 paid=True,
                 amount=300,
                 currency="kes",
@@ -396,3 +163,275 @@ def test_concurrent_delivery_grants_once(tmp_path):
     tier, _, notes, order = _state(factory, user_id, order_ref)
     assert tier == "professional" and notes == 1 and order.status == "fulfilled"
     engine.dispose()
+
+
+def charge(ref, uid, **changes):
+    data = {
+        "reference": ref,
+        "status": "success",
+        "domain": "test",
+        "amount": 30000,
+        "currency": "KES",
+        "id": 123,
+        "metadata": {"user_id": str(uid), "plan_code": "professional_monthly"},
+    }
+    return {**data, **changes}
+
+
+def post(client, data, event="charge.success"):
+    body = json.dumps({"event": event, "data": data}, indent=1).encode()
+    return client.post(
+        HOOK,
+        content=body,
+        headers={
+            "x-paystack-signature": hmac.new(
+                SECRET.encode(), body, hashlib.sha512
+            ).hexdigest()
+        },
+    )
+
+
+@pytest.fixture
+def order(db_session_factory):
+    uid = _create_user(db_session_factory)
+    return uid, _create_order(db_session_factory, uid, "paystack")
+
+
+def login(client, uid):
+    client.app.dependency_overrides[get_current_user] = lambda: User(id=uid)
+
+
+def test_initialize(order, gateway, db_session_factory):
+    uid, ref = order
+    method, url, options = gateway[0]
+    assert (method, url) == ("POST", "https://api.paystack.co/transaction/initialize")
+    assert options["headers"]["Authorization"] == "Bearer " + SECRET
+    data = options["json"]
+    assert data["reference"] == ref
+    assert data["amount"] == "30000" and data["currency"] == "KES"
+    assert data["channels"] == ["mobile_money", "card"]
+    assert data["email"] == "webhook.user@example.com"
+    assert json.loads(data["metadata"]) == {
+        "user_id": str(uid),
+        "plan_code": "professional_monthly",
+        "cancel_action": data["callback_url"] + "?status=cancelled&reference=" + ref,
+    }
+    stored = _state(db_session_factory, uid, ref)[3]
+    assert (
+        stored.status,
+        stored.provider,
+        stored.user_id,
+        stored.amount,
+        stored.currency,
+    ) == ("pending", "paystack", uid, 300, "KES")
+
+
+@pytest.mark.parametrize(
+    "failure", ["http", "timeout", "untrusted", "reference", "error", "invalid"]
+)
+def test_initialization_failure(monkeypatch, db_session_factory, failure):
+    uid = _create_user(db_session_factory)
+
+    def bad(method, url, **kw):
+        if failure == "timeout":
+            raise httpx.ReadTimeout("timeout")
+        ref = kw["json"]["reference"]
+        payload = {
+            "status": failure != "error",
+            "data": {
+                "reference": "wrong" if failure == "reference" else ref,
+                "authorization_url": "https://checkout.paystack.com.example.org/foo"
+                if failure == "untrusted"
+                else "https://checkout.paystack.com/foo",
+            },
+        }
+        return httpx.Response(
+            503 if failure == "http" else 200,
+            request=httpx.Request(method, url),
+            json=[] if failure == "invalid" else payload,
+        )
+
+    monkeypatch.setattr(paystack.httpx, "request", bad)
+    from fastapi import HTTPException
+
+    with db_session_factory() as db:
+        with pytest.raises(HTTPException) as err:
+            subscription_service.create_checkout(
+                db, db.get(User, uid), "professional_monthly", "paystack"
+            )
+        assert err.value.status_code == 502
+        assert db.scalar(select(PaymentOrder)).status == "failed"
+
+
+@pytest.mark.parametrize(
+    ("env", "key"), [("dev", ""), ("prod", SECRET), ("production", SECRET)]
+)
+def test_disabled_checkout(db_session_factory, monkeypatch, env, key):
+    from fastapi import HTTPException
+
+    uid = _create_user(db_session_factory)
+    monkeypatch.setattr(settings, "APP_ENV", env)
+    monkeypatch.setattr(settings, "PAYSTACK_SECRET_KEY", key)
+    with db_session_factory() as db:
+        with pytest.raises(HTTPException) as err:
+            subscription_service.create_checkout(
+                db, db.get(User, uid), "professional_monthly", "paystack"
+            )
+        assert err.value.status_code == 503
+        assert db.scalar(select(PaymentOrder)) is None
+
+
+@pytest.mark.parametrize("age", [0, 301, -301])
+def test_timestamp_signature(order, client, monkeypatch, age):
+    uid, ref = order
+    secret = "whsec_synthetic"
+    monkeypatch.setattr(settings, "PAYSTACK_WEBHOOK_SECRET", secret)
+    monkeypatch.setattr(time, "time", lambda: 1800000000)
+    body = json.dumps({"event": "charge.success", "data": charge(ref, uid)}).encode()
+    stamp = str(int(time.time()) - age)
+    digest = hmac.new(
+        secret.encode(), stamp.encode() + b"." + body, hashlib.sha512
+    ).hexdigest()
+    headers = {"Paystack-Signature": f"t={stamp},v1=whk_old:bad,v1=whk_new:{digest}"}
+    assert post(client, charge(ref, uid)).status_code == 401
+    assert client.post(HOOK, content=body + b" ", headers=headers).status_code == 401
+    res = client.post(HOOK, content=body, headers=headers)
+    assert res.status_code == (401 if age else 200)
+    if not age:
+        assert res.json()["status"] == "processed"
+
+
+def test_unsigned_or_unknown_event(client, order, db_session_factory):
+    uid, ref = order
+    for signature in ("", "bad"):
+        assert (
+            client.post(
+                HOOK,
+                json={"event": "charge.success", "data": charge(ref, uid)},
+                headers={"x-paystack-signature": signature},
+            ).status_code
+            == 401
+        )
+    assert (
+        post(client, charge(ref, uid), "transfer.success").json()["status"] == "ignored"
+    )
+    assert post(client, charge("a" * 32, uid)).json()["status"] == "unknown_order"
+    assert _state(db_session_factory, uid)[:3] == ("basic", None, 0)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        {"amount": 30050},
+        {"amount": 30000.0},
+        {"amount": 1},
+        {"amount": None},
+        {"currency": "USD"},
+        {"id": None},
+        {"id": True},
+        {"metadata": {}},
+        {"metadata": {"user_id": "99", "plan_code": "professional_monthly"}},
+        {"metadata": {"user_id": "1", "plan_code": "enterprise_monthly"}},
+    ],
+)
+def test_mismatch_cannot_be_revived(order, client, db_session_factory, change):
+    uid, ref = order
+    assert post(client, charge(ref, uid, **change)).json()["status"] == "rejected"
+    assert post(client, charge(ref, uid)).json()["status"] == "duplicate"
+    tier, expiry, count, stored = _state(db_session_factory, uid, ref)
+    assert (tier, expiry, count, stored.status) == ("basic", None, 0, "rejected")
+
+
+def test_enterprise_price(client, db_session_factory, gateway):
+    uid = _create_user(db_session_factory)
+    ref = _create_order(db_session_factory, uid, "paystack", "enterprise_monthly")
+    assert gateway[0][2]["json"]["amount"] == "500000"
+    assert (
+        post(
+            client,
+            charge(
+                ref,
+                uid,
+                metadata={"user_id": str(uid), "plan_code": "enterprise_monthly"},
+            ),
+        ).json()["status"]
+        == "rejected"
+    )
+    assert _state(db_session_factory, uid)[0] == "basic"
+
+
+def test_duplicate_charge_once(order, client, db_session_factory):
+    uid, ref = order
+    assert (
+        post(client, charge(ref, uid, domain="live")).json()["status"] == "not_settled"
+    )
+    assert (
+        post(client, charge(ref, uid, status="pending")).json()["status"]
+        == "not_settled"
+    )
+    assert post(client, charge(ref, uid)).json()["status"] == "processed"
+    tier, expiry, count, stored = _state(db_session_factory, uid, ref)
+    assert tier == "professional" and expiry and count == 1
+    assert stored.status == "fulfilled" and stored.provider_ref == "123"
+    assert post(client, charge(ref, uid)).json()["status"] == "duplicate"
+    other = _create_order(db_session_factory, uid, "paystack")
+    assert post(client, charge(other, uid)).json()["status"] == "rejected"
+    assert _state(db_session_factory, uid)[:3] == (tier, expiry, 1)
+    login(client, uid)
+    assert client.get(STATUS, params={"reference": ref}).json() == {
+        "status": "fulfilled"
+    }
+
+
+def test_only_owner_can_verify(client, order, db_session_factory, gateway):
+    uid, ref = order
+    assert client.get(STATUS, params={"reference": ref}).status_code == 401
+    login(client, _create_user(db_session_factory, "other@example.com"))
+    assert client.get(STATUS, params={"reference": ref}).status_code == 404
+    assert len(gateway) == 1
+    assert _state(db_session_factory, uid)[:3] == ("basic", None, 0)
+
+
+@pytest.mark.parametrize(
+    "initial",
+    ["pending", "abandoned", "failed", "wrong_reference", "timeout", "domain"],
+)
+def test_status_retry_and_webhook(
+    client, db_session_factory, order, monkeypatch, initial
+):
+    uid, ref = order
+    login(client, uid)
+    data = charge(ref, uid)
+    attempts = [initial, "success"]
+
+    def verify(method, url, **kw):
+        assert (method, url) == (
+            "GET",
+            "https://api.paystack.co/transaction/verify/" + ref,
+        )
+        state = attempts.pop(0)
+        result = dict(data, status=state)
+        if state == "timeout":
+            raise httpx.ReadTimeout("timeout")
+        if state == "wrong_reference":
+            result.update(status="success", reference="b" * 32)
+        if state == "domain":
+            result.update(status="success", domain="live")
+        return httpx.Response(
+            200,
+            request=httpx.Request(method, url),
+            json={"status": True, "data": result},
+        )
+
+    monkeypatch.setattr(paystack.httpx, "request", verify)
+    res = client.get(STATUS, params={"reference": ref, "status": "success"})
+    if initial in {"wrong_reference", "timeout", "domain"}:
+        assert res.status_code == 502
+    else:
+        assert res.json() == {"status": "pending" if initial == "pending" else "failed"}
+    assert _state(db_session_factory, uid)[:3] == ("basic", None, 0)
+    success = client.get(STATUS, params={"reference": ref})
+    assert success.json() == {"status": "fulfilled"}
+    assert success.headers["cache-control"] == "no-store"
+    assert post(client, data).json() == {"status": "duplicate"}
+    assert _state(db_session_factory, uid)[2] == 1

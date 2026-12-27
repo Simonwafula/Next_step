@@ -7,7 +7,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from ..db.models import PaymentOrder, User, UserNotification
-from .pesapal_service import PesapalError, pesapal_service
+from . import paystack_service as paystack
 
 logger = logging.getLogger(__name__)
 
@@ -42,7 +42,6 @@ class SubscriptionService:
                 ],
             },
         }
-        self._providers = {"stripe", "mpesa", "pesapal"}
 
     def list_plans(self) -> list[dict]:
         return list(self._plans.values())
@@ -65,16 +64,16 @@ class SubscriptionService:
     ) -> dict:
         plan = self._require_plan(plan_code)
 
-        if provider not in self._providers:
+        if provider != "paystack":
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Unsupported payment provider",
             )
 
-        if provider == "pesapal" and not pesapal_service.is_configured():
+        if not paystack.configured():
             raise HTTPException(
                 status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
-                detail="Pesapal payments are not configured",
+                detail="Payments are currently unavailable",
             )
 
         # The order fixes what a later settlement must match (AUD-08).
@@ -89,65 +88,18 @@ class SubscriptionService:
         db.add(order)
         db.commit()
         db.refresh(order)
-        checkout_id = order.order_ref
-
-        if provider == "pesapal":
-            return self._start_pesapal_checkout(db, user, order, plan)
-
-        # Placeholder URLs until real provider checkout lands (AUD-09).
-        if provider == "stripe":
-            checkout_url = f"https://checkout.stripe.com/pay/{checkout_id}"
-        else:
-            checkout_url = (
-                "https://payments.nextstep.co.ke/mpesa"
-                f"?checkout_id={checkout_id}&plan={plan_code}"
-            )
-
-        return {
-            "checkout_id": checkout_id,
-            "order_ref": checkout_id,
-            "status": "pending",
-            "provider": provider,
-            "plan_code": plan_code,
-            "amount": plan["amount"],
-            "currency": plan["currency"],
-            "checkout_url": checkout_url,
-            "user_id": user.id,
-        }
-
-    def _start_pesapal_checkout(
-        self,
-        db: Session,
-        user: User,
-        order: PaymentOrder,
-        plan: dict,
-    ) -> dict:
-        """Submit the persisted order to Pesapal and return its payment URL."""
         try:
-            result = pesapal_service.submit_order(
-                order_ref=order.order_ref,
-                amount=order.amount,
-                currency=order.currency,
-                description=f"{plan['name']} - NextStep Careers",
-                email=user.email,
-                full_name=user.full_name,
-                phone_number=getattr(user, "phone", None),
-            )
-        except PesapalError as exc:
+            checkout_url = paystack.initialize(order, user.email)
+        except paystack.PaystackError as exc:
             order.status = "failed"
-            order.failure_reason = str(exc)[:255]
+            order.failure_reason = "Paystack initialization failed"
             db.commit()
-            logger.warning(
-                "Pesapal checkout failed for order %s: %s", order.order_ref, exc
-            )
+            logger.warning("Paystack checkout unavailable for %s", order.order_ref)
             raise HTTPException(
                 status_code=status.HTTP_502_BAD_GATEWAY,
-                detail="Could not start Pesapal checkout. Please try again.",
+                detail="Could not start Paystack checkout. Please try again.",
             ) from exc
 
-        order.provider_ref = result["order_tracking_id"]
-        db.commit()
-        db.refresh(order)
         return {
             "checkout_id": order.order_ref,
             "order_ref": order.order_ref,
@@ -156,9 +108,7 @@ class SubscriptionService:
             "plan_code": order.plan_code,
             "amount": order.amount,
             "currency": order.currency,
-            "checkout_url": result["redirect_url"],
-            "order_tracking_id": result["order_tracking_id"],
-            "user_id": user.id,
+            "checkout_url": checkout_url,
         }
 
     def activate_plan(self, db: Session, user: User, plan_code: str) -> dict:

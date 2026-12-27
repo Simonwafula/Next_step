@@ -4,25 +4,19 @@ This directory contains features that were started but are not part of the Minim
 
 ## Moved Features
 
-### 1. Payment/Subscription System
-**Files:** `services/payment_service.py`, related models
-**Reason:** No validated demand, hardcoded credentials, security risk
-**Dependencies:** M-Pesa API, Stripe (not configured)
-**Restore when:** User research validates premium tier demand + payment provider accounts secured
-
-### 2. LinkedIn Integration
+### 1. LinkedIn Integration
 **Files:** `services/linkedin_service.py`, `db/integration_models.py` (LinkedInProfile)
 **Reason:** No validated demand, OAuth maintenance burden
 **Dependencies:** LinkedIn API credentials
 **Restore when:** Users explicitly request profile import/sync feature
 
-### 3. Calendar Integration (Google/Microsoft)
+### 2. Calendar Integration (Google/Microsoft)
 **Files:** `services/calendar_service.py`, `db/integration_models.py` (CalendarIntegration, CalendarEvent)
 **Reason:** No clear use case, complex OAuth for two providers
 **Dependencies:** Google Calendar API, Microsoft Graph API
 **Restore when:** Interview scheduling or deadline tracking becomes validated need
 
-### 4. ATS Integration Models (partial)
+### 3. ATS Integration Models (partial)
 **Files:** `db/integration_models.py` (ATSIntegration, ATSJobSync, ATSApplicationSync, IntegrationActivityLog)
 **Reason:** Unclear if this is for ingestion (already working) or employer dashboard (not MVP)
 **Dependencies:** None currently

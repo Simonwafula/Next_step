@@ -22,14 +22,14 @@ const session = window.NEXTSTEP_SESSION.createSession({ apiBase });
 const { requestJson } = session;
 const getAuth = () => session.getAuth();
 
-const startUpgradeCheckout = async (authToken, planCode = 'professional_monthly', provider = 'pesapal') => {
+const startUpgradeCheckout = async (authToken, planCode = 'professional_monthly') => {
     const checkout = await requestJson(`${apiBase}/users/subscription/checkout`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${authToken}`,
         },
-        body: JSON.stringify({ plan_code: planCode, provider }),
+        body: JSON.stringify({ plan_code: planCode, provider: 'paystack' }),
     });
     window.location.href = checkout.checkout_url;
 };

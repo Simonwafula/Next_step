@@ -187,7 +187,7 @@ def test_dashboard_upgrade_button_uses_checkout_and_no_inline_handlers():
     assert 'aria-pressed="true"' in html
     assert "/users/subscription/checkout" in js
     assert "plan_code: 'professional_monthly'" in js
-    assert "provider: 'pesapal'" in js
+    assert "provider: 'paystack'" in js
     assert "index.html#results" not in js
     assert "data-edit-profile" in js
     assert "data-dashboard-action" in js
@@ -208,7 +208,7 @@ def test_career_tools_expose_provenance_auth_header_and_plan_details():
         assert "data-auth-user" in html
         assert "/users/subscription/plans" in js
         assert "intelligence_provenance" in js
-        assert "provider = 'pesapal'" in js
+        assert "provider: 'paystack'" in js
         assert "Upgrade to Professional" in js
 
     skills_html = (FRONTEND / "skills-gap-scan.html").read_text(encoding="utf-8")
@@ -240,10 +240,11 @@ def test_payment_callback_has_metadata_reference_retry_and_support():
     assert 'id="retryBtn"' in html
     assert 'id="paymentReference"' in html
     assert "hello@nextstep.co.ke" in html
-    assert "checkStatus(" in html
-    assert "/payments/pesapal/status" in html
-    assert "OrderTrackingId" in html
-    assert "OrderMerchantReference" in html
+    assert "js/payment-callback.js" in html
+    js = (FRONTEND / "js/payment-callback.js").read_text(encoding="utf-8")
+    assert "checkStatus(" in js
+    assert "/payments/paystack/status" in js
+    assert "params.get('reference')" in js
     assert "js/navigation.js" in html
 
 

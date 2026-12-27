@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment result - NextStep Careers</title>
     <meta name="description" content="Check the status of your NextStep Careers Professional subscription payment.">
+    <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://nextstep.co.ke/payment-callback.html">
@@ -45,8 +46,7 @@
             <div class="container" style="max-width: 720px;">
                 <div class="auth-card" style="margin: 0 auto;">
                     <h1 id="paymentTitle">Checking your payment</h1>
-                    <p class="auth-subtext" id="paymentMessage" role="status" aria-live="polite">Please wait while we confirm your payment with Pesapal...</p>
-                    <p class="panel-note" id="paymentDetail"></p>
+                    <p class="auth-subtext" id="paymentMessage" role="status" aria-live="polite">Please wait while we confirm your payment with Paystack…</p>
                     <p class="panel-note" id="paymentReference" hidden></p>
                     <div class="quick-actions-grid" style="margin-top: 16px;">
                         <button class="solid-btn" type="button" id="retryBtn" hidden>Check payment status again</button>
@@ -64,108 +64,6 @@
 
     <script src="js/sanitize.js"></script>
     <script src="js/session.js"></script>
-    <script>
-        const apiBase = document.body.dataset.apiBase || '/api';
-        const params = new URLSearchParams(window.location.search);
-        const titleEl = document.getElementById('paymentTitle');
-        const messageEl = document.getElementById('paymentMessage');
-        const detailEl = document.getElementById('paymentDetail');
-        const referenceEl = document.getElementById('paymentReference');
-        const retryBtn = document.getElementById('retryBtn');
-
-        const show = (title, message, detail = '') => {
-            titleEl.textContent = title;
-            messageEl.textContent = message;
-            detailEl.textContent = detail;
-        };
-
-        const trackingId = params.get('OrderTrackingId') || params.get('orderTrackingId');
-        const merchantReference = params.get('OrderMerchantReference') || params.get('merchantReference');
-        const cancelled = params.get('status') === 'cancelled';
-
-        if (trackingId || merchantReference) {
-            referenceEl.hidden = false;
-            referenceEl.textContent = [
-                merchantReference ? `Order reference: ${merchantReference}` : '',
-                trackingId ? `Pesapal tracking id: ${trackingId}` : '',
-            ].filter(Boolean).join(' · ');
-        }
-
-        const checkStatus = async (isRetry = false) => {
-            if (isRetry) {
-                retryBtn.disabled = true;
-                show('Checking your payment again', 'Contacting Pesapal for the latest status...');
-            }
-            const query = new URLSearchParams({
-                orderTrackingId: trackingId,
-                merchantReference,
-            });
-            try {
-                const response = await fetch(`${apiBase}/payments/pesapal/status?${query}`, {
-                    credentials: 'same-origin',
-                });
-                const data = await response.json().catch(() => ({}));
-                if (!response.ok) {
-                    throw new Error(data.detail || 'Could not verify payment');
-                }
-                const fulfilled =
-                    data.status === 'processed' ||
-                    (data.status === 'duplicate' && data.order_status === 'fulfilled');
-                if (fulfilled) {
-                    retryBtn.hidden = true;
-                    show(
-                        'Payment successful',
-                        'Your subscription is active. Thank you for upgrading with NextStep Careers.',
-                        data.plan_code ? `Plan: ${data.plan_code.replace(/_/g, ' ')}` : '',
-                    );
-                } else if (data.status === 'not_settled') {
-                    retryBtn.hidden = false;
-                    show(
-                        'Payment not completed yet',
-                        'Pesapal has not confirmed this payment as completed. If you paid, wait a moment and check again.',
-                        data.payment_status ? `Status: ${data.payment_status}` : '',
-                    );
-                } else if (data.status === 'rejected') {
-                    retryBtn.hidden = true;
-                    show(
-                        'Payment could not be verified',
-                        'The payment details did not match your order. No subscription was activated. Please contact support with your payment reference.',
-                        data.reason ? `Reason: ${data.reason}` : '',
-                    );
-                } else {
-                    retryBtn.hidden = false;
-                    show(
-                        'Payment status unavailable',
-                        'We could not find this order. If you were charged, contact support with your payment reference.',
-                    );
-                }
-            } catch (error) {
-                retryBtn.hidden = false;
-                show(
-                    'Could not verify payment',
-                    error.message || 'Please check your dashboard or try again shortly.',
-                );
-            } finally {
-                retryBtn.disabled = false;
-            }
-        };
-
-        retryBtn.addEventListener('click', () => checkStatus(true));
-
-        if (cancelled) {
-            show(
-                'Payment cancelled',
-                'Your payment was not completed. You can try upgrading again from the dashboard or a premium feature.',
-            );
-        } else if (!trackingId || !merchantReference) {
-            show(
-                'Payment reference missing',
-                'We could not find a Pesapal payment reference in this link. If you completed a payment, check your dashboard or contact support.',
-            );
-        } else {
-            retryBtn.hidden = true;
-            checkStatus();
-        }
-    </script>
+    <script src="js/payment-callback.js"></script>
 </body>
 </html>

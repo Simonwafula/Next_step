@@ -105,7 +105,7 @@ class SkillsGapScanRequest(BaseModel):
 
 class SubscriptionCheckoutRequest(BaseModel):
     plan_code: str = "professional_monthly"
-    provider: str = "stripe"
+    provider: str = "paystack"
 
 
 class SubscriptionActivationRequest(BaseModel):
@@ -178,8 +178,8 @@ async def activate_subscription(
 ):
     """Manually grant a plan (administrators only).
 
-    Paid access for customers is granted only by the signed payment-provider
-    webhooks. Self-service activation let any signed-in user upgrade without
+    Paid access for customers is granted only by verified Paystack
+    payments. Self-service activation let any signed-in user upgrade without
     paying (AUD-08), so this endpoint is now an operator tool that targets
     ``user_id`` (defaulting to the calling administrator).
     """

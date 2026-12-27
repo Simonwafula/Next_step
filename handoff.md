@@ -1,5 +1,13 @@
 # Handoff
 
+## PAY-02 · 2026-12-27
+
+`feat/PAY-02-paystack-only` on `e12408b` replaces all payment integrations with Paystack hosted card and mobile money checkout. No deployment or production payment was performed. A sandbox checkout initialized and a separate successful M-Pesa test settled once through two verification calls. The local callback passed. Paystack's browser verification page prevented automated hosted checkout completion.
+
+Ruff check and format passed. The isolated SQLite suite on 5a1f5cf with the payment patch had 799 passed. The payment, paywall and frontend tests on the release branch had 51 passed. Node callback, frontend audit and seeker flow checks passed. Chromium verified the local callback with simulated responses.
+
+Use a public HTTPS staging deployment and isolated database to verify the hosted checkout and signed webhook delivery. Reconcile prior pending orders before cutover. Production requires a live key and separate webhook configuration. See [payments](docs/payments.md). Keep private environment values out of Git.
+
 ## FE-01 · 2026-12-27
 
 Committed the pending frontend audit fixes on `feat/FE-01-frontend-audit-fixes`, stacked on SEO-03 `e0178ef`. The public job detail API returns `posted_at` and safe action links (`action`, `apply_url`) from `services/job_links`; career pathways and skills-gap scan return provenance and salary sample fields; auth callback, job detail, dashboard and payment callback use external scripts and event listeners; Google sign-in keeps a same-site `?next=` across the round trip; upgrade buttons call `/users/subscription/checkout` with `professional_monthly` and Pesapal.

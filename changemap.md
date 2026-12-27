@@ -1,5 +1,17 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## PAY-02 · 2026-12-27
+
+PAY-02 moved from open to implemented on `feat/PAY-02-paystack-only`. Paystack is the only gateway. Checkout uses the existing order model and hosted mobile money or card payment. Both an authenticated owner status check and a signed charge event can settle the order once. The production guard rejects test keys. Removed alternate routes, configuration, unused provider clients and the archived payment prototype. No database migration or production restart.
+
+Ruff check and format passed. The isolated SQLite suite on 5a1f5cf with the payment patch had 799 passed. The payment, paywall and frontend tests on the release branch had 51 passed. Node callback, frontend audit and seeker flow checks passed. Chromium verified the local callback with simulated responses.
+
+Provider test mode accepted a KES 300 hosted checkout and returned its reference, amount and plan. A separate sandbox M-Pesa charge using Paystack's documented test number succeeded. Verifying twice granted one synthetic Professional subscription and produced one notification. No real funds or production rows were used.
+
+BLOCKED for AUD-09 end-to-end verification. Hosted Chromium stopped at “Performing security verification”. The provider API succeeded independently. The test endpoint list was empty and no isolated public staging origin was available. Use a public HTTPS staging deployment and isolated database to verify the hosted checkout and signed webhook delivery. Reconcile prior pending orders before cutover. Production requires a live key and separate webhook configuration. See [payment setup](docs/payments.md).
+
+Git SSH reported `git@github.com: Permission denied (publickey).` The GitHub connector supports publishing the same tree. The branch starts from the published FE-01 tip `e12408b` to exclude the unrelated, unpublished local frontend follow-up.
+
 ## OPS-24 · 2026-12-22
 
 Rebuilt 2,823 active job vectors with e5-small-v2 and the passage prefix in batches of eight. The service role now has SELECT on the embedding model registry. A private PostgreSQL archive of the prior registry and vectors passed checksum and archive read checks before replacement. The rebuild replaced 505 existing vectors. Read-only verification found 2,823 distinct eligible jobs with finite 384-dimensional unit vectors and zero missing. Another 129 active jobs had no usable description.
