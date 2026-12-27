@@ -398,6 +398,11 @@ class User(Base):
     subscription_expires: Mapped[datetime | None] = mapped_column(
         DateTime, nullable=True
     )
+    # Incremented on sign-out and password change so previously issued JWTs
+    # (access and refresh) stop working server-side.
+    token_version: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", nullable=False
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     last_login: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
 

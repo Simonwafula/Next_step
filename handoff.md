@@ -2120,3 +2120,15 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - `_verify_stripe_signature` implements Stripe `t=...,v1=...` (signs `f"{ts}."+payload`, multi-v1 rotation, 300s staleness tolerance); M-Pesa plain-HMAC unchanged. `test_aud09_stripe_signature.py` (6 tests) + updated `test_payment_webhooks.py` Stripe helper → 26 passed; ruff clean.
 - Still pending AUD-09: real Stripe/M-Pesa checkout URLs in provider test envs (needs owner credentials).
 - All local commits: DS-09 d5fe253, DS-11 33e2ca2, DS-12 3b3a34d, AUD-09 1647825. `git push` blocked (`Permission denied (publickey)`) — record local heads; push when SSH access restored.
+
+## 2026-12-27 — AUD-37 audit top-5 fixes (partial)
+
+- Branch: `feat/AUD-37-audit-top5-fixes`, worktree `/tmp/opencode/aud37`, rebased on `main` @ `455b4fd`. Includes `2d0cdd3` from `feat/audit-remediation-2026-12-27` (another session's assessment authorization fix).
+- Context found this session: the live checkout moved to `main` (PAY-03 deploy). My uncommitted auth work was preserved in `stash@{0}` and in the uncommitted worktree `/home/nextstep.co.ke/.cache/audit-remediation-20261227`. I copied it read-only into the AUD-37 worktree. I did not modify the live checkout or that worktree.
+- Done: fixes 1-3 (assessment authz via `2d0cdd3`; refresh-token removal and `token_version` revocation with migration `a7b8c9d0e1f2`; intelligence routes and `/api/ingestion/status` admin-only, generic error); fix 5 partial (rank before paging over a 200-row window); fix 4 partial (max-only salary rows).
+- Open from the top 5: fix 4 persisted low-confidence events, confidence coverage, small-sample weekly guard, dead query, LMI currency split; fix 5 active-job filters, recommend.py stale demand/overlap/embedding cache, two-period trends, incremental skill trends.
+- Retired: Pesapal status hardening (Pesapal not on main; Paystack is the only provider per the AGENTS.md change).
+- AGENTS.md change: AUD-09 is now Paystack-only (PAY-02) for card and M-Pesa. Not implemented in this pass.
+- Deploy notes: run `alembic upgrade head` (adds `users.token_version`) before restart. Existing access and refresh cookies stay valid until users sign in again after the column exists (default 0 matches existing tokens). Frontend no longer reads a refresh token from JSON, so old localStorage refresh tokens are dropped on next save.
+- Checks: `ruff check backend` and `ruff format --check backend` pass (ruff 0.14.14 installed to `/tmp/audit37-tools`). Targeted pytest over auth, sessions, assessments, route protection, intelligence, search, rank-before-page, salary, ranking, embedding, public health, Google OAuth and employer access: 221 passed and 1 failed in one run (`test_ranking_trainer.py::test_train_ranking_model_success`, the fallback fail-closed behavior from `2d0cdd3`). That test was then updated and `test_ranking_trainer.py` re-run: 6 passed. The full suite was not run end to end.
+- Push: pending. Record remote head after `git push`.

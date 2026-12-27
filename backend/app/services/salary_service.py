@@ -1,6 +1,6 @@
 from dataclasses import dataclass
 
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from ..db.models import JobPost, TitleNorm
@@ -51,9 +51,14 @@ class MarketSalarySample:
 
 
 def _salary_value(salary_min: float | None, salary_max: float | None) -> float | None:
-    """Midpoint of the posted range; the lower bound if there is no upper bound."""
-    if salary_min is None:
+    """Midpoint when both bounds exist; otherwise the one bound that is stored.
+
+    AUD-37: max-only postings are valid salary evidence, so they are not dropped.
+    """
+    if salary_min is None and salary_max is None:
         return None
+    if salary_min is None:
+        return float(salary_max)
     if salary_max is not None and salary_max >= salary_min:
         return (float(salary_min) + float(salary_max)) / 2
     return float(salary_min)
@@ -125,7 +130,9 @@ class SalaryService:
             )
             .select_from(JobPost)
             .join(TitleNorm, TitleNorm.id == JobPost.title_norm_id, isouter=True)
-            .where(JobPost.salary_min.is_not(None))
+            .where(
+                or_(JobPost.salary_min.is_not(None), JobPost.salary_max.is_not(None))
+            )
             .where(currency_col == currency_code)
         )
         rows: list[tuple[str, str | None, float]] = []

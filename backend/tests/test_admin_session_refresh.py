@@ -93,10 +93,10 @@ def test_expired_token_is_renewed_and_request_retried():
     assert out["results"] == [{"url": "/api/admin/overview"}]
     refreshes = _refreshes(out)
     assert len(refreshes) == 1
-    assert refreshes[0]["body"] == "refresh_token=r1"
+    assert refreshes[0]["body"] is None
     assert out["calls"][-1]["auth"] == "Bearer new"
     assert out["stored"]["access_token"] == "new"
-    assert out["stored"]["refresh_token"] == "r2"
+    assert "refresh_token" not in out["stored"]
 
 
 def test_valid_token_needs_no_refresh():
@@ -157,10 +157,11 @@ def test_refresh_endpoint_accepts_stored_refresh_token(db_session_factory, monke
             },
         )
         assert reg.status_code == 200, reg.text
+        assert "refresh_token" not in reg.json()
+        refresh_token = reg.cookies.get(settings.AUTH_COOKIE_REFRESH_NAME)
+        assert refresh_token
         client.cookies.clear()
-        resp = client.post(
-            "/api/auth/refresh", data={"refresh_token": reg.json()["refresh_token"]}
-        )
+        resp = client.post("/api/auth/refresh", data={"refresh_token": refresh_token})
         assert resp.status_code == 200, resp.text
         new_access = resp.json()["access_token"]
         client.cookies.clear()

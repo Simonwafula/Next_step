@@ -183,15 +183,15 @@ def test_train_ranking_model_success(db_session_factory):
     db.commit()
 
     result = train_ranking_model(db, days_back=30)
-    assert result["success"] is True
+    # Without serve-time search logs the fallback model fails closed (AUDIT-2026-12-27):
+    # it is counted and reported but never promoted or saved.
+    assert result["success"] is False
+    assert result["promoted"] is False
     assert result["examples_total"] > 15  # Positives + negatives
     assert result["examples_positive"] == 15
-    assert result["trained_at"] is not None
 
-    # Check model file exists
     info = get_model_info()
-    assert info["exists"] is True
-    assert info["size_bytes"] > 0
+    assert info["exists"] is False
 
 
 def test_ranking_fallback_fails_closed_without_serving_logs():

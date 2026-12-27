@@ -4,7 +4,6 @@ class AuthManager {
         this.baseURL = CONFIG.API_BASE_URL;
         this.token = localStorage.getItem(CONFIG.STORAGE_KEYS.USER_TOKEN);
         this.user = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEYS.USER_DATA) || 'null');
-        this.refreshToken = localStorage.getItem(CONFIG.STORAGE_KEYS.REFRESH_TOKEN);
         
         // Set up axios interceptors for authentication
         this.setupInterceptors();
@@ -52,9 +51,9 @@ class AuthManager {
     async register(userData) {
         try {
             const response = await axios.post(`${this.baseURL}/auth/register`, userData);
-            const { access_token, refresh_token, user } = response.data;
-            
-            this.setAuthData(access_token, refresh_token, user);
+            const { access_token, user } = response.data;
+
+            this.setAuthData(access_token, user);
             this.showNotification('Registration successful! Welcome to Next_KE!', 'success');
             
             return { success: true, user };
@@ -72,9 +71,9 @@ class AuthManager {
             formData.append('password', password);
             
             const response = await axios.post(`${this.baseURL}/auth/login`, formData);
-            const { access_token, refresh_token, user } = response.data;
-            
-            this.setAuthData(access_token, refresh_token, user);
+            const { access_token, user } = response.data;
+
+            this.setAuthData(access_token, user);
             this.showNotification(`Welcome back, ${user.full_name}!`, 'success');
             
             return { success: true, user };
@@ -86,18 +85,11 @@ class AuthManager {
     }
 
     async refreshAccessToken() {
-        if (!this.refreshToken) {
-            throw new Error('No refresh token available');
-        }
-
         try {
-            const formData = new FormData();
-            formData.append('refresh_token', this.refreshToken);
-            
-            const response = await axios.post(`${this.baseURL}/auth/refresh`, formData);
-            const { access_token, refresh_token, user } = response.data;
-            
-            this.setAuthData(access_token, refresh_token, user);
+            const response = await axios.post(`${this.baseURL}/auth/refresh`);
+            const { access_token, user } = response.data;
+
+            this.setAuthData(access_token, user);
             return access_token;
         } catch (error) {
             this.logout();
@@ -140,13 +132,12 @@ class AuthManager {
         }
     }
 
-    setAuthData(accessToken, refreshToken, user) {
+    setAuthData(accessToken, user) {
         this.token = accessToken;
-        this.refreshToken = refreshToken;
         this.user = user;
-        
+
         localStorage.setItem(CONFIG.STORAGE_KEYS.USER_TOKEN, accessToken);
-        localStorage.setItem(CONFIG.STORAGE_KEYS.REFRESH_TOKEN, refreshToken);
+        localStorage.removeItem(CONFIG.STORAGE_KEYS.REFRESH_TOKEN);
         localStorage.setItem(CONFIG.STORAGE_KEYS.USER_DATA, JSON.stringify(user));
         
         // Update UI
@@ -155,7 +146,6 @@ class AuthManager {
 
     clearAuthData() {
         this.token = null;
-        this.refreshToken = null;
         this.user = null;
         
         localStorage.removeItem(CONFIG.STORAGE_KEYS.USER_TOKEN);

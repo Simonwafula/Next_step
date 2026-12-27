@@ -45,7 +45,8 @@
                 if (!ok) {
                     throw new Error(data.detail || 'Google sign-in failed');
                 }
-                window.localStorage.setItem('nextstep_auth', JSON.stringify(data));
+                const { refresh_token: _drop, ...sessionData } = data;
+                window.localStorage.setItem('nextstep_auth', JSON.stringify(sessionData));
                 const user = data.user || {};
                 const pendingRaw = window.sessionStorage.getItem(pendingKey);
                 window.sessionStorage.removeItem(pendingKey);

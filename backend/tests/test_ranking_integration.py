@@ -75,7 +75,11 @@ def test_training_pipeline_integration(db_session_factory):
     # Train model (should succeed with 10 positive samples and negatives)
     result = train_ranking_model(db_session, days_back=30)
 
-    assert result["success"] is True
+    # Job-attribute fallback data has no serve-time holdout, so the gate must
+    # refuse promotion rather than save an unevaluated model (DS-03).
+    assert result["success"] is False
+    assert result["promoted"] is False
+    assert result["gate"]["passed"] is False
     assert result["examples_positive"] == 10
     assert result["examples_total"] >= 10
     assert "model_path" in result

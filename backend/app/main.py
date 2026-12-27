@@ -1,6 +1,6 @@
 from datetime import datetime, timedelta
 
-from fastapi import FastAPI, Request, Response
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from sqlalchemy import func, select, text
@@ -23,7 +23,8 @@ from .core.config import settings
 from .core.logging_config import get_logger, logging_middleware, setup_logging
 from .core.rate_limiter import rate_limit_middleware
 from .db.database import DATABASE_URL, SessionLocal, init_db
-from .db.models import JobPost, Organization
+from .db.models import JobPost, Organization, User
+from .services.auth_service import require_admin
 from .webhooks.whatsapp import router as whatsapp_router
 
 setup_logging()
@@ -131,8 +132,8 @@ def public_health(response: Response):
 
 
 @app.get("/api/ingestion/status")
-def ingestion_status():
-    """Get current ingestion status and metrics"""
+def ingestion_status(current_user: User = Depends(require_admin())):
+    """Get current ingestion status and metrics (administrators only)"""
     db = SessionLocal()
     try:
         now = datetime.utcnow()
@@ -223,10 +224,11 @@ def ingestion_status():
             },
         }
     except Exception as e:
+        logger.error("Ingestion status failed: %s", type(e).__name__)
         return {
             "status": "error",
             "timestamp": datetime.utcnow().isoformat(),
-            "error": str(e),
+            "error": "Ingestion status is unavailable",
         }
     finally:
         db.close()

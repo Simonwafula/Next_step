@@ -131,7 +131,8 @@ let trackedJobIds = new Set();
 let currentJobAlerts = [];
 
 const saveAuth = (payload) => {
-    localStorage.setItem(authStorageKey, JSON.stringify(payload));
+    const { refresh_token: _drop, ...sessionData } = payload || {};
+    localStorage.setItem(authStorageKey, JSON.stringify(sessionData));
 };
 
 const getAuth = () => session.getAuth();

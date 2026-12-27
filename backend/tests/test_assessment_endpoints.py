@@ -117,7 +117,9 @@ def seeded_role_family(db_session_factory):
     db.close()
 
 
-def _create_admin(db_session_factory, monkeypatch, email: str = "admin.assess@example.com") -> int:
+def _create_admin(
+    db_session_factory, monkeypatch, email: str = "admin.assess@example.com"
+) -> int:
     admin_id = _create_user(db_session_factory, email)
     monkeypatch.setattr(settings, "ADMIN_EMAILS", email)
     return admin_id
@@ -268,12 +270,16 @@ def test_repeat_answer_rejected_and_stored_answer_unchanged(
     assert second.status_code == 409, second.text
     db = db_session_factory()
     try:
-        answers = db.execute(
-            select(AssessmentSessionAnswer).where(
-                AssessmentSessionAnswer.session_id == session_id,
-                AssessmentSessionAnswer.question_id == first_q["id"],
+        answers = (
+            db.execute(
+                select(AssessmentSessionAnswer).where(
+                    AssessmentSessionAnswer.session_id == session_id,
+                    AssessmentSessionAnswer.question_id == first_q["id"],
+                )
             )
-        ).scalars().all()
+            .scalars()
+            .all()
+        )
         assert len(answers) == 1
         assert answers[0].selected_index == 0
         assert answers[0].is_correct is True
@@ -301,11 +307,15 @@ def test_answer_rejects_out_of_range_selected_index(
     assert response.status_code == 422, response.text
     db = db_session_factory()
     try:
-        stored = db.execute(
-            select(AssessmentSessionAnswer).where(
-                AssessmentSessionAnswer.session_id == session_id
+        stored = (
+            db.execute(
+                select(AssessmentSessionAnswer).where(
+                    AssessmentSessionAnswer.session_id == session_id
+                )
             )
-        ).scalars().all()
+            .scalars()
+            .all()
+        )
         assert stored == []
     finally:
         db.close()
@@ -403,7 +413,9 @@ def test_unknown_role_family_returns_error(db_session_factory, professional_user
     assert response.status_code == 422
 
 
-def _complete_assessment_for(user_id: int, db_session_factory, seeded_role_family) -> int:
+def _complete_assessment_for(
+    user_id: int, db_session_factory, seeded_role_family
+) -> int:
     app = _create_test_app(db_session_factory, user_id)
     with TestClient(app) as client:
         session = client.post(
@@ -444,11 +456,15 @@ def test_cross_user_submit_answer_rejected_and_does_not_write(
     assert response.status_code == 404, response.text
     db = db_session_factory()
     try:
-        answers = db.execute(
-            select(AssessmentSessionAnswer).where(
-                AssessmentSessionAnswer.session_id == session_id
+        answers = (
+            db.execute(
+                select(AssessmentSessionAnswer).where(
+                    AssessmentSessionAnswer.session_id == session_id
+                )
             )
-        ).scalars().all()
+            .scalars()
+            .all()
+        )
     finally:
         db.close()
     assert answers == []

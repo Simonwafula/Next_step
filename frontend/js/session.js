@@ -8,7 +8,13 @@
 
         const getAuth = () => {
             try {
-                return JSON.parse(store.getItem(storageKey) || 'null');
+                const auth = JSON.parse(store.getItem(storageKey) || 'null');
+                if (auth && typeof auth === 'object' && 'refresh_token' in auth) {
+                    // Refresh tokens live only in the httponly cookie.
+                    delete auth.refresh_token;
+                    store.setItem(storageKey, JSON.stringify(auth));
+                }
+                return auth;
             } catch (error) {
                 return null;
             }
@@ -43,14 +49,9 @@
             if (!inFlight) {
                 inFlight = (async () => {
                     const auth = getAuth();
-                    const body = new URLSearchParams();
-                    if (auth && auth.refresh_token) {
-                        body.set('refresh_token', auth.refresh_token);
-                    }
                     const response = await doFetch(`${apiBase}/auth/refresh`, {
                         method: 'POST',
                         credentials: 'same-origin',
-                        body,
                     });
                     if (!response.ok) {
                         if (response.status !== 401 && response.status !== 403) {
@@ -61,7 +62,9 @@
                     const payload = await response.json().catch(() => null);
                     if (!payload?.access_token) throw new Error('Invalid session response.');
                     if (signingOut || getAuth()?.access_token !== auth?.access_token) return null;
-                    store.setItem(storageKey, JSON.stringify({ ...(auth || {}), ...payload }));
+                    const merged = { ...(auth || {}), ...payload };
+                    delete merged.refresh_token;
+                    store.setItem(storageKey, JSON.stringify(merged));
                     return payload.access_token;
                 })()
                     .finally(() => {
