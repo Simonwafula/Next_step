@@ -3,6 +3,11 @@
 **Date:** 2026-02-15
 **Decision:** Pivot from university partnerships to direct-to-consumer freemium model
 
+> **Historical plan note (2026-12-27):** This records the strategic decision and target
+> metrics. Not every premium feature listed below is live (for example CV builder,
+> WhatsApp alerts, and interview prep are not shipped). Current verified capabilities and
+> gaps are in `docs/feature-review.md`.
+
 ---
 
 ## Why We Pivoted

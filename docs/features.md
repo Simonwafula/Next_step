@@ -1,45 +1,39 @@
 # Features
 
-## Done
-- Skill and course-based job search with filters.
-- Job ingestion from ATS boards (Greenhouse, Lever) and RSS feeds.
-- Government career-page monitoring pipeline (HTML ingest + scheduled workers).
-- **High-Precision Normalization**: Production-ready modules for Titles, Companies, Locations, and Skills.
-- **SkillNER Upgrade**: SkillNER-backed skill extraction with mapping, evidence spans, and custom skill expansion.
-- **Evidence Extractors**: SkillNER-style evidence/confidence extraction for education, experience, seniority, and task statements.
-- **Deduplication Engine**: MinHash + LSH based deduplication for clean datasets.
-- **Production Schema**: Migrated to PostgreSQL with `pgvector`, `pg_trgm`, and `unaccent` support.
-- **Semantic Embeddings**: Full integration with `intfloat/e5-small-v2` for high-quality retrieval.
-- **Data Parsers**: Robust salary and date standardization logic.
-- FastAPI endpoints for search, recommendations, and admin ingestion.
-- Email/password auth with JWT tokens.
-- Google OAuth sign-in and password reset flow.
-- Frontend landing + search UI with auth modals and account overview.
-- Admin dashboard with KPIs, source snapshot, and ingestion actions.
-- User dashboard with recommendations, saved roles, applications, and notifications.
-- dbt models for basic LMI aggregates.
+Status reviewed: 2026-12-27 against `main` commit `7ae2732`.
+For the full feature-by-feature matrix, evidence, gaps, and operator verification list, see
+[`docs/feature-review.md`](feature-review.md).
 
-## Partial / In Progress
-- Personalized recommendations (basic matching; deeper personalization pending).
-- Automated workflows and scrapers (operational but needs broader coverage).
-- Notifications (email/WhatsApp hooks exist; delivery logic is stubbed).
-- Analytics dashboards endpoints for admin/user views (T-403).
-- Incremental ingestion updates and drift monitoring (T-601/T-602).
+## Live user-facing features
 
-## Planned / Future
-- Full NLP skill extraction and richer role matching.
-- Employer accounts and verified recruiter tools.
-- Saved searches, alerts, and application tracking UX.
-- Advanced analytics dashboards and benchmarking (Metabase + LMI).
-- Expanded data sources (private sector boards, international roles).
-- Subscription billing and premium tiers.
-- Signals pipeline (tenders, task→role mapping, hiring signals, evidence tracking).
-- Regression tests and operational runbook hardening.
+- **Public job search** with keyword, degree/course, skill, location, seniority, facets, pagination, and ranked results.
+- **Public job detail** page with publisher date (or "First seen by NextStep"), match explanation, and Apply / View listing destination labels.
+- **Guest application redirect** (`/r/apply/{id}`) with lightweight analytics logging.
+- **Guided search modes** (`explore`, `match`, `advance`) for signed-in users, backed by role baselines.
+- **Accounts**: email/password signup and sign-in, session refresh, sign-out, password reset request/confirm, and Google OAuth (requires production credentials).
+- **Seeker dashboard**: profile snapshot/editing (name, role, experience level, education, skills, primary location, career goals, LinkedIn URL), saved jobs, application tracker/Kanban, recommendations, market fit, job-alert CRUD, activity feed, momentum chart, notifications list, beta progress panel.
+- **Job alerts** can be created, updated, and deleted. Delivery scheduling is not active in the systemd deployment yet; see the review.
+- **Professional plan tools**: skills gap scan and career pathways, with salary/intelligence provenance notes and upgrade prompts.
+- **AI career advice** on the dashboard, via configured LLM provider(s); degrades to a not-configured message when no provider key is available.
+- **Paystack checkout**: pending order, hosted checkout, callback status check, signed webhook fulfilment, one-time 30-day entitlement, and paywall on premium routes.
+- **Beta program**: 50-slot signup, participant progress bound to the signed-in account, and admin-only metrics/roster/activity views.
+- **Admin and management consoles**: ingestion/source/run visibility, maintenance actions, deduplication/taxonomy/moderation/analytics, users and billing views, company/vacancy/role/requirement/market directory views.
+- **Operator pipeline**: scraping, normalization, dedupe, embeddings, analytics, ranking and drift CLIs/timers under `deploy/systemd/`.
 
-## Proposed / Under Consideration
-- Source health monitoring with uptime checks, change detection, and auto-disable on repeated failures.
-- Data quality scoring with a manual review queue for noisy sources.
-- Resume import (PDF/Doc) with structured profile extraction.
-- Geo-aware search with commute filters and county-level salary insights.
-- Public API keys with rate limits for partners and researchers.
-- Government PDF ingestion with OCR for gazette-style postings.
+## Partial, backend-only, or not yet live
+
+- **Profile editing** is basic: no CV upload, no LinkedIn import/sync, and limited fields in the form.
+- **In-app notifications** are stored and listed, but email/WhatsApp delivery and read-state UI are not implemented.
+- **Job alert delivery** is only a Celery task; production uses systemd timers with no Celery worker, so alerts do not currently send.
+- **WhatsApp** outbound helper exists for configured/admin use; inbound `/whatsapp/webhook` is not proxied publicly and is not TwiML-compatible.
+- **Assessments/verification**, **employer candidate ranking/shortlists/ratings**, **candidate evidence**, and **Career Insights API** are mounted and tested backend surfaces without a current frontend.
+- **AI CV builder, cover letters, interview questions** in `career_tools_service.py` are mock/unrouted and should not be advertised.
+- **Beta welcome emails, WhatsApp messages, lifecycle nudges, `jobs_secured`, and lifetime-premium reward** are stubbed or missing.
+- **LinkedIn/calendar/ATS integrations** live in `later_features/` outside the import path and are not mounted.
+
+## Historical or retired
+
+- `docs/product.md` describes the legacy CareerSearch design.
+- `docs/integrations.md` describes unimplemented `/api/v1/integrations/*` endpoints.
+- Older payment-provider paths are retired; current checkout is Paystack only (see `docs/payments.md`).
+- See `docs/feature-review.md` for the retired/deferred inventory and `docs/feature-todo.md` for the prioritized backlog of legacy aspirations worth adopting.

@@ -1,522 +1,115 @@
-# Next Step - Complete Guide for Non-Technical Users
-
-## What Is Next Step?
-
-**Next Step is like Google for jobs in Kenya, combined with a career coach.**
-
-Instead of searching job sites one by one (BrighterMonday, LinkedIn, Indeed, etc.), Next Step brings all jobs together in ONE place. Then it does something special: **it translates your skills and education into matching job opportunities.**
-
----
-
-## The Problem It Solves
-
-### Before Next Step:
-```
-You: "I studied economics. What jobs can I get?"
-    ↓
-You search BrighterMonday... browse 50 pages
-You search LinkedIn... browse 30 more pages  
-You search Indeed... browse 40 more pages
-    ↓
-You see the SAME jobs multiple times (duplicates)
-You don't know which jobs match your skills
-You have no idea what salary to expect
-    ↓
-Result: Frustration and wasted time
-```
-
-### With Next Step:
-```
-You: "I studied economics"
-    ↓
-Next Step:
-  • Searches 102,000+ jobs instantly
-  • Removes duplicates automatically
-  • Shows you: "These 15 jobs match economics graduates"
-  • Tells you: "Average salary is KES 120,000"
-  • Shows: "Top skills employers want: Data Analysis, Research, Excel"
-    ↓
-Result: You find relevant jobs in minutes, not hours
-```
-
----
-
-## Who Is It For?
-
-| User Type | What They Need | How Next Step Helps |
-|-----------|---------------|---------------------|
-| **Students** | "What career can I have with my degree?" | Type your degree → see matching careers, required skills, salary expectations |
-| **Fresh Graduates** | "What entry-level jobs exist?" | Filter by "Entry level" → see junior positions across all industries |
-| **Job Seekers** | "Find me relevant jobs" | Search by skills → get matched jobs without duplicates |
-| **Career Changers** | "Can I switch from teaching to HR?" | See transferable skills → find jobs that accept your background |
-| **Recruiters/Admins** | "Manage job data and quality" | Run scrapers, review data quality, monitor trends |
-
----
-
-## How It Works (Simple Explanation)
-
-### Behind the Scenes:
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                      DATA COLLECTION                             │
-│  Job sites scraped daily: BrighterMonday, LinkedIn, Indeed,    │
-│  Government careers, company career pages                        │
-│  → 102,000+ jobs collected and stored                           │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                      DATA CLEANING                               │
-│  • Remove duplicates (same job on multiple sites)               │
-│  • Standardize job titles ("Data Ninja" → "Data Analyst")       │
-│  • Extract skills mentioned in descriptions                     │
-│  • Parse salary ranges                                          │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                      SMART MATCHING                              │
-│  • Your search is understood semantically                       │
-│  • "I studied economics" → matched to economist, analyst roles  │
-│  • Jobs ranked by relevance to your query                       │
-└─────────────────────────────────────────────────────────────────┘
-                              ↓
-┌─────────────────────────────────────────────────────────────────┐
-│                      RESULTS SHOWN                               │
-│  • Matching jobs with one-click apply                           │
-│  • Salary information                                           │
-│  • Skills employers want                                        │
-│  • Career insights (NEW!)                                       │
-└─────────────────────────────────────────────────────────────────┘
-```
-
----
-
-## Features Explained
-
-### 1. Smart Search (The Core Feature)
-
-**What it does:** You type anything - skills, degrees, job titles - and it finds matching jobs.
-
-**Examples of what you can search:**
-- "Data analysis" → All data analyst jobs
-- "I studied economics" → Jobs for economics graduates
-- "CPA + accounting" → Accounting jobs for CPA holders
-- "Remote + Kenya" → Remote jobs available to Kenyans
-- "Python programming" → All Python developer roles
-
-**What you see:**
-```
-┌────────────────────────────────────────────────────────────┐
-│  SEARCH RESULTS: 47 jobs found for "data analyst"          │
-├────────────────────────────────────────────────────────────┤
-│                                                            │
-│  📊 Data Analyst - Safaricom                               │
-│     📍 Nairobi  │  💰 KES 150K-200K  │  🕐 Posted 2 days  │
-│     Skills: SQL, Excel, Python                             │
-│     [View Job] [Save] [Apply]                              │
-│                                                            │
-│  📊 Senior Data Analyst - Equity Bank                      │
-│     📍 Nairobi  │  💰 KES 200K-300K  │  🕐 Posted 5 days  │
-│     Skills: SQL, Tableau, Power BI                         │
-│     [View Job] [Save] [Apply]                              │
-│                                                            │
-│  ... 45 more jobs                                          │
-└────────────────────────────────────────────────────────────┘
-```
-
----
-
-### 2. Career Insights (NEW - For Students)
-
-**What it does:** Shows you what a career is REALLY like by analyzing real job postings.
-
-**Example:** Search "data analyst" and click "Career Insights"
-
-**What you see:**
-```
-┌────────────────────────────────────────────────────────────┐
-│         WHAT DOES A DATA ANALYST DO?                       │
-├────────────────────────────────────────────────────────────┤
-│                                                            │
-│  📋 What You'll Do:                                        │
-│  As a Data Analyst, you will be responsible for           │
-│  analyzing data trends, creating reports and              │
-│  collaborating with cross-functional teams.               │
-│                                                            │
-│  🛠️ Top Skills Needed:                                    │
-│  • SQL (found in 85% of jobs)                              │
-│  • Excel (found in 72% of jobs)                            │
-│  • Python (found in 45% of jobs)                           │
-│  • Tableau (found in 38% of jobs)                          │
-│  • Power BI (found in 35% of jobs)                         │
-│                                                            │
-│  📚 Education Required:                                    │
-│  Minimum: Bachelor's Degree                                │
-│  Preferred Fields: Statistics, Computer Science,          │
-│                    Mathematics, Economics                  │
-│                                                            │
-│  ⏱️ Experience Needed:                                     │
-│  Most jobs require: 2-3 years                              │
-│  Level: Junior to Mid-level                                │
-│                                                            │
-│  💰 Salary Range:                                          │
-│  KES 80K - 250K (median: KES 120K)                        │
-│                                                            │
-│  📈 Career Outlook:                                        │
-│  Strong demand with 150+ active postings from             │
-│  45 employers. Good opportunities for growth.             │
-│                                                            │
-│  🏢 Top Employers Hiring:                                  │
-│  Safaricom, Equity Bank, KCB, Google Kenya, Safaricom     │
-│                                                            │
-└────────────────────────────────────────────────────────────┘
-```
-
-**Visual Charts Also Available:**
-- **Word Cloud** - Shows most common words in job descriptions
-- **Skills Bar Chart** - Ranks skills by frequency
-- **Education Pie Chart** - Shows degree requirements distribution
-
----
-
-### 3. Job Matching Score
-
-**What it does:** When logged in, shows how well YOU match each job.
-
-**What you see:**
-```
-┌────────────────────────────────────────────────────────────┐
-│  YOUR MATCH: 87% ⭐⭐⭐⭐                                    │
-├────────────────────────────────────────────────────────────┤
-│                                                            │
-│  ✓ 8/10 required skills matched                           │
-│  ✓ Experience level: Match (3 years required, you have 4) │
-│  ✓ Salary expectations: Aligned (KES 200K)                │
-│  ✗ Missing: Tableau, Advanced SQL                         │
-│                                                            │
-│  💡 Recommendation: Take a Tableau course on Coursera     │
-│     (4 weeks) to improve your match to 95%               │
-│                                                            │
-└────────────────────────────────────────────────────────────┘
-```
-
----
-
-### 4. Saved Jobs & Application Tracking
-
-**What it does:** Keep track of jobs you're interested in and applications you've submitted.
-
-**What you see:**
-```
-┌────────────────────────────────────────────────────────────┐
-│  YOUR SAVED JOBS (12)                                      │
-├────────────────────────────────────────────────────────────┤
-│                                                            │
-│  📊 Data Analyst - Safaricom          [Apply] [Remove]    │
-│  📊 Business Analyst - KCB            [Apply] [Remove]    │
-│  📊 Research Analyst - UN Kenya       [Apply] [Remove]    │
-│                                                            │
-└────────────────────────────────────────────────────────────┘
-
-┌────────────────────────────────────────────────────────────┐
-│  YOUR APPLICATIONS                                          │
-├────────────────────────────────────────────────────────────┤
-│                                                            │
-│  Data Analyst - Safaricom                                  │
-│  Status: 📧 Under Review     Applied: 3 days ago          │
-│                                                            │
-│  Business Analyst - Equity                                 │
-│  Status: 📞 Interview Scheduled  Date: Tomorrow 2PM       │
-│                                                            │
-└────────────────────────────────────────────────────────────┘
-```
-
----
-
-### 5. WhatsApp Job Alerts
-
-**What it does:** Get job alerts directly on WhatsApp.
-
-**How it works:**
-1. You save your WhatsApp number
-2. You set preferences: "Data Analyst jobs in Nairobi"
-3. When new matching jobs appear, you get a WhatsApp message
-
-**Example message:**
-```
-🔔 New Job Alert from NextStep!
-
-📊 Data Analyst - Safaricom
-📍 Nairobi | 💰 KES 150K-200K
-
-Your match: 85%
-
-Apply: https://nextstep.co.ke/r/apply/12345
-
-Reply STOP to unsubscribe
-```
-
----
-
-### 6. Premium Features (For Paying Users)
-
-| Feature | What It Does |
-|---------|-------------|
-| **AI CV Builder** | Upload your info → get a professional CV tailored to your target job |
-| **Cover Letter Generator** | Enter job details → get a customized cover letter |
-| **Interview Prep** | Get common interview questions for any role + tips |
-| **Priority Alerts** | Be first to know about new matching jobs |
-| **Salary Negotiation Tips** | AI-powered advice on how to negotiate your offer |
-
----
-
-## User Journeys (Step by Step)
-
-### Journey 1: Student Exploring Careers
-
-```
-1. ARRIVES AT NEXTSTEP.CO.KE
-   └── Sees: Clean homepage with search bar
-   └── Message: "Turn your skills into real openings"
-
-2. TYPES: "I studied economics"
-   └── Sees: 35 matching roles
-   └── Examples: Economist, Policy Analyst, Data Analyst, Researcher
-
-3. CLICKS: "Career Insights" for "Data Analyst"
-   └── Sees: What the job entails, skills needed, salary range
-   └── Sees: Visual charts showing common requirements
-
-4. EXPLORES: Required skills (SQL, Excel, Python)
-   └── Sees: "85% of jobs require SQL"
-
-5. DECIDES: "I need to learn SQL"
-   └── Action: Can take recommended course
-   └── Insight: "In 4 weeks, you'll qualify for 70% of these jobs"
-
-6. SAVES: Interesting jobs for later
-   └── Creates free account
-   └── Gets personalized recommendations
-```
-
-### Journey 2: Job Seeker Searching for Work
-
-```
-1. ARRIVES AT NEXTSTEP.CO.KE
-   └── Has: Specific skills (Python, SQL, 3 years experience)
-
-2. TYPES: "Python developer Nairobi"
-   └── Filters: Seniority = Mid-level, Location = Nairobi
-   └── Sees: 23 relevant jobs
-
-3. BROWSES: Job listings
-   └── Sees: Salary range, company, skills needed
-   └── No duplicates!
-
-4. CLICKS: "Apply" on interesting job
-   └── Redirects to: Original job posting
-   └── Application: Tracked in NextStep
-
-5. CREATES ACCOUNT: To save progress
-   └── Adds: Skills, experience, preferences
-   └── Gets: Better recommendations
-
-6. ENABLES: WhatsApp alerts
-   └── Sets: "Python developer jobs in Nairobi"
-   └── Receives: Daily/weekly alerts
-
-7. TRACKS: Applications
-   └── Sees: Status updates
-   └── Gets: Reminders to follow up
-```
-
-### Journey 3: Registered User with Profile
-
-```
-1. LOGS IN
-   └── Sees: Dashboard with KPIs
-   └── KPIs: Profile completeness, recommendations, saved jobs, applications
-
-2. VIEWS: Recommendations
-   └── Sees: Jobs matched to profile (not just keywords)
-   └── Each job: Match score (e.g., 87% match)
-
-3. UPDATES: Profile
-   └── Adds: New skill learned (Tableau)
-   └── Result: Match scores improve
-
-4. CHECKS: Saved jobs
-   └── Sees: Jobs saved from previous sessions
-   └── Action: Apply or remove
-
-5. REVIEWS: Application status
-   └── Sees: Which applications are under review
-   └── Sees: Which have interviews scheduled
-
-6. EXPLORES: Career insights
-   └── Searches: Next career step
-   └── Sees: "From your role, most people become X in 3 years"
-```
-
-### Journey 4: Admin/Operator
-
-```
-1. LOGS IN AS ADMIN
-   └── Sees: Admin console
-   └── Access: Restricted to admin users
-
-2. VIEWS: Dashboard KPIs
-   ┌────────────────────────────────────────────┐
-   │  Total Jobs: 102,170                       │
-   │  Active Jobs: 45,230                       │
-   │  New Today: 342                            │
-   │  Duplicates Removed: 12,450                │
-   │  Data Quality Score: 87%                   │
-   └────────────────────────────────────────────┘
-
-3. MANAGES: Job Sources
-   └── Sees: Which scrapers are running
-   └── Sees: Last run time, jobs found, errors
-   └── Action: Run scraper manually
-
-4. MONITORS: Data Quality
-   └── Sees: % of jobs with salary info
-   └── Sees: % of jobs with skills extracted
-   └── Sees: % of jobs with location
-
-5. RUNS: Ingestion Jobs
-   └── Action: "Run Government Scraper"
-   └── Sees: Progress bar
-   └── Result: "324 new jobs added"
-
-6. REVIEWS: Errors
-   └── Sees: Failed scrapes
-   └── Sees: Jobs quarantined (low quality)
-   └── Action: Review and approve/reject
-
-7. ANALYZES: Trends
-   └── Sees: Which skills are trending
-   └── Sees: Which companies are hiring most
-   └── Sees: Salary trends over time
-
-8. MANAGES: Users (if applicable)
-   └── Sees: Total registered users
-   └── Sees: Active users
-   └── Sees: Subscription breakdown
-```
-
----
-
-## Admin Console - Detailed View
-
-### What Admins See:
-
-```
-┌─────────────────────────────────────────────────────────────────┐
-│  ADMIN CONSOLE - NextStep Careers                               │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐              │
-│  │ 102,170 │ │  45,230 │ │   342   │ │   87%   │              │
-│  │  Jobs   │ │ Active  │ │New Today│ │ Quality │              │
-│  └─────────┘ └─────────┘ └─────────┘ └─────────┘              │
-│                                                                  │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │ JOB SOURCES                                             │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │ Source          │ Last Run │ Jobs │ Status │  Actions  │   │
-│  │ BrighterMonday  │ 2h ago   │ 1,234│   ✅   │ [Run Now] │   │
-│  │ LinkedIn        │ 4h ago   │   892│   ✅   │ [Run Now] │   │
-│  │ Government      │ 6h ago   │   456│   ✅   │ [Run Now] │   │
-│  │ Indeed          │ 1h ago   │   789│   ✅   │ [Run Now] │   │
-│  │ MyJobMag        │ 8h ago   │   234│ ⚠️ Err │ [Run Now] │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                  │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │ DATA COVERAGE                                           │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │ ████████████████████░░░░ Salary: 78%                    │   │
-│  │ ███████████████████████░░ Skills: 92%                   │   │
-│  │ ████████████████████████░ Location: 95%                 │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                  │
-│  ┌─────────────────────────────────────────────────────────┐   │
-│  │ TRENDING SKILLS THIS WEEK                               │   │
-│  ├─────────────────────────────────────────────────────────┤   │
-│  │ 1. Python        ↑ 23%   │ 4. Tableau     ↑ 12%        │   │
-│  │ 2. SQL           ↑ 18%   │ 5. AWS         ↑ 10%        │   │
-│  │ 3. Excel         ↑ 15%   │ 6. Docker       ↑ 8%        │   │
-│  └─────────────────────────────────────────────────────────┘   │
-│                                                                  │
-│  [Run All Scrapers] [Export Data] [View Logs] [Drift Report]   │
-│                                                                  │
-└─────────────────────────────────────────────────────────────────┘
-```
-
-### Admin Actions:
-
-| Action | What It Does |
-|--------|-------------|
-| **Run Scraper** | Manually fetch new jobs from a source |
-| **Run All Scrapers** | Fetch from all sources at once |
-| **Export Data** | Download jobs as CSV/JSON for analysis |
-| **View Logs** | See detailed error logs |
-| **Drift Report** | Check if data patterns are changing unexpectedly |
-| **Quarantine Jobs** | Mark low-quality jobs as inactive |
-| **Add Education Mapping** | Teach system that "BCom" = "Bachelor of Commerce" |
-
----
-
-## Technical Summary (For Reference)
-
-| Component | Technology | Purpose |
-|-----------|-----------|---------|
-| **Backend** | Python + FastAPI | API server handling all requests |
-| **Database** | PostgreSQL + SQLite | Stores 102,000+ jobs |
-| **Frontend** | HTML/CSS/JavaScript | User interface |
-| **Search** | Semantic embeddings | Understands meaning, not just keywords |
-| **Scrapers** | Python + BeautifulSoup | Collects jobs from external sites |
-| **NLP** | SkillNER + regex | Extracts skills from job descriptions |
-| **Visualizations** | Matplotlib + WordCloud | Generates charts and word clouds |
-| **Messaging** | Twilio WhatsApp API | Sends job alerts |
-
----
-
-## Key Metrics
-
-| Metric | Value |
-|--------|-------|
-| **Total Jobs** | 102,170 |
-| **Active Jobs** | ~45,000 |
-| **Job Sources** | 6+ (BrighterMonday, LinkedIn, Indeed, Government, etc.) |
-| **Duplicate Removal** | ~12,000 duplicates identified |
-| **Skills Tracked** | 100+ unique skills |
-| **Job Titles Normalized** | 50+ job families |
-| **API Endpoints** | 50+ |
-| **Frontend Pages** | 4 (Home, Dashboard, Admin, Career Insights) |
-
----
-
-## Getting Started
-
-### For Job Seekers:
-1. Go to **nextstep.co.ke**
-2. Type what you're looking for
-3. Browse results
-4. Create account to save jobs
-
-### For Students:
-1. Go to **nextstep.co.ke**
-2. Type your degree or field of study
-3. Click **"Career Insights"** to learn about a career
-4. See what skills you need to learn
-
-### For Admins:
-1. Go to **nextstep.co.ke/admin.html**
-2. Log in with admin credentials
-3. Monitor data quality and run scrapers
-4. Review and fix issues
-
----
-
-*Last updated: February 2026*
+# NextStep User Guide
+
+Status: reviewed 2026-12-27 against `main` commit `7ae2732`.
+This guide describes what the live product actually does. For the detailed evidence and gaps, see
+[`docs/feature-review.md`](feature-review.md). Earlier versions of this guide described planned or mock tools (CV builder, cover letters, WhatsApp alerts, Career Insights page) as if they were live; those claims have been removed.
+
+## What NextStep is
+
+NextStep is a Kenyan job search and career intelligence site. It collects job postings, removes duplicates, normalizes roles and skills, and helps you search by job title, skill, course, or degree, with location and experience filters.
+
+## Using NextStep without an account
+
+1. Open the homepage.
+2. Enter what you know in the search box:
+   - a job title (`Data Analyst`),
+   - a skill (`Excel`, `Python`),
+   - a degree or field (`economics degree`), or
+   - a sentence (`I studied economics with Excel in Nairobi`).
+3. Optionally add a location (`Nairobi`, `Mombasa`, `Kisumu`, ...) and experience level.
+4. Review results:
+   - each card shows the employer/location when known, source and posting dates, match reasons when supported by the advert, and a link to the job detail page;
+   - the action button says **Apply** when a specific application destination is available, **View listing** when only the source page is available, and is omitted when neither destination is usable;
+   - **Save** and **Save search** prompt you to sign in.
+5. Open a job to see its public detail page, description, skills, salary (if stated), publisher date, and source/application action.
+6. **Apply** goes through `/r/apply/{job_id}`, which logs the click and sends you to the employer's listing or application page.
+
+## Creating an account
+
+- Sign up with email and password. You can optionally add top skills and a preferred location during signup.
+- Sign in with Google is available when configured by the site operator.
+- You can sign in, refresh your session automatically, sign out (from homepage, dashboard, or account menu), and reset your password.
+- **Note:** password reset emails depend on the site's email (SMTP) configuration. If email is not configured, the page still shows the generic "If the email exists..." message but no email is sent.
+
+## Signed-in seeker dashboard
+
+The dashboard has five sections:
+
+- **Market**: your profile's market fit, including match distribution, missing skills, top counties, and top industries.
+- **Matches**: recommended jobs, saved roles, and quick counts.
+- **Tracker**: applications by stage (saved, applied, interview, offer, rejected), with cards you can move between stages.
+- **Plan**: profile completion checklist, activity feed, 7-day momentum chart, notifications, AI career advice field, and the upgrade button if you are on the free plan.
+- **Profile**: your profile summary and inline editing form.
+
+### Profile editing
+
+You can edit:
+- full name,
+- current or target role,
+- experience level (`entry`, `mid`, `senior`, `executive`),
+- education,
+- top skills (comma separated; saved as weighted skill entries),
+- primary preferred location,
+- career goals,
+- LinkedIn profile **URL** (stored as text only).
+
+Not currently in the profile form: phone number, portfolio URL, certifications, multiple locations, salary expectations, and CV upload/import. There is **no CV upload** or **LinkedIn import/sync** yet.
+
+### Saved roles and applications
+
+- Save a job from search results or job detail; review/remove saved roles on the dashboard or homepage account view.
+- Add applications from search results; update their stage from the Tracker.
+- Application fields such as notes, interview dates, and feedback exist in the API/model, but the current UI only exposes stage movement.
+
+### Job alerts
+
+You can create, edit, pause/activate, and delete saved-search alerts (name, query, frequency, delivery methods). Alert rows are stored, but scheduled delivery is **not active** in the current systemd deployment (there is no Celery worker or job-alert timer). Creating an alert does not yet send email or WhatsApp messages.
+
+### Notifications
+
+Recent in-app notifications are listed on the dashboard. Email/WhatsApp delivery and mark-as-read controls are not implemented in the UI.
+
+### Career tools (Professional plan)
+
+These pages require a signed-in Professional subscription:
+
+- **Skills gap scan** (`skills-gap-scan.html`): enter a target role to see match percentage, missing/matching skills, project ideas, a 30/60/90-day action plan, and data-provenance/salary-sample notes. It shows an upgrade prompt if you are not subscribed.
+- **Career pathways** (`career-pathways.html`): explore a role's skills, certifications, salary ladder, employers, learning resources, and project ideas. Where market baselines are thin it shows curated editorial guidance and notes.
+- **AI career advice** (dashboard Plan tab): asks a configured AI provider for practical advice based on your profile. If no provider key is configured, it returns "AI career advice is not configured yet." Depending on provider region/availability it may also fall back to an apology message.
+
+AI **CV builder**, **cover-letter generator**, and **interview question** tools are not live; the old `career_tools_service.py` is mock/unrouted and is not exposed on any page.
+
+## Premium subscription and payment
+
+- Upgrades use **Paystack hosted checkout** for card and mobile-money payments.
+- Clicking upgrade starts a pending order and sends you to Paystack. After payment you return to `payment-callback.html`, which checks `/api/payments/paystack/status` for your order; signed Paystack webhooks also confirm payment server-side.
+- One successful order grants 30 days of Professional access once, with duplicate/concurrent confirmations prevented. Cancelled or failed payments grant nothing.
+- Annual/other plan values come from `/api/users/subscription/plans`; the current dashboard upgrade button uses the Professional monthly plan. If keys are not configured, checkout explains that paying is unavailable rather than creating an order.
+- Refunds/disputes and mismatched payments require manual review through support.
+
+**Operator check:** live Paystack test/live-mode card and M-Pesa transactions are still a production verification item.
+
+## Beta program
+
+- The beta signup page (`beta.html`) registers you in the first 50 spots. The confirmation message comes from the server and does not promise an email/WhatsApp that is not sent.
+- The beta progress panel on the dashboard shows your engagement, profile status, jobs viewed, and applications tracked.
+- Beta admins can view metrics, funnel, roster, and activity in `beta-admin.html`.
+- Promised welcome emails/WhatsApp messages, lifecycle nudges, self-reported `jobs_secured`, and automatic lifetime-premium rewards are **not implemented**.
+
+## What is not a seeker-facing feature yet
+
+- CV upload and structured resume extraction.
+- LinkedIn import/sync or OAuth.
+- Google/Outlook calendar scheduling or interview reminders.
+- WhatsApp job alerts or WhatsApp bot interaction (the inbound webhook is not publicly proxied; outbound is limited to configured admin alerts).
+- Assessment tests, candidate evidence upload, verification badges, and employer shortlist/rating tools (backend APIs exist without seeker/employer pages).
+- The old "Career Insights" chart page (backend `/api/career-insights/*` routes remain, but no page links to them).
+- Public API keys or partner integrations.
+
+## For operators and admins
+
+- Admin console (`admin.html`) and management directory (`management.html`) require a verified admin account (provisioned through the operator bootstrap flow). They cover sources/coverage, ingestion runs/controls, dedup/taxonomy/moderation, analytics, users/billing, audit logs, and company/vacancy/role/requirement/market views.
+- Scheduled jobs are systemd timers in `deploy/systemd/`; see `docs/deployment.md` and `docs/runbook.md`.
+- Payment setup and test checklist: `docs/payments.md`.
+
+*Last updated: 2026-12-27*

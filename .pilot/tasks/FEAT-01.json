@@ -1,0 +1,8 @@
+{
+  "id": "FEAT-01",
+  "title": "User-facing feature review and legacy-aspiration backlog",
+  "branch": "feat/FEAT-01-user-feature-review",
+  "status": "done",
+  "remaining": [],
+  "deliverables": ["docs/feature-review.md", "docs/feature-todo.md"]
+}

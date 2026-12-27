@@ -25,6 +25,8 @@ live in the canonical documents listed below.
 - Ingestion workflows: `docs/ingestion-workflows.md`
 - Checkout and payment verification: `docs/payments.md`
 - Guest search: `docs/guest-search.md`
+- Feature status review: `docs/feature-review.md`
+- Feature to-do backlog: `docs/feature-todo.md`
 - Features: `docs/features.md`
 - User journey: `docs/userjourney.md`
 

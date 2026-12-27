@@ -1,25 +1,41 @@
 # User Journey
 
+Status reviewed: 2026-12-27. This reflects the current live pages and APIs; see
+`docs/feature-review.md` for evidence and known gaps.
+
 ## 1) Visitor / Guest
-- Lands on the homepage and learns what the app does.
-- Enters skills, courses, or a full sentence in the search bar.
-- Reviews matched roles and opens verified job links.
-- Sees a prompt to create an account for saved roles and tailored results.
+
+- Lands on the homepage and searches by job title, skill, course, or degree sentence.
+- Applies optional location and seniority filters, browses facets/pages, and opens a public job detail page.
+- Sees employer/location where known, publisher date or "First seen by NextStep", supported match reasons, and **Apply** / **View listing** labels.
+- Clicks an action to reach the employer listing through `/r/apply/{id}` (tracked redirect).
+- Is prompted to sign in only for persistence features such as saving jobs, alerts, applications, and guided modes.
 
 ## 2) Registered Job Seeker
-- Signs up with email/password or Google.
-- Adds location and top skills during signup (or later in profile).
-- Runs searches and receives more relevant recommendations.
-- Saves roles, returns to the account view to track saved roles.
-- Requests password resets or updates profile data as needed.
+
+- Signs up with email/password (optionally adding top skills and a location) or Google when configured.
+- Uses guided modes (`explore`, `match`, `advance`) on the search page; these require an account.
+- Edits basic profile fields on the dashboard (role, experience, education, skills, primary location, goals, LinkedIn URL).
+- Reviews market fit, recommendations, saved roles, application tracker (kanban-style stages), activity feed, momentum chart, and in-app notifications.
+- Creates job alerts (name, query, frequency, delivery methods). Alert rows are saved, but scheduled email/WhatsApp delivery is not active yet.
+- Uses Professional-plan skills gap scan and career pathways (and AI career advice when an LLM provider is configured).
+- Requests password reset (requires operator SMTP configuration for actual mail delivery).
 
 ## 3) Returning User
-- Signs in to see profile snapshot and saved roles.
-- Refines searches with location and seniority.
-- Applies for roles and keeps saved roles list current.
+
+- Re-authenticates; `frontend/js/session.js` refreshes an expired access token with the refresh cookie.
+- Updates application stages, saves/removes roles, adjusts profile, or checks new recommendations/notifications.
+- Can sign out from the homepage, dashboard, or account menu (clears local session and calls `/api/auth/logout`).
 
 ## 4) Admin / Operator
-- Curates source lists and ensures coverage quality.
-- Runs ingestion jobs or schedules monitoring.
-- Reviews data freshness and resolves ingestion errors.
-- Updates feature flags and environment configuration.
+
+- Signs in with a verified admin account provisioned by the operator.
+- Uses `admin.html` for coverage/source/run state, maintenance and ingestion controls, dedup/taxonomy/moderation, analytics, users/billing, and audit logs.
+- Uses `management.html` for the company, vacancy, role, skills/qualification, and labour-market directory with access controls.
+- Ingestion, normalization, embeddings, analytics, ranking, and drift run through CLI/systemd timers defined in `deploy/systemd/`.
+- Reviews beta signups and aggregate beta metrics/roster/activity in `beta-admin.html`.
+
+## Not part of the current journey yet
+
+- CV upload/import, LinkedIn sync, calendar reminders, WhatsApp job alerts, automated beta reward emails/messages.
+- Assessment tests, employer ranking/shortlist UI, candidate evidence UI, and the old Career Insights page.

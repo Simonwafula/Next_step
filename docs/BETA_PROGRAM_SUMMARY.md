@@ -1,3 +1,16 @@
+# Beta Program Summary (B2C freemium launch plan)
+
+> **Status note (2026-12-27):** This is a historical launch plan. What is actually live:
+> - `/beta.html` signup with a 50-spot cap and the database-backed confirmation message.
+> - Participant progress panel on the dashboard and admin-only beta metrics/roster/activity pages.
+>
+> What is **not** implemented: welcome emails/WhatsApp messages, activation/profile reminders,
+> weekly nudges, premium reward notifications, `jobs_secured` self-reporting, and automated
+> lifetime-premium rewards. `backend/app/services/beta_notifications.py` contains `TODO`
+> mocks and is not called by any route. The current paid flow is Paystack checkout
+> (`docs/payments.md`), not the trial pricing narrative below. See `docs/feature-review.md`
+> for the verified status matrix.
+
 # 🚀 Early Access Program - B2C Freemium Launch
 
 ## ✅ STRATEGIC PIVOT COMPLETE

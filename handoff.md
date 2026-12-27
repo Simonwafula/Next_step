@@ -2158,3 +2158,13 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - Checks: ruff check + format pass.
 - Rebased onto PIPE-04; audit/observability now builds on scheduled stages and shared write locking.
 - Next: EMB-01 canonical embedding identity (Phase 1); deploy needs owner approval + `alembic upgrade head`.
+
+## 2026-12-27 — FEAT-01 user-facing feature review and backlog
+
+- Branch: `feat/FEAT-01-user-feature-review` in `/tmp/opencode/feature-review-wt` (based on `main` @ `7ae2732`), docs-only.
+- Created `docs/feature-review.md` (canonical status matrix, evidence, gaps, operator-verification list, retired/deferred evaluation) and `docs/feature-todo.md` (P0/P1/P2 actionable feature backlog).
+- Corrected stale claims in `docs/features.md`, `docs/user-guide.md`, `docs/userjourney.md`, `docs/integrations.md`; added historical banners to beta/pivot/LMI/outcomes/plans docs and `docs/product.md`; linked new docs from `README.md`.
+- Headline gaps: no CV upload/LinkedIn import; job alerts don't deliver (no active scheduler); notifications are storage-only; career tools mock/unrouted; beta communications/rewards stubbed; assessment/employer/evidence/Career Insights are backend-only and `/api/v1/integrations/*` unmounted.
+- Checks: ruff check pass; ruff format --check pass (315 files); full backend suite 905 passed (615s). No code changed.
+- Push: blocked (`git@github.com: Permission denied (publickey)`); local commit on `feat/FEAT-01-user-feature-review`, push when SSH access is restored.
+- Next: review the matrix and F01–F12 priorities with the owner, then merge/start with F01 (CV upload → profile/evidence) and F03 (alert delivery + notification center); live-provider verification still pending.
