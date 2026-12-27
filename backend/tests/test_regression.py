@@ -229,3 +229,19 @@ class TestEvidenceGates:
                 f"{job['id']}: low seniority confidence"
             )
             assert detailed.get("source"), f"{job['id']}: missing seniority source"
+
+
+def test_hr_ignores_recruitment_boilerplate(monkeypatch):
+    """AUD-31: job-board boilerplate must not look like an HR skill."""
+    monkeypatch.setenv("SKILL_EXTRACTOR_MODE", "patterns")
+    boilerplate = (
+        "Recruit candidates with Ease. 100% recruitment control with "
+        "Employer Dashboard. Never pay for any recruitment process."
+    )
+    assert "hr" not in extract_skills_detailed(boilerplate)
+
+    hr_advert = (
+        "Human Resources Manager. Requirements: HR generalist experience and "
+        "talent acquisition."
+    )
+    assert "hr" in extract_skills_detailed(hr_advert)

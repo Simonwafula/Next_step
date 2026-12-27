@@ -156,6 +156,52 @@ Status: DONE (docs only; not committed). Reviewed the notebook model, the ranker
 
 Tests run: docs-only change; no code or test files changed; no checks run.
 
+## AUD-26 (2026-12-10)
+
+Status: DONE (committed on `feat/AUD-26-entity-extraction`, rebased onto `d53ec2a`; not pushed, merged, or deployed). AUD-22's company-first/known-org/spaCy extraction is now composed with AUD-26's description patterns in one `extract_job_entities` path, with span offsets for evaluation. Scraper extraction now stores raw text and only a real application destination: `parse_job_content` no longer guesses employers from the first five lines, `batch_insert` leaves `org_id` NULL and no longer copies the listing URL into `application_url`, and detail pages are scanned for "Apply" links. Post-ingestion processing uses the new deterministic `app/normalization/entities.py`: employer from title `<role> at <company>`, labelled lines, or short legal-suffix lines; location from labelled lines, phrases ("based in Nairobi", "operates in Kisii County"), or a standalone place line. Every result carries value/confidence/evidence and is stored in `JobEntities.entities`. Unverified placeholder employers and empty location rows are replaceable; verified/real links are preserved.
+
+Dry run on the 505 live active rows (read-only export): employer 374 (74%), location 114 (23%, up from 65 with title/label rules only). No suspicious employer candidates in the sample; prose mentions such as "clients from Mombasa to Kisumu" are still ignored.
+
+Benchmark tooling added: `backend/app/evaluation/` (stratified sampler with text hashes, span-aware precision/recall, persistent review records) and `ner-benchmark` / `ner-annotate` / `ner-eval` CLI commands. The frozen `ner-benchmark-v1` sample has 150 active posts (runinga 18, myjobmag 63, jobwebkenya 45, brightermonday 24; 111 at-pattern, 15 roundup, 24 plain) and pipeline pre-labels for 126 employers and 37 locations. Those are pre-labels (`status=predicted`), not gold; human review is still pending. The benchmark run exposed and fixed three suffix-line false positives (joined prose, bullet fragments, comma-list prose); suffix words must now sit near the end of a short line.
+
+Tests run: ruff 0.14.14 check + format clean; pytest 531 passed, 1 skipped (full backend suite), including new benchmark/metrics/annotation tests and the AUD-22/AUD-26 reconciliation tests. Live benchmark generation was read-only against `nextstep_lmi`; no production rows were written.
+
+## AUD-31 (2026-12-10)
+
+Status: DONE in code (branch `feat/AUD-27-text-segmentation`; not pushed, merged, or deployed). The `hr` bucket matched the bare word `recruitment`, which appears in job-board boilerplate ("100% recruitment control", "never pay for any recruitment process"); 425 of the 430 posts linked to `hr` contained it. The needle is removed, leaving `human resources` / `human resource` / standalone `hr` / `talent acquisition`. The other broad domain buckets (`communication`, `sales`, `finance`) were left alone: their needles name the skill itself, and the audit found no boilerplate driver for them.
+
+Benchmark: posts with an `hr` link 129 → 43 of 150, matching the share whose titles or text are actually about HR.
+
+Tests run: ruff clean; pytest test_regression.py + test_skill_filtering.py 17 passed
+
+## AUD-30 (2026-12-10)
+
+Status: DONE in code (branch `feat/AUD-27-text-segmentation`; not pushed, merged, or deployed). Title employers kept listing metadata (`Metrotrans Investment Limited Kenya 2026`); the at-pattern now drops a trailing posting year and a `Kenya` marker that follows a legal suffix, while leaving names such as `Safaricom Kenya` alone. Count-led roundups (`10 Government Agencies with Open Job ... Opportunities in Kenya – December 2026`) no longer take one employer from a description line; the post keeps no employer instead of naming the publisher. Single-employer roundups still resolve from a known organization or NER.
+
+Benchmark: employers 126 → 125 (job 543 correctly empty; every other roundup keeps its employer).
+
+Tests run: ruff clean; pytest test_job_entities.py + test_org_location_extraction.py + test_company_ner.py 100 passed
+
+## AUD-28 (2026-12-10)
+
+Status: DONE in code (branch `feat/AUD-27-text-segmentation`; not pushed, merged, or deployed). `normalize_location("Kiambu")` returned Thika because the legacy alias table listed `kiambu` under `thika`. Counties and towns from the gazetteer are now canonicalised before the alias table, so Kiambu stays Kiambu and Murang'a keeps its apostrophe. A new `TOWN_COUNTY` map records the county for the 25 posted towns, so a town keeps its county in `region` (`Thika` → `Thika/Kiambu`) instead of repeating itself.
+
+Tests run: ruff clean; pytest test_org_location_extraction.py + test_assignment_quality_improvements.py + test_job_entities.py 75 passed
+
+## AUD-27 (2026-12-10)
+
+Status: DONE in code (branch `feat/AUD-27-text-segmentation`; not pushed, merged, or deployed). Ingestion cleaned descriptions with `" ".join(text.split())`, which flattened every source into one line and hid all labelled fields from the entity, skill, and task extractors. New `app/normalization/text_segmentation.py` restores boundaries at a fixed field-label vocabulary (`Location`, `Job Type`, `Experience`, `State`, `Working Hours`, `Job descriptions & requirements`, ...) and `clean_description` keeps lines while collapsing intra-line whitespace. Segmentation runs on stored descriptions and inside `extract_location_raw`, so it also repairs rows already in the database. Three supporting fixes fell out of the benchmark: the title's role-part place now outranks a source's generic `State:` metadata (job 649 says Moyale in the title and Nairobi in metadata), short lines that name an employer (`Company: Machakos County Public Service Board`) are no longer read as duty stations, and a `Key: value` metadata line can no longer become an employer in the suffix-line pass.
+
+Benchmark (`ner-benchmark-v1`, 150 posts, same extractor with segmentation on/off): locations 37 → 122, labelled-line hits 21 → 55, employers 126 → 126. The 53 extra locations use `State: <place>` metadata or `based in <place>` phrases and were spot-checked; two former false positives ("Kiambu-Kamiti Road" in prose) are gone.
+
+Tests run: ruff 0.14.14 check + format clean; pytest tests/test_text_segmentation.py + test_job_entities.py + test_org_location_extraction.py + test_entity_evaluation.py 71 passed
+
+## T-AUDIT-QUEUE2 — Entity pipeline fixes (2026-12-10)
+
+Status: OPEN. Recorded AUD-27 to AUD-33 in `AGENTS.md` from the read-only pipeline audit of 2026-12-10. Evidence: 520 of 611 stored descriptions have fewer than five newlines and the median is zero because ingestion runs `" ".join(text.split())`; only 9 of 72 benchmark posts with a location label resolve, but 54 resolve once camel-case/field boundaries are restored; `normalize_location("Kiambu")` maps to Thika; 7 of 37 benchmark location labels have `source: text` without a supporting span; a title employer keeps a trailing year (`Metrotrans Investment Limited Kenya 2026`); the `hr` skill is linked to 430 of 504 jobs; documents are embedded without the e5 `passage: ` prefix or the title; and no ranking artifacts exist, so ranking is always lexicographic.
+
+Order: AUD-27 (segmentation, largest measured gain) → AUD-28/29/30 (cheap correctness) → AUD-31 (skill precision) → AUD-32/33 (retrieval and ranking, need re-embed or training approval).
+
 ## T-AUDIT-PLAN — December 2026 audit remediation
 
 Recorded 15 open issues and their acceptance checks in `AGENTS.md`. Each verified solution gets a separate commit and push. Planning checks cover sequential issue IDs, handoff consistency, and the staged documentation diff.

@@ -380,7 +380,9 @@ def test_process_job_posts_isolates_one_malformed_job(db_session_factory, monkey
     monkeypatch.setattr(service, "classify_seniority_detailed", lambda title, years: {})
     monkeypatch.setattr(service, "extract_task_statements", lambda text: [])
     monkeypatch.setattr(
-        service, "link_org_and_location", lambda db, job, oc, lc: (False, False)
+        service,
+        "link_org_and_location",
+        lambda db, job, oc, lc, **kwargs: (False, False, None, None),
     )
     for i in range(1999):
         db.add(

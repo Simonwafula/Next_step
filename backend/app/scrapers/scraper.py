@@ -19,7 +19,7 @@ from bs4 import BeautifulSoup
 from .config import SITES, USE_POSTGRES, get_site_cfg
 from .db import Database
 from .postgres_db import PostgresJobDatabase
-from .utils import get_session, rate_limited_get
+from .utils import extract_application_url, get_session, rate_limited_get
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
@@ -193,6 +193,12 @@ class SiteSpider:
             node.get_text(separator=self.content_separator, strip=True) if node else ""
         )
 
+    def parse_application_url(self, html: str, page_url: str):
+        """Find a real application destination on the detail page, if any."""
+        return extract_application_url(
+            html, page_url, content_selector=self.content_sel
+        )
+
     def run(self) -> int:
         self._reset_stats()
         self.status = "success"
@@ -227,9 +233,12 @@ class SiteSpider:
             )
             self._record_detail_result(status_code, link, error=error)
             content = self.parse_content(resp.text) if ok else ""
+            application_url = (
+                self.parse_application_url(resp.text, link) if ok else None
+            )
             if content_max_chars and len(content) > content_max_chars:
                 content = content[:content_max_chars]
-            return (title, link, content)
+            return (title, link, content, application_url)
 
         executor = ThreadPoolExecutor(max_workers=max_workers)
         try:

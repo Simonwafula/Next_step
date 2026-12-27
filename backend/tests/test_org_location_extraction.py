@@ -6,7 +6,7 @@ import pytest
 
 from app.db.models import JobPost, Location, Organization
 from app.normalization.companies import extract_company_from_title
-from app.normalization.locations import extract_location_raw
+from app.normalization.locations import extract_location_raw, normalize_location
 from app.services.post_ingestion_processing_service import (
     backfill_org_location,
     process_job_posts,
@@ -37,6 +37,27 @@ from app.services.post_ingestion_processing_service import (
 )  # fmt: skip
 def test_extract_company_from_title(title, expected):
     assert extract_company_from_title(title) == expected
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        # A county must not be absorbed into a neighbouring town (AUD-28).
+        ("Kiambu", ("Kiambu", "Kiambu", "Kenya")),
+        ("Kiambu County", ("Kiambu", "Kiambu", "Kenya")),
+        ("Murang'a", ("Murang'a", "Murang'a", "Kenya")),
+        # A town records its county as the region.
+        ("Thika", ("Thika", "Kiambu", "Kenya")),
+        ("Eldoret", ("Eldoret", "Uasin Gishu", "Kenya")),
+        ("Naivasha", ("Naivasha", "Nakuru", "Kenya")),
+        ("Westlands, Nairobi", ("Westlands", "Nairobi", "Kenya")),
+        ("Nairobi, Kenya", ("Nairobi", "Nairobi", "Kenya")),
+        ("Remote", ("Remote", "Remote", "Kenya")),
+        ("International", ("International", "International", None)),
+    ],
+)  # fmt: skip
+def test_normalize_location_keeps_counties_and_town_regions(raw, expected):
+    assert normalize_location(raw) == expected
 
 
 @pytest.mark.parametrize(
