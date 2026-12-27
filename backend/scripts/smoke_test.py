@@ -6,7 +6,7 @@ This script validates core functionality without requiring external services.
 Run after deployment or code changes to verify system health.
 
 Usage:
-    python scripts/smoke_test.py [--api-url http://localhost:8000]
+    python scripts/smoke_test.py [--api-url http://127.0.0.1:8010]
 """
 
 import argparse
@@ -194,9 +194,9 @@ def api_health_check(api_url: str):
         import urllib.request
         import json
 
-        with urllib.request.urlopen(f"{api_url}/health", timeout=5) as response:
+        with urllib.request.urlopen(f"{api_url}/api/health", timeout=5) as response:
             data = json.loads(response.read().decode())
-            if data.get("ok"):
+            if data.get("status") == "ok" and data.get("database") == "ok":
                 return True, "API health check passed"
             else:
                 return False, "API health check failed"
@@ -214,6 +214,7 @@ def api_search_check(api_url: str):
         url = f"{api_url}/api/search?q=analyst"
         with urllib.request.urlopen(url, timeout=10) as response:
             data = json.loads(response.read().decode())
+            data = data.get("results") if isinstance(data, dict) else None
             if isinstance(data, list):
                 print(f"    API search results: {len(data)} jobs")
                 return True, f"API search returned {len(data)} results"
@@ -221,26 +222,6 @@ def api_search_check(api_url: str):
                 return False, "Unexpected API response format"
     except Exception as e:
         return False, f"API search failed: {e}"
-
-
-def api_ingestion_status_check(api_url: str):
-    """Test API ingestion status endpoint"""
-    print("  Testing API ingestion status...")
-    try:
-        import urllib.request
-        import json
-
-        url = f"{api_url}/api/ingestion/status"
-        with urllib.request.urlopen(url, timeout=10) as response:
-            data = json.loads(response.read().decode())
-            if data.get("status") == "operational":
-                jobs = data.get("totals", {}).get("jobs", 0)
-                print(f"    Total jobs: {jobs}")
-                return True, f"Ingestion status: {jobs} jobs"
-            else:
-                return False, f"Ingestion status: {data.get('status')}"
-    except Exception as e:
-        return False, f"Ingestion status failed: {e}"
 
 
 def run_smoke_tests(api_url: str = None):
@@ -275,7 +256,6 @@ def run_smoke_tests(api_url: str = None):
         print(f"\n[6/6] API TESTS ({api_url})")
         results.append(("API Health", api_health_check(api_url)))
         results.append(("API Search", api_search_check(api_url)))
-        results.append(("API Ingestion Status", api_ingestion_status_check(api_url)))
     else:
         print("\n[6/6] API TESTS (skipped - no API URL provided)")
 
@@ -310,7 +290,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--api-url",
         default=None,
-        help="API base URL for API tests (e.g., http://localhost:8000)",
+        help="API base URL for API tests (e.g., http://127.0.0.1:8010)",
     )
     args = parser.parse_args()
 

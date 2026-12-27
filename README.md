@@ -23,7 +23,8 @@ live in the canonical documents listed below.
 - Deployment: `docs/deployment.md`
 - Runbook: `docs/runbook.md`
 - Ingestion workflows: `docs/ingestion-workflows.md`
-- Product and roadmap context: `docs/product.md`
+- Checkout and payment verification: `docs/payments.md`
+- Guest search: `docs/guest-search.md`
 - Features: `docs/features.md`
 - User journey: `docs/userjourney.md`
 

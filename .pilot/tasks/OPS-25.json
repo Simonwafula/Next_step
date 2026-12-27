@@ -1,0 +1,9 @@
+{
+  "id": "OPS-25",
+  "title": "Consolidate release branches and align operations with production",
+  "branch": "feat/OPS-25-consolidate",
+  "status": "in_progress",
+  "remaining": [
+    "Finish isolated checks and verify release parity."
+  ]
+}

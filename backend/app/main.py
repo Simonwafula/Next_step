@@ -1,9 +1,10 @@
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
-from fastapi import FastAPI, Request, Response
+from fastapi import Depends, FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse, JSONResponse
 from sqlalchemy import func, select, text
+from sqlalchemy.orm import Session
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from .api.management_routes import router as management_router
@@ -22,8 +23,9 @@ from .api.workflow_routes import router as workflow_router
 from .core.config import settings
 from .core.logging_config import get_logger, logging_middleware, setup_logging
 from .core.rate_limiter import rate_limit_middleware
-from .db.database import DATABASE_URL, SessionLocal, init_db
-from .db.models import JobPost, Organization
+from .db.database import DATABASE_URL, SessionLocal, get_db, init_db
+from .db.models import JobPost, Organization, User
+from .services.auth_service import require_admin
 from .webhooks.whatsapp import router as whatsapp_router
 
 setup_logging()
@@ -131,105 +133,94 @@ def public_health(response: Response):
 
 
 @app.get("/api/ingestion/status")
-def ingestion_status():
-    """Get current ingestion status and metrics"""
-    db = SessionLocal()
-    try:
-        now = datetime.utcnow()
-        last_24h = now - timedelta(hours=24)
-        last_7d = now - timedelta(days=7)
+def ingestion_status(
+    current_user: User = Depends(require_admin()),
+    db: Session = Depends(get_db),
+):
+    """Get current ingestion status and metrics (administrator only)."""
+    now = datetime.now(timezone.utc)
+    last_24h = now - timedelta(hours=24)
+    last_7d = now - timedelta(days=7)
 
-        total_jobs = db.execute(select(func.count(JobPost.id))).scalar() or 0
+    total_jobs = db.execute(select(func.count(JobPost.id))).scalar() or 0
 
-        source_counts = db.execute(
-            select(JobPost.source, func.count(JobPost.id)).group_by(JobPost.source)
-        ).all()
+    source_counts = db.execute(
+        select(JobPost.source, func.count(JobPost.id)).group_by(JobPost.source)
+    ).all()
 
-        jobs_last_24h = (
-            db.execute(
-                select(func.count(JobPost.id)).where(JobPost.first_seen >= last_24h)
-            ).scalar()
-            or 0
-        )
+    jobs_last_24h = (
+        db.execute(
+            select(func.count(JobPost.id)).where(JobPost.first_seen >= last_24h)
+        ).scalar()
+        or 0
+    )
 
-        jobs_last_7d = (
-            db.execute(
-                select(func.count(JobPost.id)).where(JobPost.first_seen >= last_7d)
-            ).scalar()
-            or 0
-        )
+    jobs_last_7d = (
+        db.execute(
+            select(func.count(JobPost.id)).where(JobPost.first_seen >= last_7d)
+        ).scalar()
+        or 0
+    )
 
-        latest_job = db.execute(select(func.max(JobPost.first_seen))).scalar()
+    latest_job = db.execute(select(func.max(JobPost.first_seen))).scalar()
 
-        jobs_with_org = (
-            db.execute(
-                select(func.count(JobPost.id)).where(JobPost.org_id.is_not(None))
-            ).scalar()
-            or 0
-        )
+    jobs_with_org = (
+        db.execute(
+            select(func.count(JobPost.id)).where(JobPost.org_id.is_not(None))
+        ).scalar()
+        or 0
+    )
 
-        jobs_with_location = (
-            db.execute(
-                select(func.count(JobPost.id)).where(JobPost.location_id.is_not(None))
-            ).scalar()
-            or 0
-        )
+    jobs_with_location = (
+        db.execute(
+            select(func.count(JobPost.id)).where(JobPost.location_id.is_not(None))
+        ).scalar()
+        or 0
+    )
 
-        jobs_with_salary = (
-            db.execute(
-                select(func.count(JobPost.id)).where(JobPost.salary_min.is_not(None))
-            ).scalar()
-            or 0
-        )
+    jobs_with_salary = (
+        db.execute(
+            select(func.count(JobPost.id)).where(JobPost.salary_min.is_not(None))
+        ).scalar()
+        or 0
+    )
 
-        return {
-            "status": "operational",
-            "timestamp": now.isoformat(),
-            "totals": {
-                "jobs": total_jobs,
-                "organizations": db.execute(
-                    select(func.count(Organization.id))
-                ).scalar()
-                or 0,
-            },
-            "sources": {source: count for source, count in source_counts},
-            "ingestion": {
-                "last_24h": jobs_last_24h,
-                "last_7d": jobs_last_7d,
-                "latest_job": latest_job.isoformat() if latest_job else None,
-                "ingestion_rate_24h": round(jobs_last_24h / 24, 1)
-                if jobs_last_24h
+    return {
+        "status": "operational",
+        "timestamp": now.isoformat(),
+        "totals": {
+            "jobs": total_jobs,
+            "organizations": db.execute(select(func.count(Organization.id))).scalar()
+            or 0,
+        },
+        "sources": {source: count for source, count in source_counts},
+        "ingestion": {
+            "last_24h": jobs_last_24h,
+            "last_7d": jobs_last_7d,
+            "latest_job": latest_job.isoformat() if latest_job else None,
+            "ingestion_rate_24h": round(jobs_last_24h / 24, 1) if jobs_last_24h else 0,
+        },
+        "data_quality": {
+            "with_organization": {
+                "count": jobs_with_org,
+                "percentage": round(jobs_with_org / total_jobs * 100, 1)
+                if total_jobs
                 else 0,
             },
-            "data_quality": {
-                "with_organization": {
-                    "count": jobs_with_org,
-                    "percentage": round(jobs_with_org / total_jobs * 100, 1)
-                    if total_jobs
-                    else 0,
-                },
-                "with_location": {
-                    "count": jobs_with_location,
-                    "percentage": round(jobs_with_location / total_jobs * 100, 1)
-                    if total_jobs
-                    else 0,
-                },
-                "with_salary": {
-                    "count": jobs_with_salary,
-                    "percentage": round(jobs_with_salary / total_jobs * 100, 1)
-                    if total_jobs
-                    else 0,
-                },
+            "with_location": {
+                "count": jobs_with_location,
+                "percentage": round(jobs_with_location / total_jobs * 100, 1)
+                if total_jobs
+                else 0,
             },
-        }
-    except Exception as e:
-        return {
-            "status": "error",
-            "timestamp": datetime.utcnow().isoformat(),
-            "error": str(e),
-        }
-    finally:
-        db.close()
+            "with_salary": {
+                "count": jobs_with_salary,
+                "percentage": round(jobs_with_salary / total_jobs * 100, 1)
+                if total_jobs
+                else 0,
+            },
+        },
+    }
 
 
 def _wants_json(request: Request) -> bool:

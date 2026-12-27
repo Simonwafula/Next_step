@@ -214,17 +214,9 @@ C5) Performance verification:
 - tune work_mem/maintenance_work_mem modestly if needed
 
 D. PRODUCTION OPERATIONS (SYSTEMD + SCHEDULING)
-You must specify:
-- systemd services for:
-  - nextstep-api
-  - nextstep-ingest
-  - nextstep-extract
-  - nextstep-embed
-  - nextstep-analytics
-- systemd timers for daily/hourly runs
-- log locations (journalctl + optional file logs)
-- environment file location (/etc/nextstep/nextstep.env)
-- safe restart strategies
+Follow [deployment](deployment.md) for the production user, shared environment,
+backend service, six systemd timers and release verification. Use the
+[runbook](runbook.md) for job locks, journal checks and recovery.
 
 E. HOW THESE INSTRUCTIONS GET INCORPORATED INTO THE REPO
 You must:

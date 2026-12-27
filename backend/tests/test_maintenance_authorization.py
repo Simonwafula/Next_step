@@ -22,6 +22,7 @@ SCRAPER_CALLS = [
     ("get", "/api/scrapers/recent-jobs"),
 ]
 WORKFLOW_CALLS = [
+    ("post", "/api/workflow/schedule-workflow"),
     ("post", "/api/workflow/run-complete"),
     ("post", "/api/workflow/run-scraper-stage"),
     ("post", "/api/workflow/run-processing-stage"),
@@ -117,3 +118,44 @@ def test_admin_queues_complete_workflow_once(env):
     assert resp.status_code == 200, resp.text
     assert resp.json()["status"] == "started"
     assert len(calls) == 1
+
+
+def test_retired_scheduler_never_reports_success(env):
+    client, users, calls = env
+    resp = client.post(
+        "/api/workflow/schedule-workflow",
+        headers=users["admin"],
+        json={"interval": 60},
+    )
+    assert resp.status_code == 410
+    assert "systemd" in resp.json()["detail"]
+    assert calls == []
+
+
+def test_workflow_reports_degraded_pipeline(env, monkeypatch):
+    client, users, _ = env
+    monkeypatch.setattr(
+        workflow_routes,
+        "get_pipeline_status",
+        lambda db: {"status": "degraded", "pipeline": {"last_success": None}},
+    )
+    resp = client.get("/api/workflow/workflow-status", headers=users["admin"])
+    assert resp.status_code == 200
+    assert resp.json()["status"] == "degraded"
+    assert resp.json()["pipeline"]["last_success"] is None
+
+
+def test_ingestion_metrics_are_admin_only(env, monkeypatch):
+    from app.main import app
+
+    client, users, _ = env
+    monkeypatch.setitem(
+        app.dependency_overrides, get_db, client.app.dependency_overrides[get_db]
+    )
+    api = TestClient(app)
+    path = "/api/ingestion/status"
+    assert api.get(path).status_code == 401
+    assert api.get(path, headers=users["ordinary"]).status_code == 403
+    response = api.get(path, headers=users["admin"])
+    assert response.status_code == 200
+    assert response.json()["totals"]["jobs"] == 0

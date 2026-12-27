@@ -3,8 +3,8 @@
 # Run as root on the VPS. This script expects /home/nextstep.co.ke/.env to exist.
 set -euo pipefail
 
-APP_USER="${APP_USER:-nexts9742}"
-APP_GROUP="${APP_GROUP:-nexts9742}"
+APP_USER="${APP_USER:-nexts6451}"
+APP_GROUP="${APP_GROUP:-$APP_USER}"
 DEPLOY_HOME="${DEPLOY_HOME:-/home/nextstep.co.ke}"
 REPO_ROOT="${REPO_ROOT:-/home/nextstep.co.ke/public_html}"
 ENV_FILE="${ENV_FILE:-/home/nextstep.co.ke/.env}"
@@ -121,75 +121,10 @@ run_migrations() {
 }
 
 write_systemd_units() {
-  local timestamp
-  timestamp=$(date +"%Y%m%d%H%M%S")
-
-  for unit in nextstep-backend nextstep-celery nextstep-celery-beat; do
-    if [[ -f "/etc/systemd/system/${unit}.service" ]]; then
-      cp "/etc/systemd/system/${unit}.service" "/etc/systemd/system/${unit}.service.bak.${timestamp}"
-    fi
-  done
-
-  cat > /etc/systemd/system/nextstep-backend.service <<EOF
-[Unit]
-Description=NextStep Career Platform Backend
-After=network.target
-
-[Service]
-Type=simple
-User=${APP_USER}
-Group=${APP_GROUP}
-WorkingDirectory=${REPO_ROOT}/backend
-EnvironmentFile=${ENV_FILE}
-Environment=PATH=${VENV_DIR}/bin:/usr/local/bin:/usr/bin
-ExecStart=${VENV_DIR}/bin/uvicorn app.main:app --host 127.0.0.1 --port 8010 --workers 2
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-  cat > /etc/systemd/system/nextstep-celery.service <<EOF
-[Unit]
-Description=NextStep Celery Worker
-After=network.target redis.service
-
-[Service]
-Type=simple
-User=${APP_USER}
-Group=${APP_GROUP}
-WorkingDirectory=${REPO_ROOT}/backend
-EnvironmentFile=${ENV_FILE}
-Environment=PATH=${VENV_DIR}/bin:/usr/local/bin:/usr/bin
-ExecStart=${VENV_DIR}/bin/celery -A app.core.celery_app worker --loglevel=info
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-  cat > /etc/systemd/system/nextstep-celery-beat.service <<EOF
-[Unit]
-Description=NextStep Celery Beat Scheduler
-After=network.target redis.service
-
-[Service]
-Type=simple
-User=${APP_USER}
-Group=${APP_GROUP}
-WorkingDirectory=${REPO_ROOT}/backend
-EnvironmentFile=${ENV_FILE}
-Environment=PATH=${VENV_DIR}/bin:/usr/local/bin:/usr/bin
-ExecStart=${VENV_DIR}/bin/celery -A app.core.celery_app beat --loglevel=info
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-  systemctl daemon-reload
-  systemctl enable nextstep-backend nextstep-celery nextstep-celery-beat
-  systemctl restart nextstep-backend nextstep-celery nextstep-celery-beat
+  export APP_USER APP_GROUP DEPLOY_HOME REPO_ROOT ENV_FILE VENV_DIR
+  bash "$REPO_ROOT/scripts/install_systemd_units.sh"
+  systemctl enable nextstep-backend.service
+  systemctl restart nextstep-backend.service
 }
 
 main() {
@@ -209,7 +144,8 @@ main() {
   write_systemd_units
 
   echo "Bootstrap complete. Check services with:"
-  echo "  systemctl status nextstep-backend nextstep-celery nextstep-celery-beat"
+  echo "  systemctl status nextstep-backend.service"
+  echo "  systemctl list-timers --all 'nextstep-*'"
 }
 
 main "$@"

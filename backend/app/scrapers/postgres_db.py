@@ -14,11 +14,11 @@ from sqlalchemy.exc import IntegrityError
 
 try:
     from db.database import SessionLocal
-    from db.models import JobPost, Organization
+    from db.models import JobPost
 except ImportError:
     # Try absolute imports if relative imports fail
     from app.db.database import SessionLocal
-    from app.db.models import JobPost, Organization
+    from app.db.models import JobPost
 
 logging.basicConfig(level=logging.INFO)
 
@@ -54,48 +54,10 @@ class PostgresJobDatabase:
         except Exception:
             return "unknown"
 
-    def get_or_create_organization(self, org_name: str) -> Optional[int]:
-        """Get or create organization record"""
-        if not org_name or org_name.strip() == "":
-            return None
-
-        org_name = org_name.strip()
-
-        try:
-            # Check if organization exists
-            org = (
-                self.session.query(Organization)
-                .filter(Organization.name == org_name)
-                .first()
-            )
-
-            if not org:
-                org = Organization(name=org_name, verified=False)
-                self.session.add(org)
-                self.session.flush()  # Get the ID without committing
-
-            return org.id
-        except Exception as e:
-            logging.error(f"Error getting/creating organization '{org_name}': {e}")
-            return None
-
-    def parse_job_content(self, content: str) -> Dict[str, Any]:
-        """Split scraped page text into raw fields.
-
-        Employer and location are deliberately *not* guessed here: the
-        deterministic entity extractor in post-ingestion processing owns that
-        (AUD-18/AUD-26). Guessing from the first five lines produced junk
-        organizations such as "Why Work at Haco Industries Kenya Limited?".
-        """
-        return {
-            "description_raw": content,
-            "requirements_raw": None,
-            "organization_name": None,
-            "location_raw": None,
-            "salary_info": None,
-        }
-
-    def batch_insert(self, rows: List[Tuple[str, str, str, Optional[str]]]) -> int:
+    def batch_insert(
+        self,
+        rows: List[Tuple[str, str, str] | Tuple[str, str, str, Optional[str]]],
+    ) -> int:
         """
         Insert multiple rows into the job_post table.
 
@@ -131,25 +93,16 @@ class PostgresJobDatabase:
                         existing.last_seen = datetime.utcnow()
                         continue
 
-                    # Parse job content (description only; entities are
-                    # extracted deterministically in post-ingestion processing)
-                    parsed_content = self.parse_job_content(content or "")
-
-                    # Extract source from URL
-                    source = self.extract_domain_from_url(link)
-
-                    # Create job post
-                    url = link
+                    # Post-processing extracts employer and location with evidence.
                     job_post = JobPost(
-                        source=source,
-                        url=url,
-                        source_url=url,
+                        source=self.extract_domain_from_url(link),
+                        url=link,
+                        source_url=link,
                         application_url=(application_url or None),
                         first_seen=datetime.utcnow(),
                         last_seen=datetime.utcnow(),
                         title_raw=title or "",
-                        description_raw=parsed_content["description_raw"],
-                        requirements_raw=parsed_content["requirements_raw"],
+                        description_raw=content or "",
                     )
 
                     self.session.add(job_post)

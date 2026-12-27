@@ -1,4 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
+## OPS-25 · 2026-12-27 · Integration
+
+Combined the remaining entity extraction, scraper application links, pipeline reporting, ranking sample, dbt, audit and payment verification work with live main at `14bd0d5`. Kept the catalogue walkthroughs under `docs/design/` for review. AUD-37 is published separately at `9aa9748` and needs a coordinated migration for session revocation and salary reporting.
+
+The earlier integration run failed three ranking tests. Fallback training now reports the failed promotion gate consistently. The positive promotion fixture uses independent served sessions. The PostgreSQL scraper defers employer and location extraction to post-processing. Administrator status reads pipeline data and retired scheduling requests return 410. The bootstrap uses the same six timers as the VPS. Historical instructions moved to `docs/archive/`.
+
+Ruff lint and formatting, 48 focused SQLite checks, all three Node harnesses and the disposable PostgreSQL grain and median checks passed. The runtime preflight passed 50 requirements. The database and release both report `d5e6f7a8b9c0`. Full SQLite verification in progress.
 
 ## PAY-04 · 2026-12-27
 

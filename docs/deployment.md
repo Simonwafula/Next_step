@@ -8,8 +8,7 @@ If this file disagrees with older deployment notes in the repo, follow this file
 
 - Domain: `nextstep.co.ke`
 - Repo root: `/home/nextstep.co.ke/public_html`
-- Frontend docroot (intended): `/home/nextstep.co.ke/public_html/frontend`
-- Frontend docroot (live as of 2026-12-10): `/home/nextstep.co.ke/public_html`, protected by a root `.htaccess` allow-list stopgap. See AUD-01 in `AGENTS.md`. Change the vhost docroot to `frontend/` and then remove the stopgap.
+- OpenLiteSpeed serves `/home/nextstep.co.ke/public_html/frontend`. The repository root and its old allow-list file are outside the document root.
 - Shared env file: `/home/nextstep.co.ke/.env`
 - Python runtime: `/home/nextstep.co.ke/.venv`
 - App user/group: `nexts6451:nexts6451` (the `User=` of the live systemd units)
@@ -32,7 +31,7 @@ If this file disagrees with older deployment notes in the repo, follow this file
 - Source failures are explicit (PIPE-03): `run_incremental_sources()` returns a report with overall `status` (`success`/`degraded`/`error`), `ingested`, and per-source `status`, `inserted`, `duration_seconds`, `pages`, `http_status`, `http_errors`, and `error`; `scrape_site`/`scrape_all_sites` report the same fields per site. Pipeline stages mirror those statuses (`error` when all sources fail, `degraded` for partial failures), later stages still run for auditability, and `--strict` fails the run on `error` (`strict_degraded=True` also fails on `degraded`). Post-processing uses a per-job savepoint and reports `failed`/`failures` without discarding healthy rows.
 - Pipeline observability (PIPE-06): each `pipeline_incremental` `processing_log` row stores `results.details.audit` with per-stage `counts_in`/`counts_out`, durations, failures, duplicate counts, confidence distributions, embedding model/dimension/degraded state and coverage, and model registry versions. `GET /api/admin/pipeline/status` (administrator-only) returns coverage, last successful runs per process type, latest audit, and model state without exposing env values, log messages, raw driver errors, or credentials. Public `/api/health` stays status/database only.
 
-No Celery worker or beat units are installed on the live server (checked 2026-12-10). The Celery units in `deploy/systemd/` and `docs/operations.md` are not in use.
+The six timers above manage production scheduling. Check their last result in the journal or the admin pipeline report. A request to the retired `POST /api/workflow/schedule-workflow` returns 410 for administrators.
 
 The backend should remain bound to localhost only. Public access should go through LiteSpeed.
 
@@ -50,9 +49,8 @@ The `nextstep.co.ke` vhost should:
 
 1. Update the repo:
    - `cd /home/nextstep.co.ke/public_html`
-   - `git pull origin main`
-2. Ensure the runtime exists:
-   - `bash scripts/setup_prod_environment.sh`
+   - `git pull --ff-only origin main`
+2. Check the existing runtime. Only run `bash scripts/setup_prod_environment.sh` as the application user for an approved runtime installation or update.
 3. Load env for one-off commands:
    - `set -o allexport; source /home/nextstep.co.ke/.env; set +o allexport`
 4. Run runtime preflight and migrations carefully:
@@ -60,12 +58,12 @@ The `nextstep.co.ke` vhost should:
    - `/home/nextstep.co.ke/.venv/bin/python scripts/check_runtime.py`
    - `/home/nextstep.co.ke/.venv/bin/python -m alembic -c backend/alembic.ini heads` (must show one head)
    - `cd /home/nextstep.co.ke/public_html/backend`
-   - `/home/nextstep.co.ke/.venv/bin/alembic -c alembic.ini upgrade heads`
+   - Compare `/home/nextstep.co.ke/.venv/bin/alembic -c alembic.ini current` with the release head. Review pending migrations and back up the database before an approved upgrade.
    - If the runtime venv lacks `alembic`, stop: installing it or changing the runtime venv requires owner approval (PIPE-05 / AUD-21).
    - PostgreSQL schema evolution is owned by Alembic. Startup `init_db()` skips `create_all` on non-SQLite databases unless `NEXTSTEP_STARTUP_CREATE_ALL=1` is set (development-only escape hatch).
 5. Restart app services:
    - `sudo systemctl restart nextstep-backend.service` (the pipeline timer picks up new code on its next run)
-   - After the first deploy containing PIPE-04, the owner must separately approve and run `sudo scripts/install_systemd_units.sh` to install/refresh all `nextstep-*.service`/`.timer` units and enable the ingestion, embeddings, analytics, drift, and ranking timers.
+   - The six timers are installed. Reconcile changed unit templates separately with owner approval.
 6. Verify:
    - `curl http://127.0.0.1:8010/health`
    - `curl http://127.0.0.1:8010/api/search?limit=1`
@@ -106,13 +104,8 @@ Live server files:
 
 ## Migrations and runtime checks (PIPE-05 / EMB-01)
 
-- Alembic has one head (`d5e6f7a8b9c0`). Revision `a8b9c0d1e2f3` merges the former `f6a7b8c9d0e1` and `7e3a2b1c8d5f` heads and enforces one `job_embeddings(job_id, model_name)` row with supporting model index; `b9c0d1e2f3a4` adds `job_dedupe_map.minhash_signature`; `d5e6f7a8b9c0` (EMB-01) adds the `embedding_models` metadata table seeded with the single active canonical model `e5-small-v2` v1 (`intfloat/e5-small-v2`, 384 dims) and deletes legacy `intfloat/e5-small-v2` rows from `job_embeddings` (affected jobs are re-embedded under the canonical id by `backfill-embeddings --apply` or the next incremental embed run). Production `alembic_version` currently has two rows; `alembic upgrade heads` applies the remaining revisions and leaves one current head.
+- Alembic has one head (`d5e6f7a8b9c0`). Revision `a8b9c0d1e2f3` merges the former `f6a7b8c9d0e1` and `7e3a2b1c8d5f` heads and enforces one `job_embeddings(job_id, model_name)` row with supporting model index; `b9c0d1e2f3a4` adds `job_dedupe_map.minhash_signature`; `d5e6f7a8b9c0` (EMB-01) adds the `embedding_models` metadata table seeded with the single active canonical model `e5-small-v2` v1 (`intfloat/e5-small-v2`, 384 dims) and deletes legacy `intfloat/e5-small-v2` rows from `job_embeddings` (affected jobs are re-embedded under the canonical id by `backfill-embeddings --apply` or the next incremental embed run).
 - Fresh upgrade/downgrade/re-upgrade chain is covered by `backend/tests/test_migration_chain.py` and the per-revision migration tests on SQLite (PIPE-01/02/EMB-01 also verified on a temporary PostgreSQL 16 cluster).
-- Canonical embedding identity (EMB-01): `embedding_models` has a partial unique index allowing one active row; `get_active_embedding_model(db)` reads that metadata (falling back to the algorithm registry), and search filters `job_embeddings` by the active model name and expected dimension, returning `embedding_model` metadata in the response. `python -m cli backfill-embeddings` is a dry-run by default; add `--apply` (optionally `--limit`/`--batch-size`) after owner approval to delete legacy alias rows and embed pending active jobs with usable descriptions. Production read-only baseline 2026-12-22: 2,801 active jobs with usable descriptions, only 505 (18.0%) embedded canonically `e5-small-v2`, plus 100 legacy `intfloat/e5-small-v2` rows on inactive/no-description jobs; reaching the 95% coverage target requires backfilling about 2,296 jobs, which needs owner approval before applying.
+- Canonical embedding identity (EMB-01): `embedding_models` has a partial unique index allowing one active row; `get_active_embedding_model(db)` reads that metadata (falling back to the algorithm registry), and search filters `job_embeddings` by the active model name and expected dimension, returning `embedding_model` metadata in the response. `python -m cli backfill-embeddings` is a dry-run by default; add `--apply` (optionally `--limit`/`--batch-size`) after owner approval to delete legacy alias rows and embed pending active jobs with usable descriptions.
 - `python scripts/check_runtime.py` is the read-only preflight: it compares installed distributions with `backend/requirements.txt` and runs `python -m alembic -c backend/alembic.ini heads` to verify Alembic is importable and reports one head. `--json` emits machine-readable output.
-- Runtime reconciliation (2026-12-20): `backend/requirements.txt` pins match the versions observed in the production `.venv`; test tools moved to `backend/requirements-dev.txt`; visualization/integration packages not installed in production moved to `backend/requirements-optional.txt`. The only current runtime gap is `alembic==1.13.2` (the production `.venv` currently cannot import Alembic). Installing it there requires owner approval; until then the runtime preflight reports `alembic: missing` and migration commands cannot run in production.
-- Live scraper edits reviewed and committed in PIPE-05: `jobwebkenya` listing selector restricts to job-detail URLs, new `runinga` source with newline content separator and TLS verification (`verify_tls: true`); other sources keep the prior `verify=False` behavior.
-
-## Known Operational Issue
-
-Alembic single head is resolved on the PIPE-05 branch, but production migration application and installing `alembic` into the runtime venv remain owner-approved deploy steps. Until completed, production still runs the pre-PIPE-01 schema and `check_runtime.py` reports the missing `alembic` package.
+- The 2026-12-27 runtime check passed all 50 requirements and found one Alembic head at `d5e6f7a8b9c0`. The preflight reads migration files. Use `alembic current` to check the database itself.

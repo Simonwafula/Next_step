@@ -1,6 +1,6 @@
-# Runbook (Draft)
+# Runbook
 
-Operational guide for Next Step ingestion, analytics, and monitoring. This is a working draft to support T-604 and will expand as T-601 to T-603 land.
+Operational guide for Next Step ingestion, analytics, and monitoring.
 
 ## Scope
 - Ingestion pipeline runs (scrape -> normalize -> dedupe -> embed -> analytics).
@@ -104,8 +104,8 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 
 - `alembic heads` reports a single head (`d5e6f7a8b9c0`). Before deploying a
   schema change run `python scripts/check_runtime.py` with the production
-  interpreter, then `alembic -c alembic.ini upgrade heads` and
-  `alembic -c alembic.ini current` from `backend/`.
+  interpreter and compare with `alembic -c alembic.ini current` from
+  `backend/`. Back up the database before an approved migration.
 - Production schema evolution no longer relies on FastAPI startup
   `create_all`; `init_db()` only auto-creates tables for SQLite tests/dev or
   when `NEXTSTEP_STARTUP_CREATE_ALL=1` is explicitly set for a non-production
@@ -113,8 +113,7 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 - `backend/requirements.txt` is the runtime set (pinned to the production venv
   observed 2026-12-20), `requirements-dev.txt` holds test/lint tools, and
   `requirements-optional.txt` holds optional integration/visualization
-  packages. The production venv currently lacks `alembic`; installing it
-  requires owner approval. `scripts/check_runtime.py` reports any missing or
+  packages. `scripts/check_runtime.py` reports any missing or
   drifted package and validates the Alembic CLI without changing state.
 - Fresh full-chain migration tests live in
   `backend/tests/test_migration_chain.py` (upgrade head -> downgrade base ->

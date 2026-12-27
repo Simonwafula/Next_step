@@ -160,9 +160,7 @@ def test_job_embedding_degraded_returns_none_on_model_failure(monkeypatch):
     def boom(self):
         raise RuntimeError("model unavailable")
 
-    monkeypatch.setattr(
-        ai_service_module.AIService, "_get_embedding_model", boom
-    )
+    monkeypatch.setattr(ai_service_module.AIService, "_get_embedding_model", boom)
 
     service = ai_service_module.AIService()
     job = SimpleNamespace(
@@ -177,9 +175,7 @@ def test_query_embedding_degraded_returns_none_on_model_failure(monkeypatch):
     def boom(self):
         raise RuntimeError("model unavailable")
 
-    monkeypatch.setattr(
-        ai_service_module.AIService, "_get_embedding_model", boom
-    )
+    monkeypatch.setattr(ai_service_module.AIService, "_get_embedding_model", boom)
 
     service = ai_service_module.AIService()
     assert service.generate_query_embedding("data analyst") is None
@@ -191,9 +187,7 @@ def test_calculate_job_match_score_degraded_on_error(monkeypatch):
     def boom(*args, **kwargs):
         raise RuntimeError("boom")
 
-    monkeypatch.setattr(
-        ai_service_module.AIService, "_match_experience_level", boom
-    )
+    monkeypatch.setattr(ai_service_module.AIService, "_match_experience_level", boom)
 
     service = ai_service_module.AIService()
     profile = SimpleNamespace(
@@ -213,9 +207,7 @@ def test_calculate_job_match_score_degraded_on_error(monkeypatch):
         salary_min=None,
         salary_max=None,
     )
-    scores = service.calculate_job_match_score(
-        profile, job, user_keywords=["sql"]
-    )
+    scores = service.calculate_job_match_score(profile, job, user_keywords=["sql"])
     assert scores["degraded"] is True
     assert scores["fit_score"] == 0.0
     assert scores["error"]

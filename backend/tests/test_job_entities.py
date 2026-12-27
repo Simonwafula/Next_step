@@ -211,6 +211,19 @@ def test_batch_insert_stores_application_url_and_no_guessed_org(
     assert session.query(Organization).count() == 0
 
 
+def test_batch_insert_keeps_listing_only_rows(db_session_factory):
+    with db_session_factory() as session:
+        saver = PostgresJobDatabase()
+        saver.session = session
+        url = "https://example.com/jobs/43"
+        assert saver.batch_insert([("Analyst", url, "Location: Nairobi")]) == 1
+        job = session.query(JobPost).one()
+        assert job.source_url == url
+        assert job.application_url is None
+        assert job.description_raw == "Location: Nairobi"
+        assert job.org_id is None
+
+
 def test_application_url_prefers_apply_over_share_links():
     html = """
     <html><body>

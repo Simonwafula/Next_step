@@ -4,6 +4,7 @@ from typing import Any, Dict
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import Session
 
 from ..db.database import get_db, SessionLocal
 from ..services.automated_workflow_service import automated_workflow_service
@@ -12,6 +13,7 @@ from ..services.processing_log_service import (
     log_processing_event_async,
     update_processing_event,
 )
+from ..services.pipeline_observability import get_pipeline_status
 from ..db.models import User
 
 logger = logging.getLogger(__name__)
@@ -288,17 +290,13 @@ async def generate_insights(
 
 
 @router.get("/workflow-status")
-async def get_workflow_status(
-    current_user: User = Depends(get_current_user),
-) -> Dict[str, Any]:
-    """
-    Get current workflow execution status
-    """
-    # This would typically check a workflow status table or cache
-    # For now, return a basic status
+def get_workflow_status(db: Session = Depends(get_db)) -> Dict[str, Any]:
+    """Keep the legacy status view consistent with the admin pipeline report."""
+    report = get_pipeline_status(db)
     return {
-        "status": "ready",
-        "message": "Workflow system is ready to execute",
+        "status": report["status"],
+        "message": f"Pipeline status: {report['status']}",
+        "pipeline": report["pipeline"],
         "available_stages": [
             "scraper_testing_and_execution",
             "data_processing_and_cleaning",
@@ -309,26 +307,10 @@ async def get_workflow_status(
     }
 
 
-@router.post("/schedule-workflow")
-async def schedule_workflow(
-    schedule_config: Dict[str, Any], current_user: User = Depends(get_current_user)
-) -> Dict[str, Any]:
-    """
-    Schedule automated workflow to run at specified intervals
-    """
-    try:
-        # This would integrate with Celery Beat for scheduling
-        # For now, return a placeholder response
-
-        return {
-            "status": "scheduled",
-            "message": "Automated workflow has been scheduled",
-            "schedule": schedule_config,
-            "note": "Celery Beat integration required for actual scheduling",
-        }
-
-    except Exception as e:
-        logger.error(f"Failed to schedule workflow: {str(e)}")
-        raise HTTPException(
-            status_code=500, detail=f"Failed to schedule workflow: {str(e)}"
-        )
+@router.post("/schedule-workflow", deprecated=True, status_code=410)
+async def schedule_workflow():
+    """Tell legacy clients that scheduling is managed on the host."""
+    raise HTTPException(
+        status_code=410,
+        detail="Schedules are managed by systemd timers. No schedule was changed.",
+    )
