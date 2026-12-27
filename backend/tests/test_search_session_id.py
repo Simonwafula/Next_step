@@ -129,12 +129,12 @@ def test_search_reuses_existing_session_cookie(db_session_factory, monkeypatch):
         resp = client.get(
             "/api/search",
             params={"q": "data analyst"},
-            cookies={"ns_session": "fixed-session"},
+            cookies={"ns_session": "00000000-0000-0000-0000-000000000001"},
         )
         assert resp.status_code == 200
         assert "ns_session" not in resp.cookies
 
     db = db_session_factory()
     search_log = db.execute(select(SearchServingLog)).scalars().one()
-    assert search_log.session_id == "fixed-session"
+    assert search_log.session_id == "00000000-0000-0000-0000-000000000001"
     db.close()
