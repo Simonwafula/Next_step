@@ -1,5 +1,13 @@
 # Handoff
 
+## PAY-04 · 2026-12-27
+
+Paystack accepted the production credentials on a read-only API call. Restarted the backend to load the live configuration. Public health and database status were healthy. The callback and its script matched the release. A locally signed non-payment ping returned 200 and was ignored. Missing and invalid signatures returned 401, as did an anonymous order status request. The order count was unchanged. No payment was initiated.
+
+No named endpoint or delivery history was visible through Paystack's API. A default dashboard URL is separate. AUD-09 remains open for provider-originated delivery and the complete checkout flow.
+
+Ruff lint and format, the Node callback harness and 39 isolated SQLite payment and subscription tests passed. Application files are unchanged from the release with 799 passing tests.
+
 ## PAY-03 · 2026-12-27
 
 Integrated the Paystack-only checkout from `9a64da4` with the FE-01 follow-up from `5a1f5cf` on `feat/PAY-03-live-integration`. Kept the job detail links and sign-in fixes. Resolved the handoff log by keeping the latest FE-01 record and the PAY-02 record. The combined backend and frontend match the isolated run with 799 passing tests. Ruff lint and formatting, Node payment callback, frontend audit and seeker flows passed again.
