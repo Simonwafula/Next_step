@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 import os
 import re
-from datetime import date, datetime
+from datetime import date, datetime, UTC
 
 import numpy as np
 from datasketch import MinHash, MinHashLSH
@@ -46,18 +46,22 @@ def normalize_company_key(company_name: str | None) -> str:
 
 
 def build_title_company_date_key(
-    title: str | None, company_name: str | None, seen_at: datetime | date | None
+    title: str | None,
+    company_name: str | None,
+    seen_at: datetime | date | None,
+    url: str | None = None,
 ) -> str | None:
     title_key = normalize_title_key(title)
     company_key = normalize_company_key(company_name)
     if not title_key or not company_key or seen_at is None:
         return None
-    seen_date = (
-        seen_at
-        if isinstance(seen_at, date) and not isinstance(seen_at, datetime)
-        else seen_at.date()
-    )
-    return f"{title_key}|{company_key}|{seen_date.isoformat()}"
+    # A day alone cannot distinguish two vacancies in the same role.
+    if isinstance(seen_at, datetime):
+        if seen_at.tzinfo:
+            seen_at = seen_at.astimezone(UTC).replace(tzinfo=None)
+    elif not url:
+        return None
+    return f"v2|{title_key}|{company_key}|{seen_at.isoformat()}|{url or ''}"
 
 
 def get_shingles(text: str, k=5):
@@ -316,6 +320,7 @@ def run_incremental_dedup(
             JobPost.id,
             JobPost.description_raw,
             JobPost.title_raw,
+            JobPost.url,
             JobPost.first_seen,
             Organization.name,
         )
@@ -333,6 +338,7 @@ def run_incremental_dedup(
         select(
             JobPost.id,
             JobPost.title_raw,
+            JobPost.url,
             JobPost.first_seen,
             Organization.name,
             JobDedupeMap.minhash_signature,
@@ -349,8 +355,10 @@ def run_incremental_dedup(
 
     signatures_reused = 0
     missing_signature_ids: list[int] = []
-    for job_id, title_raw, first_seen, org_name, signature in baseline_rows:
-        composite_key = build_title_company_date_key(title_raw, org_name, first_seen)
+    for job_id, title_raw, url, first_seen, org_name, signature in baseline_rows:
+        composite_key = build_title_company_date_key(
+            title_raw, org_name, first_seen, url
+        )
         if composite_key and composite_key not in seen_composite_keys:
             seen_composite_keys[composite_key] = job_id
 
@@ -410,11 +418,11 @@ def run_incremental_dedup(
             break
         last_id = rows[-1][0]
 
-        for job_id, text, title_raw, first_seen, org_name in rows:
+        for job_id, text, title_raw, url, first_seen, org_name in rows:
             m = create_minhash(text, num_perm=MINHASH_NUM_PERM) if text else None
             signature = serialize_minhash(m) if m is not None else None
             composite_key = build_title_company_date_key(
-                title_raw, org_name, first_seen
+                title_raw, org_name, first_seen, url
             )
             composite_match_id = (
                 seen_composite_keys.get(composite_key) if composite_key else None

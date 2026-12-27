@@ -1,16 +1,17 @@
-from datetime import datetime, timedelta
+import hashlib
+from datetime import UTC, datetime, timedelta
 from typing import Optional, Dict, Any
 from jose import JWTError, jwt
 from passlib.context import CryptContext
 from fastapi import HTTPException, status, Depends, Header, Request
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from sqlalchemy.orm import Session
-from sqlalchemy import func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.exc import IntegrityError
 import uuid
 import secrets
 
-from ..db.models import User, UserProfile
+from ..db.models import ConsumedRefreshToken, User, UserProfile
 from ..db.database import get_db
 from ..core.config import settings
 
@@ -109,7 +110,12 @@ class AuthService:
             to_encode["sub"] = str(to_encode["sub"])
         expire = datetime.utcnow() + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
         to_encode.update(
-            {"exp": expire, "type": "refresh", "tv": to_encode.get("tv", 0)}
+            {
+                "exp": expire,
+                "type": "refresh",
+                "jti": uuid.uuid4().hex,
+                "tv": to_encode.get("tv", 0),
+            }
         )
         encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=ALGORITHM)
         return encoded_jwt
@@ -257,20 +263,54 @@ class AuthService:
         user.last_login = datetime.utcnow()
         db.commit()
 
+    @staticmethod
+    def consume_refresh(db: Session, token: str, expires: int) -> None:
+        """Claim the verified JWT once, in the same transaction as last_login."""
+        # Hash the signed header and payload. This also covers pre-jti cookies.
+        digest = hashlib.sha256(token.rsplit(".", 1)[0].encode()).hexdigest()
+        cutoff = datetime.now(UTC).replace(tzinfo=None) - timedelta(minutes=1)
+        db.execute(
+            delete(ConsumedRefreshToken).where(ConsumedRefreshToken.expires_at < cutoff)
+        )
+        db.add(
+            ConsumedRefreshToken(
+                digest=digest,
+                expires_at=datetime.fromtimestamp(expires, UTC).replace(tzinfo=None),
+            )
+        )
+        try:
+            db.flush()
+        except IntegrityError:
+            db.rollback()
+            raise HTTPException(
+                status_code=401, detail="Refresh token already used"
+            ) from None
+
     def set_user_password(self, db: Session, user: User, new_password: str):
-        """Update the user's password and revoke previously issued tokens."""
-        user.hashed_password = self.get_password_hash(new_password)
-        user.token_version = int(getattr(user, "token_version", 0) or 0) + 1
+        """Claim the current version and change the password atomically."""
+        result = db.execute(
+            update(User)
+            .where(User.id == user.id, User.token_version == user.token_version)
+            .values(
+                hashed_password=self.get_password_hash(new_password),
+                token_version=User.token_version + 1,
+            )
+        )
+        if not result.rowcount:
+            db.rollback()
+            raise HTTPException(status_code=401, detail="Invalid reset token")
         db.commit()
 
-    def revoke_user_tokens(self, db: Session, user_id: int) -> bool:
-        """Bump the token version so existing access/refresh tokens stop working."""
-        user = self.get_user_by_id(db, user_id)
-        if user is None:
-            return False
-        user.token_version = int(getattr(user, "token_version", 0) or 0) + 1
+    @staticmethod
+    def revoke_user_tokens(db: Session, user_id: int, version: int) -> bool:
+        """Only a current session can invalidate the account's sessions."""
+        result = db.execute(
+            update(User)
+            .where(User.id == user_id, User.token_version == version)
+            .values(token_version=User.token_version + 1)
+        )
         db.commit()
-        return True
+        return bool(result.rowcount)
 
 
 # Global auth service instance

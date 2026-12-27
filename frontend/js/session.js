@@ -1,6 +1,6 @@
 // Shared session helper (renewal and sign-out). Access tokens last 30 minutes; when an
 // authenticated (Bearer) request gets 401, renew the access token once with
-// the stored refresh token (or the httponly refresh cookie) and retry.
+// the HttpOnly refresh cookie and retry.
 (function (global) {
     const createSession = ({ apiBase, storageKey = 'nextstep_auth', fetchImpl, storage } = {}) => {
         const doFetch = fetchImpl || ((...args) => global.fetch(...args));

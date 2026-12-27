@@ -398,35 +398,41 @@ def search_jobs(
     filters = []
     location_condition = None
     if location:
-        like_loc = f"%{location.lower()}%"
+        like_loc = f"%{escape_like(location.lower())}%"
         location_condition = or_(
-            Location.city.ilike(like_loc),
-            Location.region.ilike(like_loc),
-            Location.country.ilike(like_loc),
-            Location.raw.ilike(like_loc),
+            Location.city.ilike(like_loc, escape="\\"),
+            Location.region.ilike(like_loc, escape="\\"),
+            Location.country.ilike(like_loc, escape="\\"),
+            Location.raw.ilike(like_loc, escape="\\"),
         )
         filters.append(location_condition)
 
     seniority_condition = None
     if seniority:
-        seniority_condition = JobPost.seniority.ilike(f"%{seniority.lower()}%")
+        seniority_condition = JobPost.seniority.ilike(
+            f"%{escape_like(seniority.lower())}%", escape="\\"
+        )
         filters.append(seniority_condition)
 
     if role_family:
-        filters.append(TitleNorm.family.ilike(f"%{role_family.lower()}%"))
+        filters.append(
+            TitleNorm.family.ilike(f"%{escape_like(role_family.lower())}%", escape="\\")
+        )
 
     if county:
-        like_county = f"%{county.lower()}%"
+        like_county = f"%{escape_like(county.lower())}%"
         filters.append(
             or_(
-                Location.region.ilike(like_county),
-                Location.city.ilike(like_county),
-                Location.raw.ilike(like_county),
+                Location.region.ilike(like_county, escape="\\"),
+                Location.city.ilike(like_county, escape="\\"),
+                Location.raw.ilike(like_county, escape="\\"),
             )
         )
 
     if sector:
-        filters.append(Organization.sector.ilike(f"%{sector.lower()}%"))
+        filters.append(
+            Organization.sector.ilike(f"%{escape_like(sector.lower())}%", escape="\\")
+        )
 
     if high_confidence_only:
         filters.append(JobPost.quality_score.is_not(None))
@@ -487,36 +493,49 @@ def search_jobs(
 
     keyword = intent.keyword
     order = intent.ordering()
+    # Keep each relevance window independent of page size and offset.
+    start = (int(offset) // RANK_CANDIDATE_LIMIT) * RANK_CANDIDATE_LIMIT
+    end = (
+        (int(offset) + int(limit) - 1) // RANK_CANDIDATE_LIMIT + 1
+    ) * RANK_CANDIDATE_LIMIT
     if keyword:
         normalized_family, normalized_title = normalize_title(keyword)
-        like = f"%{keyword.lower()}%"
-        like_norm = f"%{normalized_title.lower()}%"
+        like = f"%{escape_like(keyword.lower())}%"
+        like_norm = f"%{escape_like(normalized_title.lower())}%"
 
         # Postgres query planning for large ORs across multiple joined tables is
         # extremely expensive (it can devolve into full table scans + hash joins).
         # Prefer a title-focused predicate that keeps queries index-friendly.
         if is_postgres and not order:
             title_norm_stmt = select(TitleNorm.id)
-            title_norm_clauses = [TitleNorm.canonical_title.ilike(like_norm)]
+            title_norm_clauses = [
+                TitleNorm.canonical_title.ilike(like_norm, escape="\\")
+            ]
             if normalized_family and normalized_family != "other":
                 title_norm_clauses.append(
-                    TitleNorm.family.ilike(f"%{normalized_family}%")
+                    TitleNorm.family.ilike(
+                        f"%{escape_like(normalized_family)}%", escape="\\"
+                    )
                 )
             title_norm_ids = title_norm_stmt.where(or_(*title_norm_clauses)).limit(2000)
 
             job_text = or_(
-                JobPost.title_raw.ilike(like),
+                JobPost.title_raw.ilike(like, escape="\\"),
                 JobPost.title_norm_id.in_(title_norm_ids),
             )
         else:
             clauses = [
-                JobPost.title_raw.ilike(like),
-                JobPost.description_raw.ilike(like),
-                JobPost.requirements_raw.ilike(like),
-                TitleNorm.canonical_title.ilike(like_norm),
+                JobPost.title_raw.ilike(like, escape="\\"),
+                JobPost.description_raw.ilike(like, escape="\\"),
+                JobPost.requirements_raw.ilike(like, escape="\\"),
+                TitleNorm.canonical_title.ilike(like_norm, escape="\\"),
             ]
             if normalized_family and normalized_family != "other":
-                clauses.append(TitleNorm.family.ilike(f"%{normalized_family}%"))
+                clauses.append(
+                    TitleNorm.family.ilike(
+                        f"%{escape_like(normalized_family)}%", escape="\\"
+                    )
+                )
             job_text = or_(*clauses)
 
     elif intent.skills:
@@ -525,8 +544,8 @@ def search_jobs(
         # A place-only query has no role to fall back to.
         filters.append(
             or_(
-                Location.city.ilike(intent.place),
-                Location.region.ilike(intent.place),
+                Location.city.ilike(escape_like(intent.place), escape="\\"),
+                Location.region.ilike(escape_like(intent.place), escape="\\"),
                 Location.raw.ilike(f"%{escape_like(intent.place)}%", escape="\\"),
             )
         )
@@ -557,7 +576,7 @@ def search_jobs(
             if is_broad:
                 stmt_jobs = stmt_jobs.where(job_text)
             else:
-                candidate_limit = max(int(offset) + int(limit) + 1, 200)
+                candidate_limit = end + 1
                 ids_base = (
                     select(JobPost.id.label("job_id"))
                     .select_from(JobPost)
@@ -620,22 +639,28 @@ def search_jobs(
                 )
 
                 branches = [
-                    ids_base.where(JobPost.title_raw.ilike(like))
+                    ids_base.where(JobPost.title_raw.ilike(like, escape="\\"))
                     .order_by(*recent_order)
                     .limit(candidate_limit),
                     select(recent_desc_subq.c.job_id)
-                    .where(recent_desc_subq.c.text_value.ilike(like))
+                    .where(recent_desc_subq.c.text_value.ilike(like, escape="\\"))
                     .limit(candidate_limit),
                     select(recent_req_subq.c.job_id)
-                    .where(recent_req_subq.c.text_value.ilike(like))
+                    .where(recent_req_subq.c.text_value.ilike(like, escape="\\"))
                     .limit(candidate_limit),
-                    ids_base.where(TitleNorm.canonical_title.ilike(like_norm))
+                    ids_base.where(
+                        TitleNorm.canonical_title.ilike(like_norm, escape="\\")
+                    )
                     .order_by(*recent_order)
                     .limit(candidate_limit),
                 ]
                 if normalized_family and normalized_family != "other":
                     branches.append(
-                        ids_base.where(TitleNorm.family.ilike(f"%{normalized_family}%"))
+                        ids_base.where(
+                            TitleNorm.family.ilike(
+                                f"%{escape_like(normalized_family)}%", escape="\\"
+                            )
+                        )
                         .order_by(*recent_order)
                         .limit(candidate_limit)
                     )
@@ -719,10 +744,10 @@ def search_jobs(
     rank_window = not order
     if rank_window:
         window_rows = db.execute(
-            stmt_jobs.order_by(*recent_order).limit(RANK_CANDIDATE_LIMIT + 1)
+            stmt_jobs.order_by(*recent_order).offset(start).limit(end - start + 1)
         ).all()
-        more_candidates = len(window_rows) > RANK_CANDIDATE_LIMIT
-        rows = window_rows[:RANK_CANDIDATE_LIMIT]
+        more_candidates = len(window_rows) > end - start
+        rows = window_rows[: end - start]
         has_more = False
     else:
         # Pagination: fetch limit+1 to compute has_more without an extra COUNT.
@@ -917,10 +942,16 @@ def search_jobs(
     if seniority:
         user_context["seniority"] = seniority
     if rank_window:
-        results = rank_results(results, q, user_context)
-        page_end = int(offset) + int(limit)
+        ranked = []
+        for i in range(0, len(results), RANK_CANDIDATE_LIMIT):
+            ranked.extend(
+                rank_results(results[i : i + RANK_CANDIDATE_LIMIT], q, user_context)
+            )
+        results = ranked
+        page_start = int(offset) - start
+        page_end = page_start + int(limit)
         has_more = len(results) > page_end or more_candidates
-        results = results[int(offset) : page_end]
+        results = results[page_start:page_end]
         if is_postgres and q:
             total_jobs = int(offset) + len(results) + (1 if has_more else 0)
 

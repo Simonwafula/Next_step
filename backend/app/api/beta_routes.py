@@ -371,7 +371,11 @@ async def beta_users(
 ):
     """List beta users for admin dashboard."""
 
-    query = select(BetaSignup).order_by(BetaSignup.signed_up_at.desc()).limit(limit)
+    query = (
+        select(BetaSignup)
+        .order_by(BetaSignup.signed_up_at.desc(), BetaSignup.id.desc())
+        .limit(limit)
+    )
 
     result = await session.execute(query)
     users = result.scalars().all()

@@ -702,10 +702,10 @@ def ingest_gov_careers(db: Session, **src) -> int:
                 stats["links_matched"] = int(stats.get("links_matched") or 0) + 1
 
                 is_doc = is_document_url(canonical)
-                url_hash = deduper.generate_url_hash(canonical)
+                hashes = deduper.url_hashes(canonical)
                 existing = (
                     db.query(JobPost)
-                    .filter(or_(JobPost.url == canonical, JobPost.url_hash == url_hash))
+                    .filter(or_(JobPost.url == canonical, JobPost.url_hash.in_(hashes)))
                     .first()  # Use first() instead of one_or_none() to handle duplicates
                 )
                 if existing:
@@ -777,7 +777,7 @@ def ingest_gov_careers(db: Session, **src) -> int:
                     url=canonical,
                     source_url=canonical,
                     application_url=application_url or canonical,
-                    url_hash=url_hash,
+                    url_hash=hashes[0],
                     title_raw=title[:255],
                     org_id=org.id if org else None,
                     location_id=location.id if location else None,

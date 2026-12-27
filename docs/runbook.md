@@ -102,7 +102,7 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 
 ### Migrations and runtime checks (PIPE-05)
 
-- `alembic heads` reports a single head (`d5e6f7a8b9c0`). Before deploying a
+- `alembic heads` reports a single head (`d0e1f2a3b4c5`). Before deploying a
   schema change run `python scripts/check_runtime.py` with the production
   interpreter and compare with `alembic -c alembic.ini current` from
   `backend/`. Back up the database before an approved migration.

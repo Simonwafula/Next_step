@@ -28,6 +28,7 @@ from .core.rate_limiter import rate_limit_middleware
 from .db.database import DATABASE_URL, SessionLocal, get_db, init_db
 from .db.models import JobPost, Organization, User
 from .services.auth_service import require_admin
+from .services.cv_import_service import MAX_CV_BYTES
 from .webhooks.whatsapp import router as whatsapp_router
 
 setup_logging()
@@ -63,16 +64,35 @@ MAX_REQUEST_BODY = 1024 * 1024  # 1 MB
 @app.middleware("http")
 async def security_headers_and_body_limit(request: Request, call_next):
     """Set security headers and reject oversized request bodies (M-07, L-05)."""
-    if request.headers.get("content-length") is not None:
-        try:
-            length = int(request.headers["content-length"])
-        except ValueError:
-            length = 0
-        if length > MAX_REQUEST_BODY:
-            return JSONResponse(
-                status_code=413,
-                content={"detail": "Request body too large"},
-            )
+    # Allow multipart framing on the file route. The handler checks file bytes.
+    limit = MAX_REQUEST_BODY
+    if request.url.path.rstrip("/") == "/api/users/cv/preview":
+        limit = MAX_CV_BYTES + 64 * 1024
+    try:
+        length = int(request.headers.get("content-length", "0"))
+        if length < 0:
+            raise ValueError
+    except ValueError:
+        return JSONResponse(
+            status_code=400, content={"detail": "Invalid content length"}
+        )
+    if length > limit:
+        return JSONResponse(
+            status_code=413, content={"detail": "Request body too large"}
+        )
+    if (
+        "content-length" not in request.headers
+        or "transfer-encoding" in request.headers
+    ):
+        # Bound chunked requests before parsing. Call_next replays the cached body.
+        body = bytearray()
+        async for chunk in request.stream():
+            if len(body) + len(chunk) > limit:
+                return JSONResponse(
+                    status_code=413, content={"detail": "Request body too large"}
+                )
+            body.extend(chunk)
+        request._body = bytes(body)
 
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")

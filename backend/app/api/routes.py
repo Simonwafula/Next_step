@@ -80,25 +80,41 @@ def _normalize_search_response(payload: object) -> dict:
 def search(
     request: Request,
     response: Response,
-    q: str = Query("", description="Search query, job title, or 'I studied [degree]'"),
-    location: str | None = Query(None, description="Location filter"),
-    seniority: str | None = Query(None, description="Seniority level"),
-    title: str | None = Query(None, description="Selected title cluster filter"),
-    company: str | None = Query(None, description="Selected company filter"),
-    role_family: str | None = Query(None, description="Role family filter"),
-    county: str | None = Query(None, description="County/region filter"),
-    sector: str | None = Query(None, description="Organization sector filter"),
+    q: str = Query(
+        "",
+        max_length=500,
+        description="Search query, job title, or 'I studied [degree]'",
+    ),
+    location: str | None = Query(None, max_length=500, description="Location filter"),
+    seniority: str | None = Query(None, max_length=500, description="Seniority level"),
+    title: str | None = Query(
+        None, max_length=500, description="Selected title cluster filter"
+    ),
+    company: str | None = Query(
+        None, max_length=500, description="Selected company filter"
+    ),
+    role_family: str | None = Query(
+        None, max_length=500, description="Role family filter"
+    ),
+    county: str | None = Query(
+        None, max_length=500, description="County/region filter"
+    ),
+    sector: str | None = Query(
+        None, max_length=500, description="Organization sector filter"
+    ),
     high_confidence_only: bool = Query(
         False,
         description="Return only high-confidence jobs",
     ),
     limit: int = Query(20, ge=1, le=50, description="Jobs page size"),
-    offset: int = Query(0, ge=0, description="Jobs page offset"),
+    offset: int = Query(0, ge=0, le=100000, description="Jobs page offset"),
     personalized: bool = Query(False, description="Enable personalized results"),
-    mode: str | None = Query(None, description="Guided mode"),
-    skills: str | None = Query(None, description="Comma-separated skills"),
-    education: str | None = Query(None, description="Education level"),
-    current_role: str | None = Query(None, description="Current role"),
+    mode: str | None = Query(None, max_length=500, description="Guided mode"),
+    skills: str | None = Query(
+        None, max_length=500, description="Comma-separated skills"
+    ),
+    education: str | None = Query(None, max_length=500, description="Education level"),
+    current_role: str | None = Query(None, max_length=500, description="Current role"),
     db: Session = Depends(get_db),
     current_user=Depends(get_current_user_optional),
 ):

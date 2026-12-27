@@ -10,7 +10,7 @@ from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, inspect, text
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
-HEAD_REVISION = "d5e6f7a8b9c0"
+HEAD_REVISION = "d0e1f2a3b4c5"
 
 
 def _alembic_config(db_url: str) -> Config:
@@ -43,10 +43,16 @@ def test_fresh_sqlite_upgrade_downgrade_round_trip(tmp_path, monkeypatch):
             "job_embeddings",
             "embedding_models",
             "payment_orders",
+            "salary_low_confidence_events",
+            "consumed_refresh_tokens",
             "candidate_evidence",
             "assessment_session",
             "employer_account",
         } <= tables
+
+        assert "token_version" in {
+            col["name"] for col in inspector.get_columns("users")
+        }
 
         dedupe_columns = {
             col["name"] for col in inspector.get_columns("job_dedupe_map")

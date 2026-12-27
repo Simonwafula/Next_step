@@ -297,7 +297,7 @@ async def get_market_fit(
                 JobPost.is_active.is_(True),
                 JobPost.first_seen >= window_start,
             )
-            .order_by(desc(JobPost.first_seen))
+            .order_by(desc(JobPost.first_seen), desc(JobPost.id))
             .limit(limit)
         )
         .scalars()
@@ -403,7 +403,7 @@ async def get_market_fit(
 # Personalized Recommendations
 @router.get("/recommendations")
 async def get_recommendations(
-    limit: int = Query(20, le=50),
+    limit: int = Query(20, ge=1, le=50),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -480,7 +480,7 @@ async def get_recommendation_insights(
 @router.get("/saved-jobs")
 async def get_saved_jobs(
     folder: Optional[str] = Query(None),
-    limit: int = Query(50, le=100),
+    limit: int = Query(50, ge=1, le=100),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -496,7 +496,7 @@ async def get_saved_jobs(
     if folder:
         stmt = stmt.where(SavedJob.folder == folder)
 
-    stmt = stmt.order_by(desc(SavedJob.saved_at)).limit(limit)
+    stmt = stmt.order_by(desc(SavedJob.saved_at), desc(SavedJob.id)).limit(limit)
 
     saved_jobs = db.execute(stmt).all()
 
@@ -583,7 +583,7 @@ async def unsave_job(
 @router.get("/applications")
 async def get_job_applications(
     status_filter: Optional[str] = Query(None),
-    limit: int = Query(50, le=100),
+    limit: int = Query(50, ge=1, le=100),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -593,7 +593,9 @@ async def get_job_applications(
     if status_filter:
         stmt = stmt.where(JobApplication.status == status_filter)
 
-    stmt = stmt.order_by(desc(JobApplication.applied_at)).limit(limit)
+    stmt = stmt.order_by(
+        desc(JobApplication.applied_at), desc(JobApplication.id)
+    ).limit(limit)
 
     applications = db.execute(stmt).scalars().all()
 
@@ -630,7 +632,7 @@ async def get_job_applications_by_stage(
             joinedload(JobApplication.job_post).joinedload(JobPost.location),
         )
         .where(JobApplication.user_id == current_user.id)
-        .order_by(desc(JobApplication.applied_at))
+        .order_by(desc(JobApplication.applied_at), desc(JobApplication.id))
         .limit(limit)
     )
     applications = db.execute(stmt).scalars().all()
@@ -783,13 +785,18 @@ async def update_job_application(
 # Job Alerts
 @router.get("/job-alerts")
 async def get_job_alerts(
-    current_user: User = Depends(get_current_user), db: Session = Depends(get_db)
+    limit: int = Query(100, ge=1, le=100),
+    offset: int = Query(0, ge=0, le=100000),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ):
     """Get user's job alerts."""
     stmt = (
         select(JobAlert)
         .where(JobAlert.user_id == current_user.id)
-        .order_by(desc(JobAlert.created_at))
+        .order_by(desc(JobAlert.created_at), desc(JobAlert.id))
+        .offset(offset)
+        .limit(limit)
     )
     alerts = db.execute(stmt).scalars().all()
 
@@ -918,7 +925,7 @@ async def get_career_advice(
 @router.get("/notifications")
 async def get_notifications(
     unread_only: bool = Query(False),
-    limit: int = Query(50, le=100),
+    limit: int = Query(50, ge=1, le=100),
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
@@ -928,7 +935,9 @@ async def get_notifications(
     if unread_only:
         stmt = stmt.where(UserNotification.is_read.is_(False))
 
-    stmt = stmt.order_by(desc(UserNotification.created_at)).limit(limit)
+    stmt = stmt.order_by(
+        desc(UserNotification.created_at), desc(UserNotification.id)
+    ).limit(limit)
 
     notifications = db.execute(stmt).scalars().all()
 
@@ -1014,7 +1023,7 @@ async def get_activity_feed(
         db.execute(
             select(SearchHistory)
             .where(SearchHistory.user_id == current_user.id)
-            .order_by(desc(SearchHistory.searched_at))
+            .order_by(desc(SearchHistory.searched_at), desc(SearchHistory.id))
             .limit(limit)
         )
         .scalars()
@@ -1034,7 +1043,7 @@ async def get_activity_feed(
         db.execute(
             select(SavedJob)
             .where(SavedJob.user_id == current_user.id)
-            .order_by(desc(SavedJob.saved_at))
+            .order_by(desc(SavedJob.saved_at), desc(SavedJob.id))
             .limit(limit)
         )
         .scalars()
@@ -1054,7 +1063,7 @@ async def get_activity_feed(
         db.execute(
             select(JobApplication)
             .where(JobApplication.user_id == current_user.id)
-            .order_by(desc(JobApplication.applied_at))
+            .order_by(desc(JobApplication.applied_at), desc(JobApplication.id))
             .limit(limit)
         )
         .scalars()

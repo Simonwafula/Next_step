@@ -63,3 +63,18 @@ def test_offset_pages_are_consistent_with_the_full_ranking(db_session_factory):
 
     assert _ids(second) == _ids(full)[5:10]
     assert second["has_more"] is True
+
+
+def test_pages_cross_candidate_window_without_duplicates(
+    db_session_factory, monkeypatch
+):
+    from app.services import search
+
+    monkeypatch.setattr(search, "RANK_CANDIDATE_LIMIT", 10)
+    with db_session_factory() as db:
+        _seed(db, count=22)
+        pages = [
+            search_jobs(db, q="accountant", limit=7, offset=i) for i in (0, 7, 14, 21)
+        ]
+    assert [p["has_more"] for p in pages] == [True, True, True, False]
+    assert len({job for p in pages for job in _ids(p)}) == 22

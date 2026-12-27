@@ -276,6 +276,7 @@ async def refresh_token(
                 detail="Refresh token has been revoked",
             )
 
+        auth_service.consume_refresh(db, token, payload["exp"])
         next_payload, next_refresh = build_token_response(db, user)
         _set_auth_cookies(response, next_payload["access_token"], next_refresh)
         return next_payload
@@ -606,13 +607,6 @@ async def update_user_profile(
     }
 
 
-def _token_for_logout(request: Request) -> str | None:
-    auth_header = request.headers.get("authorization") or ""
-    if auth_header.lower().startswith("bearer "):
-        return auth_header[7:].strip() or None
-    return request.cookies.get(settings.AUTH_COOKIE_REFRESH_NAME)
-
-
 @router.post("/logout")
 async def logout(
     request: Request,
@@ -626,8 +620,10 @@ async def logout(
     When a signed access or refresh token is present, its user's token
     version is bumped so copied refresh (and access) tokens stop working.
     """
+    auth_header = request.headers.get("authorization", "")
     candidates = [
-        _token_for_logout(request),
+        auth_header[7:].strip() if auth_header.lower().startswith("bearer ") else None,
+        request.cookies.get(settings.AUTH_COOKIE_REFRESH_NAME),
         request.cookies.get(settings.AUTH_COOKIE_ACCESS_NAME),
     ]
     for token in candidates:
@@ -637,14 +633,14 @@ async def logout(
             payload = auth_service.verify_token(token)
         except HTTPException:
             continue
-        if payload.get("type") not in {"access", "refresh", "password_reset"}:
+        if payload.get("type") not in {"access", "refresh"}:
             continue
         try:
             user_id = int(payload.get("sub"))
         except (TypeError, ValueError):
             continue
-        auth_service.revoke_user_tokens(db, user_id)
-        break
+        if auth_service.revoke_user_tokens(db, user_id, int(payload.get("tv", 0))):
+            break
 
     _clear_auth_cookies(response)
     return {"message": "Successfully logged out"}

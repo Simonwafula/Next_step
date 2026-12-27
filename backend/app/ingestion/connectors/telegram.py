@@ -352,10 +352,10 @@ def ingest_telegram(db: Session, **src) -> int:
             continue
 
         url = _permalink(msg_id)
-        url_hash = deduper.generate_url_hash(url)
+        hashes = deduper.url_hashes(url)
         existing = (
             db.query(JobPost)
-            .filter(or_(JobPost.url == url, JobPost.url_hash == url_hash))
+            .filter(or_(JobPost.url == url, JobPost.url_hash.in_(hashes)))
             .first()
         )
         if existing:
@@ -380,7 +380,7 @@ def ingest_telegram(db: Session, **src) -> int:
             url=url,
             source_url=url,
             application_url=application_url,
-            url_hash=url_hash,
+            url_hash=hashes[0],
             first_seen=created_at or now,
             last_seen=now,
             org_id=org.id if org else None,

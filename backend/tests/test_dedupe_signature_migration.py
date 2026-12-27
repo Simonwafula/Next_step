@@ -7,7 +7,7 @@ from sqlalchemy import create_engine, inspect, text
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 PREVIOUS_REVISION = "a8b9c0d1e2f3"
-HEAD_REVISION = "d5e6f7a8b9c0"
+HEAD_REVISION = "d0e1f2a3b4c5"
 
 
 def _alembic_config(db_url: str) -> Config:

@@ -1,7 +1,7 @@
 """Add users.token_version for server-side session revocation (AUD-37).
 
 Revision ID: a7b8c9d0e1f2
-Revises: f6a7b8c9d0e1
+Revises: d5e6f7a8b9c0
 Create Date: 2026-12-27
 """
 

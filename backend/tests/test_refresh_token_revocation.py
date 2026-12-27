@@ -132,3 +132,60 @@ def test_password_change_revokes_old_sessions_and_reset_token_reuse(
         },
     )
     assert new_password.status_code == 200, new_password.text
+
+
+def test_rotation_rejects_replay_but_keeps_other_logins(
+    db_session_factory, monkeypatch
+):
+    client = _make_client(db_session_factory, monkeypatch)
+    _, first = _register(client, "rotation@example.com")
+    other = _make_client(db_session_factory, monkeypatch)
+    assert (
+        other.post(
+            "/api/auth/login",
+            data={
+                "username": "rotation@example.com",
+                "password": "correct-horse-battery-staple",
+            },
+        ).status_code
+        == 200
+    )
+    assert client.post("/api/auth/refresh").status_code == 200
+    second = client.cookies.get(settings.AUTH_COOKIE_REFRESH_NAME)
+    assert first != second
+    assert (
+        client.post("/api/auth/refresh", data={"refresh_token": first}).status_code
+        == 401
+    )
+    assert client.post("/api/auth/refresh").status_code == 200
+    assert other.post("/api/auth/refresh").status_code == 200
+
+
+def test_stale_logout_and_reset_cannot_revoke_new_login(
+    db_session_factory, monkeypatch
+):
+    client = _make_client(db_session_factory, monkeypatch)
+    body, _ = _register(client, "stale@example.com")
+    assert client.post("/api/auth/logout").status_code == 200
+    assert (
+        client.post(
+            "/api/auth/login",
+            data={
+                "username": "stale@example.com",
+                "password": "correct-horse-battery-staple",
+            },
+        ).status_code
+        == 200
+    )
+    reset = client.post(
+        "/api/auth/forgot-password", json={"email": "stale@example.com"}
+    ).json()["reset_token"]
+    other = _make_client(db_session_factory, monkeypatch)
+    for token in (body["access_token"], reset):
+        assert (
+            other.post(
+                "/api/auth/logout", headers={"Authorization": f"Bearer {token}"}
+            ).status_code
+            == 200
+        )
+        assert client.get("/api/auth/me").status_code == 200

@@ -361,8 +361,8 @@ def parse_posted_date(content: str) -> datetime | None:
 
 
 def generate_url_hash(url: str) -> str:
-    """Generate MD5 hash of URL."""
-    return hashlib.md5(url.encode()).hexdigest()
+    """Generate SHA-256 hash of URL."""
+    return hashlib.sha256(url.encode()).hexdigest()
 
 
 def process_job(row: tuple, source: str) -> dict[str, Any]:

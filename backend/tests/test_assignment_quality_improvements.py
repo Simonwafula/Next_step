@@ -36,10 +36,16 @@ def test_build_title_company_date_key_normalizes_inputs():
         "Vacancies at Example Limited",
         seen_at,
     )
-    assert key == "data analyst|example|2026-04-08"
+    assert key == "v2|data analyst|example|2026-04-08T10:30:00|"
+    assert build_title_company_date_key("Analyst", "Example", seen_at.date()) is None
+    assert build_title_company_date_key(
+        "Analyst", "Example", seen_at, "https://example.test/1"
+    ) != build_title_company_date_key(
+        "Analyst", "Example", seen_at, "https://example.test/2"
+    )
 
 
-def test_incremental_dedup_marks_title_company_date_duplicates(db_session_factory):
+def test_incremental_dedup_keeps_distinct_same_day_vacancies(db_session_factory):
     db = db_session_factory()
     org = Organization(name="Example", verified=False)
     db.add(org)
@@ -70,14 +76,14 @@ def test_incremental_dedup_marks_title_company_date_duplicates(db_session_factor
 
     result = run_incremental_dedup(db, batch_size=10)
     assert result["processed"] == 2
-    assert result["duplicates_found"] == 1
+    assert result["duplicates_found"] == 0
 
     rows = {
         row.job_id: row
         for row in db.query(JobDedupeMap).order_by(JobDedupeMap.job_id.asc()).all()
     }
     assert rows[job1.id].canonical_job_id == job1.id
-    assert rows[job2.id].canonical_job_id == job1.id
+    assert rows[job2.id].canonical_job_id == job2.id
 
 
 def test_source_quality_scoring_uses_source_type_defaults():

@@ -84,7 +84,7 @@ class JobPost(Base):
     url: Mapped[str] = mapped_column(Text, unique=True)
     source_url: Mapped[str | None] = mapped_column(Text, nullable=True)
     application_url: Mapped[str | None] = mapped_column(Text, nullable=True)
-    url_hash: Mapped[str | None] = mapped_column(String(32), index=True)
+    url_hash: Mapped[str | None] = mapped_column(String(64), index=True)
     first_seen: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     last_seen: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     repost_count: Mapped[int] = mapped_column(Integer, default=0)
@@ -393,6 +393,12 @@ class MetricsDaily(Base):
     salary_p50: Mapped[float | None] = mapped_column(Float)
     tenure_mix_json: Mapped[dict] = mapped_column(JSONB, default=dict)
     top_skills_json: Mapped[dict] = mapped_column(JSONB, default=dict)
+
+
+class ConsumedRefreshToken(Base):
+    __tablename__ = "consumed_refresh_tokens"
+    digest: Mapped[str] = mapped_column(String(64), primary_key=True)
+    expires_at: Mapped[datetime] = mapped_column(DateTime, index=True)
 
 
 class User(Base):

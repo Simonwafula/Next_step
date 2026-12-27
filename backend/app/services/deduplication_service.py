@@ -114,16 +114,14 @@ class DeduplicationService:
 
     def generate_url_hash(self, url: str) -> str:
         """
-        Generate a hash from normalized URL for quick lookups
-
-        Args:
-            url: URL string
-
-        Returns:
-            MD5 hash of normalized URL
+        Return the v2 SHA-256 fingerprint of the normalized URL.
         """
-        normalized = self.normalize_url(url)
-        return hashlib.md5(normalized.encode()).hexdigest()
+        return hashlib.sha256(self.normalize_url(url).encode()).hexdigest()
+
+    def url_hashes(self, url: str) -> tuple[str, str]:
+        """Read old catalogue rows during the transition. Only write SHA-256."""
+        legacy = hashlib.md5(self.normalize_url(url).encode(), usedforsecurity=False)
+        return self.generate_url_hash(url), legacy.hexdigest()
 
     def normalize_title(self, title: str) -> str:
         """
@@ -218,11 +216,14 @@ class DeduplicationService:
         Returns:
             Existing JobPost or None
         """
-        url_hash = self.generate_url_hash(url)
+        hashes = self.url_hashes(url)
 
         try:
             result = await db.execute(
-                select(JobPost).where(JobPost.url_hash == url_hash)
+                select(JobPost)
+                .where((JobPost.url == url) | JobPost.url_hash.in_(hashes))
+                .order_by(JobPost.id)
+                .limit(1)
             )
             return result.scalar_one_or_none()
         except Exception as e:
@@ -429,17 +430,8 @@ class DeduplicationService:
         )
         results["matches"]["title_company"] = title_matches
 
-        if title_matches and title_matches[0][1] >= 0.95:
-            # Very high title similarity with same company
-            results["is_duplicate"] = True
-            results["duplicate_type"] = (
-                "title_company_date"
-                if title_matches[0][1] == 1.0
-                else "fuzzy_title_company"
-            )
-            results["duplicate_job"] = title_matches[0][0]
-            results["confidence"] = title_matches[0][1]
-            return results
+        # A matching title alone cannot identify an individual vacancy.
+        # Keep these suggestions for review and check the description separately.
 
         # 3. Check content similarity (embedding-based)
         content_matches = await self.find_duplicates_by_content(db, content, org_id)
