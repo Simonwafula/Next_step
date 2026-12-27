@@ -66,25 +66,25 @@ APPLICATION_STATUS_TO_STAGE = {
 # Pydantic models
 class SaveJobRequest(BaseModel):
     job_id: int
-    notes: str = None
-    folder: str = None
+    notes: Optional[str] = None
+    folder: Optional[str] = None
 
 
 class JobApplicationRequest(BaseModel):
     job_id: int
-    cover_letter: str = None
-    cv_version: str = None
+    cover_letter: Optional[str] = None
+    cv_version: Optional[str] = None
     application_source: str = "platform"
-    notes: str = None
+    notes: Optional[str] = None
 
 
 class JobApplicationUpdate(BaseModel):
     status: str | None = None
     stage: str | None = None
-    feedback_received: str = None
-    interview_dates: List[str] = None
-    salary_offered: Dict[str, Any] = None
-    notes: str = None
+    feedback_received: Optional[str] = None
+    interview_dates: List[str] | None = None
+    salary_offered: Dict[str, Any] | None = None
+    notes: Optional[str] = None
 
 
 class JobAlertRequest(BaseModel):
