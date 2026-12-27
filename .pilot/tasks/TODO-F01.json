@@ -1,0 +1,20 @@
+{
+  "id": "TODO-F01",
+  "title": "CV upload and structured import into profile/evidence",
+  "branch": "feat/TODO-F01-cv-upload-import",
+  "status": "done",
+  "remaining": [],
+  "deliverables": [
+    "backend/app/services/cv_import_service.py",
+    "backend/app/api/user_routes.py",
+    "frontend/dashboard.html",
+    "frontend/js/dashboard-ui.js",
+    "backend/tests/test_cv_import.py",
+    "docs/feature-todo.md",
+    "docs/feature-review.md",
+    "docs/features.md",
+    "docs/user-guide.md",
+    "docs/userjourney.md"
+  ],
+  "checks": "ruff check + format pass (317 files); test_cv_import.py 10 passed; full backend pytest 915 passed; node --check dashboard-ui.js"
+}

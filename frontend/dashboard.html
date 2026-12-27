@@ -432,6 +432,70 @@
                         </div>
                     </article>
 
+                    <!-- CV upload and review panel (TODO-F01) -->
+                    <article class="panel" id="cvImportPanel">
+                        <div class="panel-header">
+                            <h3>Import your CV</h3>
+                            <span class="panel-note" id="cvImportStatus" role="status"></span>
+                        </div>
+                        <div class="panel-body">
+                            <p class="panel-note">Upload a PDF, DOCX, or TXT CV (maximum 2 MB). We extract suggestions for you to review and edit before anything is saved. Your file is processed in memory and is not stored.</p>
+                            <form id="cvUploadForm" class="auth-form">
+                                <div class="form-field">
+                                    <label class="field-label" for="cvFileInput">Choose a CV file</label>
+                                    <input type="file" id="cvFileInput" name="cv_file" accept=".pdf,.docx,.txt,application/pdf,text/plain" required>
+                                </div>
+                                <button class="solid-btn" type="submit" id="cvUploadBtn">Review CV suggestions</button>
+                            </form>
+
+                            <div id="cvPreviewPanel" hidden>
+                                <h4>Review extracted details</h4>
+                                <p class="panel-note" id="cvPreviewSummary"></p>
+                                <form id="cvPreviewForm" class="auth-form">
+                                    <div class="form-field"><label class="field-label" for="cvFullName">Full name</label>
+                                    <input type="text" id="cvFullName" maxlength="255" autocomplete="name"></div>
+
+                                    <div class="form-field"><label class="field-label" for="cvCurrentRole">Current or target role</label>
+                                    <input type="text" id="cvCurrentRole" maxlength="255" placeholder="e.g. Data Analyst"></div>
+
+                                    <div class="form-field"><label class="field-label" for="cvExperience">Experience level</label>
+                                    <select id="cvExperience">
+                                        <option value="">Select level</option>
+                                        <option value="entry">Entry level</option>
+                                        <option value="mid">Mid-level</option>
+                                        <option value="senior">Senior</option>
+                                        <option value="executive">Executive</option>
+                                    </select></div>
+
+                                    <div class="form-field"><label class="field-label" for="cvEducation">Education</label>
+                                    <input type="text" id="cvEducation" maxlength="300" placeholder="e.g. BSc Computer Science"></div>
+
+                                    <div class="form-field"><label class="field-label" for="cvSkills">Top skills (comma separated)</label>
+                                    <input type="text" id="cvSkills" placeholder="e.g. Python, Excel, Communication"></div>
+
+                                    <div class="form-field"><label class="field-label" for="cvLocation">Preferred location(s)</label>
+                                    <input type="text" id="cvLocation" placeholder="e.g. Nairobi, Mombasa"></div>
+
+                                    <div class="form-field"><label class="field-label" for="cvCareerGoals">Career goals</label>
+                                    <input type="text" id="cvCareerGoals" maxlength="500" placeholder="e.g. Move into management in 2 years"></div>
+
+                                    <div class="form-field"><label class="field-label" for="cvLinkedin">LinkedIn URL</label>
+                                    <input type="url" id="cvLinkedin" placeholder="https://linkedin.com/in/yourname"></div>
+
+                                    <div class="form-field"><label class="field-label" for="cvPortfolio">Portfolio or website URL</label>
+                                    <input type="url" id="cvPortfolio" placeholder="https://yourportfolio.example"></div>
+                                </form>
+                                <h4>Evidence to add</h4>
+                                <p class="panel-note" id="cvEvidenceNote"></p>
+                                <div class="data-list" id="cvEvidenceList"></div>
+                                <div class="form-actions">
+                                    <button class="solid-btn" type="button" id="cvApplyBtn">Apply to profile</button>
+                                    <button class="ghost-btn" type="button" id="cvCancelBtn">Discard preview</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
                     <!-- Quick Actions -->
                     <div class="quick-actions-grid">
                         <button class="quick-action-card" type="button" data-dashboard-action="setup-alerts">

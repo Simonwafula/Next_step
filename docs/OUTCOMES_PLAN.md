@@ -1,4 +1,7 @@
 Outcome Plan v2 for NextStep
+> Historical planning document. For current verified user-facing status and gaps, see
+> `docs/feature-review.md`.
+
 Product promise
 NextStep turns messy job adverts into career navigation:
 Public (no account): show what’s hiring now (titles + companies) with direct application links.

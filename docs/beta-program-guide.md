@@ -1,5 +1,13 @@
 # Beta Program Implementation Guide - B2C Freemium Model
 
+> **Status note (2026-12-27):** This is a historical campaign playbook. The live beta
+> feature is signup (`/beta.html`) with a 50-participant cap, participant progress on the
+> dashboard, and admin-only metrics/roster/activity views. There is **no** confirmation
+> email or WhatsApp delivery, lifecycle reminder automation, or automated lifetime-premium
+> reward. Features described below such as a CV builder, interview prep, and WhatsApp job
+> alerts are not live. See `docs/feature-review.md` and `docs/user-guide.md` for current
+> behavior.
+
 ## Overview
 
 The Early Access Program tests our B2C freemium model with 50 working professionals.

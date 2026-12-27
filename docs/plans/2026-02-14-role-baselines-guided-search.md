@@ -6,6 +6,10 @@ Approved: Yes
 Iterations: 0
 Worktree: Yes
 
+> **Implementation status (2026-12-27):** All eight tasks below are checked and the
+> guided-mode routes/UI are live; the deferred ideas were not implemented. See
+> `docs/feature-review.md` for current status and evaluation of deferred items.
+>
 > **Status Lifecycle:** PENDING → COMPLETE → VERIFIED
 > **Iterations:** Tracks implement→verify cycles (incremented by verify phase)
 >

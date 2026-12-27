@@ -1,6 +1,6 @@
 # Product
 
-> **Legacy document.** Most of this file describes the earlier "CareerSearch" design. It includes features such as the AI CV builder and cover-letter generator that are not part of the current NextStep product. For current scope see `docs/features.md`, `docs/PIVOT_TO_B2C.md`, and the audit queue in `AGENTS.md`.
+> **Legacy document.** Most of this file describes the earlier "CareerSearch" design. It includes features such as the AI CV builder and cover-letter generator that are not part of the current NextStep product, and it lists payment/WhatsApp integrations that are not live as described. For current scope and verified status see `docs/feature-review.md`, `docs/features.md`, `docs/payments.md`, and the audit queue in `AGENTS.md`.
 
 Consolidated documentation.
 

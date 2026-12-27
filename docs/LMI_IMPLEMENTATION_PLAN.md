@@ -3,6 +3,11 @@
 **Date:** 2026-02-15
 **Goal:** Turn job advert intelligence into paying customers (B2C + B2B)
 
+> **Historical plan note (2026-12-27):** This was a planning audit, not a verified
+> feature list. The "What We Already Have" section overstates some items: job alerts
+> lack active scheduled delivery, and career tools such as CV/cover-letter generation are
+> mock/unrouted. Current status is in `docs/feature-review.md`.
+
 ---
 
 ## ✅ What We Already Have (Current State Audit)

@@ -1,4 +1,11 @@
-# Integrations
+# Integrations (historical — not implemented)
+
+> **Historical / unimplemented design.** This document describes a proposed LinkedIn,
+> calendar, and ATS integration suite. None of the `/api/v1/integrations/*` routes are
+> mounted in the current application, and the code lives outside the app import path
+> under `later_features/` (`later_features/integration_routes.py` references a
+> nonexistent `db.integration_models`). See `docs/feature-review.md` for current status
+> and the deferred-feature evaluation.
 
 Consolidated documentation.
 
