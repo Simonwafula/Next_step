@@ -1,6 +1,7 @@
 """Run with PYTHONPATH=backend python backend/tests/seeker_browser.py in a test venv."""
 
 import os
+import re
 import shutil
 import socket
 import tempfile
@@ -58,7 +59,12 @@ def check_browser(origin):
                 )
                 assert response.status == 307
                 assert response.headers["location"] == target
-            expect(cards.filter(has_text="Auditor C").locator("a")).to_have_count(0)
+            expect(
+                cards.filter(has_text="Auditor C").locator(".result-actions a")
+            ).to_have_count(0)
+            expect(
+                cards.filter(has_text="Auditor A").locator(".result-title a")
+            ).to_have_attribute("href", re.compile(r"job-detail\.html\?id=\d+"))
             expect(
                 cards.filter(has_text="Auditor A").locator(".result-meta")
             ).to_contain_text("Posted ")

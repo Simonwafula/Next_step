@@ -962,10 +962,16 @@ const renderResults = async (items, version, offset, hasMore) => {
 
         const matchReason = item.why_match && activeQuery
             ? `<p class="reason">${escapeHtml(item.why_match)}</p>` : '';
+        const safeJobId = Number.isInteger(jobId) && jobId > 0 ? jobId : null;
+        const detailHref = safeJobId ? `job-detail.html?id=${encodeURIComponent(safeJobId)}` : '';
+        const titleText = escapeHtml(item.title || 'Untitled role');
+        const titleHtml = detailHref
+            ? `<a href="${detailHref}">${titleText}</a>`
+            : titleText;
         card.innerHTML = `
             <div class="monogram" aria-hidden="true">${initials}</div>
             <div class="job-info">
-                <h3 class="result-title">${escapeHtml(item.title || 'Untitled role')}</h3>
+                <h3 class="result-title">${titleHtml}</h3>
                 <p class="employer">${org}</p>
                 <div class="result-meta">
                     <span><svg class="icon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#pin"></use></svg>${location}</span>
@@ -1403,9 +1409,10 @@ const bootstrapAuth = async () => {
 
 bootstrapAuth().then(() => {
     const params = new URLSearchParams(window.location.search);
-    const next = params.get('next');
-    if (safeLocalDestination(next) && !getAuth()?.access_token) {
-        openAuthModal(params.get('auth') === 'signup' ? 'signup' : 'signin');
+    const next = safeLocalDestination(params.get('next'));
+    const authView = params.get('auth');
+    if ((authView === 'signin' || authView === 'signup' || next) && !getAuth()?.access_token) {
+        openAuthModal(authView === 'signup' ? 'signup' : 'signin');
     }
     if (window.location.hash === '#alerts' && getAuth()?.access_token) {
         setAccountTab('alerts');
