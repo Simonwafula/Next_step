@@ -22,9 +22,9 @@ def _route():
 def test_ingestion_status_route_has_admin_guard():
     """The route must be wired with an authorization dependency."""
     route = _route()
-    assert (
-        route.dependant.dependencies
-    ), "ingestion_status must declare an auth dependency"
+    assert route.dependant.dependencies, (
+        "ingestion_status must declare an auth dependency"
+    )
 
 
 def test_ingestion_status_admin_access(db_session_factory, monkeypatch):

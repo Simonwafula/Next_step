@@ -1,10 +1,9 @@
 """Smoke test that the real torch stack imports and works when installed.
 
-Runs only when torch is importable AND usable at runtime. Skipped when the
-conftest torch stub is active during the test run or when the installed torch
-is broken at runtime, so it never blocks the regular suite. Guards against the
-test environment silently masking a broken production ML import path (AUD-21 /
-H-07).
+Runs only when torch is importable AND usable at runtime. Skipped when torch
+is not installed or is broken at runtime, so it never blocks the regular suite.
+Guards against the test environment silently masking a broken production ML
+import path (AUD-21 / H-07).
 """
 
 import pytest
@@ -17,9 +16,13 @@ try:
     try:
         torch.tensor([1.0, 2.0, 3.0])
         torch_usable = True
-    except Exception:  # pragma: no cover - environment-specific torch breakage
+    except (
+        Exception
+    ):  # pragma: no cover - environment-specific torch breakage  # noqa: BLE001
         torch_usable = False
-except Exception:  # pragma: no cover - torch disabled by conftest stub or missing
+except (
+    Exception
+):  # pragma: no cover - torch unavailable or broken install  # noqa: BLE001
     torch = None
     torch_available = False
     torch_usable = False
