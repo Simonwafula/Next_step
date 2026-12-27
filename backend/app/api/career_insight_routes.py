@@ -21,7 +21,7 @@ router = APIRouter(prefix="/career-insights", tags=["Career Insights"])
 @router.get("/{title}")
 async def get_career_insight(
     title: str,
-    job_limit: int = Query(default=100, ge=10, le=500),
+    job_limit: int = Query(default=50, ge=1, le=200),
     db: Session = Depends(get_db),
 ):
     """
@@ -44,7 +44,7 @@ async def get_career_insight(
 @router.get("/{title}/summary")
 async def get_career_summary(
     title: str,
-    job_limit: int = Query(default=100, ge=10, le=500),
+    job_limit: int = Query(default=50, ge=1, le=200),
     db: Session = Depends(get_db),
 ):
     """
@@ -74,7 +74,7 @@ async def get_career_summary(
 @router.get("/{title}/visualizations")
 async def get_career_visualizations(
     title: str,
-    job_limit: int = Query(default=100, ge=10, le=500),
+    job_limit: int = Query(default=50, ge=1, le=200),
     db: Session = Depends(get_db),
 ):
     """
@@ -108,7 +108,7 @@ async def get_career_visualizations(
 @router.get("/{title}/skills-chart")
 async def get_skills_chart(
     title: str,
-    job_limit: int = Query(default=100, ge=10, le=500),
+    job_limit: int = Query(default=50, ge=1, le=200),
     top_n: int = Query(default=10, ge=5, le=20),
     db: Session = Depends(get_db),
 ):
@@ -139,7 +139,7 @@ async def get_skills_chart(
 @router.get("/{title}/wordcloud")
 async def get_responsibilities_wordcloud(
     title: str,
-    job_limit: int = Query(default=100, ge=10, le=500),
+    job_limit: int = Query(default=50, ge=1, le=200),
     db: Session = Depends(get_db),
 ):
     """
@@ -177,7 +177,7 @@ async def get_responsibilities_wordcloud(
 @router.get("/{title}/education-chart")
 async def get_education_chart(
     title: str,
-    job_limit: int = Query(default=100, ge=10, le=500),
+    job_limit: int = Query(default=50, ge=1, le=200),
     db: Session = Depends(get_db),
 ):
     """
@@ -206,7 +206,7 @@ async def get_education_chart(
 @router.get("/{title}/experience-chart")
 async def get_experience_chart(
     title: str,
-    job_limit: int = Query(default=100, ge=10, le=500),
+    job_limit: int = Query(default=50, ge=1, le=200),
     db: Session = Depends(get_db),
 ):
     """
@@ -235,7 +235,7 @@ async def get_experience_chart(
 @router.get("/{title}/raw-data")
 async def get_raw_career_data(
     title: str,
-    job_limit: int = Query(default=100, ge=10, le=500),
+    job_limit: int = Query(default=50, ge=1, le=200),
     db: Session = Depends(get_db),
 ):
     """

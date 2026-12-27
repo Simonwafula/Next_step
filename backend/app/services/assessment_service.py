@@ -9,19 +9,28 @@ Covers:
 """
 
 from datetime import datetime, timezone
-from sqlalchemy import func, desc, select
+
+from sqlalchemy import desc, func, select
 from sqlalchemy.orm import Session
 
 from ..db.models import (
     AssessmentQuestion,
     AssessmentSession,
     AssessmentSessionAnswer,
-    RoleSkillBaseline,
-    SkillAssessment,
-    Skill,
     CandidateEvidence,
+    CandidateShortlist,
+    CandidateShortlistEntry,
+    EmployerAccount,
+    EmployerUser,
+    JobApplication,
+    JobPost,
+    RoleSkillBaseline,
+    Skill,
+    SkillAssessment,
+    User,
     VerificationProvenance,
 )
+from .auth_service import is_admin_user
 
 _QUESTION_BANK_VERSION = "v1"
 _SESSION_QUESTION_COUNT = 10  # questions per session
@@ -215,12 +224,20 @@ def start_assessment(user_id: int, role_family: str, db: Session) -> dict:
 
 
 def submit_answer(
-    session_id: int, question_id: int, selected_index: int, db: Session
+    session_id: int,
+    question_id: int,
+    selected_index: int,
+    user_id: int,
+    db: Session,
 ) -> dict:
-    """Record one answer for a question in an active session."""
+    """Record one answer for a question in an active session.
+
+    ``user_id`` must own the session; foreign callers get :class:`NotOwnerError`
+    so a guessable sequential id cannot mutate another user's assessment.
+    """
     session = db.get(AssessmentSession, session_id)
-    if not session:
-        raise ValueError("Session not found")
+    if not session or session.user_id != user_id:
+        raise NotOwnerError("Session not found")
     if session.status != "in_progress":
         raise ValueError("Session is not in progress")
     if question_id not in session.question_ids:
@@ -230,32 +247,34 @@ def submit_answer(
     if not question:
         raise ValueError("Question not found")
 
-    is_correct = selected_index == question.correct_index
+    options = question.options or []
+    if not isinstance(selected_index, int) or isinstance(selected_index, bool):
+        raise ValueError("selected_index must be an integer")
+    if selected_index < 0 or selected_index >= len(options):
+        raise ValueError("selected_index is out of range for this question")
 
-    # Upsert: replace existing answer for this question if re-submitted
     existing = db.execute(
         select(AssessmentSessionAnswer).where(
             AssessmentSessionAnswer.session_id == session_id,
             AssessmentSessionAnswer.question_id == question_id,
         )
     ).scalar_one_or_none()
-
     if existing:
-        existing.selected_index = selected_index
-        existing.is_correct = is_correct
-        existing.answered_at = datetime.now(timezone.utc)
-    else:
-        db.add(
-            AssessmentSessionAnswer(
-                session_id=session_id,
-                question_id=question_id,
-                selected_index=selected_index,
-                is_correct=is_correct,
-            )
+        raise AlreadyAnsweredError("Question has already been answered")
+
+    is_correct = selected_index == question.correct_index
+    db.add(
+        AssessmentSessionAnswer(
+            session_id=session_id,
+            question_id=question_id,
+            selected_index=selected_index,
+            is_correct=is_correct,
         )
+    )
 
     db.commit()
-    return {"question_id": question_id, "is_correct": is_correct}
+    # Do not reveal correctness until the session is completed and scored.
+    return {"question_id": question_id, "recorded": True}
 
 
 def complete_assessment(session_id: int, user_id: int, db: Session) -> dict:
@@ -264,10 +283,8 @@ def complete_assessment(session_id: int, user_id: int, db: Session) -> dict:
     T-DS-943: computes percentile against all completed sessions for same role_family.
     """
     session = db.get(AssessmentSession, session_id)
-    if not session:
-        raise ValueError("Session not found")
-    if session.user_id != user_id:
-        raise ValueError("Session does not belong to this user")
+    if not session or session.user_id != user_id:
+        raise NotOwnerError("Session not found")
     if session.status == "completed":
         raise ValueError("Session already completed")
 
@@ -379,12 +396,77 @@ def complete_assessment(session_id: int, user_id: int, db: Session) -> dict:
 # ---------------------------------------------------------------------------
 
 
-def get_verification_summary(user_id: int, db: Session) -> dict:
+class NotOwnerError(Exception):
+    """Raised when a caller is not allowed to access a resource."""
+
+
+class AlreadyAnsweredError(Exception):
+    """Raised when a session question already has a recorded answer."""
+
+
+def _can_view_verification(viewer: User, target_user_id: int, db: Session) -> bool:
+    """Return whether *viewer* may read the verification bundle for *target*."""
+    if viewer.id == target_user_id:
+        return True
+    if is_admin_user(viewer):
+        return True
+
+    employer_user = db.execute(
+        select(EmployerUser).where(
+            EmployerUser.user_id == viewer.id,
+            EmployerUser.is_active.is_(True),
+        )
+    ).scalar_one_or_none()
+    if employer_user is None:
+        return False
+
+    employer = db.execute(
+        select(EmployerAccount).where(EmployerAccount.id == employer_user.employer_account_id)
+    ).scalar_one_or_none()
+    if employer is None:
+        return False
+
+    shortlisted = db.execute(
+        select(CandidateShortlistEntry.id)
+        .join(
+            CandidateShortlist,
+            CandidateShortlist.id == CandidateShortlistEntry.shortlist_id,
+        )
+        .where(
+            CandidateShortlistEntry.candidate_user_id == target_user_id,
+            CandidateShortlist.employer_account_id == employer.id,
+        )
+        .limit(1)
+    ).first()
+    if shortlisted is not None:
+        return True
+
+    applied = db.execute(
+        select(JobApplication.id)
+        .join(JobPost, JobPost.id == JobApplication.job_post_id)
+        .where(
+            JobApplication.user_id == target_user_id,
+            JobPost.org_id == employer.org_id,
+        )
+        .limit(1)
+    ).first()
+    return applied is not None
+
+
+def get_verification_summary(
+    user_id: int, db: Session, viewer: User
+) -> dict:
     """Return a verification bundle suitable for employer review.
 
     Aggregates: completed assessments (with level/percentile/certification),
     evidence item counts by type, and provenance confidence.
+
+    The caller must be the candidate, a designated admin, or an employer with
+    an active membership whose organization has the candidate applied to a job
+    or shortlisted them. Foreign callers receive :class:`NotOwnerError`.
     """
+    if not _can_view_verification(viewer, user_id, db):
+        raise NotOwnerError("Verification summary not found")
     # Latest completed assessment per role_family
     completed_sessions = (
         db.execute(

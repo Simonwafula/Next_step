@@ -1,14 +1,17 @@
 """Tests for ranking model training pipeline."""
 
-from datetime import datetime, timedelta
+from datetime import UTC, datetime, timedelta
 
+import numpy as np
 import pytest
-
-from app.db.models import UserAnalytics, JobPost, User
+from app.db.models import JobPost, User, UserAnalytics
 from app.services.ranking_trainer import (
+    FEATURE_NAMES,
+    RankingGroup,
+    _train_fallback,
     collect_training_data,
-    train_ranking_model,
     get_model_info,
+    train_ranking_model,
 )
 
 
@@ -201,4 +204,34 @@ def test_train_ranking_model_success(db_session_factory):
     info = get_model_info()
     assert info["exists"] is True
     assert info["size_bytes"] > 0
-    db.close()
+
+
+def test_ranking_fallback_fails_closed_without_serving_logs():
+    """Fallback training with only job-attribute data must not promote a model."""
+    now = datetime.now(UTC)
+    features = np.zeros((6, len(FEATURE_NAMES)), dtype=np.float32)
+    groups = [
+        RankingGroup(
+            session_key=f"s{i}",
+            timestamp=now,
+            job_ids=[i],
+            features=features[i - 1],
+            labels=np.array([float(i % 2)]),
+            source="job_attributes",
+            logged_features=False,
+        )
+        for i in range(1, 7)
+    ]
+
+    result = _train_fallback(groups, days_back=30)
+
+    assert result["success"] is False
+    assert result["promoted"] is False
+    assert result["gate"]["passed"] is False
+    assert any("serve-time" in reason for reason in result["gate"]["reasons"])
+
+    # A dry-run fallback must also refuse promotion.
+    dry = _train_fallback(groups, days_back=30, dry_run=True)
+    assert dry["success"] is False
+    assert dry["promoted"] is False
+    assert dry["gate"]["passed"] is False
