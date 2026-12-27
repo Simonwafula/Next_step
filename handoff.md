@@ -2128,3 +2128,14 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - `_verify_stripe_signature` implements Stripe `t=...,v1=...` (signs `f"{ts}."+payload`, multi-v1 rotation, 300s staleness tolerance); M-Pesa plain-HMAC unchanged. `test_aud09_stripe_signature.py` (6 tests) + updated `test_payment_webhooks.py` Stripe helper → 26 passed; ruff clean.
 - Still pending AUD-09: real Stripe/M-Pesa checkout URLs in provider test envs (needs owner credentials).
 - All local commits: DS-09 d5fe253, DS-11 33e2ca2, DS-12 3b3a34d, AUD-09 1647825. `git push` blocked (`Permission denied (publickey)`) — record local heads; push when SSH access restored.
+
+## 2026-12-21 — PIPE-06
+
+- Branch: `feat/PIPE-06-observability` (stacked on PIPE-04)
+- WORKTREE: `/home/nextstep.co.ke/.cache/pipe06-wt`
+- Implemented pipeline audit fields (`results.details.audit` on `pipeline_incremental` `ProcessingLog` rows): per-stage counts in/out, durations, failures/degraded, duplicate counts, confidence distributions, embedding model/dim/degraded/coverage, and model registry versions; progress updates persist the audit snapshot with step durations.
+- Added admin-only `GET /api/admin/pipeline/status` for coverage, last successful runs, latest audit, and model state with no secrets/env/driver errors; public `/api/health` unchanged.
+- Tests: backend/tests/test_pipeline_observability.py added (6 tests); full backend suite 559 passed.
+- Checks: ruff check + format pass.
+- Rebased onto PIPE-04; audit/observability now builds on scheduled stages and shared write locking.
+- Next: EMB-01 canonical embedding identity (Phase 1); deploy needs owner approval + `alembic upgrade head`.

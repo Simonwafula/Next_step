@@ -35,6 +35,7 @@ from ..services.analytics import (
     get_title_adjacency,
     run_drift_checks,
 )
+from ..services.pipeline_observability import get_pipeline_status
 from ..services.processing_log_service import log_monitoring_event
 from ..services.monitoring_service import monitoring_summary
 from ..services.signals import list_tenders, list_hiring_signals
@@ -892,6 +893,19 @@ def admin_sources(
         "sources": sources,
         "total": len(sources),
     }
+
+
+@router.get("/pipeline/status")
+def admin_pipeline_status(
+    db: Session = Depends(get_db),
+    current_user: User = Depends(require_admin()),
+):
+    """PIPE-06: pipeline/embedding/model coverage and last successful runs.
+
+    Returns only whitelisted status fields; secrets, environment values and
+    raw driver errors are never included. Requires administrator access.
+    """
+    return get_pipeline_status(db)
 
 
 @router.get("/operations")

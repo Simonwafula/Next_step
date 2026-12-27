@@ -449,6 +449,7 @@ sudo ufw allow 22    # SSH
 
 ##### Health Check Endpoints
 - Backend Health: `https://nextstep.co.ke/api/health` (public: status and database only; 503 when degraded or down)
+- Pipeline Observability: `https://nextstep.co.ke/api/admin/pipeline/status` (admin Bearer session required; coverage, last successful runs, latest audit, embedding/model state; no secrets)
 - Workflow Status: `https://nextstep.co.ke/api/workflow/workflow-status`
 
 #### 13. Next Steps
