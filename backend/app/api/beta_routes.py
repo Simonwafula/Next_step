@@ -10,7 +10,7 @@ from app.services.auth_service import (
     is_admin_user,
     require_admin,
 )
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, EmailStr
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -357,7 +357,7 @@ async def beta_metrics(
 @router.get("/users")
 async def beta_users(
     session: AsyncSession = Depends(get_db),
-    limit: int = 20,
+    limit: int = Query(default=20, ge=1, le=100),
     _admin: User = Depends(require_admin()),
 ):
     """List beta users for admin dashboard."""

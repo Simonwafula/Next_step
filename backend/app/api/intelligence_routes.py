@@ -17,6 +17,7 @@ Routes:
 import csv
 import io
 
+from app.core.csv_sanitize import sanitize_csv_value
 from fastapi import APIRouter, Depends, Query
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
@@ -304,8 +305,8 @@ def export_skills_gap(
             for skill in fam_block["top_skills"]:
                 writer.writerow(
                     [
-                        fam_block["role_family"],
-                        skill["skill"],
+                        sanitize_csv_value(fam_block["role_family"]),
+                        sanitize_csv_value(skill["skill"]),
                         skill["share"],
                         skill["low_confidence"],
                         fam_block["confidence_tier"],
@@ -338,12 +339,20 @@ def export_market_snapshot(
         writer = csv.writer(output)
         writer.writerow(["role_family", "postings", "share"])
         for row in data["demand_by_role_family"]:
-            writer.writerow([row["role_family"], row["postings"], row["share"]])
+            writer.writerow(
+                [sanitize_csv_value(row["role_family"]), row["postings"], row["share"]]
+            )
         # Append org rows
         writer.writerow([])
         writer.writerow(["organisation", "sector", "postings"])
         for row in data["top_hiring_organisations"]:
-            writer.writerow([row["name"], row["sector"], row["postings"]])
+            writer.writerow(
+                [
+                    sanitize_csv_value(row["name"]),
+                    sanitize_csv_value(row["sector"]),
+                    row["postings"],
+                ]
+            )
         output.seek(0)
         return StreamingResponse(
             output,
