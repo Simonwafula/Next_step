@@ -1,4 +1,7 @@
 // Authentication management for Next_KE Platform
+const { escapeHtml: _escapeHtml } = window.NEXTSTEP_SANITIZE || {
+    escapeHtml: (value) => String(value ?? ''),
+};
 class AuthManager {
     constructor() {
         this.baseURL = CONFIG.API_BASE_URL;
@@ -183,7 +186,7 @@ class AuthManager {
                 userActions.innerHTML = `
                     <div class="user-menu">
                         <button class="btn-secondary user-menu-toggle" id="userMenuToggle">
-                            <i class="fas fa-user"></i> ${this.user.full_name}
+                            <i class="fas fa-user"></i> ${_escapeHtml(this.user.full_name)}
                         </button>
                         <div class="user-dropdown" id="userDropdown">
                             <a href="#" class="dropdown-item" onclick="authManager.showProfile()">
