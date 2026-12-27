@@ -96,7 +96,9 @@ class AuthService:
         else:
             expire = datetime.utcnow() + timedelta(minutes=ACCESS_TOKEN_EXPIRE_MINUTES)
 
-        to_encode.update({"exp": expire, "type": "access"})
+        to_encode.update(
+            {"exp": expire, "type": "access", "tv": to_encode.get("tv", 0)}
+        )
         encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=ALGORITHM)
         return encoded_jwt
 
@@ -106,9 +108,18 @@ class AuthService:
         if "sub" in to_encode:
             to_encode["sub"] = str(to_encode["sub"])
         expire = datetime.utcnow() + timedelta(days=REFRESH_TOKEN_EXPIRE_DAYS)
-        to_encode.update({"exp": expire, "type": "refresh"})
+        to_encode.update(
+            {"exp": expire, "type": "refresh", "tv": to_encode.get("tv", 0)}
+        )
         encoded_jwt = jwt.encode(to_encode, settings.SECRET_KEY, algorithm=ALGORITHM)
         return encoded_jwt
+
+    @staticmethod
+    def token_version_matches(payload: Dict[str, Any], user: User) -> bool:
+        """Return True when the token was issued for the user's current version."""
+        token_tv = int(payload.get("tv", 0) or 0)
+        user_tv = int(getattr(user, "token_version", 0) or 0)
+        return token_tv == user_tv
 
     def verify_token(self, token: str) -> Dict[str, Any]:
         """Verify and decode a JWT token."""
@@ -129,6 +140,7 @@ class AuthService:
             "sub": str(user.id),
             "email": user.email,
             "type": "password_reset",
+            "tv": int(getattr(user, "token_version", 0) or 0),
             "exp": expire,
         }
         return jwt.encode(to_encode, settings.SECRET_KEY, algorithm=ALGORITHM)
@@ -246,9 +258,19 @@ class AuthService:
         db.commit()
 
     def set_user_password(self, db: Session, user: User, new_password: str):
-        """Update user password."""
+        """Update the user's password and revoke previously issued tokens."""
         user.hashed_password = self.get_password_hash(new_password)
+        user.token_version = int(getattr(user, "token_version", 0) or 0) + 1
         db.commit()
+
+    def revoke_user_tokens(self, db: Session, user_id: int) -> bool:
+        """Bump the token version so existing access/refresh tokens stop working."""
+        user = self.get_user_by_id(db, user_id)
+        if user is None:
+            return False
+        user.token_version = int(getattr(user, "token_version", 0) or 0) + 1
+        db.commit()
+        return True
 
 
 # Global auth service instance
@@ -358,6 +380,12 @@ async def get_current_user(
     if not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST, detail="Inactive user"
+        )
+    if not auth_service.token_version_matches(payload, user):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Could not validate credentials",
+            headers={"WWW-Authenticate": "Bearer"},
         )
 
     return user

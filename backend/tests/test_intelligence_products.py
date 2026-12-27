@@ -5,12 +5,16 @@ Covers T-DS-971, T-DS-972, T-DS-973, T-DS-974.
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app.api.intelligence_routes import router as intelligence_router
+from app.core.config import settings
 from app.db.database import get_db
+from app.services.auth_service import get_current_user
 from app.db.models import (
     JobPost,
     Location,
@@ -40,6 +44,9 @@ from app.services.intelligence_products import (
 # ---------------------------------------------------------------------------
 
 
+ADMIN_TEST_EMAIL = "intel-admin@test.local"
+
+
 def _build_app(db_session_factory):
     app = FastAPI()
     app.include_router(intelligence_router)
@@ -51,8 +58,24 @@ def _build_app(db_session_factory):
         finally:
             db.close()
 
+    admin = SimpleNamespace(
+        id=1,
+        email=ADMIN_TEST_EMAIL,
+        is_active=True,
+        is_verified=True,
+    )
+
+    async def override_current_user():
+        return admin
+
     app.dependency_overrides[get_db] = override_db
+    app.dependency_overrides[get_current_user] = override_current_user
     return app
+
+
+@pytest.fixture(autouse=True)
+def _intelligence_admin(monkeypatch):
+    monkeypatch.setattr(settings, "ADMIN_EMAILS", ADMIN_TEST_EMAIL)
 
 
 # ---------------------------------------------------------------------------
@@ -351,8 +374,8 @@ def test_salary_confidence_summary(seeded_db):
     assert "overall_salary_coverage_pct" in result
 
 
-def test_salary_low_confidence_log_returns_list():
-    result = get_salary_low_confidence_log(limit=10)
+def test_salary_low_confidence_log_returns_list(db):
+    result = get_salary_low_confidence_log(db, limit=10)
     assert isinstance(result, list)
 
 

@@ -32,6 +32,8 @@ from .salary_service import salary_service
 logger = logging.getLogger(__name__)
 
 DEFAULT_TOP_SKILL_MIN_CONFIDENCE = 0.68
+# AUD-37: relevance ranking is applied to this many newest candidates, then paged.
+RANK_CANDIDATE_LIMIT = 200
 DEFAULT_SOURCE_QUALITY_SCORES = {
     "greenhouse": 0.97,
     "lever": 0.97,
@@ -712,14 +714,25 @@ def search_jobs(
             Organization.name.ilike(f"%{escape_like(company)}%", escape="\\")
         )
 
-    # Pagination: fetch limit+1 to compute has_more without an extra COUNT.
-    page_rows = db.execute(
-        stmt_jobs.order_by(*order, *recent_order)
-        .limit(int(limit) + 1)
-        .offset(int(offset))
-    ).all()
-    has_more = len(page_rows) > int(limit)
-    rows = page_rows[: int(limit)]
+    # Default relevance results are ranked over a candidate window before the
+    # page is cut (AUD-37), so a strong match beyond the first SQL page surfaces.
+    rank_window = not order
+    if rank_window:
+        window_rows = db.execute(
+            stmt_jobs.order_by(*recent_order).limit(RANK_CANDIDATE_LIMIT + 1)
+        ).all()
+        more_candidates = len(window_rows) > RANK_CANDIDATE_LIMIT
+        rows = window_rows[:RANK_CANDIDATE_LIMIT]
+        has_more = False
+    else:
+        # Pagination: fetch limit+1 to compute has_more without an extra COUNT.
+        page_rows = db.execute(
+            stmt_jobs.order_by(*order, *recent_order)
+            .limit(int(limit) + 1)
+            .offset(int(offset))
+        ).all()
+        has_more = len(page_rows) > int(limit)
+        rows = page_rows[: int(limit)]
 
     if is_postgres and q:
         # COUNT(*) over a broad ILIKE set can be extremely expensive. Use a cheap
@@ -903,8 +916,13 @@ def search_jobs(
         user_context["location"] = location
     if seniority:
         user_context["seniority"] = seniority
-    if not order:
+    if rank_window:
         results = rank_results(results, q, user_context)
+        page_end = int(offset) + int(limit)
+        has_more = len(results) > page_end or more_candidates
+        results = results[int(offset) : page_end]
+        if is_postgres and q:
+            total_jobs = int(offset) + len(results) + (1 if has_more else 0)
 
     return build_search_response(
         results,

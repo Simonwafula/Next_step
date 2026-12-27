@@ -14,18 +14,18 @@ from collections import defaultdict
 from datetime import datetime, timedelta
 from typing import Any
 
-from sqlalchemy import desc, func, select
+from sqlalchemy import desc, func, or_, select
 from sqlalchemy.orm import Session
 
 from ..db.models import (
     JobPost,
     Location,
-    MetricsDaily,
     Organization,
     RoleDemandSnapshot,
     RoleEducationBaseline,
     RoleExperienceBaseline,
     RoleSkillBaseline,
+    SalaryLowConfidenceEvent,
     TitleNorm,
 )
 from .salary_service import SalaryService
@@ -628,7 +628,6 @@ def build_training_provider_report(
 # ---------------------------------------------------------------------------
 
 _LOW_CONFIDENCE_THRESHOLD = 0.6
-_salary_low_confidence_log: list[dict[str, Any]] = []  # in-process audit trail
 
 
 def get_salary_with_market_context(
@@ -642,34 +641,24 @@ def get_salary_with_market_context(
     """T-DS-973: Salary estimate enriched with live market data and confidence tracking.
 
     Strategy:
-    1. Try to pull median salary from MetricsDaily for this role family.
+    1. Try to pull salary rows for this role family from job postings.
     2. If found and sample is sufficient → data_backed confidence.
     3. Otherwise fall back to SalaryService heuristic estimate.
     4. Log low-confidence calls for operational monitoring.
     """
     since = datetime.utcnow() - timedelta(days=window_days)
 
-    # --- Attempt market-data backed estimate ---
-    if role_family:
-        metrics_q = select(
-            func.avg(MetricsDaily.salary_p50).label("avg_p50"),
-            func.count(MetricsDaily.id).label("n"),
-        ).where(
-            MetricsDaily.role_family == role_family,
-            MetricsDaily.date >= since,
-            MetricsDaily.salary_p50.is_not(None),
-        )
-        if location:
-            metrics_q = metrics_q.where(
-                MetricsDaily.location_key.ilike(f"%{location}%")
-            )
-        db.execute(metrics_q).one()
-
-    # Also try pulling from job postings directly
+    # Pull salary evidence from job postings. Max-only postings count, and only
+    # postings in the requested currency are compared (AUD-37).
+    currency_code = (currency or "KES").upper()
     job_salary_q = (
         select(JobPost.salary_min, JobPost.salary_max, JobPost.currency)
         .join(TitleNorm, JobPost.title_norm_id == TitleNorm.id, isouter=True)
-        .where(JobPost.salary_min.is_not(None), JobPost.first_seen >= since)
+        .where(
+            or_(JobPost.salary_min.is_not(None), JobPost.salary_max.is_not(None)),
+            JobPost.first_seen >= since,
+            func.upper(func.coalesce(JobPost.currency, "KES")) == currency_code,
+        )
     )
     if role_family:
         job_salary_q = job_salary_q.where(TitleNorm.family == role_family)
@@ -681,7 +670,8 @@ def get_salary_with_market_context(
             | Location.region.ilike(f"%{location}%")
         )
     salary_rows = db.execute(job_salary_q).all()
-    salary_mins = [r.salary_min for r in salary_rows if r.salary_min]
+    salary_mins = [_posting_value(r.salary_min, r.salary_max) for r in salary_rows]
+    salary_mins = [v for v in salary_mins if v]
     salary_maxes = [r.salary_max for r in salary_rows if r.salary_max]
 
     if len(salary_mins) >= 10:
@@ -742,33 +732,44 @@ def get_salary_with_market_context(
         "generated_at": datetime.utcnow().isoformat(),
     }
 
-    # T-DS-973: Log low-confidence calls
+    # T-DS-973: Log low-confidence calls (persisted, so the trail survives restarts)
     if confidence_score < _LOW_CONFIDENCE_THRESHOLD:
         _record_low_confidence_salary(
-            role_family, location, seniority, confidence_score
+            db, role_family, location, seniority, confidence_score
         )
 
     return result
 
 
+def _posting_value(salary_min, salary_max) -> float | None:
+    """Midpoint when both bounds exist, otherwise the stored bound."""
+    if salary_min is not None and salary_max is not None and salary_max >= salary_min:
+        return (float(salary_min) + float(salary_max)) / 2
+    if salary_min is not None:
+        return float(salary_min)
+    if salary_max is not None:
+        return float(salary_max)
+    return None
+
+
 def _record_low_confidence_salary(
+    db: Session,
     role_family: str | None,
     location: str | None,
     seniority: str | None,
     confidence_score: float,
 ) -> None:
-    """T-DS-973: Append a low-confidence salary call to the in-process audit log."""
-    entry = {
-        "role_family": role_family,
-        "location": location,
-        "seniority": seniority,
-        "confidence_score": confidence_score,
-        "logged_at": datetime.utcnow().isoformat(),
-    }
-    _salary_low_confidence_log.append(entry)
-    if len(_salary_low_confidence_log) > 500:
-        # Keep log bounded
-        _salary_low_confidence_log.pop(0)
+    """T-DS-973: Persist a low-confidence salary call for operational review."""
+    db.add(
+        SalaryLowConfidenceEvent(
+            role_family=role_family,
+            location=location,
+            seniority=seniority,
+            confidence_score=float(confidence_score),
+            logged_at=datetime.utcnow(),
+        )
+    )
+    db.commit()
     logger.warning(
         "Low-confidence salary estimate: role=%s location=%s score=%.2f",
         role_family,
@@ -777,9 +778,30 @@ def _record_low_confidence_salary(
     )
 
 
-def get_salary_low_confidence_log(limit: int = 50) -> list[dict[str, Any]]:
-    """T-DS-973: Return the most recent low-confidence salary calls."""
-    return list(reversed(_salary_low_confidence_log))[:limit]
+def get_salary_low_confidence_log(db: Session, limit: int = 50) -> list[dict[str, Any]]:
+    """T-DS-973: Return the most recent persisted low-confidence salary calls."""
+    rows = (
+        db.execute(
+            select(SalaryLowConfidenceEvent)
+            .order_by(
+                desc(SalaryLowConfidenceEvent.logged_at),
+                desc(SalaryLowConfidenceEvent.id),
+            )
+            .limit(limit)
+        )
+        .scalars()
+        .all()
+    )
+    return [
+        {
+            "role_family": row.role_family,
+            "location": row.location,
+            "seniority": row.seniority,
+            "confidence_score": row.confidence_score,
+            "logged_at": row.logged_at.isoformat(),
+        }
+        for row in rows
+    ]
 
 
 def get_salary_confidence_summary(db: Session, window_days: int = 90) -> dict[str, Any]:
@@ -792,9 +814,18 @@ def get_salary_confidence_summary(db: Session, window_days: int = 90) -> dict[st
         select(
             TitleNorm.family,
             func.count(JobPost.id).label("total"),
-            func.sum(case((JobPost.salary_min.is_not(None), 1), else_=0)).label(
-                "with_salary"
-            ),
+            func.sum(
+                case(
+                    (
+                        or_(
+                            JobPost.salary_min.is_not(None),
+                            JobPost.salary_max.is_not(None),
+                        ),
+                        1,
+                    ),
+                    else_=0,
+                )
+            ).label("with_salary"),
         )
         .join(TitleNorm, JobPost.title_norm_id == TitleNorm.id, isouter=True)
         .where(JobPost.is_active.is_(True), JobPost.first_seen >= since)
@@ -832,5 +863,12 @@ def get_salary_confidence_summary(db: Session, window_days: int = 90) -> dict[st
         if overall_total
         else 0,
         "by_role_family": summary,
-        "recent_low_confidence_calls": len(_salary_low_confidence_log),
+        "recent_low_confidence_calls": int(
+            db.execute(
+                select(func.count(SalaryLowConfidenceEvent.id)).where(
+                    SalaryLowConfidenceEvent.logged_at >= since
+                )
+            ).scalar()
+            or 0
+        ),
     }

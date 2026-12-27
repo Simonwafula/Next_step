@@ -70,7 +70,6 @@ class UserResponse(BaseModel):
 
 class Token(BaseModel):
     access_token: str
-    refresh_token: str
     token_type: str
     expires_in: int
     user: UserResponse
@@ -145,17 +144,18 @@ def _clear_auth_cookies(response: Response) -> None:
     )
 
 
-def build_token_response(db: Session, user: User) -> Dict[str, Any]:
+def build_token_response(db: Session, user: User) -> tuple[Dict[str, Any], str]:
+    """Build the JSON login payload and the httponly-only refresh token."""
+    tv = int(getattr(user, "token_version", 0) or 0)
     access_token = auth_service.create_access_token(
-        data={"sub": user.id, "email": user.email}
+        data={"sub": user.id, "email": user.email, "tv": tv}
     )
     refresh_token = auth_service.create_refresh_token(
-        data={"sub": user.id, "email": user.email}
+        data={"sub": user.id, "email": user.email, "tv": tv}
     )
     auth_service.update_last_login(db, user)
-    return {
+    payload = {
         "access_token": access_token,
-        "refresh_token": refresh_token,
         "token_type": "bearer",
         "expires_in": settings.ACCESS_TOKEN_EXPIRE_MINUTES * 60,
         "user": UserResponse(
@@ -174,6 +174,7 @@ def build_token_response(db: Session, user: User) -> Dict[str, Any]:
             can_view_management=management_role(user) is not None,
         ),
     }
+    return payload, refresh_token
 
 
 @router.post("/register", response_model=Token)
@@ -198,9 +199,9 @@ async def register(
             preferred_locations=user_data.preferred_locations,
         )
 
-        payload = build_token_response(db, user)
+        payload, refresh_token = build_token_response(db, user)
         payload["new_account"] = True
-        _set_auth_cookies(response, payload["access_token"], payload["refresh_token"])
+        _set_auth_cookies(response, payload["access_token"], refresh_token)
         return payload
 
     except HTTPException:
@@ -229,8 +230,8 @@ async def login(
             headers={"WWW-Authenticate": "Bearer"},
         )
 
-    payload = build_token_response(db, user)
-    _set_auth_cookies(response, payload["access_token"], payload["refresh_token"])
+    payload, refresh_token = build_token_response(db, user)
+    _set_auth_cookies(response, payload["access_token"], refresh_token)
     return payload
 
 
@@ -255,7 +256,13 @@ async def refresh_token(
                 status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token type"
             )
 
-        user_id = payload.get("sub")
+        try:
+            user_id = int(payload.get("sub"))
+        except (TypeError, ValueError):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid refresh token",
+            )
         user = auth_service.get_user_by_id(db, user_id)
 
         if not user or not user.is_active:
@@ -263,11 +270,14 @@ async def refresh_token(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="User not found or inactive",
             )
+        if not auth_service.token_version_matches(payload, user):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Refresh token has been revoked",
+            )
 
-        next_payload = build_token_response(db, user)
-        _set_auth_cookies(
-            response, next_payload["access_token"], next_payload["refresh_token"]
-        )
+        next_payload, next_refresh = build_token_response(db, user)
+        _set_auth_cookies(response, next_payload["access_token"], next_refresh)
         return next_payload
 
     except HTTPException:
@@ -313,6 +323,11 @@ async def reset_password(payload: PasswordResetConfirm, db: Session = Depends(ge
     if not user:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="User not found"
+        )
+    if not auth_service.token_version_matches(token_payload, user):
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid reset token",
         )
     auth_service.set_user_password(db, user, payload.new_password)
     return {"message": "Password updated successfully"}
@@ -500,10 +515,10 @@ async def google_callback(
         user.is_verified = True
         db.commit()
 
-    payload = build_token_response(db, user)
+    payload, refresh_token = build_token_response(db, user)
     payload["new_account"] = new_account
     # Google OAuth is typically used by browsers; set cookies too.
-    _set_auth_cookies(response, payload["access_token"], payload["refresh_token"])
+    _set_auth_cookies(response, payload["access_token"], refresh_token)
     return payload
 
 
@@ -591,13 +606,45 @@ async def update_user_profile(
     }
 
 
+def _token_for_logout(request: Request) -> str | None:
+    auth_header = request.headers.get("authorization") or ""
+    if auth_header.lower().startswith("bearer "):
+        return auth_header[7:].strip() or None
+    return request.cookies.get(settings.AUTH_COOKIE_REFRESH_NAME)
+
+
 @router.post("/logout")
-async def logout(response: Response):
-    """Clear the session cookies.
+async def logout(
+    request: Request,
+    response: Response,
+    db: Session = Depends(get_db),
+):
+    """Revoke the caller's tokens server-side, then clear the session cookies.
 
     No valid access token is required: a browser whose 30-minute access
     token has lapsed must still be able to drop its 7-day refresh cookie.
-    Clearing cookies reveals nothing and changes no server data.
+    When a signed access or refresh token is present, its user's token
+    version is bumped so copied refresh (and access) tokens stop working.
     """
+    candidates = [
+        _token_for_logout(request),
+        request.cookies.get(settings.AUTH_COOKIE_ACCESS_NAME),
+    ]
+    for token in candidates:
+        if not token:
+            continue
+        try:
+            payload = auth_service.verify_token(token)
+        except HTTPException:
+            continue
+        if payload.get("type") not in {"access", "refresh", "password_reset"}:
+            continue
+        try:
+            user_id = int(payload.get("sub"))
+        except (TypeError, ValueError):
+            continue
+        auth_service.revoke_user_tokens(db, user_id)
+        break
+
     _clear_auth_cookies(response)
     return {"message": "Successfully logged out"}

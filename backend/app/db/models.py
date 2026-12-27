@@ -367,6 +367,20 @@ class ProcessingLog(Base):
     processed_at: Mapped[DateTime] = mapped_column(DateTime, default=datetime.utcnow)
 
 
+class SalaryLowConfidenceEvent(Base):
+    """AUD-37: persisted audit trail of low-confidence salary estimates."""
+
+    __tablename__ = "salary_low_confidence_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    role_family: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    location: Mapped[str | None] = mapped_column(String(255), nullable=True)
+    seniority: Mapped[str | None] = mapped_column(String(50), nullable=True)
+    confidence_score: Mapped[float] = mapped_column(Float)
+    logged_at: Mapped[datetime] = mapped_column(
+        DateTime, default=datetime.utcnow, index=True
+    )
+
+
 class MetricsDaily(Base):
     __tablename__ = "metrics_daily"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -397,6 +411,11 @@ class User(Base):
     subscription_tier: Mapped[str] = mapped_column(String(50), default="basic")
     subscription_expires: Mapped[datetime | None] = mapped_column(
         DateTime, nullable=True
+    )
+    # Incremented on sign-out and password change so previously issued JWTs
+    # (access and refresh) stop working server-side.
+    token_version: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", nullable=False
     )
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     last_login: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)

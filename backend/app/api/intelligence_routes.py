@@ -1,5 +1,7 @@
 """Production-grade intelligence product endpoints (T-DS-974).
 
+Every route requires an administrator (AUD-37).
+
 Routes:
   GET /api/intelligence/baseline-health            T-DS-971
   GET /api/intelligence/skill-baseline/{role}      T-DS-971
@@ -99,7 +101,9 @@ def embedding_mode_status(current_user: User = Depends(require_admin())):
 
 
 @router.get("/baseline-health")
-def baseline_health(db: Session = Depends(get_db)):
+def baseline_health(
+    current_user: User = Depends(require_admin()), db: Session = Depends(get_db)
+):
     """Return health report for all intelligence baseline tables (T-DS-971)."""
     return get_baseline_health(db)
 
@@ -120,7 +124,11 @@ def intelligence_quality_dashboard(
 
 
 @router.get("/skill-baseline/{role_family}")
-def skill_baseline(role_family: str, db: Session = Depends(get_db)):
+def skill_baseline(
+    role_family: str,
+    current_user: User = Depends(require_admin()),
+    db: Session = Depends(get_db),
+):
     """Return skill baseline for a role family with confidence metadata (T-DS-971)."""
     return get_confidence_aware_skill_baseline(db, role_family)
 
@@ -132,6 +140,7 @@ def skill_baseline(role_family: str, db: Session = Depends(get_db)):
 
 @router.get("/reports/university")
 def university_report(
+    current_user: User = Depends(require_admin()),
     role_families: str | None = Query(
         None, description="Comma-separated role families to filter"
     ),
@@ -151,6 +160,7 @@ def university_report(
 
 @router.get("/reports/employer")
 def employer_report(
+    current_user: User = Depends(require_admin()),
     role_family: str | None = Query(None),
     window_days: int = Query(90, ge=30, le=365),
     db: Session = Depends(get_db),
@@ -161,6 +171,7 @@ def employer_report(
 
 @router.get("/reports/county")
 def county_report(
+    current_user: User = Depends(require_admin()),
     county: str | None = Query(None, description="County or city name"),
     window_days: int = Query(90, ge=30, le=365),
     db: Session = Depends(get_db),
@@ -171,6 +182,7 @@ def county_report(
 
 @router.get("/reports/training-provider")
 def training_provider_report(
+    current_user: User = Depends(require_admin()),
     skill_focus: str | None = Query(
         None, description="Comma-separated skills to focus on"
     ),
@@ -192,6 +204,7 @@ def training_provider_report(
 
 @router.get("/salary/confidence-summary")
 def salary_confidence_summary(
+    current_user: User = Depends(require_admin()),
     window_days: int = Query(90, ge=30, le=365),
     db: Session = Depends(get_db),
 ):
@@ -202,14 +215,18 @@ def salary_confidence_summary(
 @router.get("/salary/low-confidence-log")
 def salary_low_confidence_log(
     limit: int = Query(50, ge=1, le=200),
+    current_user: User = Depends(require_admin()),
+    db: Session = Depends(get_db),
 ):
     """Recent low-confidence salary estimate calls (T-DS-973)."""
-    return {"entries": get_salary_low_confidence_log(limit=limit), "count": limit}
+    entries = get_salary_low_confidence_log(db, limit=limit)
+    return {"entries": entries, "count": len(entries)}
 
 
 @router.get("/salary/{role_family}")
 def salary_intelligence(
     role_family: str,
+    current_user: User = Depends(require_admin()),
     location: str | None = Query(None),
     seniority: str | None = Query(None),
     currency: str = Query("KES"),
@@ -278,6 +295,7 @@ def ranking_quality_evaluation(
 
 @router.get("/export/skills-gap")
 def export_skills_gap(
+    current_user: User = Depends(require_admin()),
     role_families: str | None = Query(
         None, description="Comma-separated role families"
     ),
@@ -326,6 +344,7 @@ def export_skills_gap(
 
 @router.get("/export/market-snapshot")
 def export_market_snapshot(
+    current_user: User = Depends(require_admin()),
     county: str | None = Query(None),
     fmt: str = Query("json", pattern="^(json|csv)$"),
     window_days: int = Query(90, ge=30, le=365),

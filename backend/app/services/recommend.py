@@ -1,11 +1,44 @@
+from datetime import datetime, timedelta
+from functools import lru_cache
+
 from sqlalchemy.orm import Session
-from sqlalchemy import select, func, desc
+from sqlalchemy import Integer, cast, select, func
 from ..db.models import TitleNorm, JobPost, Skill, JobSkill
 from ..ml.embeddings import embed_passage
+from ..ml.model_registry import is_hash_fallback_active
 from ..normalization.titles import normalize_title
 from ..normalization.skills import extract_skills
 import numpy as np
 from collections import Counter
+
+# AUD-37: demand and skill evidence only from postings that are still open and
+# recent. Stale or closed postings no longer inflate demand or skill frequency.
+DEMAND_WINDOW_DAYS = 90
+SKILL_WINDOW_DAYS = 180
+# A transition is realistic on skill overlap or on enough open postings.
+REALISTIC_OVERLAP_PCT = 30
+REALISTIC_MIN_DEMAND = 5
+# Minimum postings in each period before a demand change is called a trend.
+TREND_MIN_SAMPLE = 6
+TREND_GROWTH_PCT = 10.0
+DEFAULT_CURRENCY = "KES"
+
+
+def is_realistic_transition(skill_overlap_pct: float, market_demand: int) -> bool:
+    return (
+        skill_overlap_pct > REALISTIC_OVERLAP_PCT
+        or market_demand > REALISTIC_MIN_DEMAND
+    )
+
+
+@lru_cache(maxsize=1024)
+def _cached_passage(text: str, hash_mode: bool) -> tuple[float, ...]:
+    # hash_mode is part of the key so a cached hash vector never serves semantic mode.
+    return tuple(float(x) for x in embed_passage(text))
+
+
+def _passage_vector(text: str) -> tuple[float, ...]:
+    return _cached_passage(text, is_hash_fallback_active())
 
 
 def cosine_similarity(a, b):
@@ -23,11 +56,16 @@ def get_skills_for_role(
     """Get most common skills for a specific role with frequency scores"""
 
     # Find jobs matching this role
+    cutoff = datetime.utcnow() - timedelta(days=SKILL_WINDOW_DAYS)
     stmt = (
         select(JobPost, Skill, JobSkill.confidence)
         .join(JobSkill, JobPost.id == JobSkill.job_post_id)
         .join(Skill, Skill.id == JobSkill.skill_id)
-        .where(JobPost.title_raw.ilike(f"%{role_title}%"))
+        .where(
+            JobPost.title_raw.ilike(f"%{role_title}%"),
+            JobPost.is_active.is_(True),
+            JobPost.first_seen >= cutoff,
+        )
     )
 
     rows = db.execute(stmt).all()
@@ -93,7 +131,7 @@ def transitions_for(db: Session, current: str):
     current_skills = extract_skills_from_text(current)
 
     # Get embeddings for semantic similarity (DS-01: both sides are passages)
-    current_embedding = embed_passage(current)
+    current_embedding = _passage_vector(current)
 
     # Get all available career paths
     titles = db.execute(select(TitleNorm)).scalars().all()
@@ -107,7 +145,7 @@ def transitions_for(db: Session, current: str):
             continue
 
         # Calculate semantic similarity
-        target_embedding = embed_passage(
+        target_embedding = _passage_vector(
             f"{title_norm.family} {title_norm.canonical_title}"
         )
         semantic_similarity = cosine_similarity(current_embedding, target_embedding)
@@ -123,11 +161,14 @@ def transitions_for(db: Session, current: str):
         # Combined score (semantic similarity + skill overlap)
         combined_score = (semantic_similarity * 0.6) + (skill_overlap / 100 * 0.4)
 
-        # Get market demand (number of recent postings)
+        # Open postings in the demand window (AUD-37: active and recent only)
         market_demand = (
             db.execute(
                 select(func.count(JobPost.id)).where(
-                    JobPost.title_raw.ilike(f"%{title_norm.canonical_title}%")
+                    JobPost.title_raw.ilike(f"%{title_norm.canonical_title}%"),
+                    JobPost.is_active.is_(True),
+                    JobPost.first_seen
+                    >= datetime.utcnow() - timedelta(days=DEMAND_WINDOW_DAYS),
                 )
             ).scalar()
             or 0
@@ -137,7 +178,8 @@ def transitions_for(db: Session, current: str):
             {
                 "target_role": title_norm.canonical_title,
                 "role_family": title_norm.family,
-                "overlap": round(max(semantic_similarity * 100, skill_overlap), 1),
+                "overlap": round(skill_overlap, 1),
+                "semantic_match": round(semantic_similarity * 100, 1),
                 "gap_skills": missing_skills,
                 "market_demand": market_demand,
                 "combined_score": combined_score,
@@ -156,7 +198,9 @@ def transitions_for(db: Session, current: str):
 
     # Filter for transitions with reasonable overlap (>30%) or high market demand
     realistic_transitions = [
-        t for t in scored_transitions if t["overlap"] > 30 or t["market_demand"] > 5
+        t
+        for t in scored_transitions
+        if is_realistic_transition(t["overlap"], t["market_demand"])
     ]
 
     return realistic_transitions[:5]  # Return top 5 recommendations
@@ -202,36 +246,66 @@ def generate_transition_explanation(
 
 
 def get_trending_transitions(db: Session, days: int = 30) -> list[dict]:
-    """Get trending career transitions based on recent job postings"""
-    from datetime import datetime, timedelta
+    """Roles whose open postings grew between the previous and the current period.
 
-    # Calculate cutoff date for SQLite compatibility
-    cutoff_date = datetime.utcnow() - timedelta(days=days)
+    AUD-37: compares two equal periods instead of counting one period, and only
+    reports a role when both periods have enough postings and growth passes the
+    threshold. Roles without that evidence are not labelled as trending.
+    """
+    now = datetime.utcnow()
+    current_start = now - timedelta(days=days)
+    previous_start = now - timedelta(days=2 * days)
 
-    # Get roles with increasing demand
-    stmt = (
-        select(JobPost.title_raw, func.count(JobPost.id).label("count"))
-        .where(JobPost.first_seen >= cutoff_date)
+    rows = db.execute(
+        select(
+            JobPost.title_raw,
+            func.sum(cast(JobPost.first_seen >= current_start, Integer)).label(
+                "recent"
+            ),
+            func.sum(
+                cast(
+                    (JobPost.first_seen >= previous_start)
+                    & (JobPost.first_seen < current_start),
+                    Integer,
+                )
+            ).label("prior"),
+        )
+        .where(
+            JobPost.is_active.is_(True),
+            JobPost.first_seen >= previous_start,
+        )
         .group_by(JobPost.title_raw)
-        .having(func.count(JobPost.id) > 2)
-        .order_by(desc("count"))
-    )
+    ).all()
 
-    trending_roles = db.execute(stmt).all()
-
-    trending_transitions = []
-    for role, count in trending_roles[:10]:
+    by_role: dict[str, dict] = {}
+    for role, recent, prior in rows:
         family, canonical = normalize_title(role)
-        trending_transitions.append(
+        entry = by_role.setdefault(
+            canonical, {"family": family, "recent": 0, "prior": 0}
+        )
+        entry["recent"] += int(recent or 0)
+        entry["prior"] += int(prior or 0)
+
+    trending = []
+    for canonical, entry in by_role.items():
+        recent, prior = entry["recent"], entry["prior"]
+        if recent < TREND_MIN_SAMPLE or prior < TREND_MIN_SAMPLE:
+            continue
+        growth = (recent - prior) / prior * 100
+        if growth < TREND_GROWTH_PCT:
+            continue
+        trending.append(
             {
                 "role": canonical,
-                "family": family,
-                "recent_postings": count,
+                "family": entry["family"],
+                "recent_postings": recent,
+                "previous_postings": prior,
+                "growth_pct": round(growth, 1),
                 "trend": "increasing demand",
             }
         )
-
-    return trending_transitions
+    trending.sort(key=lambda item: item["growth_pct"], reverse=True)
+    return trending[:10]
 
 
 def get_salary_insights_for_transition(db: Session, target_role: str) -> dict:
@@ -242,7 +316,11 @@ def get_salary_insights_for_transition(db: Session, target_role: str) -> dict:
     stmt = (
         select(JobPost.salary_min, JobPost.salary_max)
         .where(
-            JobPost.title_raw.ilike(f"%{target_role}%"), JobPost.salary_min.is_not(None)
+            JobPost.title_raw.ilike(f"%{target_role}%"),
+            JobPost.salary_min.is_not(None),
+            JobPost.is_active.is_(True),
+            func.upper(func.coalesce(JobPost.currency, DEFAULT_CURRENCY))
+            == DEFAULT_CURRENCY,
         )
         .order_by(JobPost.salary_min)
     )

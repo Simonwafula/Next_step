@@ -33,7 +33,7 @@ def test_auth_cookie_flow(db_session_factory, monkeypatch):
         data = resp.json()
         assert data["token_type"] == "bearer"
         assert data["access_token"]
-        assert data["refresh_token"]
+        assert "refresh_token" not in data
 
         # Cookies should be set for browser clients.
         assert client.cookies.get(settings.AUTH_COOKIE_ACCESS_NAME)
