@@ -248,6 +248,9 @@ class Settings(BaseModel):
 
     # Rate Limiting
     RATE_LIMIT_PER_MINUTE: int = int(os.getenv("RATE_LIMIT_PER_MINUTE", "60"))
+    TRUSTED_PROXIES: list[str] = [
+        p.strip() for p in os.getenv("TRUSTED_PROXIES", "").split(",") if p.strip()
+    ]
 
     # Timezone
     TZ: str = os.getenv("TZ", "Africa/Nairobi")
