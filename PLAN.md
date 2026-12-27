@@ -2,9 +2,9 @@
 
 Updated 27 December 2026 · [OPS-27 handoff](handoff.md#ops-27--2026-12-27) · Application `a3b4345` · Schema `d0e1f2a3b4c5`
 
-**Start with AUD-01.** The owner needs to decide what may remain public in the analysis downloads. While that decision is pending, continue the existing TODO-F02 draft. Build alert delivery and preview around the same matching rules. Run the payment and browser checks in staging.
+**Start with AUD-01.** The owner needs to decide what may remain public in the analysis downloads. While that decision is pending, continue the existing TODO-F02 draft. Build alert delivery and preview around the same matching rules. Run the payment and browser checks in staging. For search quality, start with EXTRACT-01 and EXTRACT-02 before tuning scores. The [vacancy comparison](docs/vacancy-extraction-review.md) separates missing fields from stale data.
 
-**46 open items** · [8 first priorities](#p0-first-priorities) · [30 next](#p1-next-work) · [8 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
+**60 open items** · [10 first priorities](#p0-first-priorities) · [40 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
 
 Use this register for current status and priority. The total includes 11 [feature tasks](docs/feature-todo.md) and eight [management and design records](#management-and-design) in progress. Priorities and lead roles are suggestions. No individual assignments or deadlines have been set.
 
@@ -15,17 +15,19 @@ Use this register for current status and priority. The total includes 11 [featur
 | ID | State | Work | Lead | Next action and completion check |
 | --- | --- | --- | --- | --- |
 | AUD-01 | Decision | Public analysis downloads | Owner | The document root is fixed. Review `frontend/assets/analysis_outputs/`, including the CSV flagged for contact details. Decide what to withdraw, redact or retain. Record the approved disposition and verify access from an independent client. [Hosting history](AGENTS.md#operational-log) |
+| EXTRACT-01 | Ready | Preserve vacancy sections and requirements | Ingestion and frontend | Start with the [two MyJobMag cases](docs/vacancy-extraction-review.md). Keep headings and bullets, isolate duties, skills and required vs preferred qualifications, and exclude site text. Preserve original evidence. Test stored fields, API and rendered lists on both layouts, repeated bullets and missing headings. Check all five sources before rollout. |
+| EXTRACT-02 | Ready | Correct vacancy metadata and application links | Ingestion and QA | On both fixtures verify Nairobi, full-time work, employer, publisher dates where present and experience. Test application-section links with employer labels, reject unrelated links and keep the listing fallback when unverified. Confirm job-specific destinations separately under AUD-15. |
 | OPS-27.1 | Verify | First scheduled run with new deduplication | Operations | Check the first pipeline that **started after** the 18:11:52 UTC restart. Compare inputs, outputs, duplicate decisions, confidence, runtime and failures. The 18:11 completion used earlier code. Record exceptions before proposing a historical backfill. [Runbook](docs/runbook.md) |
 | TODO-F02 | Draft | Complete direct profile editing | Product engineering | Review the [draft migration](#draft-migration-dependencies). Check phone, portfolio, certifications, salary, locations, seniority and URL validation. Verify edits and completeness after reload. [Profile fields](docs/feature-todo.md#todo-f02--complete-profile-editing-fields-and-consistency) |
 | TODO-F03 | Partial | Deliver alerts and add notification controls | Product engineering | Saved alerts exist. Schedule matching, add read and pause controls, and send email when configured. Reruns must produce one notification and at most one email per eligible match and frequency. Test paused and deleted alerts. [Delivery](docs/feature-todo.md#todo-f03--real-job-alert-delivery-and-in-app-notification-center) |
 | TODO-F04 | Ready | Preview alert matches | Product engineering | Share TODO-F03 matching rules. Show count, sample jobs and the empty state. Verify that preview creates no alert and agrees with delivery. [Preview](docs/feature-todo.md#todo-f04--saved-search-preview-before-creating-an-alert) |
 | AUD-09 | Verify | Paystack card and M-Pesa checkout | Payments and QA | In test mode exercise success, cancellation, decline, retry, provider webhook delivery and replay. Verify one settled order produces one 30-day entitlement and one notification. Check account isolation. [Payment checks](docs/payments.md#test-before-going-live) |
-| AUD-15 | Verify | Complete browser journey and live vacancies | QA | Repeat the ten guest queries and inspect live destinations. Record open, expired and unverifiable links. In staging test login, search, save, tracking, employer redirect, AUD-09 checkout and both sign-out buttons. Reload and confirm the account returns 401. [Guest protocol](docs/guest-search.md#guest-checks-for-aud-15) |
+| AUD-15 | Verify | Complete browser journey and live vacancies | QA | Repeat the ten guest queries on one dated snapshot. Independently judge the first five results per query, record relevance out of 50 and inspect live destinations separately. Record open, expired and unverifiable links. In staging test login, search, save, tracking, employer redirect, AUD-09 checkout and both sign-out buttons. Reload and confirm the account returns 401. [Guest protocol](docs/guest-search.md#guest-checks-for-aud-15) |
 | PLAN-4.1 | Decision | Privacy, consent and deletion | Owner and product | Review public notices, signup and alert consent, retention and deletion scope. Document the approved policy and test withdrawal and account deletion with synthetic records. |
 
 ## P1 Next work
 
-[Search and models](#search-data-and-model-quality) · [Management and design](#management-and-design) · [Engineering and operations](#engineering-and-operational-checks) · [Seeker features](#seeker-features)
+[Search and models](#search-data-and-model-quality) · [Extraction and evaluation](#extraction-and-model-evaluation) · [Management and design](#management-and-design) · [Engineering and operations](#engineering-and-operational-checks) · [Seeker features](#seeker-features)
 
 ### Search, data and model quality
 
@@ -34,13 +36,32 @@ Use this register for current status and priority. The total includes 11 [featur
 | DS-06 | Partial | Independent seniority labels | Data science | Use reviewed or experience-based targets in the notebook. Remove any target-derived inputs. Compare against the keyword baseline on held-out groups and report macro-F1 and per-class results. [Rollout](TODO_NEXTSTEP_SENIORITY_ROLLOUT.md) |
 | DS-08 | Partial | Explain the fit score consistently | Frontend | Check the [skills-gap scan](frontend/skills-gap-scan.html) and dashboard. Distinguish weighted fit from skill coverage and hiring probability. Test wording and missing inputs. |
 | AUD-37.1 | Partial | Currency-safe salary estimates | Analytics | Weekly medians and part of salary intelligence are scoped. Check market trends and remaining role-family estimates with mixed currencies, one-sided salaries and sparse samples. Confirm each published amount has one currency and a sample count. |
-| AUD-37.2 | Partial | Ranking and recommendation records | ML engineering | Trace a displayed recommendation to its actual serving features, model version and outcome. Retain existing search logging and test duplicate and missing events. |
+| AUD-37.2 | Partial | Ranking and recommendation records | ML engineering | Link each impression to query, job, position, served features, model version and outcome. Separate views, saves and outbound clicks from confirmed submissions and optional TODO-F08 reports. Audit historical apply labels before retraining. Test missing events and retries. |
 | AUD-37.3 | Partial | Recent intelligence exports | Analytics | Apply the documented recent period to exports. Compare boundary dates and exported totals against the report, including empty periods and administrator permissions. [AUD-37 notes](changemap.md#aud-37-update--remaining-fix-4-and-fix-5-items-2026-12-27) |
 | PLAN-2.3 | Partial | Personalized search | Search | [The search route](backend/app/api/routes.py) sets response flags. Demonstrate that different signed-in profiles affect ordering when requested and that guest and opt-out results remain stable. |
-| T-209 | Partial | Extraction regression checks | Data engineering | Review a frozen, anonymized sample. Set coverage and precision thresholds for employer, location and skills. Fail regressions and verify evidence spans. |
+| T-209 | Partial | Extraction regression checks | Data engineering | Use ML-EVAL-01 labels to report per-field precision, recall, F1 and coverage by source for employers, locations, skills and requirements. Verify evidence spans, missing fields and section boundaries. Fail agreed regressions on frozen fixtures. |
 | T-UX-330 | Partial | More roles in pathways and skills-gap scans | Product and data | Measure coverage, extend the existing market baselines and test supported and sparse roles. Record the coverage change. |
 | PLAN-4.2 | Verify | Vacancy freshness across locations | Data operations | Measure distinct active and still-open listings in Nairobi, Mombasa, Kisumu and Nakuru. Test deadline handling and report gaps separately from raw catalogue counts. |
 | EMB-02 | Draft | PostgreSQL vector storage | ML and database | Review the [draft migration](#draft-migration-dependencies). Load vectors before building the IVFFlat fallback on an isolated PostgreSQL copy. Check indexed queries, recall, latency, storage and rollback before deciding on production use. [Transition plan](docs/ml-db-production-plan.md) |
+
+### Extraction and model evaluation
+
+[Vacancy evidence and reproduction](docs/vacancy-extraction-review.md) · Start with reviewed examples, then evaluate on held-out adverts. A comparison generated by a second model is a review candidate until a person checks the source.
+
+| ID | State | Work | Lead | Next action and completion check |
+| --- | --- | --- | --- | --- |
+| EXTRACT-03 | Ready | Reconcile historical records | Data operations | After EXTRACT-01, EXTRACT-02 and EXTRACT-04, compare stored vs replayed fields and separate recoverable text from pages requiring a fresh fetch. Review the 813 Nairobi candidates and 18 exceptions. Reconcile stale skill links, protect verified fields, test rollback and repeatability on a copy. Obtain approval before a live backfill. |
+| EXTRACT-04 | Ready | Separate role skills from site and employer text | Data engineering | Test the same extractor on full pages and on role sections. Remove tags supported only by publisher or company copy. Cover reception, database use and travel software, preserving alternatives and evidence. Test genuine HR and sales vacancies as positive controls. |
+| EXTRACT-05 | Ready | Detect incomplete vacancies automatically | Data engineering and QA | Sample by publisher and layout. Compare source sections, stored fields, current replay and API results. Flag collapsed lists, empty requirements with source evidence, boilerplate, lost links and stale tags. Test both failures and clean controls. Report per-source counts alongside the existing quality score. |
+| ML-EVAL-01 | Partial | Human-reviewed reference set | Data and QA | Review the existing 150 pre-labelled adverts, stratify by source, role and county, and add missing cases. Record disagreements, adjudication and evidence. Freeze anonymized development and held-out groups without duplicate leakage. Include synthetic versions of both reviewed pages. |
+| ML-EVAL-03 | Ready | Field-specific decision thresholds | Data science | Compare cutoffs on validation data against current settings, including 0.68 for top skills. Specify costs for false positives, misses, missing scores and abstentions. Version the chosen policy and evaluate once on held-out data. |
+| ML-EVAL-04 | Ready | Confidence calibration | Data science | Compare score bands with observed correctness and sample sizes by field and source. Assess reliability and calibration error on held-out labels. Mark heuristic scores explicitly and keep fit scores separate from hiring probabilities. |
+| ML-EVAL-09 | Partial | Reproducible model versions | ML engineering | Record parser, skill mapping, threshold, feature, model and dataset versions alongside evaluation and serving records. Replay a frozen case and reproduce ordering, labels and evidence. |
+| ML-EVAL-12 | Partial | Monitor quality drift | Data operations | Baseline missing requirements, lost line breaks, boilerplate, ambiguous skills, location gaps and ranking quality by source. Test alerts on a degraded fixture and verify recovery. Report unavailable labels separately. |
+| ML-EVAL-13 | Ready | Validate labour market indicators | Analytics | Compare skill demand and location counts against reviewed adverts. Measure source and county coverage, duplicates and uncertainty. Check currency and sparse groups with AUD-37.1 before publishing trends. |
+| ML-EVAL-14 | Partial | Release and rollback checks | ML engineering | Extend ranking gates to cover extraction quality, held-out ranking, latency and fallback. Record acceptance limits before evaluation. Reject a degraded candidate, restore the previous version and verify results on staging. |
+
+Five evaluation proposals extend current rows. ML-EVAL-02 uses T-209, ML-EVAL-05 uses DS-06, ML-EVAL-06 uses AUD-15, ML-EVAL-07 uses DS-08 and ML-EVAL-08 uses AUD-37.2. Count each once. The online checks are in [P2](#p2-later-work).
 
 ### Management and design
 
@@ -85,6 +106,8 @@ The [feature specifications](docs/feature-todo.md) contain the detailed acceptan
 
 | ID | State | Work | Lead | Next action and completion check |
 | --- | --- | --- | --- | --- |
+| ML-EVAL-10 | Later | Shadow ranking | ML engineering | After PLAN-4.1 and ML-EVAL-09, compare current and candidate rankings on the same eligible inputs without changing displayed results. Measure top-five disagreement, errors, p95 latency and resource cost. Test shutdown and minimize retained data. |
+| ML-EVAL-11 | Later | Controlled search experiments | Product and data | Validate stable user assignment and event parity with identical A/A groups. For A/B, predefine eligible users, seven-day search save rate, minimum lift, sample size, duration and stopping rules. Check latency, empty results and dead links. Report uncertainty and defer conclusions if underpowered. |
 | TODO-F09 | Later | Seeker assessments and badges | Product | Define eligibility, retakes and sharing consent. Verify score provenance and candidate control of visibility. |
 | TODO-F10 | Decision | Employer portal | Owner and product | Resolve T-UX-340 by agreeing on a narrow employer scope. If adopted, test provisioning, owned postings and applicant access across two employers. |
 | TODO-F11 | Later | Source health and review queues | Data operations | Define failure thresholds and show source health and low-confidence records. Test alerts, evidence and reviewer permissions against degraded fixtures. |

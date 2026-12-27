@@ -1,5 +1,11 @@
 # Handoff
 
+## ML-EVAL-01 · 2026-12-27
+
+The [register](PLAN.md) now has 60 open rows. See [vacancy evidence](docs/vacancy-extraction-review.md) for jobs 3991 and 3990. Start the extraction work with EXTRACT-01 and EXTRACT-02. Compare skills on role-only text under EXTRACT-04 before any EXTRACT-03 repair. Keep ML-EVAL-01 open until people review the frozen cases. Existing AUD-01 and TODO-F02 work remains in place.
+
+Both reproduction cases, aggregate SQL, pinned Ruff checks and 977 SQLite tests passed. Documentation and task tracking only. No application deployment, external model submission, data writes or production backfill.
+
 ## OPS-28 · 2026-12-27
 
 Use the [master task register](PLAN.md) for current work. It contains 46 open rows, including 11 feature items and eight management and design tasks. Start with the AUD-01 analysis download decision. Continue the existing TODO-F02 draft while that decision is pending. Review the [migration dependencies](PLAN.md#draft-migration-dependencies) before integrating TODO-F02 or EMB-02. The M-08 changes at `8b8ef80` are separate from this documentation update.

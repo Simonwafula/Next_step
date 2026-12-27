@@ -1,0 +1,12 @@
+{
+  "id": "ML-EVAL-01",
+  "title": "Build the human-reviewed vacancy reference set",
+  "branch": "feat/ML-EVAL-01-extraction-review",
+  "status": "in_progress",
+  "register": "PLAN.md",
+  "evidence": "docs/vacancy-extraction-review.md",
+  "remaining": [
+    "Create anonymized fixtures for the two layouts and review the frozen 150-advert benchmark.",
+    "Adjudicate disputed labels and freeze distinct development and evaluation groups."
+  ]
+}

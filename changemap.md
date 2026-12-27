@@ -2,6 +2,12 @@
 
 **[Master task register](PLAN.md)** tracks current work. This log preserves dated implementation notes, including earlier push and deployment results that later releases superseded.
 
+## ML-EVAL-01 · 2026-12-27 · IN PROGRESS
+
+Added nine evaluation rows and five extraction tasks to [PLAN.md](PLAN.md). Five more proposals extend existing work. All 46 previous items remain, for 60 open rows (10 P0, 40 P1, 10 P2). Recorded [two source comparisons and a repeatable diagnostic](docs/vacancy-extraction-review.md). The stored requirements field was empty on all 3,656 qualifying rows. The Red Cross duty count changed from two to ten when the same extractor received only the duty list. Current replay returned Nairobi on 813 of 831 missing links with the selected marker. No records changed.
+
+Verified both public adverts, the two local HTTPS job responses, read-only aggregate SQL, in-memory replays and the documented comparison on both layouts. Pinned Ruff 0.14.14 lint and format passed, 977 isolated SQLite tests passed. The initial unpinned tools lacked SQLAlchemy and used a different Ruff version. Repeated with the existing development environment. Human adjudication and parser changes remain open.
+
 ## OPS-28 · 2026-12-27 · DONE
 
 Consolidated current work in [PLAN.md](PLAN.md) with 46 unique open items across P0 (8), P1 (30) and P2 (8). Reconciled OPS-27, guest search, runtime, model tasks and CV deployment. Linked the older checklists to the register and preserved dated logs and detailed acceptance criteria. Recorded the M-08 build draft, two migration dependencies and a government scheduling decision without changing those branches.
