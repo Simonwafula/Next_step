@@ -165,8 +165,8 @@ class AIService:
 
         except Exception as e:
             logger.error(f"Error generating job embedding: {e}")
-            # Return zero vector as fallback
-            return [0.0] * 384
+            # Degraded: no usable embedding available; callers must treat None as unavailable.
+            return None
 
     def generate_query_embedding(self, query: str) -> List[float]:
         """Generate embedding for search query."""
@@ -185,7 +185,8 @@ class AIService:
             return embedding
         except Exception as e:
             logger.error(f"Error generating query embedding: {e}")
-            return [0.0] * 384
+            # Degraded: no usable embedding available; callers must treat None as unavailable.
+            return None
 
     def calculate_similarity(
         self, embedding1: List[float], embedding2: List[float]
@@ -468,8 +469,8 @@ class AIService:
 
             return scores
 
-        except Exception as e:
-            logger.error(f"Error calculating job match score: {e}")
+        except Exception as exc:
+            logger.error(f"Error calculating job match score: {exc}")
             return {
                 "fit_score": 0.0,
                 "overall_score": 0.0,
@@ -489,6 +490,8 @@ class AIService:
                 "explanation": "Unable to calculate match score",
                 "matching_skills": [],
                 "missing_skills": [],
+                "degraded": True,
+                "error": str(exc),
             }
 
     def _match_experience_level(self, user_level: str, job_level: str) -> float:
@@ -550,8 +553,9 @@ class AIService:
 
             return 0.0
 
-        except Exception:
-            return 0.5  # Neutral score if calculation fails
+        except Exception as exc:
+            logger.error(f"Error matching salary expectations: {exc}")
+            raise
 
     def _extract_user_keywords(self, user_profile: UserProfile) -> List[str]:
         keywords = set()
