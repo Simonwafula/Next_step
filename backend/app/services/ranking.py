@@ -6,6 +6,7 @@ when the learned model or training dependencies are unavailable.
 
 from __future__ import annotations
 
+import hashlib
 import pickle
 from datetime import datetime
 from pathlib import Path
@@ -64,9 +65,23 @@ class RankingModel:
         """Load trained model from disk. Returns True if loaded."""
         if not MODEL_PATH.exists():
             return False
+        # L-02: verify the artifact against its SHA-256 sidecar when present.
+        hash_path = MODEL_PATH.with_suffix(".sha256")
         try:
-            with open(MODEL_PATH, "rb") as f:
-                artifact = pickle.load(f)
+            raw = MODEL_PATH.read_bytes()
+        except OSError:
+            self.model = None
+            return False
+        if hash_path.exists():
+            try:
+                expected = hash_path.read_text().strip().split()[0]
+            except OSError:
+                expected = None
+            if expected and hashlib.sha256(raw).hexdigest() != expected:
+                self.model = None
+                return False
+        try:
+            artifact = pickle.loads(raw)
         except Exception:
             self.model = None
             return False
@@ -105,6 +120,11 @@ class RankingModel:
         }
         with open(MODEL_PATH, "wb") as f:
             pickle.dump(payload, f)
+        try:
+            digest = hashlib.sha256(MODEL_PATH.read_bytes()).hexdigest()
+            MODEL_PATH.with_suffix(".sha256").write_text(digest + "\n")
+        except OSError:
+            pass
 
     def train(self, features: np.ndarray, labels: np.ndarray) -> None:
         """Train the ranking model.
