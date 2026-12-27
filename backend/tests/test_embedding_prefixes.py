@@ -152,3 +152,70 @@ def test_query_and_passage_vectors_line_up(monkeypatch):
         )
 
     assert cos(query, nurse_job) > cos(query, driver_job)
+
+
+def test_job_embedding_degraded_returns_none_on_model_failure(monkeypatch):
+    """A hard embedding failure must surface as None, not a silent zero vector."""
+
+    def boom(self):
+        raise RuntimeError("model unavailable")
+
+    monkeypatch.setattr(
+        ai_service_module.AIService, "_get_embedding_model", boom
+    )
+
+    service = ai_service_module.AIService()
+    job = SimpleNamespace(
+        title_raw="Nurse", description_raw="Provide patient care.", requirements_raw=""
+    )
+    assert service.generate_job_embedding(job) is None
+
+
+def test_query_embedding_degraded_returns_none_on_model_failure(monkeypatch):
+    """A hard embedding failure must surface as None, not a silent zero vector."""
+
+    def boom(self):
+        raise RuntimeError("model unavailable")
+
+    monkeypatch.setattr(
+        ai_service_module.AIService, "_get_embedding_model", boom
+    )
+
+    service = ai_service_module.AIService()
+    assert service.generate_query_embedding("data analyst") is None
+
+
+def test_calculate_job_match_score_degraded_on_error(monkeypatch):
+    """A calculation failure must return degraded=True instead of a neutral score."""
+
+    def boom(*args, **kwargs):
+        raise RuntimeError("boom")
+
+    monkeypatch.setattr(
+        ai_service_module.AIService, "_match_experience_level", boom
+    )
+
+    service = ai_service_module.AIService()
+    profile = SimpleNamespace(
+        skills={},
+        preferred_locations=["Nairobi"],
+        experience_level="mid",
+        salary_expectations=None,
+        current_role=None,
+        career_goals=None,
+        education=None,
+    )
+    job = SimpleNamespace(
+        title_raw="Data Analyst",
+        description_raw="Analyze data.",
+        requirements_raw="SQL.",
+        seniority="mid",
+        salary_min=None,
+        salary_max=None,
+    )
+    scores = service.calculate_job_match_score(
+        profile, job, user_keywords=["sql"]
+    )
+    assert scores["degraded"] is True
+    assert scores["fit_score"] == 0.0
+    assert scores["error"]

@@ -1,15 +1,17 @@
+from collections import Counter
+from datetime import date, datetime, timedelta, timezone
+
+from sqlalchemy import and_, case, desc, func, or_, select
 from sqlalchemy.orm import Session
-from sqlalchemy import select, func, desc, and_, or_, case
+
 from ..db.models import (
     JobPost,
-    Organization,
-    Location,
-    TitleNorm,
-    Skill,
     JobSkill,
+    Location,
+    Organization,
+    Skill,
+    TitleNorm,
 )
-from datetime import date, datetime, timedelta
-from collections import Counter
 
 # Counts of 1 to 5 are too small to call a trend.
 MIN_TREND_SAMPLE = 6
@@ -21,8 +23,8 @@ def get_weekly_insights(db: Session, location: str | None = None) -> dict:
     """Get weekly labour market insights"""
 
     # Date ranges
-    week_ago = datetime.utcnow() - timedelta(days=7)
-    two_weeks_ago = datetime.utcnow() - timedelta(days=14)
+    week_ago = datetime.now(timezone.utc) - timedelta(days=7)
+    two_weeks_ago = datetime.now(timezone.utc) - timedelta(days=14)
 
     # Base conditions
     conditions = [JobPost.first_seen >= week_ago]
@@ -136,7 +138,7 @@ def get_weekly_insights(db: Session, location: str | None = None) -> dict:
 def get_market_trends(db: Session, days: int = 30, location: str | None = None) -> dict:
     """Get market trends over specified period"""
 
-    start_date = datetime.utcnow() - timedelta(days=days)
+    start_date = datetime.now(timezone.utc) - timedelta(days=days)
 
     # Base query conditions
     conditions = [JobPost.first_seen >= start_date]
@@ -180,7 +182,7 @@ def get_market_trends(db: Session, days: int = 30, location: str | None = None) 
     role_trends = db.execute(role_trends_stmt).all()
 
     # Growth needs same-week data from one month earlier (35 days back).
-    growth_start = datetime.utcnow() - timedelta(days=max(days, 35))
+    growth_start = datetime.now(timezone.utc) - timedelta(days=max(days, 35))
     growth_conditions = [JobPost.first_seen >= growth_start]
     if location:
         growth_conditions.append(
@@ -342,7 +344,7 @@ def get_attachment_companies(db: Session, location: str | None = None) -> dict:
         db.execute(
             select(func.count(JobPost.id)).where(
                 JobPost.attachment_flag.is_(True),
-                JobPost.first_seen >= datetime.utcnow() - timedelta(days=30),
+                JobPost.first_seen >= datetime.now(timezone.utc) - timedelta(days=30),
             )
         ).scalar()
         or 0
@@ -370,8 +372,8 @@ def get_trending_skills(db: Session, days: int = 7) -> list[dict]:
     """Get trending skills based on recent job postings"""
 
     # Current period skills
-    current_period = datetime.utcnow() - timedelta(days=days)
-    prev_period = datetime.utcnow() - timedelta(days=days * 2)
+    current_period = datetime.now(timezone.utc) - timedelta(days=days)
+    prev_period = datetime.now(timezone.utc) - timedelta(days=days * 2)
 
     # Current skills
     current_skills_stmt = (
