@@ -7,6 +7,9 @@
     <meta name="description" content="Reset your NextStep Careers password.">
     <meta name="robots" content="noindex">
     <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    </style>
 </head>
 <body data-api-base="/api">
     <main class="hero">
@@ -15,8 +18,10 @@
                 <h2>Reset your password</h2>
                 <p class="auth-subtext">Enter your reset token and new password.</p>
                 <form id="resetForm" class="auth-form">
+                    <label class="sr-only" for="token">Reset token</label>
                     <input type="text" id="token" placeholder="Reset token" required>
-                    <input type="password" id="password" placeholder="New password" required>
+                    <label class="sr-only" for="password">New password</label>
+                    <input type="password" id="password" placeholder="New password" minlength="8" autocomplete="new-password" required>
                     <button class="solid-btn" type="submit">Update password</button>
                 </form>
                 <p class="auth-message" id="resetStatus"></p>

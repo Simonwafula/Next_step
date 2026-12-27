@@ -108,6 +108,7 @@ async function search() {
     await old;
     const cards = get('resultsGrid').children;
     check(cards.length === 1 && cards[0].innerHTML.includes('New'), 'late results discarded');
+    check(cards[0].innerHTML.includes('href="job-detail.html?id=100"'), 'title links to public job detail');
     get('seniorityClusters').children[1].click();
     await settle();
     check(page.currentSearchFilters().seniority === 'junior', 'saved alert seniority');

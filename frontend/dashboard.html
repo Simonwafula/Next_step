@@ -368,7 +368,7 @@
                 </div>
 
                 <!-- ========== PROFILE TAB ========== -->
-                <div class="dashboard-tab-content" data-tab-content="profile" hidden>
+                <div class="dashboard-tab-content" id="profile" data-tab-content="profile" hidden>
                     <h2 class="section-heading">Your profile</h2>
                     <p class="section-subtitle">Manage your account and preferences</p>
 
@@ -475,6 +475,7 @@
                         </div>
                         <div class="panel-body">
                             <form id="adviceForm" class="auth-form">
+                                <label class="sr-only" for="adviceQuery">Ask about next steps, skills, or roles</label>
                                 <input type="text" id="adviceQuery" placeholder="Ask about next steps, skills, or roles" required>
                                 <button class="solid-btn" type="submit">Get advice</button>
                             </form>
