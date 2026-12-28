@@ -10,7 +10,7 @@ from alembic.script import ScriptDirectory
 from sqlalchemy import create_engine, inspect, text
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
-HEAD_REVISION = "d5e6f7a8b9c0"
+HEAD_REVISION = "e7f8a9b0c1d2"
 
 
 def _alembic_config(db_url: str) -> Config:

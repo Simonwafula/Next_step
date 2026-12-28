@@ -15,7 +15,7 @@ Status reviewed: 2026-12-27; updated for the TODO-F01 CV import branch (pending 
 
 - Signs up with email/password (optionally adding top skills and a location) or Google when configured.
 - Uses guided modes (`explore`, `match`, `advance`) on the search page; these require an account.
-- Edits basic profile fields on the dashboard (role, experience, education, skills, primary location, goals, LinkedIn URL).
+- Edits profile fields on the dashboard (name, phone, role, experience level, education, skills, certifications, preferred locations, expected salary, goals, LinkedIn and portfolio URLs), and sees grounded suggestions from active postings (TODO-F02).
 - Uploads a PDF/DOCX/TXT CV (max 2 MB) from the Profile tab, reviews/edits extracted fields, selects evidence items, and applies them to profile/evidence; the upload is processed in memory and not stored.
 - Reviews market fit, recommendations, saved roles, application tracker (kanban-style stages), activity feed, momentum chart, and in-app notifications.
 - Creates job alerts (name, query, frequency, delivery methods). Alert rows are saved, but scheduled email/WhatsApp delivery is not active yet.

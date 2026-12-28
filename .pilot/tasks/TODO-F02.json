@@ -1,0 +1,32 @@
+{
+  "id": "TODO-F02",
+  "title": "Complete profile editing fields and consistency",
+  "branch": "feat/TODO-F02-profile-completion",
+  "status": "implemented, pending merge",
+  "remaining": [
+    "Rebase onto main (cc06c1d) and move migration e7f8a9b0c1d2 onto the production head d0e1f2a3b4c5; confirm a single head",
+    "Staging browser check of the profile form and suggestions (seeker_browser.py)",
+    "Merge and deploy; run alembic upgrade heads before restarting the backend"
+  ],
+  "deliverables": [
+    "backend/app/services/profile_fields.py",
+    "backend/app/services/profile_suggestions.py",
+    "backend/app/api/auth_routes.py",
+    "backend/app/api/user_routes.py",
+    "backend/app/services/auth_service.py",
+    "backend/app/db/models.py",
+    "backend/alembic/versions/e7f8a9b0c1d2_add_profile_certifications.py",
+    "frontend/dashboard.html",
+    "frontend/js/dashboard-ui.js",
+    "backend/tests/test_profile_completion.py",
+    "backend/tests/seeker_flows.cjs",
+    "backend/tests/seeker_browser.py",
+    "docs/feature-todo.md",
+    "docs/feature-review.md",
+    "docs/features.md",
+    "docs/user-guide.md",
+    "docs/userjourney.md",
+    "PLAN.md"
+  ],
+  "checks": "ruff check + format pass; node backend/tests/seeker_flows.cjs passes; node --check dashboard-ui.js; test_profile_completion.py passes; full backend suite 945 passed in 1405.99s"
+}

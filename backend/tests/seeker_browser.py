@@ -92,7 +92,7 @@ def check_browser(origin):
         page.click("#signupForm button")
         page.wait_for_url("**/dashboard.html")
         page.click('[data-tab="profile"]')
-        expect(page.locator("#profileLocation")).to_have_value("Nakuru")
+        expect(page.locator("#profileLocations")).to_have_value("Nakuru")
         expect(page.locator("#profileSkillsInput")).to_have_value("SQL, Excel")
         expect(page.locator(".tab-label")).to_have_count(5)
         for label in page.locator(".tab-label").all():

@@ -30,6 +30,7 @@ from ..db.models import User
 from ..core.config import settings
 from ..core.rate_limiter import rate_limit
 from ..services.email_service import send_password_reset_email
+from ..services.profile_fields import ProfileFieldError, validate_profile_update
 
 router = APIRouter()
 
@@ -78,16 +79,20 @@ class Token(BaseModel):
 
 
 class ProfileUpdate(BaseModel):
+    # Semantic checks (phone format, URLs, levels, salary range) run in
+    # profile_fields.validate_profile_update so each error names one field.
     full_name: str | None = Field(default=None, max_length=255)
-    current_role: str = Field(default=None, max_length=255)
-    experience_level: str = Field(default=None, max_length=50)
-    education: str = None
-    skills: Dict[str, float] = None
-    career_goals: str = None
-    preferred_locations: list[str] = None
-    salary_expectations: Dict[str, Any] = None
-    linkedin_url: str = Field(default=None, max_length=500)
-    portfolio_url: str = None
+    phone: str | None = Field(default=None, max_length=40)
+    current_role: str | None = Field(default=None, max_length=255)
+    experience_level: str | None = Field(default=None, max_length=50)
+    education: str | None = Field(default=None, max_length=5000)
+    skills: Dict[str, float] | None = None
+    career_goals: str | None = Field(default=None, max_length=5000)
+    preferred_locations: list[str] | None = Field(default=None, max_length=20)
+    salary_expectations: Dict[str, Any] | None = None
+    certifications: list[str] | None = Field(default=None, max_length=30)
+    linkedin_url: str | None = Field(default=None, max_length=500)
+    portfolio_url: str | None = Field(default=None, max_length=500)
 
 
 class PasswordResetRequest(BaseModel):
@@ -539,13 +544,15 @@ async def get_user_profile(current_user: User = Depends(get_current_user)):
         )
 
     return {
+        "phone": current_user.phone,
         "current_role": profile.current_role,
         "experience_level": profile.experience_level,
         "education": profile.education,
-        "skills": profile.skills,
+        "skills": profile.skills or {},
         "career_goals": profile.career_goals,
-        "preferred_locations": profile.preferred_locations,
-        "salary_expectations": profile.salary_expectations,
+        "preferred_locations": profile.preferred_locations or [],
+        "salary_expectations": profile.salary_expectations or {},
+        "certifications": profile.certifications or [],
         "linkedin_url": profile.linkedin_url,
         "portfolio_url": profile.portfolio_url,
         "profile_completeness": profile.profile_completeness,
@@ -555,28 +562,51 @@ async def get_user_profile(current_user: User = Depends(get_current_user)):
     }
 
 
+PROFILE_RECORD_FIELDS = frozenset(
+    {
+        "current_role",
+        "experience_level",
+        "education",
+        "skills",
+        "career_goals",
+        "preferred_locations",
+        "salary_expectations",
+        "certifications",
+        "linkedin_url",
+        "portfolio_url",
+    }
+)
+
+
 @router.put("/profile")
 async def update_user_profile(
     profile_data: ProfileUpdate,
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ):
-    """Update user profile information."""
+    """Update user profile information.
+
+    Invalid input is rejected before anything is written, so a failed save
+    leaves the stored profile unchanged.
+    """
     profile = current_user.profile
     if not profile:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND, detail="Profile not found"
         )
 
-    # Update profile fields
     update_data = profile_data.model_dump(exclude_unset=True)
-    if "full_name" in update_data:
-        name = (update_data.pop("full_name") or "").strip()
-        if not name:
-            raise HTTPException(status_code=422, detail="Please enter your full name")
-        current_user.full_name = name
-    for field, value in update_data.items():
-        if hasattr(profile, field):
+    try:
+        cleaned = validate_profile_update(update_data)
+    except ProfileFieldError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+    if "full_name" in cleaned:
+        current_user.full_name = cleaned["full_name"]
+    if "phone" in cleaned:
+        current_user.phone = cleaned["phone"]
+    for field, value in cleaned.items():
+        if field in PROFILE_RECORD_FIELDS:
             setattr(profile, field, value)
 
     # Recalculate profile completeness

@@ -142,7 +142,8 @@ def test_registration_login_and_profile_edits(db_session_factory, monkeypatch):
         assert profile["skills"] == signup["skills"]
         assert profile["preferred_locations"] == signup["preferred_locations"]
         assert profile["education"] == "BSc"
-        assert profile["profile_completeness"] == 50
+        # TODO-F02: 12 fields now count (certifications and an online link added).
+        assert profile["profile_completeness"] == 41.7
         assert client.post("/seeker/logout").status_code == 200
         assert client.get("/seeker/profile").status_code == 401
 

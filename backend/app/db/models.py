@@ -439,6 +439,8 @@ class UserProfile(Base):
     cv_data: Mapped[dict] = mapped_column(JSONB, default=dict)
     linkedin_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     portfolio_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    # TODO-F02: certification names the seeker lists directly (strings).
+    certifications: Mapped[list | None] = mapped_column(JSONB, nullable=True)
 
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, onupdate=datetime.utcnow

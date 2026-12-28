@@ -161,12 +161,15 @@ const renderProfileChecklist = (profile, me) => {
 
     const checklist = [
         { label: 'Basic Info', completed: me?.full_name && me?.email },
+        { label: 'Phone number', completed: profile?.phone || me?.phone },
         { label: 'Current or target role', completed: profile?.current_role },
         { label: 'Career goals', completed: profile?.career_goals },
         { label: 'Location', completed: profile?.preferred_locations?.length > 0 },
         { label: 'Skills', completed: Object.keys(profile?.skills || {}).length > 0 },
         { label: 'Education', completed: profile?.education?.length > 0 },
-        { label: 'Work Experience', completed: profile?.experience_level },
+        { label: 'Experience level', completed: profile?.experience_level },
+        { label: 'Certifications', completed: profile?.certifications?.length > 0 },
+        { label: 'Salary expectations', completed: Boolean(profile?.salary_expectations?.min || profile?.salary_expectations?.max) },
     ];
 
     const percentage = Math.round(profile?.profile_completeness || 0);
@@ -495,6 +498,11 @@ const loadMarketFit = async (token) => {
     }
 };
 
+const splitList = (value) => String(value || '')
+    .split(',')
+    .map(item => item.trim())
+    .filter(Boolean);
+
 const initProfileEditForm = (profile, me, token) => {
     const form = document.getElementById('profileEditForm');
     if (!form) return;
@@ -505,21 +513,23 @@ const initProfileEditForm = (profile, me, token) => {
         return;
     }
 
-    const nameEl = document.getElementById('profileFullName');
-    const roleEl = document.getElementById('profileCurrentRole');
-    const expEl = document.getElementById('profileExperience');
-    const eduEl = document.getElementById('profileEducation');
-    const skillsEl = document.getElementById('profileSkillsInput');
-    const locationEl = document.getElementById('profileLocation');
-    const goalsEl = document.getElementById('profileCareerGoals');
-    const linkedinEl = document.getElementById('profileLinkedin');
-    const statusEl = document.getElementById('profileSaveStatus');
-
+    const el = (id) => document.getElementById(id);
+    const nameEl = el('profileFullName');
+    const statusEl = el('profileSaveStatus');
     const fields = {
-        full_name: nameEl, current_role: roleEl, experience_level: expEl,
-        education: eduEl, career_goals: goalsEl, linkedin_url: linkedinEl,
-        skills: skillsEl,
-        preferred_locations: locationEl,
+        full_name: nameEl,
+        phone: el('profilePhone'),
+        current_role: el('profileCurrentRole'),
+        experience_level: el('profileExperience'),
+        education: el('profileEducation'),
+        skills: el('profileSkillsInput'),
+        certifications: el('profileCertifications'),
+        preferred_locations: el('profileLocations'),
+        salary_min: el('profileSalaryMin'),
+        salary_max: el('profileSalaryMax'),
+        career_goals: el('profileCareerGoals'),
+        linkedin_url: el('profileLinkedin'),
+        portfolio_url: el('profilePortfolio'),
     };
     const readFields = () => Object.fromEntries(
         Object.entries(fields).map(([key, field]) => [key, field ? field.value.trim() : ''])
@@ -528,14 +538,20 @@ const initProfileEditForm = (profile, me, token) => {
 
     const fillFromProfile = (sourceProfile, sourceMe) => {
         if (!sourceProfile) return;
-        if (nameEl) nameEl.value = sourceMe?.full_name || sourceProfile.full_name || '';
-        roleEl.value = sourceProfile.current_role || '';
-        expEl.value = sourceProfile.experience_level || '';
-        eduEl.value = sourceProfile.education || '';
-        skillsEl.value = Object.keys(sourceProfile.skills || {}).join(', ');
-        locationEl.value = sourceProfile.preferred_locations?.[0] || '';
-        goalsEl.value = sourceProfile.career_goals || '';
-        linkedinEl.value = sourceProfile.linkedin_url || '';
+        const salary = sourceProfile.salary_expectations || {};
+        nameEl.value = sourceMe?.full_name || '';
+        fields.phone.value = sourceProfile.phone || sourceMe?.phone || '';
+        fields.current_role.value = sourceProfile.current_role || '';
+        fields.experience_level.value = sourceProfile.experience_level || '';
+        fields.education.value = sourceProfile.education || '';
+        fields.skills.value = Object.keys(sourceProfile.skills || {}).join(', ');
+        fields.certifications.value = (sourceProfile.certifications || []).join(', ');
+        fields.preferred_locations.value = (sourceProfile.preferred_locations || []).join(', ');
+        fields.salary_min.value = salary.min ?? '';
+        fields.salary_max.value = salary.max ?? '';
+        fields.career_goals.value = sourceProfile.career_goals || '';
+        fields.linkedin_url.value = sourceProfile.linkedin_url || '';
+        fields.portfolio_url.value = sourceProfile.portfolio_url || '';
         saved = readFields();
     };
 
@@ -545,6 +561,28 @@ const initProfileEditForm = (profile, me, token) => {
         fillFromProfile(detail.profile || profile, detail.me || me);
     });
 
+    // Only changed fields are sent. Lists and salary are sent whole, so the
+    // server stores exactly what the seeker sees.
+    const buildPayload = (current) => {
+        const payload = {};
+        for (const [key, value] of Object.entries(current)) {
+            if (value !== saved[key]) payload[key] = value;
+        }
+        if ('skills' in payload) {
+            payload.skills = Object.fromEntries(splitList(current.skills).map(name => [
+                name, Object.hasOwn(profile.skills || {}, name) ? profile.skills[name] : 0.7,
+            ]));
+        }
+        if ('certifications' in payload) payload.certifications = splitList(current.certifications);
+        if ('preferred_locations' in payload) payload.preferred_locations = splitList(current.preferred_locations);
+        if ('salary_min' in payload || 'salary_max' in payload) {
+            delete payload.salary_min;
+            delete payload.salary_max;
+            payload.salary_expectations = { min: current.salary_min, max: current.salary_max, currency: 'KES' };
+        }
+        return payload;
+    };
+
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         const btn = document.getElementById('profileSaveBtn');
@@ -552,23 +590,9 @@ const initProfileEditForm = (profile, me, token) => {
         if (statusEl) { statusEl.textContent = ''; statusEl.className = 'panel-note'; }
 
         const current = readFields();
-        const payload = {};
-        for (const [key, value] of Object.entries(current)) {
-            if (value !== saved[key]) payload[key] = value;
-        }
-        if ('skills' in payload) {
-            const names = current.skills.split(',').map(name => name.trim()).filter(Boolean);
-            payload.skills = Object.fromEntries(names.map(name => [
-                name, Object.hasOwn(profile.skills || {}, name) ? profile.skills[name] : 0.7,
-            ]));
-        }
-        if ('preferred_locations' in payload) {
-            const otherLocations = (profile.preferred_locations || []).slice(1);
-            payload.preferred_locations = [...new Set([current.preferred_locations, ...otherLocations].filter(Boolean))];
-        }
-
         try {
             if (!current.full_name) throw new Error('Please enter your full name.');
+            const payload = buildPayload(current);
             if (!Object.keys(payload).length) {
                 statusEl.textContent = 'No changes to save.';
                 return;
@@ -581,22 +605,28 @@ const initProfileEditForm = (profile, me, token) => {
                 },
                 body: JSON.stringify(payload),
             });
-            saved = current;
-            Object.assign(profile, payload, { profile_completeness: result.profile_completeness });
+            const fresh = await requestJson(`${apiBase}/auth/profile`, {
+                headers: { Authorization: `Bearer ${getAuth()?.access_token || token}` },
+            }).catch(() => null);
+            if (fresh) {
+                Object.assign(profile, fresh);
+                fillFromProfile(fresh, me);
+            } else {
+                saved = current;
+                profile.profile_completeness = result.profile_completeness;
+            }
             if (payload.full_name) {
                 me.full_name = payload.full_name;
                 dashboardGreeting.textContent = `Welcome back, ${me.full_name}.`;
                 dashboardUserChip.textContent = me.full_name;
                 dashboardUserChip.title = me.full_name;
             }
-            profileCompleteness.textContent = `${Math.round(result.profile_completeness || 0)}%`;
+            if ('phone' in payload) me.phone = profile.phone || null;
+            profileCompleteness.textContent = `${Math.round(profile.profile_completeness || 0)}%`;
             const primary = profile.preferred_locations?.[0] || '';
-            if (locationEl.value.trim() === current.preferred_locations) {
-                locationEl.value = primary;
-                saved.preferred_locations = primary;
-            }
             profileLocationHint.textContent = `Location: ${primary || 'Not set'}`;
             renderProfileChecklist(profile, me);
+            loadProfileSuggestions(token);
             if (statusEl) { statusEl.textContent = 'Saved'; statusEl.className = 'panel-note text-success'; }
         } catch (err) {
             if (statusEl) { statusEl.textContent = err.message || 'Save failed'; statusEl.className = 'panel-note auth-error'; }
@@ -605,6 +635,161 @@ const initProfileEditForm = (profile, me, token) => {
         }
     });
 };
+
+// TODO-F02: suggestions are counts from active postings (see the API notes).
+let profileSuggestionsCache = null;
+
+const SUGGESTION_TARGETS = {
+    profile: { role: 'profileCurrentRole', skill: 'profileSkillsInput', location: 'profileLocations' },
+    cv: { role: 'cvCurrentRole', skill: 'cvSkills', location: 'cvLocation' },
+};
+
+const addToCommaList = (input, value) => {
+    if (!input) return;
+    const items = splitList(input.value);
+    if (items.some(item => item.toLowerCase() === value.toLowerCase())) return;
+    items.push(value);
+    input.value = items.join(', ');
+};
+
+const buildSuggestionChip = (kind, item, scope) => {
+    const chip = document.createElement('button');
+    chip.type = 'button';
+    chip.className = 'chip';
+    chip.dataset.suggestKind = kind;
+    chip.dataset.suggestScope = scope;
+    chip.dataset.suggestValue = item.value;
+    const label = document.createElement('span');
+    label.textContent = item.value;
+    const count = document.createElement('small');
+    count.textContent = ` ${item.count} postings${item.low_confidence ? ' (few)' : ''}`;
+    chip.appendChild(label);
+    chip.appendChild(count);
+    return chip;
+};
+
+const fillSuggestionChips = (container, items, kind, scope, emptyText) => {
+    if (!container) return;
+    container.replaceChildren();
+    if (!items.length) {
+        const empty = document.createElement('p');
+        empty.className = 'panel-note';
+        empty.textContent = emptyText;
+        container.appendChild(empty);
+        return;
+    }
+    items.forEach(item => container.appendChild(buildSuggestionChip(kind, item, scope)));
+};
+
+const fillSuggestionRows = (container, rows, emptyText) => {
+    if (!container) return;
+    container.replaceChildren();
+    if (!rows.length) {
+        const empty = document.createElement('p');
+        empty.className = 'panel-note';
+        empty.textContent = emptyText;
+        container.appendChild(empty);
+        return;
+    }
+    rows.forEach((text) => {
+        const row = document.createElement('div');
+        row.className = 'data-row';
+        const span = document.createElement('span');
+        span.textContent = text;
+        row.appendChild(span);
+        container.appendChild(row);
+    });
+};
+
+const describeOpportunities = (opportunities) => {
+    const rows = [];
+    const sample = opportunities.sample_size || 0;
+    rows.push(`${opportunities.new_this_week || 0} new postings in the last 7 days`);
+    if (opportunities.role_matches !== null && opportunities.role_matches !== undefined) {
+        rows.push(`${opportunities.role_matches} postings mention your role in the last 60 days`);
+    }
+    if (opportunities.role_location_matches !== null && opportunities.role_location_matches !== undefined) {
+        rows.push(`${opportunities.role_location_matches} of those are in your first preferred location`);
+    }
+    if (sample === 0) rows.push('No postings in the window yet.');
+    else if (opportunities.low_confidence) rows.push(`Based on ${sample} postings, so treat these as indicative.`);
+    return rows;
+};
+
+const describeSalary = (salary) => {
+    if (!salary?.available) return [salary?.reason || 'No posted salaries for your role yet.'];
+    const money = (value) => Number(value).toLocaleString('en-KE');
+    const note = salary.low_confidence ? ' Few postings, so indicative only.' : '';
+    return [
+        `${salary.currency} ${money(salary.min)} to ${money(salary.max)} (median ${money(salary.median)})`
+            + ` from ${salary.sample_size} posted salaries.${note}`,
+    ];
+};
+
+const renderProfileSuggestions = (data) => {
+    profileSuggestionsCache = data;
+    const summary = document.getElementById('suggestSummary');
+    if (summary) summary.textContent = (data.notes || []).join(' ');
+    fillSuggestionChips(document.getElementById('suggestRoles'), data.roles || [], 'role', 'profile', 'No roles hiring in the last 60 days yet.');
+    fillSuggestionChips(document.getElementById('suggestSkills'), data.skills || [], 'skill', 'profile', 'No skill suggestions right now.');
+    fillSuggestionChips(document.getElementById('suggestLocations'), data.locations || [], 'location', 'profile', 'No location data yet.');
+    fillSuggestionRows(document.getElementById('suggestOpportunities'), describeOpportunities(data.opportunities || {}), 'No opportunity data yet.');
+    fillSuggestionRows(document.getElementById('suggestSalary'), describeSalary(data.salary), 'No posted salaries for your role yet.');
+    renderCvSuggestionChips(data);
+};
+
+const renderCvSuggestionChips = (data) => {
+    const container = document.getElementById('cvSuggestChips');
+    if (!container) return;
+    if (!data) {
+        fillSuggestionChips(container, [], 'skill', 'cv', 'Suggestions load with your profile.');
+        return;
+    }
+    container.replaceChildren();
+    const chips = [
+        ...(data.roles || []).slice(0, 3).map(item => buildSuggestionChip('role', item, 'cv')),
+        ...(data.skills || []).slice(0, 6).map(item => buildSuggestionChip('skill', item, 'cv')),
+        ...(data.locations || []).slice(0, 4).map(item => buildSuggestionChip('location', item, 'cv')),
+    ];
+    if (!chips.length) {
+        const empty = document.createElement('p');
+        empty.className = 'panel-note';
+        empty.textContent = 'No suggestions from current postings yet.';
+        container.appendChild(empty);
+        return;
+    }
+    chips.forEach(chip => container.appendChild(chip));
+};
+
+const loadProfileSuggestions = async (token) => {
+    const summary = document.getElementById('suggestSummary');
+    try {
+        const data = await requestJson(`${apiBase}/users/profile-suggestions`, {
+            headers: { Authorization: `Bearer ${getAuth()?.access_token || token}` },
+        });
+        renderProfileSuggestions(data);
+    } catch (error) {
+        if (summary) summary.textContent = 'Suggestions are unavailable right now. You can still save your profile.';
+        renderCvSuggestionChips(null);
+    }
+};
+
+document.addEventListener('click', (event) => {
+    const chip = event.target && typeof event.target.closest === 'function'
+        ? event.target.closest('[data-suggest-value]')
+        : null;
+    if (!chip) return;
+    const targets = SUGGESTION_TARGETS[chip.dataset.suggestScope] || SUGGESTION_TARGETS.profile;
+    const value = chip.dataset.suggestValue;
+    if (chip.dataset.suggestKind === 'role') {
+        const input = document.getElementById(targets.role);
+        if (input) input.value = value;
+    } else if (chip.dataset.suggestKind === 'skill') {
+        addToCommaList(document.getElementById(targets.skill), value);
+    } else if (chip.dataset.suggestKind === 'location') {
+        addToCommaList(document.getElementById(targets.location), value);
+    }
+});
 
 let currentCvPreview = null;
 
@@ -682,6 +867,7 @@ const renderCvPreview = (preview) => {
             : 'Check the details below and edit anything that looks wrong before applying.';
     }
     renderCvEvidence(preview.evidence || []);
+    renderCvSuggestionChips(profileSuggestionsCache);
     panel.hidden = false;
     setCvStatus(`Parsed ${preview.filename || 'your CV'}. Review the suggestions below.`);
 };
@@ -901,6 +1087,7 @@ const boot = async () => {
         renderProfileChecklist(profile, me);
         initProfileEditForm(profile, me, auth.access_token);
         initCvImport(profile, me);
+        loadProfileSuggestions(auth.access_token);
         if (profile) {
             profileCompleteness.textContent = `${Math.round(profile.profile_completeness || 0)}%`;
             const location = (profile.preferred_locations || [])[0];
