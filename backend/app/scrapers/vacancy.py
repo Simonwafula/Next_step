@@ -72,6 +72,11 @@ def vacancy_text(soup: BeautifulSoup, node: Tag) -> str:
         # Never attach the first vacancy's metadata to a roundup.
         return block_text(node)
     lines = _visible_dates(soup)
+    employers = node.select('.read-learn-more a[href^="/jobs-at/"]')
+    if len(employers) == 1:
+        label = employers[0].get_text(" ", strip=True)
+        if label.startswith("View All Jobs at "):
+            lines.append("Employer: " + label.removeprefix("View All Jobs at "))
     for row in node.select(".job-key-info li"):
         key = row.select_one(".jkey-title")
         value = row.select_one(".jkey-info")

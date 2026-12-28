@@ -137,7 +137,7 @@ A matching count is only a prompt for review. Check the actual duties, evidence,
 
 The EXTRACT-01 branch changes how newly ingested adverts are processed. It leaves the historical catalogue untouched. Repeated scrapes still update only the last-seen date. The scheduled processor skips processed vacancies. Neither deploying code nor rerunning the normal schedule repairs historical records.
 
-The two linked MyJobMag pages were fetched again and processed through the scraper, database writer, post-processor and detail handler in a disposable SQLite database. Chromium rendered those responses at 390 pixels wide with requests intercepted locally.
+The two linked MyJobMag pages were fetched again and processed through the scraper, database writer, post-processor and detail handler in a disposable SQLite database. Chromium rendered those responses at 390 pixels wide with requests intercepted locally. Repeating the test with role-only titles recovered both employers from the publisher's company links.
 
 | Check | Front Office Assistant | Reservations Manager |
 | --- | --- | --- |

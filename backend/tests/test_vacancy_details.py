@@ -19,6 +19,7 @@ PAGE = """
 <li id="printable">
 <p>Never pay for recruitment. <a href="/help">Read more</a></p>
 <p>We provide HR, marketing and sales services.</p>
+<p class="read-learn-more"><a href="/jobs-at/example">View All Jobs at Example Ltd</a></p>
 <h2 id="job77">Vacancy</h2>
 <ul class="job-key-info">
 <li><span class="jkey-title">Job Type</span><span class="jkey-info">Full Time</span></li>
@@ -57,7 +58,7 @@ def test_scrape_process_and_serve(db_session_factory, body, years, count):
     assert "sales" in extract_skills_detailed(page)
     with db_session_factory() as db:
         spider.db.session = db
-        row = ("Coordinator at Example Ltd", URL, raw, link)
+        row = ("Coordinator", URL, raw, link)
         assert spider.db.batch_insert([row]) == 1
         assert process_job_posts(db)["processed"] == 1
         job = db.query(JobPost).one()

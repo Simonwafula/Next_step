@@ -166,7 +166,7 @@
         const locText = $('jobLocationText');
         const locRow = $('jobLocation');
         if (loc.city || loc.country) {
-            locText.textContent = [loc.city, loc.region, loc.country].filter(Boolean).join(', ');
+            locText.textContent = [...new Set([loc.city, loc.region, loc.country].filter(Boolean))].join(', ');
             locRow.hidden = false;
         } else {
             locRow.hidden = true;
@@ -231,8 +231,10 @@
         }
 
         const notice = $('jobSafetyNotice');
-        notice.textContent = job.safety_notice || '';
-        notice.hidden = !job.safety_notice;
+        if (notice) {
+            notice.textContent = job.safety_notice || '';
+            notice.hidden = !job.safety_notice;
+        }
 
         const actions = $('jobActions');
         actions.innerHTML = '';

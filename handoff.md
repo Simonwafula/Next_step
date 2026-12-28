@@ -2,7 +2,7 @@
 
 ## EXTRACT-01 · 2026-12-28
 
-Review `feat/EXTRACT-01-vacancy-details` for EXTRACT-01, EXTRACT-02 and EXTRACT-04. Both [source replays](docs/vacancy-extraction-review.md#replay-on-28-december-2026) passed with 10 and 6 duties. Ruff, 95 focused tests, Node and Chromium passed. Full regression check pending. Check additional layouts and the employer destinations under AUD-15. Leave unrelated profile edits in the live checkout intact.
+Review `feat/EXTRACT-01-vacancy-details` for EXTRACT-01, EXTRACT-02 and EXTRACT-04. Both [source replays](docs/vacancy-extraction-review.md#replay-on-28-december-2026) passed with 10 and 6 duties. Ruff, 95 focused tests, Node and Chromium passed. The full SQLite run passed all 990 collected tests. A separate final run passed all 15 vacancy tests, including two added after collection. Both mobile replays also passed with role-only titles and employers recovered from the page. Check additional layouts and the employer destinations under AUD-15. Leave unrelated profile edits in the live checkout intact.
 
 EXTRACT-03 is a separate data operation. The read-only scan found 15 recoverable section candidates, 813 matching Nairobi markers and 18 conflicts. Test stale skill removal and embedding regeneration on a copy. Obtain approval before deployment or catalogue repair. No live changes.
 
