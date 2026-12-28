@@ -578,7 +578,12 @@ def run_incremental_embeddings(
         .scalar_subquery()
     )
     pending_q = (
-        select(JobPost.id, JobPost.title_raw, JobPost.description_raw)
+        select(
+            JobPost.id,
+            JobPost.title_raw,
+            func.coalesce(JobPost.description_clean, JobPost.description_raw),
+            JobPost.requirements_raw,
+        )
         .where(JobPost.description_raw.is_not(None))
         .where(func.trim(JobPost.description_raw) != "")
         .order_by(JobPost.id)
@@ -610,7 +615,10 @@ def run_incremental_embeddings(
             break
 
         ids = [r[0] for r in rows]
-        texts = [build_job_embedding_text(r[1], r[2]) for r in rows]
+        texts = [
+            build_job_embedding_text(r[1], build_job_embedding_text(r[2], r[3]))
+            for r in rows
+        ]
 
         vectors = embed_passages(texts, require_semantic=require_semantic)
         if require_semantic:

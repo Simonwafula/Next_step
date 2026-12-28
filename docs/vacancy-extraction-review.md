@@ -132,3 +132,48 @@ print("Role-only skills", sorted(extract_skills_detailed(role)))
 ```
 
 A matching count is only a prompt for review. Check the actual duties, evidence, preferred criteria and links before accepting a label. Record ongoing work in [PLAN.md](../PLAN.md) only.
+
+## Replay on 28 December 2026
+
+The EXTRACT-01 branch changes how newly ingested adverts are processed. It leaves the historical catalogue untouched. Repeated scrapes still update only the last-seen date. The scheduled processor skips processed vacancies. Neither deploying code nor rerunning the normal schedule repairs historical records.
+
+The two linked MyJobMag pages were fetched again and processed through the scraper, database writer, post-processor and detail handler in a disposable SQLite database. Chromium rendered those responses at 390 pixels wide with requests intercepted locally.
+
+| Check | Front Office Assistant | Reservations Manager |
+| --- | --- | --- |
+| Duties | 10, previously 2 | 6, previously 6 |
+| Criteria on the page | 3 required and 7 distinct skill bullets | 5 required and 1 preferred |
+| Location and employment | Nairobi, full time | Nairobi, full time |
+| Experience | 2 years | 7 years |
+| Published | 26 December 2026 | 26 December 2026 |
+| Visible closing date | 8 January 2027 | None shown |
+| Skill examples | Reception, databases, communication | Tourplan, WETU, leadership |
+| Application | Publisher route matches vacancy 1425454 | Publisher route matches vacancy 1425499 |
+
+These are two regression cases. Final employer forms and vacancy availability still need independent checks under AUD-15. The application link has to match the sole job heading ID inside the application section on the same publisher page. A missing or ambiguous destination falls back to the listing. The reservations advert retains the alternative to Tourplan and the qualification preference. A site-wide category is insufficient evidence for a mandatory degree. The publisher's safety message is displayed separately.
+
+### Evidence and limits
+
+The HTML connectors retain block boundaries and inline formatting as text. The government connector also preserves extracted PDF lines and DOCX paragraph breaks. The [synthetic tests](../backend/tests/test_vacancy_details.py) cover all five source paths. Only the two MyJobMag cases above were fetched again for this change. Review more layouts before a broad release.
+
+Section offsets in the vacancy object in job_entities refer to stored description_raw text, not HTML bytes. Masking excluded text preserves offsets for skill and experience evidence. The API exposes grouped text without internal offsets. Only recognized standalone headings start new sections. Unknown layouts can remain unstructured. The processor preserves supplied requirements and tenure. Search, matching and new embeddings include the extracted criteria. Existing vectors and historical skill links remain unchanged.
+
+### Read-only historical triage
+
+On 28 December the read-only scan found 3,667 active processed rows with nonempty raw text and blank requirements. Only 15, all from Runinga, contained recognizable criteria sections. The remaining 3,652 need source review before deciding which to fetch again. A missing heading does not prove the advert lacks criteria. Of 831 MyJobMag rows with the joined Nairobi marker but no location link, 813 agreed with the location extractor and 18 returned a different place. Keep the latter out of automatic location repair.
+
+To repeat the check from the repository root, pipe JSON lines from a read-only snapshot directly to the development Python process. Use a configured read-only PostgreSQL connection. The script outputs aggregate counts and has no write mode.
+
+```sh
+set -o pipefail
+PGOPTIONS="-c default_transaction_read_only=on" psql -XAt -v ON_ERROR_STOP=1 -c "
+  SELECT row_to_json(v) FROM (
+    SELECT source, title_raw, description_raw,
+           coalesce(trim(requirements_raw), '') = '' AS missing_requirements,
+           location_id IS NULL AS missing_location
+    FROM job_post WHERE is_active AND processed_at IS NOT NULL
+      AND length(description_raw) > 0
+  ) AS v" | DATABASE_URL=sqlite:// PYTHONPATH=backend python -m app.evaluation.vacancy_coverage
+```
+
+For EXTRACT-03, review evidence on a private copy, match each URL to the same vacancy, preserve verified fields, compare skill additions and removals, regenerate impacted embeddings, and test rollback and a second run. Get owner approval before writing to production. Reprocessing alone appends skill links and cannot safely resolve stale links.

@@ -259,6 +259,9 @@ def job_detail(
 
     entity = db.query(JobEntities).filter(JobEntities.job_id == job_id).first()
     links = link_fields(job)
+    data = (entity.entities or {}).get("vacancy", {}) if entity else {}
+    metadata = data.get("metadata") or {}
+    sections = data.get("sections") or {}
 
     skill_rows = (
         db.query(Skill.name, JobSkill.confidence)
@@ -281,6 +284,16 @@ def job_detail(
         "apply_url": links["apply_url"],
         "action": links["action"],
         "posted_at": publication_date(entity),
+        "closing_date": metadata.get("closing_date", {}).get("value"),
+        "safety_notice": metadata.get("safety_notice", {}).get("value"),
+        "experience_years": (entity.experience or {}).get("value")
+        if entity and sections
+        else None,
+        "sections": {
+            name: [item["value"] for item in sections[name]]
+            for name in ("overview", "duties", "required", "skills", "preferred")
+            if sections.get(name)
+        },
         "first_seen": job.first_seen.isoformat() if job.first_seen else None,
         "last_seen": job.last_seen.isoformat() if job.last_seen else None,
         "repost_count": job.repost_count,
@@ -316,7 +329,9 @@ def job_detail(
         "salary_max": job.salary_max,
         "currency": job.currency,
         "seniority": job.seniority,
-        "description": job.description_clean or job.description_raw,
+        "description": job.description_clean
+        if sections
+        else job.description_clean or job.description_raw,
         "description_raw": job.description_raw,
         "requirements": job.requirements_raw,
         "education": job.education,

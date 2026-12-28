@@ -10,6 +10,7 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 from .config import REQUESTS_PER_MINUTE
+from .vacancy import myjobmag_application
 
 ONE_MINUTE = 60
 
@@ -56,6 +57,8 @@ def extract_application_url(
         return None
 
     soup = BeautifulSoup(html, "html.parser")
+    if urlparse(page_url).netloc.lower() in {"myjobmag.co.ke", "www.myjobmag.co.ke"}:
+        return myjobmag_application(soup, page_url)
     # (scope, bare_only): the content block accepts any apply link; the rest
     # of the page only bare apply buttons.
     scopes: list[tuple[object, bool]] = []

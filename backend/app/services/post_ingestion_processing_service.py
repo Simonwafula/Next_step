@@ -28,6 +28,7 @@ from ..normalization.extractors import (
 from ..normalization.locations import normalize_location
 from ..normalization.skills import extract_skills_detailed
 from ..normalization.text_segmentation import clean_description
+from ..normalization.vacancy import CRITERIA, split_vacancy
 from ..normalization.titles import normalize_title
 from .processing_quality import calculate_quality_score, is_generic_title
 
@@ -74,7 +75,10 @@ def _upsert_job_entities(
     existing = db.query(JobEntities).filter(JobEntities.job_id == job_id).one_or_none()
     if existing:
         # Keep publication metadata provided by the connector during reprocessing.
-        existing.entities = {**(existing.entities or {}), **payload}
+        previous = existing.entities or {}
+        if previous.get("published_at"):
+            payload.pop("published_at", None)
+        existing.entities = {**previous, **payload}
         existing.skills = payload.get("skills", []) or []
         existing.education = payload.get("education", {}) or {}
         existing.experience = payload.get("experience", {}) or {}
@@ -275,19 +279,36 @@ def _process_single_job(
         db, job, org_cache, loc_cache, replace_placeholders=True
     )
 
-    skills_detailed = extract_skills_detailed(desc_raw or "")
+    vacancy = split_vacancy(job.description_raw or "")
+    role_text = criteria = desc_raw or ""
+    if vacancy:
+        role_text = vacancy.masked("overview", "duties", *CRITERIA)
+        criteria = vacancy.masked("required", "skills")
+        desc_raw = vacancy.text("overview", "duties")
+        if not (job.requirements_raw or "").strip():
+            job.requirements_raw = vacancy.requirements() or None
+        if not job.tenure and "tenure" in vacancy.metadata:
+            job.tenure = vacancy.metadata["tenure"]["value"]
+
+    skills_detailed = extract_skills_detailed(role_text)
     skills_sorted = sorted(
         skills_detailed.values(),
         key=lambda x: x.get("confidence", 0.0),
         reverse=True,
     )
 
-    edu_d = extract_education_detailed(desc_raw or "")
-    exp_d = extract_experience_years_detailed(desc_raw or "")
+    edu_d = extract_education_detailed(criteria)
+    exp_d = extract_experience_years_detailed(criteria)
+    if vacancy and not exp_d and (exp := vacancy.metadata.get("experience")):
+        exp_d = extract_experience_years_detailed(" " * exp["start"] + exp["value"])
     seniority_d = classify_seniority_detailed(
         title_raw or "", exp_d["value"] if exp_d else None
     )
-    tasks_d = extract_task_statements(job.description_raw or "")
+    tasks_d = (
+        vacancy.groups.get("duties", [])
+        if vacancy
+        else extract_task_statements(job.description_raw or "")
+    )
 
     existing_skill_ids = set()
     if job.id:
@@ -356,6 +377,14 @@ def _process_single_job(
         "processed_at": now.isoformat(),
         "source": "post_ingestion_processing_service",
     }
+    entities_payload["vacancy"] = {}
+    if vacancy:
+        entities_payload["vacancy"] = {
+            "sections": vacancy.groups,
+            "metadata": vacancy.metadata,
+        }
+        if date := vacancy.metadata.get("published_at"):
+            entities_payload["published_at"] = date["value"]
     _upsert_job_entities(db, job.id, entities_payload)
 
     job.processed_at = now

@@ -1,5 +1,11 @@
 # Handoff
 
+## EXTRACT-01 · 2026-12-28
+
+Review `feat/EXTRACT-01-vacancy-details` for EXTRACT-01, EXTRACT-02 and EXTRACT-04. Both [source replays](docs/vacancy-extraction-review.md#replay-on-28-december-2026) passed with 10 and 6 duties. Ruff, 95 focused tests, Node and Chromium passed. Full regression check pending. Check additional layouts and the employer destinations under AUD-15. Leave unrelated profile edits in the live checkout intact.
+
+EXTRACT-03 is a separate data operation. The read-only scan found 15 recoverable section candidates, 813 matching Nairobi markers and 18 conflicts. Test stale skill removal and embedding regeneration on a copy. Obtain approval before deployment or catalogue repair. No live changes.
+
 ## ML-EVAL-01 · 2026-12-27
 
 The [register](PLAN.md) now has 60 open rows. See [vacancy evidence](docs/vacancy-extraction-review.md) for jobs 3991 and 3990. Start the extraction work with EXTRACT-01 and EXTRACT-02. Compare skills on role-only text under EXTRACT-04 before any EXTRACT-03 repair. Keep ML-EVAL-01 open until people review the frozen cases. Existing AUD-01 and TODO-F02 work remains in place.

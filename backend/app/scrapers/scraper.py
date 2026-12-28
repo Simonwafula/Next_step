@@ -19,6 +19,7 @@ from bs4 import BeautifulSoup
 from .config import SITES, USE_POSTGRES, get_site_cfg
 from .db import Database
 from .postgres_db import PostgresJobDatabase
+from .vacancy import vacancy_text
 from .utils import extract_application_url, get_session, rate_limited_get
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -56,6 +57,7 @@ class SiteSpider:
         self.list_sel = cfg["listing_selector"]
         self.title_attr = cfg["title_attribute"]
         self.content_sel = cfg["content_selector"]
+        self.preserve_blocks = cfg.get("preserve_blocks", False)
         self.content_separator = cfg.get("content_separator", "")
         self.verify_tls = cfg.get("verify_tls", False)
 
@@ -189,6 +191,8 @@ class SiteSpider:
     def parse_content(self, html: str):
         soup = BeautifulSoup(html, "html.parser")
         node = soup.select_one(self.content_sel)
+        if node and getattr(self, "preserve_blocks", False):
+            return vacancy_text(soup, node)
         return (
             node.get_text(separator=self.content_separator, strip=True) if node else ""
         )

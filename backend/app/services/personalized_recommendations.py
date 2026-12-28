@@ -95,7 +95,10 @@ class PersonalizedRecommendationService:
                     keyword_conditions.extend(
                         [
                             JobPost.title_raw.ilike(f"%{keyword}%"),
-                            JobPost.description_raw.ilike(f"%{keyword}%"),
+                            func.coalesce(
+                                JobPost.description_clean, JobPost.description_raw
+                            ).ilike(f"%{keyword}%"),
+                            JobPost.requirements_raw.ilike(f"%{keyword}%"),
                         ]
                     )
                 if keyword_conditions:
@@ -147,9 +150,12 @@ class PersonalizedRecommendationService:
                         "explanation": match_data["explanation"],
                         "matching_skills": match_data["matching_skills"][:5],  # Top 5
                         "missing_skills": match_data["missing_skills"][:3],  # Top 3
-                        "description_preview": job_post.description_raw[:200] + "..."
-                        if job_post.description_raw
-                        else "",
+                        "description_preview": (
+                            job_post.description_clean
+                            or job_post.requirements_raw
+                            or job_post.description_raw
+                            or ""
+                        )[:200],
                     }
 
                     recommendations.append(recommendation)
@@ -218,9 +224,12 @@ class PersonalizedRecommendationService:
                     "missing_skills": rec.missing_skills,
                     "viewed": rec.viewed,
                     "clicked": rec.clicked,
-                    "description_preview": job_post.description_raw[:200] + "..."
-                    if job_post.description_raw
-                    else "",
+                    "description_preview": (
+                        job_post.description_clean
+                        or job_post.requirements_raw
+                        or job_post.description_raw
+                        or ""
+                    )[:200],
                 }
                 recommendations.append(recommendation)
 

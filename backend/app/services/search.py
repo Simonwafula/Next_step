@@ -24,7 +24,13 @@ from ..ml.model_registry import (
     is_hash_fallback_active,
 )
 from ..normalization.titles import get_careers_for_degree, normalize_title
-from .guest_search import Preferences, match_reason, preferences, publication_date
+from .guest_search import (
+    ADVERT_DESCRIPTION,
+    Preferences,
+    match_reason,
+    preferences,
+    publication_date,
+)
 from .job_links import link_fields
 from .ranking import extract_ranking_features, rank_results
 from .salary_service import salary_service
@@ -526,7 +532,7 @@ def search_jobs(
         else:
             clauses = [
                 JobPost.title_raw.ilike(like, escape="\\"),
-                JobPost.description_raw.ilike(like, escape="\\"),
+                ADVERT_DESCRIPTION.ilike(like, escape="\\"),
                 JobPost.requirements_raw.ilike(like, escape="\\"),
                 TitleNorm.canonical_title.ilike(like_norm, escape="\\"),
             ]
@@ -600,7 +606,7 @@ def search_jobs(
                 recent_desc_subq = (
                     select(
                         JobPost.id.label("job_id"),
-                        JobPost.description_raw.label("text_value"),
+                        ADVERT_DESCRIPTION.label("text_value"),
                     )
                     .select_from(JobPost)
                     .join(Organization, Organization.id == JobPost.org_id, isouter=True)

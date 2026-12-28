@@ -45,7 +45,8 @@ def _contains(columns, term):
     return or_(*(func.lower(col).regexp_match(_pattern(term)) for col in columns))
 
 
-_ADVERT = (JobPost.title_raw, JobPost.description_raw, JobPost.requirements_raw)
+ADVERT_DESCRIPTION = func.coalesce(JobPost.description_clean, JobPost.description_raw)
+_ADVERT = (JobPost.title_raw, ADVERT_DESCRIPTION, JobPost.requirements_raw)
 _PLACES = (Location.city, Location.region, Location.raw)
 
 
@@ -116,9 +117,14 @@ def preferences(query, degree=None, explicit_place=None):
 
 def match_reason(job, loc, intent, career=None):
     """Use only text in this advert or its recorded duty station."""
+    description = getattr(job, "description_clean", None)
     advert = "\n".join(
         value or ""
-        for value in (job.title_raw, job.description_raw, job.requirements_raw)
+        for value in (
+            job.title_raw,
+            description if description is not None else job.description_raw,
+            job.requirements_raw,
+        )
     )
     facts = []
     for term in intent.skills or (intent.keyword,):

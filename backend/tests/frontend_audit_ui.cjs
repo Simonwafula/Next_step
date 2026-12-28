@@ -265,6 +265,27 @@ async function main() {
         'signup link returns to job detail with signup view',
     );
 
+    const structured = await jobDetailScenario({
+        ...applyJob,
+        sections: {
+            duties: ['Prepare <reports>', 'Review orders'],
+            required: ['Two years in administration'],
+            skills: ['Reception'],
+            preferred: ['Training & certification'],
+        },
+        experience_years: 2,
+        closing_date: '2026-03-03',
+        safety_notice: 'Never pay a fee.',
+    });
+    check(structured.get('jobDescription').innerHTML.includes('<li>Prepare &lt;reports&gt;</li>'), 'escaped duty list');
+    check(!structured.get('jobDescription').innerHTML.includes('Two years'), 'criteria excluded from duties');
+    const criteria = structured.get('jobRequirements').innerHTML;
+    check(criteria.includes('<li>Two years in administration</li>'), 'required criteria list');
+    check(criteria.includes('<h3>Preferred</h3><ul><li>Training &amp; certification</li>'), 'separate preferences');
+    check(structured.get('jobMeta').innerHTML.includes('2 years of experience'), 'experience visible');
+    check(structured.get('jobSafetyNotice').textContent === 'Never pay a fee.', 'safety notice retained');
+    check(JSON.parse(structured.ld.textContent).validThrough === '2026-03-03', 'closing date included');
+
     // Listing fallback: discovery date label and View listing action.
     const listing = await jobDetailScenario({
         ...applyJob,

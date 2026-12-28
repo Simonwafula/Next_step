@@ -139,8 +139,11 @@ class AIService:
             text_parts = []
             if job_post.title_raw:
                 text_parts.append(job_post.title_raw)
-            if job_post.description_raw:
-                text_parts.append(job_post.description_raw[:1000])  # Limit length
+            if (
+                description := getattr(job_post, "description_clean", None)
+                or job_post.description_raw
+            ):
+                text_parts.append(description[:1000])  # Limit length
             if job_post.requirements_raw:
                 text_parts.append(job_post.requirements_raw[:500])
 
@@ -379,7 +382,9 @@ class AIService:
 
             job_text_parts = [
                 job_post.title_raw or "",
-                job_post.description_raw or "",
+                getattr(job_post, "description_clean", None)
+                or job_post.description_raw
+                or "",
                 job_post.requirements_raw or "",
             ]
             job_text = " ".join(part for part in job_text_parts if part).strip()

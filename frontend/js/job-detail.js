@@ -58,14 +58,14 @@
             '@context': 'https://schema.org',
             '@type': 'JobPosting',
             'title': job.title,
-            'description': job.description || '',
+            'description': [job.description, job.requirements].filter(Boolean).join('\n'),
             'identifier': {
                 '@type': 'PropertyValue',
                 'propertyID': 'job_id',
                 'value': String(job.id),
             },
             'datePosted': job.posted_at || undefined,
-            'validThrough': null,
+            'validThrough': job.closing_date || undefined,
             'employmentType': job.tenure ? [job.tenure] : [],
             'hiringOrganization': org.name ? {
                 '@type': 'Organization',
@@ -111,6 +111,13 @@
         return { action, href };
     }
 
+    function sectionList(title, items) {
+        if (!items?.length) return '';
+        return '<h3>' + title + '</h3><ul>'
+            + items.map((item) => '<li>' + escapeHtml(item) + '</li>').join('')
+            + '</ul>';
+    }
+
     function render(job) {
         const content = $('jobContent');
         const loading = $('jobLoading');
@@ -139,6 +146,9 @@
         if (loc.city || loc.country) metaParts.push([loc.city, loc.country].filter(Boolean).join(', '));
         if (job.seniority) metaParts.push(job.seniority);
         if (job.tenure) metaParts.push(job.tenure);
+        if (Number.isInteger(job.experience_years) && job.experience_years > 0) {
+            metaParts.push(job.experience_years + (job.experience_years === 1 ? ' year' : ' years') + ' of experience');
+        }
         $('jobMeta').innerHTML = metaParts
             .map((part) => '<span>' + escapeHtml(part) + '</span>')
             .join(' <span style="opacity:.5">·</span> ');
@@ -180,7 +190,13 @@
         }
 
         const desc = $('jobDescription');
-        if (job.description) {
+        const sections = job.sections || {};
+        if (sections.overview || sections.duties) {
+            desc.innerHTML = (sections.overview || [])
+                .map((line) => '<p>' + escapeHtml(line) + '</p>').join('')
+                + sectionList('Responsibilities', sections.duties);
+            desc.hidden = false;
+        } else if (job.description) {
             desc.innerHTML = job.description
                 .split(/\n\n+/)
                 .map((p) => '<p>' + escapeHtml(p) + '</p>')
@@ -191,7 +207,13 @@
         }
 
         const req = $('jobRequirements');
-        if (job.requirements) {
+        const criteria = sectionList('Requirements', sections.required)
+            + sectionList('Skills and competencies', sections.skills)
+            + sectionList('Preferred', sections.preferred);
+        if (criteria) {
+            req.innerHTML = criteria;
+            req.hidden = false;
+        } else if (job.requirements) {
             req.innerHTML = '<strong>Requirements:</strong><br>'
                 + job.requirements.split(/\n+/).map((line) => '• ' + escapeHtml(line)).join('<br>');
             req.hidden = false;
@@ -207,6 +229,10 @@
         } else {
             skillsRow.hidden = true;
         }
+
+        const notice = $('jobSafetyNotice');
+        notice.textContent = job.safety_notice || '';
+        notice.hidden = !job.safety_notice;
 
         const actions = $('jobActions');
         actions.innerHTML = '';
@@ -229,6 +255,8 @@
         const firstSeen = formatDate(job.first_seen);
         if (posted) parts.push('Posted ' + posted);
         else if (firstSeen) parts.push('First seen by NextStep ' + firstSeen);
+        const closing = formatDate(job.closing_date);
+        if (closing) parts.push('Closing date ' + closing);
         if (parts.length) {
             src.textContent = parts.join(' · ');
             src.hidden = false;

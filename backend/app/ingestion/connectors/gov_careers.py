@@ -19,6 +19,7 @@ from sqlalchemy.orm import Session
 from ...db.models import JobPost, Location, Organization
 from ...normalization.companies import normalize_company_name
 from ...normalization.locations import normalize_location
+from ...scrapers.vacancy import block_text
 from ...services.deduplication_service import DeduplicationService
 from ..gov_quality import (
     DOCUMENT_EXTENSIONS,
@@ -161,14 +162,13 @@ def _extract_page_content(html: str) -> tuple[str, str]:
     container = soup.find("article") or soup.find("main") or soup.find("section")
     text = ""
     if container:
-        text = container.get_text(" ", strip=True)
+        text = block_text(container)
     else:
         body = soup.body
         if body:
-            text = body.get_text(" ", strip=True)
+            text = block_text(body)
 
     title = _clean_text(title)
-    text = _clean_text(text)
     if text and len(text) > MAX_DESCRIPTION_CHARS:
         text = text[:MAX_DESCRIPTION_CHARS]
 
@@ -183,7 +183,12 @@ def _extract_pdf_text(content: bytes) -> str:
         pages = []
         for page in list(reader.pages)[:60]:
             pages.append(page.extract_text() or "")
-        return _clean_text(" ".join(pages))[:MAX_DESCRIPTION_CHARS]
+        return "\n".join(
+            _clean_text(line)
+            for page in pages
+            for line in page.splitlines()
+            if line.strip()
+        )[:MAX_DESCRIPTION_CHARS]
     except Exception:
         return ""
 
@@ -198,7 +203,7 @@ def _extract_docx_text(content: bytes) -> str:
             text = "".join(node.text or "" for node in paragraph.iter(f"{_DOCX_NS}t"))
             if text.strip():
                 chunks.append(text)
-        return _clean_text(" ".join(chunks))[:MAX_DESCRIPTION_CHARS]
+        return "\n".join(_clean_text(chunk) for chunk in chunks)[:MAX_DESCRIPTION_CHARS]
     except Exception:
         return ""
 

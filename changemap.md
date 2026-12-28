@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## EXTRACT-01, EXTRACT-02 and EXTRACT-04 · 2026-12-28 · Implemented on feature branch
+
+Preserved advert blocks across four HTML scrapers and the government connector. Split criteria, skills and duties with source spans. Added publisher dates, tenure, experience, vacancy-specific application routing, and escaped section lists. Search, matching and new embeddings use role text and criteria. No schema change. [Replay results and EXTRACT-03 dry run](docs/vacancy-extraction-review.md#replay-on-28-december-2026) cover the two original public layouts and 3,667 rows across five sources.
+
+Ruff 0.14.14 lint and formatting passed on 337 files. Node UI checks, 95 focused SQLite tests, two local Chromium mobile replays, and 75 document links and anchors passed. Full regression check pending. No deployment or historical writes.
+
 **[Master task register](PLAN.md)** tracks current work. This log preserves dated implementation notes, including earlier push and deployment results that later releases superseded.
 
 ## ML-EVAL-01 · 2026-12-27 · IN PROGRESS
