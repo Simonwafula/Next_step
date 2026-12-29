@@ -253,9 +253,12 @@
                             <label class="form-label">Alert name<input type="text" id="jobAlertName" placeholder="Alert name" required></label>
                             <label class="form-label">Search query<input type="text" id="jobAlertQuery" placeholder="Search query" required></label>
                             <select id="jobAlertFrequency" aria-label="Alert frequency">
-                                <option value="daily">Daily</option>
+                                <option value="immediate">Immediate (hourly check)</option>
+                                <option value="daily" selected>Daily</option>
                                 <option value="weekly">Weekly</option>
                             </select>
+                            <label class="form-label"><input type="checkbox" id="jobAlertEmail" checked> Email me about matches</label>
+                            <p class="panel-note">In-app notifications are always saved. Email is sent only when email delivery is configured on the server. WhatsApp alerts are not available.</p>
                             <button class="solid-btn" type="submit">Create alert</button>
                         </form>
                         <p class="auth-message" id="jobAlertStatus" role="status"></p>

@@ -16,7 +16,7 @@ Operational guide for Next Step ingestion, analytics, and monitoring.
 - Ingestion completed within expected window.
 - New job count and duplicates within normal ranges.
 - Skill trend and role evolution aggregates updated.
-- Alerts delivered (email/WhatsApp) when thresholds are exceeded.
+- Job alert timer ran successfully and created notifications without duplicates; check `emails_skipped_not_configured` while SMTP is not approved.
 
 ## Common Commands
 ```bash
@@ -47,6 +47,7 @@ python -m cli post-process --limit 2000
 python -m cli dedupe
 python -m cli embed
 python -m cli analytics
+python -m cli job-alerts
 python -m cli drift
 python -m cli train-ranking --days-back 30
 ```
@@ -102,7 +103,7 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 
 ### Migrations and runtime checks (PIPE-05)
 
-- `alembic heads` reports a single head (`d0e1f2a3b4c5`). Before deploying a
+- `alembic heads` reports a single head (`e1f2a3b4c5d6`). Before deploying a
   schema change run `python scripts/check_runtime.py` with the production
   interpreter and compare with `alembic -c alembic.ini current` from
   `backend/`. Back up the database before an approved migration.
@@ -160,7 +161,7 @@ Use the active jobs with usable text to assess the rebuild.
 
 Enabled scheduled stages are defined in `deploy/systemd/` and installed with
 `sudo scripts/install_systemd_units.sh` (owner approval required on the live
-host; the script backs up existing units, reloads systemd, enables the six
+host; the script backs up existing units, reloads systemd, enables the seven
 timers, and prints `systemctl list-timers`).
 
 | Timer | Cadence (UTC) | Command |
@@ -168,6 +169,7 @@ timers, and prints `systemctl list-timers`).
 | `nextstep-pipeline.timer` | every 6h at 00/06/12/18 | `cli pipeline --scrape --no-ingest --process --dedupe --no-embed --no-analytics --strict` |
 | `nextstep-ingestion.timer` | every 4h at 01/05/09/13/17/21 | `cli ingest-incremental --min-interval-seconds 10800` |
 | `nextstep-embeddings.timer` | every 30m at :15/:45 | `cli embed --batch-size 8 --require-semantic` |
+| `nextstep-job-alerts.timer` | every 15m at :00/:15/:30/:45 | `cli job-alerts` (requires migration `e1f2a3b4c5d6`; email only when `SMTP_USER`/`SMTP_PASSWORD` are configured, otherwise in-app with `not_configured` status) |
 | `nextstep-analytics.timer` | daily 02:00 | `cli analytics` |
 | `nextstep-ranking-train.timer` | Monday 03:00 | `cli train-ranking --days-back 30` |
 | `nextstep-drift.timer` | daily 04:00 | `cli drift` |
@@ -198,6 +200,16 @@ timers, and prints `systemctl list-timers`).
   `jobs_with_text`, `jobs_without_text`, `coverage_pct`), logs an
   `Embedding coverage: ...` line on every run including no-op runs, and the CLI
   prints coverage and stores it in the `embedding` `ProcessingLog`.
+- Job alerts (TODO-F03): `cli job-alerts` takes the `job_alerts` lock, matches
+  active alerts, and writes a `ProcessingLog` (`process_type="job_alerts"`).
+  `job_alert_delivery` has a unique `(alert_id, job_post_id)` index, so reruns
+  and overlapping frequency windows never send the same alert/job twice.
+  Frequency windows are immediate 1h, daily 24h, weekly 168h. Each notification
+  records `delivery_status` honestly: `in_app` is always `sent`; `email` is
+  `not_configured` unless `SMTP_USER` and `SMTP_PASSWORD` are set, then `sent`
+  or `failed`. Paused/deleted alerts are skipped; email unsubscribe links carry
+  an HMAC token that pauses the alert. WhatsApp alert delivery is not offered;
+  legacy rows report `not_configured` without Twilio credentials.
 
 ### Observability and audit fields (PIPE-06)
 

@@ -74,11 +74,16 @@ On the dashboard **Profile** tab, use **Import your CV** to upload a PDF, DOCX, 
 
 ### Job alerts
 
-You can create, edit, pause/activate, and delete saved-search alerts (name, query, frequency, delivery methods). Alert rows are stored, but scheduled delivery is **not active** in the current systemd deployment (there is no Celery worker or job-alert timer). Creating an alert does not yet send email or WhatsApp messages.
+You can create, edit, pause/resume, and delete saved-search alerts (name, query, frequency, delivery methods). Frequencies are immediate (hourly check), daily, and weekly.
+
+- On the draft TODO-F03 branch (pending deployment), `nextstep-job-alerts.timer` runs every 15 minutes. New matching jobs create one in-app notification per alert; a per-job ledger stops reruns from duplicating notifications or email.
+- Email is sent only when the server's SMTP is configured; the checklist keeps email optional. If SMTP is not configured, the notification stays in-app and delivery status honestly shows "Email not configured".
+- Each alert email includes a signed unsubscribe link that pauses that alert; you can also pause or resume any alert from the homepage account view. Paused and deleted alerts stop delivering.
+- **WhatsApp job alerts are not available.** New alerts accept email (plus in-app) only; legacy WhatsApp rows report "WhatsApp not configured" unless Twilio is configured.
 
 ### Notifications
 
-Recent in-app notifications are listed on the dashboard. Email/WhatsApp delivery and mark-as-read controls are not implemented in the UI.
+The dashboard Plan tab lists your newest in-app notifications with unread markers and per-channel delivery status (in-app, email sent/failed/not configured). Use **Mark read** on one notification or **Mark all read**; read state is saved to your account.
 
 ### Career tools (Professional plan)
 
@@ -122,4 +127,4 @@ AI **CV builder**, **cover-letter generator**, and **interview question** tools 
 - Scheduled jobs are systemd timers in `deploy/systemd/`; see `docs/deployment.md` and `docs/runbook.md`.
 - Payment setup and test checklist: `docs/payments.md`.
 
-*Last updated: 2026-12-27*
+*Last updated: 2026-12-29*

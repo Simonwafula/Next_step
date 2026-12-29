@@ -1,0 +1,38 @@
+{
+  "id": "TODO-F03",
+  "title": "Real job-alert delivery and in-app notification center",
+  "branch": "feat/TODO-F03-alert-delivery",
+  "status": "draft",
+  "remaining": [
+    "Push feat/TODO-F03-alert-delivery to origin once GitHub SSH access is restored",
+    "Review and merge; apply migration e1f2a3b4c5d6 before starting the timer",
+    "Install nextstep-job-alerts.timer and verify one scheduled run",
+    "Approve SMTP configuration for email delivery; otherwise alerts remain in-app with honest not_configured status"
+  ],
+  "deliverables": [
+    "backend/app/services/job_alert_service.py",
+    "backend/app/services/job_alert_tokens.py",
+    "backend/app/db/models.py",
+    "backend/alembic/versions/e1f2a3b4c5d6_add_job_alert_deliveries.py",
+    "backend/app/api/user_routes.py",
+    "backend/cli.py",
+    "backend/app/tasks/processing_tasks.py",
+    "frontend/dashboard.html",
+    "frontend/js/dashboard-ui.js",
+    "frontend/index.html",
+    "frontend/js/main.js",
+    "deploy/systemd/nextstep-job-alerts.service",
+    "deploy/systemd/nextstep-job-alerts.timer",
+    "scripts/install_systemd_units.sh",
+    "backend/tests/test_job_alert_delivery.py",
+    "docs/feature-todo.md",
+    "docs/feature-review.md",
+    "docs/features.md",
+    "docs/user-guide.md",
+    "docs/userjourney.md",
+    "docs/deployment.md",
+    "docs/runbook.md",
+    "docs/ingestion-workflows.md"
+  ],
+  "checks": "ruff check and format pass; targeted pytest (job alert delivery/hooks, dashboard routes/boot, scheduling coverage) passed; node --check on main.js and dashboard-ui.js; seeker_flows.cjs and frontend_audit_ui.cjs passed"
+}

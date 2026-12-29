@@ -73,6 +73,7 @@ const jobAlertForm = document.getElementById('jobAlertForm');
 const jobAlertName = document.getElementById('jobAlertName');
 const jobAlertQuery = document.getElementById('jobAlertQuery');
 const jobAlertFrequency = document.getElementById('jobAlertFrequency');
+const jobAlertEmail = document.getElementById('jobAlertEmail');
 const jobAlertStatus = document.getElementById('jobAlertStatus');
 const jobAlertsList = document.getElementById('jobAlertsList');
 const jobAlertsEmpty = document.getElementById('jobAlertsEmpty');
@@ -406,18 +407,33 @@ const renderJobAlerts = (alerts) => {
         const lastTriggered = alertItem.last_triggered
             ? new Date(alertItem.last_triggered).toLocaleDateString()
             : 'Not triggered yet';
+        const isActive = alertItem.is_active !== false;
+        const deliveryLabels = (Array.isArray(alertItem.delivery_methods) ? alertItem.delivery_methods : [])
+            .map((method) => {
+                if (method === 'email') return 'Email';
+                if (method === 'whatsapp') return 'WhatsApp (not available)';
+                return String(method || '').trim();
+            })
+            .filter(Boolean);
+        const deliverySummary = deliveryLabels.length ? deliveryLabels.join(' · ') : 'In-app only';
+        const alertId = escapeHtml(String(alertItem.id ?? ''));
+        const lastJobs = Number(alertItem.last_jobs_count || 0);
 
         card.innerHTML = `
             <div>
                 <h4>${escapeHtml(alertItem.name || 'Job alert')}</h4>
                 <div class="alert-meta">${escapeHtml(alertItem.query || '')}</div>
                 <div class="alert-submeta">
-                    ${escapeHtml(`${alertItem.frequency || 'daily'} · ${alertItem.jobs_found_total || 0} jobs found · Last: ${lastTriggered}`)}
+                    ${escapeHtml(`${isActive ? 'Active' : 'Paused'} · ${alertItem.frequency || 'daily'} · ${alertItem.jobs_found_total || 0} jobs found · Last: ${lastTriggered}`)}
+                </div>
+                <div class="alert-submeta">
+                    ${escapeHtml(`Delivery: ${deliverySummary}${lastJobs ? ` · Last match: ${lastJobs} job${lastJobs === 1 ? '' : 's'}` : ''}`)}
                 </div>
                 ${filterSummary ? `<div class="alert-submeta">${escapeHtml(filterSummary)}</div>` : ''}
             </div>
             <div class="alert-item-actions">
-                <button type="button" class="ghost-btn btn-sm js-delete-alert" data-alert-id="${alertItem.id}">Delete</button>
+                <button type="button" class="ghost-btn btn-sm js-toggle-alert" data-alert-id="${alertId}" data-next-active="${isActive ? 'false' : 'true'}">${isActive ? 'Pause' : 'Resume'}</button>
+                <button type="button" class="ghost-btn btn-sm js-delete-alert" data-alert-id="${alertId}">Delete</button>
             </div>
         `;
         jobAlertsList.appendChild(card);
@@ -1484,6 +1500,7 @@ jobAlertForm?.addEventListener('submit', async (event) => {
     }
 
     try {
+        const emailEnabled = jobAlertEmail ? Boolean(jobAlertEmail.checked) : true;
         await requestJson(`${apiBase}/users/job-alerts`, {
             method: 'POST',
             headers: {
@@ -1495,7 +1512,7 @@ jobAlertForm?.addEventListener('submit', async (event) => {
                 query,
                 filters: currentSearchFilters(),
                 frequency: jobAlertFrequency?.value || 'daily',
-                delivery_methods: ['email'],
+                delivery_methods: emailEnabled ? ['email'] : [],
             }),
         });
         setJobAlertStatus('Job alert created.');
@@ -1511,6 +1528,40 @@ jobAlertForm?.addEventListener('submit', async (event) => {
 });
 
 jobAlertsList?.addEventListener('click', async (event) => {
+    const toggleButton = event.target.closest('.js-toggle-alert');
+    if (toggleButton) {
+        const auth = getAuth();
+        if (!auth?.access_token) {
+            openAuthModal('signin');
+            setAuthError(signinError, 'Sign in to manage job alerts.');
+            return;
+        }
+        const alertId = Number(toggleButton.dataset.alertId);
+        if (!alertId) return;
+        const resume = toggleButton.dataset.nextActive === 'true';
+        const originalLabel = toggleButton.textContent;
+        toggleButton.disabled = true;
+        toggleButton.textContent = resume ? 'Resuming...' : 'Pausing...';
+        setJobAlertStatus('');
+
+        const endpoint = resume
+            ? `${apiBase}/users/job-alerts/${alertId}/resume`
+            : `${apiBase}/users/job-alerts/${alertId}/pause`;
+        try {
+            await requestJson(endpoint, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${auth.access_token}` },
+            });
+            setJobAlertStatus(resume ? 'Job alert resumed.' : 'Job alert paused.');
+            await loadJobAlerts(auth.access_token);
+        } catch (error) {
+            toggleButton.disabled = false;
+            toggleButton.textContent = originalLabel;
+            setJobAlertStatus(error.message || 'Could not update alert.', true);
+        }
+        return;
+    }
+
     const button = event.target.closest('.js-delete-alert');
     if (!button) return;
 

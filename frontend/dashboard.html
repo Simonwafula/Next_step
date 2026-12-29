@@ -524,8 +524,12 @@
                         <article class="panel">
                             <div class="panel-header">
                                 <h3>Notifications</h3>
-                                <span class="panel-note">Recent updates</span>
+                                <div class="notification-actions">
+                                    <span class="panel-note">In-app updates</span>
+                                    <button type="button" class="ghost-btn btn-sm" id="markAllNotificationsRead" hidden>Mark all read</button>
+                                </div>
                             </div>
+                            <p class="panel-note" id="notificationStatus" role="status"></p>
                             <div class="data-list" id="notificationsList"></div>
                         </article>
                     </div>

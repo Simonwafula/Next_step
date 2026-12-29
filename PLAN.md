@@ -1,8 +1,8 @@
 # Next Step master task register
 
-Updated 27 December 2026 · [OPS-27 handoff](handoff.md#ops-27--2026-12-27) · Application `a3b4345` · Schema `d0e1f2a3b4c5`
+Updated 29 December 2026 · [OPS-27 handoff](handoff.md#ops-27--2026-12-27) · Application `a3b4345` · Schema `d0e1f2a3b4c5`
 
-**Start with AUD-01.** The owner needs to decide what may remain public in the analysis downloads. While that decision is pending, continue the existing TODO-F02 draft. Build alert delivery and preview around the same matching rules. Run the payment and browser checks in staging. For search quality, start with EXTRACT-01 and EXTRACT-02 before tuning scores. The [vacancy comparison](docs/vacancy-extraction-review.md) separates missing fields from stale data.
+**Start with AUD-01.** The owner needs to decide what may remain public in the analysis downloads. While that decision is pending, review the TODO-F03 alert-delivery draft and continue the existing TODO-F02 draft. Build alert preview around the same matching rules after TODO-F03. Run the payment and browser checks in staging. For search quality, start with EXTRACT-01 and EXTRACT-02 before tuning scores. The [vacancy comparison](docs/vacancy-extraction-review.md) separates missing fields from stale data.
 
 **60 open items** · [10 first priorities](#p0-first-priorities) · [40 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
 
@@ -19,7 +19,7 @@ Use this register for current status and priority. The total includes 11 [featur
 | EXTRACT-02 | Ready | Correct vacancy metadata and application links | Ingestion and QA | On both fixtures verify Nairobi, full-time work, employer, publisher dates where present and experience. Test application-section links with employer labels, reject unrelated links and keep the listing fallback when unverified. Confirm job-specific destinations separately under AUD-15. |
 | OPS-27.1 | Verify | First scheduled run with new deduplication | Operations | Check the first pipeline that **started after** the 18:11:52 UTC restart. Compare inputs, outputs, duplicate decisions, confidence, runtime and failures. The 18:11 completion used earlier code. Record exceptions before proposing a historical backfill. [Runbook](docs/runbook.md) |
 | TODO-F02 | Draft | Complete direct profile editing | Product engineering | Review the [draft migration](#draft-migration-dependencies). Check phone, portfolio, certifications, salary, locations, seniority and URL validation. Verify edits and completeness after reload. [Profile fields](docs/feature-todo.md#todo-f02--complete-profile-editing-fields-and-consistency) |
-| TODO-F03 | Partial | Deliver alerts and add notification controls | Product engineering | Saved alerts exist. Schedule matching, add read and pause controls, and send email when configured. Reruns must produce one notification and at most one email per eligible match and frequency. Test paused and deleted alerts. [Delivery](docs/feature-todo.md#todo-f03--real-job-alert-delivery-and-in-app-notification-center) |
+| TODO-F03 | Draft | Deliver alerts and add notification controls | Product engineering | Implementation on `feat/TODO-F03-alert-delivery` adds `cli job-alerts`, a 15-minute timer, idempotent alert/job ledger, pause/unsubscribe and notification center read controls. Pending push, review, merge and deploy: apply migration `e1f2a3b4c5d6`, install the timer, and approve SMTP for email. Test paused/deleted alerts and one notification/email per eligible match and frequency. [Delivery](docs/feature-todo.md#todo-f03--real-job-alert-delivery-and-in-app-notification-center) |
 | TODO-F04 | Ready | Preview alert matches | Product engineering | Share TODO-F03 matching rules. Show count, sample jobs and the empty state. Verify that preview creates no alert and agrees with delivery. [Preview](docs/feature-todo.md#todo-f04--saved-search-preview-before-creating-an-alert) |
 | AUD-09 | Verify | Paystack card and M-Pesa checkout | Payments and QA | In test mode exercise success, cancellation, decline, retry, provider webhook delivery and replay. Verify one settled order produces one 30-day entitlement and one notification. Check account isolation. [Payment checks](docs/payments.md#test-before-going-live) |
 | AUD-15 | Verify | Complete browser journey and live vacancies | QA | Repeat the ten guest queries on one dated snapshot. Independently judge the first five results per query, record relevance out of 50 and inspect live destinations separately. Record open, expired and unverifiable links. In staging test login, search, save, tracking, employer redirect, AUD-09 checkout and both sign-out buttons. Reload and confirm the account returns 401. [Guest protocol](docs/guest-search.md#guest-checks-for-aud-15) |
@@ -119,12 +119,13 @@ The [feature specifications](docs/feature-todo.md) contain the detailed acceptan
 
 ## Draft migration dependencies
 
-At review time both local drafts named `d5e6f7a8b9c0` as their parent. Production has already advanced four revisions to `d0e1f2a3b4c5`. Neither draft is in that release.
+The earlier TODO-F02 and EMB-02 drafts named `d5e6f7a8b9c0` as their parent. Production has already advanced four revisions to `d0e1f2a3b4c5`. None of these drafts is in that release.
 
 - **TODO-F02** adds profile certifications in `e7f8a9b0c1d2` on `feat/TODO-F02-profile-completion`.
+- **TODO-F03** adds the `job_alert_delivery` ledger in `e1f2a3b4c5d6` on `feat/TODO-F03-alert-delivery`.
 - **EMB-02** adds vector storage and indexes in `e6f7a8b9c0d1` on `feat/EMB-02-pgvector-storage`.
 
-Before merging, compare each draft with the latest head and agree on migration order. Integrate the second change against the first or explicitly merge the revisions. Verify a single head, fresh installation and upgrade from the deployed schema on isolated data. Review rollback and backup steps in the [deployment guide](docs/deployment.md). No production change is scheduled here.
+Before merging, compare each draft with the latest head and agree on migration order. TODO-F02 names `d5e6f7a8b9c0`, which predates the four OPS-27 revisions, while TODO-F03 names `d0e1f2a3b4c5`; after integrating one, rebase or add a merge revision for the next and verify a single head. Integrate each change against the latest head, verify fresh installation and upgrade from the deployed schema on isolated data, and review rollback and backup steps in the [deployment guide](docs/deployment.md). No production change is scheduled here.
 
 ## Completed work
 

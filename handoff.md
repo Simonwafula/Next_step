@@ -1,5 +1,17 @@
 # Handoff
 
+## TODO-F03 · 2026-12-29
+
+Implemented real job-alert delivery and the in-app notification center on `feat/TODO-F03-alert-delivery` (worktree `/tmp/opencode/todo-f03-wt`, based on `main` `81fb181`; local commit). Not merged or deployed; the live checkout was left untouched. Push is blocked by the missing GitHub SSH key.
+
+The shared `services/job_alert_service.py` now runs from both `python -m cli job-alerts` and the legacy Celery task. It matches active alerts with saved-search filters, writes one `UserNotification` and a unique `(alert_id, job_post_id)` `job_alert_delivery` ledger row, and enforces immediate/daily/weekly windows so timer reruns are idempotent. Email is attempted only when `SMTP_USER`/`SMTP_PASSWORD` are configured and includes a signed unsubscribe link; otherwise delivery status honestly records `not_configured`. Paused/deleted alerts stop; API pause/resume/unsubscribe routes, notification read-state/delivery fields, dashboard mark-read/mark-all-read UI and homepage alert frequency/email/pause controls are added. WhatsApp alert delivery stays out of scope and new alerts reject WhatsApp; legacy rows report `not_configured` without Twilio credentials.
+
+Deployment steps after review/merge: run `alembic -c backend/alembic.ini upgrade heads` (new head `e1f2a3b4c5d6`), install/enable `nextstep-job-alerts.timer` (every 15 minutes), verify one scheduled run, and approve SMTP configuration before claiming email delivery. `PLAN.md` records TODO-F03 as Draft and notes the migration ordering with TODO-F02/EMB-02 drafts.
+
+Checks: Ruff check clean; Ruff format 337 files formatted; full isolated suite `DATABASE_URL=sqlite:// /tmp/ns-pay02-dev/bin/pytest -q -p no:warnings backend/tests` -> 988 passed in 488.24s; final focused alert tests 12 passed; targeted scheduling/migration tests passed; `node --check` on `main.js`/`dashboard-ui.js`; `node backend/tests/seeker_flows.cjs` and `frontend_audit_ui.cjs` passed. See [ChangeMap](changemap.md#todo-f03--real-job-alert-delivery-and-in-app-notification-center-2026-12-29).
+
+Push attempt: `git push -u origin feat/TODO-F03-alert-delivery` failed with exit 128: `git@github.com: Permission denied (publickey).` / `fatal: Could not read from remote repository.` The branch remains local pending SSH access. Next open item after TODO-F03 review is TODO-F04 (preview alert matches using the same matching rules).
+
 ## ML-EVAL-01 · 2026-12-27
 
 The [register](PLAN.md) now has 60 open rows. See [vacancy evidence](docs/vacancy-extraction-review.md) for jobs 3991 and 3990. Start the extraction work with EXTRACT-01 and EXTRACT-02. Compare skills on role-only text under EXTRACT-04 before any EXTRACT-03 repair. Keep ML-EVAL-01 open until people review the frozen cases. Existing AUD-01 and TODO-F02 work remains in place.

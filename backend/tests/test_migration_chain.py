@@ -51,6 +51,7 @@ def test_fresh_sqlite_upgrade_downgrade_round_trip(
             "candidate_evidence",
             "assessment_session",
             "employer_account",
+            "job_alert_delivery",
         } <= tables
 
         assert "token_version" in {

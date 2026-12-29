@@ -7,6 +7,7 @@
 | `nextstep-pipeline` | 00, 06, 12 and 18 | Scrape, extract job fields and flag duplicates |
 | `nextstep-ingestion` | 01, 05, 09, 13, 17 and 21 | Ingest configured sources that are due |
 | `nextstep-embeddings` | Twice hourly at 15 and 45 minutes past | Embed pending descriptions with the local semantic model |
+| `nextstep-job-alerts` | Every 15 minutes | Match active job alerts and deliver in-app/email notifications |
 | `nextstep-analytics` | Daily at 02:00 | Refresh analytics |
 | `nextstep-ranking-train` | Monday at 03:00 | Evaluate a candidate ranker before promotion |
 | `nextstep-drift` | Daily at 04:00 | Check drift |

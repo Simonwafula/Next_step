@@ -253,6 +253,14 @@ body:has(.auth-modal[open]) { overflow: hidden; }
 .workspace .kpi-note { margin-left: auto; }
 .panel-header { flex-wrap: wrap; gap: 6px 14px; }
 .panel-note, .panel-placeholder { color: var(--muted); }
+.notification-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.notification-row { align-items: flex-start; }
+.notification-row .notification-message { white-space: pre-line; }
+.notification-row .notification-meta { font-size: .78rem; color: var(--muted); }
+.notification-row .notification-unread { color: #0b674b; font-weight: 700; }
+.notification-row.is-unread { background: #f4fbf7; }
+#notificationStatus { min-height: 1.2em; margin: 0 0 8px; }
+.alert-item-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .text-success { color: #106040; }
 .job-card { margin: 0; padding: 18px 0; border: 0; border-top: 1px solid var(--outline); border-radius: 0; }
 .job-card:hover { box-shadow: none; transform: none; }

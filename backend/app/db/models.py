@@ -711,6 +711,38 @@ class JobAlert(Base):
     )
 
 
+class JobAlertDelivery(Base):
+    """One recorded alert delivery per alert and matched job (TODO-F03).
+
+    The unique (alert_id, job_post_id) index makes timer reruns idempotent: a
+    job already included in a notification or email for an alert is never
+    delivered again for that alert.
+    """
+
+    __tablename__ = "job_alert_delivery"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    alert_id: Mapped[int] = mapped_column(
+        ForeignKey("job_alerts.id", ondelete="CASCADE"), index=True
+    )
+    job_post_id: Mapped[int] = mapped_column(
+        ForeignKey("job_post.id", ondelete="CASCADE"), index=True
+    )
+    notification_id: Mapped[int | None] = mapped_column(
+        ForeignKey("user_notifications.id", ondelete="SET NULL"), nullable=True
+    )
+    frequency: Mapped[str] = mapped_column(String(50))
+    notified_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    __table_args__ = (
+        Index(
+            "uq_job_alert_delivery_alert_job",
+            "alert_id",
+            "job_post_id",
+            unique=True,
+        ),
+    )
+
+
 class InterviewPreparation(Base):
     __tablename__ = "interview_preparations"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)

@@ -17,8 +17,8 @@ See the [feature review](feature-review.md) for evidence and known gaps.
 - Uses guided modes (`explore`, `match`, `advance`) on the search page; these require an account.
 - Edits basic profile fields on the dashboard (role, experience, education, skills, primary location, goals, LinkedIn URL).
 - Uploads a PDF/DOCX/TXT CV (max 2 MB) from the Profile tab, reviews/edits extracted fields, selects evidence items, and applies them to profile/evidence; the upload is processed in memory and not stored.
-- Reviews market fit, recommendations, saved roles, application tracker (kanban-style stages), activity feed, momentum chart, and in-app notifications.
-- Creates job alerts (name, query, frequency, delivery methods). Alert rows are saved, but scheduled email/WhatsApp delivery is not active yet.
+- Reviews market fit, recommendations, saved roles, application tracker (kanban-style stages), activity feed, momentum chart, and in-app notifications with mark-read/mark-all-read controls (draft TODO-F03 branch pending deploy).
+- Creates job alerts (name, query, frequency, delivery methods), pauses/resumes them, and receives in-app matches from the 15-minute timer; email is sent only when SMTP is configured and includes a signed unsubscribe link (draft TODO-F03 branch pending deploy). WhatsApp alerts remain unavailable.
 - Uses Professional-plan skills gap scan and career pathways (and AI career advice when an LLM provider is configured).
 - Requests password reset (requires operator SMTP configuration for actual mail delivery).
 

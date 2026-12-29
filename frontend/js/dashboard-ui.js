@@ -15,6 +15,8 @@ const recommendationsList = document.getElementById('recommendationsList');
 const savedJobsList = document.getElementById('savedJobsList');
 const applicationsList = document.getElementById('applicationsList');
 const notificationsList = document.getElementById('notificationsList');
+const markAllNotificationsRead = document.getElementById('markAllNotificationsRead');
+const notificationStatus = document.getElementById('notificationStatus');
 const marketPulseList = document.getElementById('marketPulseList');
 const roleEvolutionList = document.getElementById('roleEvolutionList');
 
@@ -115,6 +117,127 @@ const renderList = (target, items, emptyMessage) => {
         )
         .join('');
 };
+
+const setNotificationStatus = (message, isError = false) => {
+    if (!notificationStatus) return;
+    notificationStatus.textContent = message || '';
+    notificationStatus.classList.toggle('auth-error', Boolean(isError));
+};
+
+const deliveryStatusText = (status, deliveredVia) => {
+    const labels = [];
+    const statusMap = status && typeof status === 'object' ? status : {};
+    const via = Array.isArray(deliveredVia) ? deliveredVia : [];
+    if (statusMap.in_app === 'sent' || via.includes('in_app')) labels.push('In-app');
+    if (statusMap.email === 'sent') labels.push('Email sent');
+    else if (statusMap.email === 'not_configured') labels.push('Email not configured');
+    else if (statusMap.email === 'failed') labels.push('Email failed');
+    else if (statusMap.email === 'no_recipient') labels.push('Email skipped');
+    if (statusMap.whatsapp === 'sent') labels.push('WhatsApp sent');
+    else if (statusMap.whatsapp === 'not_configured') labels.push('WhatsApp not configured');
+    else if (statusMap.whatsapp === 'failed') labels.push('WhatsApp failed');
+    else if (statusMap.whatsapp === 'no_recipient') labels.push('WhatsApp skipped');
+    return labels.join(' · ');
+};
+
+const formatNotificationDate = (value) => {
+    if (!value) return '';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString();
+};
+
+const renderNotifications = (items) => {
+    if (!notificationsList) return;
+    const notes = Array.isArray(items) ? items : [];
+    const unreadCount = notes.filter((item) => !item.is_read).length;
+    if (markAllNotificationsRead) {
+        markAllNotificationsRead.hidden = unreadCount === 0;
+        markAllNotificationsRead.disabled = false;
+        markAllNotificationsRead.textContent = unreadCount
+            ? `Mark all read (${unreadCount})`
+            : 'Mark all read';
+    }
+    if (!notes.length) {
+        notificationsList.innerHTML = `<p class="panel-note">${escapeHtml('No notifications yet.')}</p>`;
+        return;
+    }
+    notificationsList.innerHTML = notes
+        .map((item) => {
+            const id = escapeHtml(String(item.id ?? ''));
+            const unread = !item.is_read;
+            const title = escapeHtml(item.title || 'Update');
+            const message = escapeHtml(item.message || '');
+            const created = escapeHtml(formatNotificationDate(item.created_at));
+            const delivery = escapeHtml(deliveryStatusText(item.delivery_status, item.delivered_via));
+            const meta = [created, delivery].filter(Boolean).join(' · ');
+            return `
+                <div class="data-row notification-row${unread ? ' is-unread' : ''}" data-notification-id="${id}">
+                    <div>
+                        <strong>${unread ? '<span class="notification-unread">Unread</span> ' : ''}${title}</strong>
+                        <span class="notification-message">${message}</span>
+                        ${meta ? `<span class="notification-meta">${meta}</span>` : ''}
+                    </div>
+                    ${unread ? `<button type="button" class="ghost-btn btn-sm js-notification-read" data-notification-id="${id}">Mark read</button>` : ''}
+                </div>
+            `;
+        })
+        .join('');
+};
+
+const refreshNotifications = async (token) => {
+    const payload = await requestJson(`${apiBase}/users/notifications?limit=20`, {
+        headers: { Authorization: `Bearer ${token}` },
+    }).catch(() => ({ notifications: [] }));
+    renderNotifications(payload.notifications || []);
+};
+
+notificationsList?.addEventListener('click', async (event) => {
+    const button = event.target?.closest?.('.js-notification-read');
+    if (!button) return;
+    const auth = getAuth();
+    if (!auth?.access_token) {
+        setNotificationStatus('Sign in again to update notifications.', true);
+        return;
+    }
+    const notificationId = Number(button.dataset.notificationId);
+    if (!notificationId) return;
+    button.disabled = true;
+    setNotificationStatus('');
+    try {
+        await requestJson(`${apiBase}/users/notifications/${notificationId}/read`, {
+            method: 'PUT',
+            headers: { Authorization: `Bearer ${auth.access_token}` },
+        });
+        await refreshNotifications(auth.access_token);
+        setNotificationStatus('Notification marked as read.');
+    } catch (error) {
+        button.disabled = false;
+        setNotificationStatus(error.message || 'Could not mark notification as read.', true);
+    }
+});
+
+markAllNotificationsRead?.addEventListener('click', async () => {
+    const auth = getAuth();
+    if (!auth?.access_token) {
+        setNotificationStatus('Sign in again to update notifications.', true);
+        return;
+    }
+    const button = markAllNotificationsRead;
+    button.disabled = true;
+    setNotificationStatus('');
+    try {
+        await requestJson(`${apiBase}/users/notifications/mark-all-read`, {
+            method: 'PUT',
+            headers: { Authorization: `Bearer ${auth.access_token}` },
+        });
+        await refreshNotifications(auth.access_token);
+        setNotificationStatus('All notifications marked as read.');
+    } catch (error) {
+        button.disabled = false;
+        setNotificationStatus(error.message || 'Could not mark notifications as read.', true);
+    }
+});
 
 const loadBetaProgress = async (token, email) => {
     const betaPanel = document.getElementById('betaProgressPanel');
@@ -936,7 +1059,7 @@ const boot = async () => {
             requestJson(`${apiBase}/users/applications?limit=5`, {
                 headers: { Authorization: `Bearer ${auth.access_token}` },
             }).catch(() => ({ applications: [] })),
-            requestJson(`${apiBase}/users/notifications?limit=5`, {
+            requestJson(`${apiBase}/users/notifications?limit=20`, {
                 headers: { Authorization: `Bearer ${auth.access_token}` },
             }).catch(() => ({ notifications: [] })),
         ]);
@@ -982,15 +1105,7 @@ const boot = async () => {
             })),
             'No applications tracked yet.'
         );
-        renderList(
-            notificationsList,
-            notes.map((item) => ({
-                title: item.title || 'Update',
-                subtitle: item.message || '',
-                link: null,
-            })),
-            'No notifications yet.'
-        );
+        renderNotifications(notes);
 
         if (marketPulseList || roleEvolutionList) {
             const [skillTrends, roleEvolution] = await Promise.all([

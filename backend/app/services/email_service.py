@@ -7,8 +7,13 @@ from ..core.config import settings
 logger = logging.getLogger(__name__)
 
 
+def is_email_configured() -> bool:
+    """Return True when SMTP credentials are present for outbound email."""
+    return bool(settings.SMTP_USER and settings.SMTP_PASSWORD)
+
+
 def send_email(to_address: str, subject: str, body: str) -> bool:
-    if not settings.SMTP_USER or not settings.SMTP_PASSWORD:
+    if not is_email_configured():
         logger.info("SMTP not configured; skipping email send.")
         return False
 
