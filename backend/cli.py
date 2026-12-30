@@ -49,6 +49,7 @@ from app.services.analytics import (  # noqa: E402
     refresh_analytics_baseline,
     run_drift_checks,
 )
+from app.services.extraction_quality import audit_database  # noqa: E402
 from app.services.pipeline_service import (  # noqa: E402
     PipelineOptions,
     run_incremental_pipeline,
@@ -220,6 +221,30 @@ def backfill_org_location_cmd(
         typer.echo(result)
     finally:
         db.close()
+
+
+@app.command("quality-audit")
+def quality_audit_cmd(
+    source: Optional[str] = typer.Option(
+        None, help="Limit the audit to one job_post.source"
+    ),
+    limit: int = typer.Option(500, help="Max active processed posts to audit"),
+    details: bool = typer.Option(False, "--details", help="Include per-job findings"),
+    out: Optional[Path] = typer.Option(None, help="Write JSON to this file"),
+):
+    """Read-only extraction quality audit. Prints JSON; never writes to the database."""
+    db = SessionLocal()
+    try:
+        report = audit_database(db, source=source, limit=limit, include_jobs=details)
+    finally:
+        db.rollback()
+        db.close()
+    payload = json.dumps(report, indent=2, sort_keys=True, default=str)
+    if out:
+        out.write_text(payload + "\n", encoding="utf-8")
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(payload)
 
 
 BENCHMARK_DIR = Path(__file__).resolve().parent / "var" / "ner" / "ner-benchmark-v1"

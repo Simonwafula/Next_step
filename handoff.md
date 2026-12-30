@@ -1,5 +1,19 @@
 # Handoff
 
+## EXTRACT-05 · 2026-12-30 · Extraction integration
+
+The extraction merge combines `72285a1` with `6d6c3ba`, which contains `e2414b3`. The earlier SSH push failures for EXTRACT-04 and EXTRACT-05 are resolved. The live checkout still has separate profile edits. Deployment and historical repairs remain separate. Verify additional publisher layouts, application destinations and the quality report on a copy before EXTRACT-03.
+
+Ruff lint and format passed on 341 files. The Node frontend audit and syntax check passed. SQLite with APP_ENV=test passed 1,027 tests and failed two reset-token fixtures. Both require APP_ENV=dev. All 60 tests in the refresh revocation and three extraction files then passed in dev mode, including four new regression cases.
+
+## EXTRACT-05 · 2026-12-30
+
+Branch `feat/EXTRACT-05-extraction-quality` now includes EXTRACT-04. The validator in `backend/app/services/extraction_quality.py` was rewritten from a non-compiling draft. `python -m cli quality-audit` is read-only and prints JSON. Twenty synthetic tests pass. The full suite has the same four known failures as before, with 975 passed. Not merged or pushed (the GitHub SSH key is still rejected, which also blocks EXTRACT-04). Not run against stored production rows. The fifth source is not identified locally. Next: push both branches once SSH works, replay the audit on a copy of production data, then wire the fixes into EXTRACT-01 and EXTRACT-02.
+
+## EXTRACT-04 · 2026-12-28
+
+Branch `feat/EXTRACT-04-role-skills` (from `main`): role-section skill extraction in `backend/app/normalization/role_skills.py`, reception, database and travel-software patterns in `skills.py`, and 19 synthetic regression tests in `backend/tests/test_role_skills.py`. Targeted tests pass (51). The full suite on a minimal dev venv has 4 failures: three also fail on clean `main` (alembic CLI, Twilio, spaCy NER), and `test_auth_cookies::test_registration_login_and_profile_edits` fails only because another session's uncommitted edit to `auth_service.py` changes the completeness score. Local commit `60317da`; push to origin FAILED (SSH permission denied), so the item is pending push. Retry and confirm the remote head. Not merged or deployed. Next: EXTRACT-03 or EXTRACT-05 after the uncommitted `extraction_quality.py` is repaired. Keep the other session's working-tree edits untouched.
+
 ## EXTRACT-01 · 2026-12-28
 
 Review `feat/EXTRACT-01-vacancy-details` for EXTRACT-01, EXTRACT-02 and EXTRACT-04. Both [source replays](docs/vacancy-extraction-review.md#replay-on-28-december-2026) passed with 10 and 6 duties. Ruff, 95 focused tests, Node and Chromium passed. The full SQLite run passed all 990 collected tests. A separate final run passed all 15 vacancy tests, including two added after collection. Both mobile replays also passed with role-only titles and employers recovered from the page. Check additional layouts and the employer destinations under AUD-15. Leave unrelated profile edits in the live checkout intact.
