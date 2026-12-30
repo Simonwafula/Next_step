@@ -1,5 +1,9 @@
 # Handoff
 
+## EXTRACT-05 · 2026-12-30
+
+Branch `feat/EXTRACT-05-extraction-quality` now includes EXTRACT-04. The validator in `backend/app/services/extraction_quality.py` was rewritten from a non-compiling draft. `python -m cli quality-audit` is read-only and prints JSON. Twenty synthetic tests pass. The full suite has the same four known failures as before, with 975 passed. Not merged or pushed (the GitHub SSH key is still rejected, which also blocks EXTRACT-04). Not run against stored production rows. The fifth source is not identified locally. Next: push both branches once SSH works, replay the audit on a copy of production data, then wire the fixes into EXTRACT-01 and EXTRACT-02.
+
 ## EXTRACT-04 · 2026-12-28
 
 Branch `feat/EXTRACT-04-role-skills` (from `main`): role-section skill extraction in `backend/app/normalization/role_skills.py`, reception, database and travel-software patterns in `skills.py`, and 19 synthetic regression tests in `backend/tests/test_role_skills.py`. Targeted tests pass (51). The full suite on a minimal dev venv has 4 failures: three also fail on clean `main` (alembic CLI, Twilio, spaCy NER), and `test_auth_cookies::test_registration_login_and_profile_edits` fails only because another session's uncommitted edit to `auth_service.py` changes the completeness score. Local commit `60317da`; push to origin FAILED (SSH permission denied), so the item is pending push. Retry and confirm the remote head. Not merged or deployed. Next: EXTRACT-03 or EXTRACT-05 after the uncommitted `extraction_quality.py` is repaired. Keep the other session's working-tree edits untouched.

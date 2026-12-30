@@ -269,6 +269,17 @@ python -m cli ner-eval --fresh         # re-predict instead of saved predictions
 
 Output lives in `backend/var/ner/ner-benchmark-v1/` (gitignored, blocked by the docroot stopgap): `manifest.jsonl`, `predictions.jsonl`, `labels.jsonl`, `summary.json`. A label whose text hash no longer matches is skipped as stale. `ner-eval` prints precision/recall/F1, span exact/overlap and no-entity accuracy. Without `labels.jsonl` it scores the pre-labels, which is self-consistency, **not** model accuracy; run `ner-annotate` first for a real measurement. Benchmark commands must use the service environment (see `AGENTS.md` for the `systemd-run` form).
 
+## Extraction Quality Audit (EXTRACT-05)
+
+`python -m cli quality-audit` reads active, processed posts and prints a JSON report. It only runs SELECT statements and never writes to the database. Use the service environment for the database connection, as in the manual CLI note in [AGENTS.md](../AGENTS.md#operational-log).
+
+- `--source <publisher domain>` limits the audit to one `job_post.source`.
+- `--limit N` caps the rows read (default 500).
+- `--details` adds per-job findings, each with a check name, severity, evidence, span and recommendation.
+- `--out <file>` writes the JSON to a file.
+
+The summary reports pass rate, average score and finding counts per source. A post fails when it has an error-level finding, such as an empty requirements section with source evidence, a CV promotion, a publisher-only skill, or a missing location. Warnings and info items do not fail a post. Checks are deterministic and documented in `backend/app/services/extraction_quality.py`. The audit reports defects. It does not repair them, and any repair needs a separate reviewed change.
+
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).
 - Database lock timeouts during batch writes.
