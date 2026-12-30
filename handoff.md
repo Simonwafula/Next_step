@@ -1,5 +1,13 @@
 # Handoff
 
+## TODO-F04 · 2026-12-30
+
+Implemented saved-search alert preview on `feat/TODO-F04-alert-preview`, stacked on `feat/TODO-F03-alert-delivery` (`5b926a1`) in `/tmp/opencode/todo-f04-wt`. Adds no migration and leaves the live checkout untouched. Pending push, merge and deploy (full suite interrupted by harness timeout/server restart).
+
+`job_alert_service.match_alert_jobs` is now the single shared matching path for delivery and preview. `preview_alert_matches` runs the same query/filter/recency/paging rules read-only, returns count and top five results with the frequency window, and explains empty results (`no_matches`, `outside_window`, `high_confidence_only`). New signed-in `POST /api/users/job-alerts/preview` serves it, and the homepage alert form has a **Preview matches** button that safely renders results and the empty explanation without creating an alert. Tests: `test_job_alert_preview.py` (5) and the preview flow in `seeker_flows.cjs`.
+
+Checks: Ruff check clean; Ruff format 338 files; `node --check frontend/js/main.js`, `seeker_flows.cjs`, `frontend_audit_ui.cjs` passed; targeted alert/dashboard pytest 26 passed. The full backend suite was attempted twice but terminated by the harness timeout/server restart before completing; it is not claimed as passed. Focused alert/dashboard tests and node flows passed. `git push -u origin feat/TODO-F04-alert-preview` failed with exit 128 (`git@github.com: Permission denied (publickey)`); the branch remains local pending SSH access. Deploy after TODO-F03 (migration `e1f2a3b4c5d6` and timer apply to F03; F04 has no schema or timer change). Next open item after TODO-F03/F04 review is TODO-F05.
+
 ## TODO-F03 · 2026-12-29
 
 Implemented real job-alert delivery and the in-app notification center on `feat/TODO-F03-alert-delivery` (worktree `/tmp/opencode/todo-f03-wt`, based on `main` `81fb181`; local commit). Not merged or deployed; the live checkout was left untouched. Push is blocked by the missing GitHub SSH key.

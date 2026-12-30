@@ -80,6 +80,7 @@ You can create, edit, pause/resume, and delete saved-search alerts (name, query,
 - Email is sent only when the server's SMTP is configured; the checklist keeps email optional. If SMTP is not configured, the notification stays in-app and delivery status honestly shows "Email not configured".
 - Each alert email includes a signed unsubscribe link that pauses that alert; you can also pause or resume any alert from the homepage account view. Paused and deleted alerts stop delivering.
 - **WhatsApp job alerts are not available.** New alerts accept email (plus in-app) only; legacy WhatsApp rows report "WhatsApp not configured" unless Twilio is configured.
+- On the draft TODO-F04 branch (stacked on TODO-F03, pending deployment), use **Preview matches** on the alert form to check the current query, search filters and frequency before saving. It shows the match count and top results without creating an alert; when empty it explains whether no active jobs match or matching postings are older than the frequency window.
 
 ### Notifications
 

@@ -41,6 +41,7 @@ Use the [master task register](../PLAN.md) for status, priority and sequencing. 
 - **Dependencies:** `JobAlert`, `UserNotification`, `SearchHistory`, existing email helper, systemd timer conventions. WhatsApp delivery stays out of scope until credentials/budget are approved.
 
 ### TODO-F04 — Saved-search preview before creating an alert
+- **Status (2026-12-30):** **Implemented on local branch `feat/TODO-F04-alert-preview` (stacked on `feat/TODO-F03-alert-delivery`); pending push, merge and deploy.** `POST /api/users/job-alerts/preview` requires a signed-in user and calls the same shared `match_alert_jobs` search/filter/recency/paging rules as delivery, returning the match count, top five results, frequency window and an explanation when empty (`no_matches`, `outside_window`, or `high_confidence_only`) without inserting any alert, notification, ledger or processing-log row. The homepage alert form adds a **Preview matches** button that sends the current query, search filters and frequency and renders results with escaped text and safe links. Tests: `backend/tests/test_job_alert_preview.py` (5 tests) and the preview flow in `backend/tests/seeker_flows.cjs`.
 - **Legacy claim:** deferred MVP idea in `docs/crucible-12-rounds.md` ("preview matching jobs before saving alert").
 - **Verdict:** **Adopt once F03 works** (or alongside it). Reduces low-quality/empty alerts and sets frequency expectations.
 - **Scope:** add a "Preview matches" call on the alert form showing count and top results for the current query/filters without saving.

@@ -37,6 +37,7 @@ from ..services.job_alert_service import (
     ALERT_API_DELIVERY_METHODS,
     normalize_delivery_methods,
     normalize_frequency,
+    preview_alert_matches,
 )
 from ..services.job_alert_tokens import verify_unsubscribe_token
 from ..db.models import (
@@ -121,6 +122,25 @@ class JobAlertRequest(BaseModel):
             value,
             allowed=ALERT_API_DELIVERY_METHODS,
         )
+
+
+class JobAlertPreviewRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=500)
+    filters: Dict[str, Any] = Field(default_factory=dict)
+    frequency: str = "daily"
+
+    @field_validator("query")
+    @classmethod
+    def non_blank_query(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("query must not be blank")
+        return cleaned
+
+    @field_validator("frequency")
+    @classmethod
+    def valid_frequency(cls, value: str) -> str:
+        return normalize_frequency(value)
 
 
 class CareerAdviceRequest(BaseModel):
@@ -841,6 +861,21 @@ async def get_job_alerts(
         ],
         "total": len(alerts),
     }
+
+
+@router.post("/job-alerts/preview")
+async def preview_job_alert(
+    request: JobAlertPreviewRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Preview matches for unsaved alert criteria without writing any rows."""
+    return preview_alert_matches(
+        db,
+        query=request.query,
+        filters=request.filters,
+        frequency=request.frequency,
+    )
 
 
 @router.post("/job-alerts")

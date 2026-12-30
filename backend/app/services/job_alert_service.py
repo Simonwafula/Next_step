@@ -51,6 +51,7 @@ ALLOWED_DELIVERY_METHODS: tuple[str, ...] = ("email", "whatsapp")
 ALERT_API_DELIVERY_METHODS: tuple[str, ...] = ("email",)
 SEARCH_PAGE_SIZE = 20
 MAX_ALERT_SEARCH_PAGES = 10
+PREVIEW_RESULT_LIMIT = 5
 
 
 def normalize_frequency(value: str | None) -> str:
@@ -137,27 +138,34 @@ def _extract_search_jobs(response: Any) -> list[dict[str, Any]]:
     return [job for job in jobs if isinstance(job, dict)]
 
 
-def matching_alert_jobs(
+def match_alert_jobs(
     db: Session,
-    alert: JobAlert,
     *,
+    query: str,
+    filters: dict[str, Any] | None = None,
     since: datetime | None = None,
     exclude_delivered: bool = True,
+    alert_id: int | None = None,
     max_matches: int = 100,
 ) -> list[dict[str, Any]]:
-    """Return matching search jobs, limited to recent and undelivered jobs."""
+    """Shared matching rules for alert delivery and preview (TODO-F04).
+
+    Both callers go through this function so preview counts and top results
+    reflect exactly the search, filter sanitisation, paging, recency window
+    and delivered-ledger rules used when an alert is delivered.
+    """
     from .search import search_jobs
 
-    filters = alert.filters if isinstance(alert.filters, dict) else {}
+    filters = filters if isinstance(filters, dict) else {}
     refinements = build_alert_refinements(filters)
     high_confidence_only = filters.get("high_confidence_only") is True
 
     delivered_ids: set[int] = set()
-    if exclude_delivered:
+    if exclude_delivered and alert_id is not None:
         delivered_ids = set(
             db.execute(
                 select(JobAlertDelivery.job_post_id).where(
-                    JobAlertDelivery.alert_id == alert.id
+                    JobAlertDelivery.alert_id == alert_id
                 )
             )
             .scalars()
@@ -172,7 +180,7 @@ def matching_alert_jobs(
 
     for page_index in range(MAX_ALERT_SEARCH_PAGES):
         kwargs: dict[str, Any] = {
-            "q": alert.query,
+            "q": query,
             "high_confidence_only": high_confidence_only,
             **refinements,
         }
@@ -212,6 +220,156 @@ def matching_alert_jobs(
         offset += SEARCH_PAGE_SIZE
 
     return matched
+
+
+def matching_alert_jobs(
+    db: Session,
+    alert: JobAlert,
+    *,
+    since: datetime | None = None,
+    exclude_delivered: bool = True,
+    max_matches: int = 100,
+) -> list[dict[str, Any]]:
+    """Return matching search jobs for a saved alert using shared rules."""
+    return match_alert_jobs(
+        db,
+        query=alert.query,
+        filters=alert.filters if isinstance(alert.filters, dict) else {},
+        since=since,
+        exclude_delivered=exclude_delivered,
+        alert_id=alert.id,
+        max_matches=max_matches,
+    )
+
+
+def _describe_filters(filters: dict[str, Any]) -> str:
+    refinements = build_alert_refinements(filters)
+    parts = [f"{key}: {value}" for key, value in refinements.items()]
+    if filters.get("high_confidence_only") is True:
+        parts.append("high confidence only")
+    return ", ".join(parts)
+
+
+def preview_alert_matches(
+    db: Session,
+    *,
+    query: str,
+    filters: dict[str, Any] | None = None,
+    frequency: str = "daily",
+    now: datetime | None = None,
+) -> dict[str, Any]:
+    """Preview matching jobs for unsaved alert criteria without writing rows.
+
+    The recency window and read-only search match the first delivery for an
+    alert with this frequency. When nothing matches, the response explains
+    whether the search is empty, only has older postings outside the window,
+    or is narrowed by the high-confidence filter.
+    """
+    normalized_frequency = normalize_frequency(frequency)
+    filters = filters if isinstance(filters, dict) else {}
+    run_time = _naive_utc(now or datetime.utcnow())
+    window = FREQUENCY_WINDOWS[normalized_frequency]
+    window_hours = int(window.total_seconds() // 3600)
+    cutoff = run_time - window
+
+    matches = match_alert_jobs(
+        db,
+        query=query,
+        filters=filters,
+        since=cutoff,
+        exclude_delivered=False,
+        max_matches=100,
+    )
+    count = len(matches)
+    is_capped = count >= 100
+
+    reason: str | None = None
+    total_matches = count
+    if count:
+        noun = "job" if count == 1 else "jobs"
+        message = (
+            f"{count} matching {noun} first seen in the last {window_hours} hours."
+        )
+        if is_capped:
+            message = (
+                f"At least {count} matching jobs were first seen in the last "
+                f"{window_hours} hours."
+            )
+    else:
+        all_matches = match_alert_jobs(
+            db,
+            query=query,
+            filters=filters,
+            since=None,
+            exclude_delivered=False,
+            max_matches=100,
+        )
+        total_matches = len(all_matches)
+        all_capped = total_matches >= 100
+        if total_matches:
+            reason = "outside_window"
+            noun = "job" if total_matches == 1 else "jobs"
+            at_least = "At least " if all_capped else ""
+            message = (
+                f"{at_least}{total_matches} matching {noun} found, but none were "
+                f"first seen in the last {window_hours} hours. Choose a wider "
+                "frequency or wait for new postings."
+            )
+        elif filters.get("high_confidence_only") is True:
+            unfiltered = dict(filters)
+            unfiltered.pop("high_confidence_only", None)
+            confidence_matches = match_alert_jobs(
+                db,
+                query=query,
+                filters=unfiltered,
+                since=cutoff,
+                exclude_delivered=False,
+                max_matches=100,
+            )
+            if confidence_matches:
+                reason = "high_confidence_only"
+                found = len(confidence_matches)
+                total_matches = found
+                noun = "job" if found == 1 else "jobs"
+                at_least = "At least " if found >= 100 else ""
+                message = (
+                    f"{at_least}{found} matching {noun} excluded because "
+                    '"High confidence only" is on. Turn it off to include them.'
+                )
+            else:
+                reason = "no_matches"
+                message = (
+                    f'No active jobs match "{query}" with the current filters '
+                    f"({_describe_filters(filters)}). Try broader keywords or "
+                    "remove a filter."
+                )
+        else:
+            reason = "no_matches"
+            filter_text = _describe_filters(filters)
+            if filter_text:
+                message = (
+                    f'No active jobs match "{query}" with the current filters '
+                    f"({filter_text}). Try broader keywords or remove a filter."
+                )
+            else:
+                message = (
+                    f'No active jobs match "{query}". Try broader or different '
+                    "keywords."
+                )
+
+    return {
+        "count": count,
+        "total_matches": total_matches,
+        "is_capped": is_capped,
+        "frequency": normalized_frequency,
+        "window_hours": window_hours,
+        "high_confidence_only": filters.get("high_confidence_only") is True,
+        "filters_applied": build_alert_refinements(filters),
+        "results": matches[:PREVIEW_RESULT_LIMIT],
+        "reason": reason,
+        "message": message,
+        "previewed_at": run_time.isoformat(),
+    }
 
 
 def _format_job_alert_message(jobs: list[dict[str, Any]], alert_name: str) -> str:

@@ -75,6 +75,8 @@ const jobAlertQuery = document.getElementById('jobAlertQuery');
 const jobAlertFrequency = document.getElementById('jobAlertFrequency');
 const jobAlertEmail = document.getElementById('jobAlertEmail');
 const jobAlertStatus = document.getElementById('jobAlertStatus');
+const jobAlertPreviewBtn = document.getElementById('jobAlertPreviewBtn');
+const jobAlertPreview = document.getElementById('jobAlertPreview');
 const jobAlertsList = document.getElementById('jobAlertsList');
 const jobAlertsEmpty = document.getElementById('jobAlertsEmpty');
 
@@ -374,11 +376,63 @@ const buildAlertNameFromSearch = () => {
     return parts.join(' · ').slice(0, 120);
 };
 
+const collectJobAlertCriteria = () => ({
+    query: jobAlertQuery?.value.trim() || searchInput.value.trim(),
+    filters: currentSearchFilters(),
+    frequency: jobAlertFrequency?.value || 'daily',
+});
+
+const renderJobAlertPreview = (payload) => {
+    if (!jobAlertPreview) return;
+    jobAlertPreview.innerHTML = '';
+    if (!payload) {
+        jobAlertPreview.hidden = true;
+        return;
+    }
+    jobAlertPreview.hidden = false;
+
+    const summary = document.createElement('p');
+    summary.className = payload.results?.length ? 'panel-note' : 'alert-preview-empty';
+    summary.textContent = payload.message || 'No matching jobs.';
+    jobAlertPreview.appendChild(summary);
+
+    const results = Array.isArray(payload.results) ? payload.results : [];
+    if (!results.length) return;
+
+    const list = document.createElement('div');
+    list.className = 'alert-preview-list';
+    results.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'alert-preview-item';
+        const title = escapeHtml(item.title || 'Untitled role');
+        const href = escapeHtml(safeUrl(item.apply_url || item.url));
+        const company = escapeHtml(item.organization || item.company || 'Employer not listed');
+        const location = escapeHtml(item.location || 'Location unspecified');
+        const date = item.posted_at || item.first_seen;
+        const posted = date ? new Date(date) : null;
+        const postedLabel = posted && !Number.isNaN(posted.getTime())
+            ? posted.toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+            : '';
+        const meta = [company, location, postedLabel].filter(Boolean).join(' · ');
+        const whyMatch = item.why_match
+            ? `<div class="alert-submeta">${escapeHtml(item.why_match)}</div>`
+            : '';
+        card.innerHTML = `
+            <h4><a href="${href}" target="_blank" rel="noopener">${title}</a></h4>
+            <div class="alert-meta">${escapeHtml(meta)}</div>
+            ${whyMatch}
+        `;
+        list.appendChild(card);
+    });
+    jobAlertPreview.appendChild(list);
+};
+
 const populateJobAlertDraft = () => {
     if (!jobAlertName || !jobAlertQuery || !jobAlertFrequency) return;
     jobAlertName.value = buildAlertNameFromSearch();
     jobAlertQuery.value = searchInput.value.trim();
     jobAlertFrequency.value = 'daily';
+    renderJobAlertPreview(null);
 };
 
 const renderJobAlerts = (alerts) => {
@@ -1475,6 +1529,45 @@ dropdownTabs.forEach((button) => {
     });
 });
 
+jobAlertPreviewBtn?.addEventListener('click', async () => {
+    const auth = getAuth();
+    if (!auth?.access_token) {
+        openAuthModal('signin');
+        setAuthError(signinError, 'Sign in to preview job alert matches.');
+        return;
+    }
+
+    const { query, filters, frequency } = collectJobAlertCriteria();
+    if (!query) {
+        setJobAlertStatus('Enter a search query before previewing matches.', true);
+        return;
+    }
+
+    setJobAlertStatus('');
+    const originalLabel = jobAlertPreviewBtn.textContent || 'Preview matches';
+    jobAlertPreviewBtn.disabled = true;
+    jobAlertPreviewBtn.textContent = 'Checking...';
+    renderJobAlertPreview(null);
+
+    try {
+        const payload = await requestJson(`${apiBase}/users/job-alerts/preview`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${auth.access_token}`,
+            },
+            body: JSON.stringify({ query, filters, frequency }),
+        });
+        renderJobAlertPreview(payload);
+    } catch (error) {
+        renderJobAlertPreview(null);
+        setJobAlertStatus(error.message || 'Could not preview matches.', true);
+    } finally {
+        jobAlertPreviewBtn.disabled = false;
+        jobAlertPreviewBtn.textContent = originalLabel;
+    }
+});
+
 jobAlertForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const auth = getAuth();
@@ -1484,7 +1577,7 @@ jobAlertForm?.addEventListener('submit', async (event) => {
         return;
     }
 
-    const query = jobAlertQuery?.value.trim() || searchInput.value.trim();
+    const { query, filters, frequency } = collectJobAlertCriteria();
     const name = jobAlertName?.value.trim() || buildAlertNameFromSearch();
     if (!query) {
         setJobAlertStatus('Enter a search query before creating an alert.', true);
@@ -1510,12 +1603,13 @@ jobAlertForm?.addEventListener('submit', async (event) => {
             body: JSON.stringify({
                 name,
                 query,
-                filters: currentSearchFilters(),
-                frequency: jobAlertFrequency?.value || 'daily',
+                filters,
+                frequency,
                 delivery_methods: emailEnabled ? ['email'] : [],
             }),
         });
         setJobAlertStatus('Job alert created.');
+        renderJobAlertPreview(null);
         await loadJobAlerts(auth.access_token);
     } catch (error) {
         setJobAlertStatus(error.message || 'Could not create alert.', true);

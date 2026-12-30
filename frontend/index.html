@@ -259,9 +259,13 @@
                             </select>
                             <label class="form-label"><input type="checkbox" id="jobAlertEmail" checked> Email me about matches</label>
                             <p class="panel-note">In-app notifications are always saved. Email is sent only when email delivery is configured on the server. WhatsApp alerts are not available.</p>
-                            <button class="solid-btn" type="submit">Create alert</button>
+                            <div class="alert-form-actions">
+                                <button class="ghost-btn" type="button" id="jobAlertPreviewBtn">Preview matches</button>
+                                <button class="solid-btn" type="submit">Create alert</button>
+                            </div>
                         </form>
                         <p class="auth-message" id="jobAlertStatus" role="status"></p>
+                        <div class="alert-preview" id="jobAlertPreview" aria-live="polite" hidden></div>
                         <div class="alert-list" id="jobAlertsList"></div>
                         <p class="auth-message" id="jobAlertsEmpty">No job alerts yet.</p>
                     </div>

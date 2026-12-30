@@ -1,0 +1,27 @@
+{
+  "id": "TODO-F04",
+  "title": "Saved-search preview before creating an alert",
+  "branch": "feat/TODO-F04-alert-preview",
+  "stacked_on": "feat/TODO-F03-alert-delivery",
+  "status": "draft",
+  "remaining": [
+    "Push feat/TODO-F04-alert-preview to origin once GitHub SSH access is restored",
+    "Review and merge after TODO-F03 (no migration of its own)",
+    "Deploy with TODO-F03 and verify preview in a browser"
+  ],
+  "deliverables": [
+    "backend/app/services/job_alert_service.py",
+    "backend/app/api/user_routes.py",
+    "frontend/index.html",
+    "frontend/js/main.js",
+    "frontend/styles/seeker.css",
+    "backend/tests/test_job_alert_preview.py",
+    "backend/tests/seeker_flows.cjs",
+    "docs/feature-todo.md",
+    "docs/feature-review.md",
+    "docs/features.md",
+    "docs/user-guide.md",
+    "docs/userjourney.md"
+  ],
+  "checks": "ruff check and format pass; targeted pytest preview/alert/dashboard passed; node --check main.js; node seeker_flows.cjs preview flow passed; full backend suite interrupted by harness timeout/server restart; focused suites passed"
+}
