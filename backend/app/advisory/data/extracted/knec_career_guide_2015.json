@@ -1,0 +1,460 @@
+{
+  "doc_id": "knec_career_guide_2015",
+  "source_file": "/tmp/opencode/drive/by_content/2015_KNEC_Career_Guidance_Handbook.pdf",
+  "title": "KNEC Career Guidance Handbook (Second Edition, June 2015)",
+  "issuer": "Kenya National Examinations Council (KNEC)",
+  "year": 2015,
+  "category": "career_guide",
+  "page_count": 40,
+  "summary": "A career guidance handbook for school leavers at primary, secondary and tertiary levels, mapping KNEC-examined business, technical and teacher education courses to careers, entry qualifications and durations. It is a course catalogue, not a scheme of service: there are no job grades, employers or salary scales. Selected course-to-career pathways are captured below as cadres whose 'grades' are the course levels (Certificate, Diploma, Higher Diploma) with their entry requirements and the careers each level leads to.",
+  "cadres": [
+    {
+      "name": "Accountancy",
+      "sector": "Business",
+      "grades": [
+        {
+          "grade": "Accountancy - Certificate",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE Mean Grade D (Plain)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Accounts Clerk; Accounts Assistant (career outcome)"],
+          "progression_to": "Accountancy - Diploma (KCSE C- or pass in relevant Craft)",
+          "salary": null,
+          "evidence": {
+            "page": 7,
+            "snippet": "Accountancy Certificate KCSE Mean Grade D (Plain) 2 years Accounts Clerk; Accounts Assistant"
+          }
+        },
+        {
+          "grade": "Accountancy - Diploma",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade C- (Minus)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Accountant (career outcome); 3 years course"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "Accountancy Diploma KCSE Mean Grade C- (Minus) 3 years Accountant"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human Resource Management",
+      "sector": "Business",
+      "grades": [
+        {
+          "grade": "Human Resource Management - Certificate",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE Mean Grade D (Plain)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Human Resource Assistant (career outcome); 2 years course"],
+          "progression_to": "Human Resource Management - Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "Human Resource Management Certificate KCSE Mean Grade D (Plain) 2 years Human Resource Assistant"
+          }
+        },
+        {
+          "grade": "Human Resource Management - Diploma",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade C- (Minus)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Assistant Human Resource Officer; Human Resource Officer (career outcomes); 3 years course"],
+          "progression_to": "Human Resource Management - Higher Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "Human Resource Management Diploma KCSE Mean Grade C- (Minus) 3 years Assistant Human Resource Officer; Human Resource Officer"
+          }
+        },
+        {
+          "grade": "Human Resource Management - Higher Diploma",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Diploma in Human Resource Management, Diploma in Management, Diploma in Business Management (TVET), Diploma in Business Administration (BTEP), Diploma in Secretarial Studies (BTEP & TVET), Diploma in Personnel Management (BTEP), Diploma in Labour Studies and Management (BTEP), Diploma in Legal and Secretarial Studies (BTEP) complete single and group at stages I, II or III in Business Studies",
+            "OR CPA(K), CPS(K) OR Degree from a recognized university and having attained the University entry requirement of Mean grade C+ (Plus) at KCSE OR equivalent qualification approved by KNEC"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Human Resource Officer; Assistant Human Resource Manager; Human Resource Manager (career outcomes); 2 years course"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 9,
+            "snippet": "Human Resource Management Higher Diploma ... OR CPA (K), CPS (K) OR Degree from a recognized university ... 2 years Human Resource Officer; Assistant Human Resource Manager"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Supply Chain Management",
+      "sector": "Business",
+      "grades": [
+        {
+          "grade": "Supply Chain Management - Certificate",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE Mean Grade D (Plain)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Storekeeper; Stores/Procurement/Supply Chain Assistant (career outcomes); 2 years course"],
+          "progression_to": "Supply Chain Management - Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "Supply Chain Management Certificate KCSE Mean Grade D (Plain) 2 years Storekeeper; Stores/Procurement/Supply Chain Assistant"
+          }
+        },
+        {
+          "grade": "Supply Chain Management - Diploma",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade C- (Minus)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Supply Chain Officer/Manager; Procurement Officer/Manager (career outcomes); 3 years course"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 11,
+            "snippet": "Supply Chain Management Diploma KCSE Mean Grade C- (Minus) 3 years Supply Chain Officer/Manager; Procurement Officer/Manager"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Business Management",
+      "sector": "Business",
+      "grades": [
+        {
+          "grade": "Business Management - Certificate",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE Mean Grade D (Plain)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Administrative Assistant (career outcome); 2 years course"],
+          "progression_to": "Business Management - Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "Business Management Certificate KCSE Mean Grade D (Plain) 2 years Administrative Assistant"
+          }
+        },
+        {
+          "grade": "Business Management - Diploma",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade C- (Minus)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Office Supervisor (career outcome); 3 years course"],
+          "progression_to": "Business Management - Higher Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 11,
+            "snippet": "Business Management Diploma KCSE Mean Grade C- (Minus) 3 years Office Supervisor"
+          }
+        },
+        {
+          "grade": "Business Management - Higher Diploma",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Diploma in Business Management"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Manager; Assistant Manager (career outcomes); 2 years course"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "Business Management Higher Diploma Diploma in Business Management 2 years Manager: Assistant Manager"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Secretarial Studies",
+      "sector": "Business",
+      "grades": [
+        {
+          "grade": "Secretarial Studies - Certificate",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE Mean Grade D (Plain)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Copy Typist; Shorthand Typist (career outcomes); 2 years course"],
+          "progression_to": "Secretarial Studies - Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "Secretarial Studies Certificate KCSE Mean Grade D (Plain) 2 years Copy Typist; Shorthand Typist"
+          }
+        },
+        {
+          "grade": "Secretarial Studies - Diploma",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade C- (Minus)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Shorthand Typist; Personal Secretary; Assistant Office Manager (career outcomes); 3 years course"],
+          "progression_to": "Secretarial Management - Higher Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 11,
+            "snippet": "Secretarial Studies Diploma KCSE Mean Grade C- (Minus) 3 years Shorthand Typist; Personal Secretary; Assistant Office Manager"
+          }
+        },
+        {
+          "grade": "Secretarial Management - Higher Diploma",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Diploma in Secretarial Studies OR BES&GCE Secretarial Option Stage III"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Office Manager; Executive Secretary; Executive Office Manager (career outcomes); 2 years course"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "Secretarial Management Higher Diploma Diploma in Secretarial Studies OR BES&GCE Secretarial Option Stage III 2 years Office Manager; Executive Secretary"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Information and Communication Technology",
+      "sector": "Business / Technical",
+      "grades": [
+        {
+          "grade": "Information Technology - Certificate",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE Mean Grade D (Plain)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["ICT Assistant; Data Entry Clerk (career outcomes); 2 years course"],
+          "progression_to": "ICT - Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 11,
+            "snippet": "Information Technology Certificate KCSE Mean Grade D (Plain) 2 years ICT Assistant; Data Entry Clerk"
+          }
+        },
+        {
+          "grade": "Information and Communication Technology - Diploma",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade C- (Minus)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Information and Communication Technology Officer (career outcome); 3 years course"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "Information and Communication Technology Diploma KCSE Mean Grade C- (Minus) 3 years Information and Communication Technology Officer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Building and Civil Engineering",
+      "sector": "Technical",
+      "grades": [
+        {
+          "grade": "Building Technology / Water Technology / Carpentry and Masonry Crafts",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "Craft level: KCSE Mean Grade D (Plain) OR Certificate in relevant Artisan Course"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Building industry trades; Construction Industry and Municipalities; furniture industry; self-employment (career outcomes); 2 years courses"],
+          "progression_to": "Civil Engineering / Building - Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "TVET Water Technology Craft KCSE Mean Grade D (Plain) OR Certificate in Artisan 2 years Construction Industry and Municipalities"
+          }
+        },
+        {
+          "grade": "Civil Engineering / Building - Diploma",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade C- (Minus)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Building industry and self-employment (career outcomes); 3 years courses (also Highway Engineering, Architecture, Quantity Surveying, Water Technology diplomas)"],
+          "progression_to": "Construction (Building Economics/Structures/Highway/Water Engineering) - Higher Diploma",
+          "salary": null,
+          "evidence": {
+            "page": 20,
+            "snippet": "TEP Civil Engineering Diploma KCSE Mean Grade C- (Minus) 3 years Building Industry and self employment"
+          }
+        },
+        {
+          "grade": "Construction - Higher Diploma",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Diploma in Building Technology, Civil Engineering OR Architecture",
+            "(Water Engineering option requires Diploma in Water Engineering)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Building/Construction Industry and self-employment; Municipalities (career outcomes); 3 years course"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 20,
+            "snippet": "TEP Construction (Building Economics) Higher Diploma Diploma in Building Technology, Civil Engineering OR Architecture 3 years Building Industry"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teacher Education (ECDE, PTE, DTE)",
+      "sector": "Education",
+      "grades": [
+        {
+          "grade": "ECDE Proficiency Certificate (bridge examination, not a course)",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE Mean Grade D (Plain) and below and minimum of KCPE",
+            "Leads to the ECDE Certificate course after passing the KNEC ECDE Proficiency Examination"
+          ],
+          "experience": null,
+          "professional_body": "KNEC (examination)",
+          "duties": ["To join ECDE Certificate Course after passing KNEC ECDE Proficiency Examination"],
+          "progression_to": "ECDE Certificate",
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "ECDE Proficiency Certificate (this is not a course but an examination for those who have not met minimum entry requirement for ECDE Certificate)"
+          }
+        },
+        {
+          "grade": "ECDE Certificate",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade D+ (Plus) OR KCE Division IV OR P2 teacher training certificate",
+            "OR a KCPE Certificate and must have passed a proficiency test administered by KNEC"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Teacher (career outcome); four full terms of pre-service training or six in-service training sessions and teaching practice"],
+          "progression_to": "Diploma in ECDE",
+          "salary": null,
+          "evidence": {
+            "page": 33,
+            "snippet": "ECDE Certificate course Certificate KCSE Mean Grade D+ (PLUS) OR KCE Division IV OR P2 teacher training certificate ... Teacher"
+          }
+        },
+        {
+          "grade": "Diploma in ECDE",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "KCSE Mean Grade C (Plain) OR KCE Division 2 OR Primary Teacher Education (P1 Teacher Training Certificate)",
+            "OR at least D+ KCSE or KCE Division 3 and in addition a KNEC ECDE Certificate or Ministry of Education DICECE certificate",
+            "OR KCE Division 3 and KACE (A Level) Certificate with a minimum of one Principal"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Teacher (career outcome); four full terms of pre-service training or six in-service training sessions and teaching practice"],
+          "progression_to": "Primary Teacher Education (PTE) / Diploma in Teacher Education (DTE)",
+          "salary": null,
+          "evidence": {
+            "page": 33,
+            "snippet": "Diploma in ECDE Diploma KCSE Mean Grade C (Plain) OR Kenya Certificate of Education (KCE) Division 2 OR Primary Teacher Education (P1 Teacher Training Certificate)"
+          }
+        },
+        {
+          "grade": "Primary Teacher Education (PTE) - Certificate",
+          "job_group_or_csg": null,
+          "rank": 4,
+          "entry_requirements": [
+            "KCSE Mean Grade C (Plain) with a minimum grade of D (Plain) in Mathematics and C- (Minus) in English",
+            "OR KCSE Mean Grade C- (Minus) for visually impaired (VI-blind), hearing impaired (HI) and physically disabled candidates"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Teacher (career outcome); two (2) years course"],
+          "progression_to": "Diploma in Teacher Education (DTE)",
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "Primary Teacher Education (PTE) Teacher Training Certificate KCSE Mean Grade C (Plain) with a minimum grade of D (Plain) in Mathematics and C- (Minus) in English"
+          }
+        },
+        {
+          "grade": "Diploma in Teacher Education (DTE)",
+          "job_group_or_csg": null,
+          "rank": 5,
+          "entry_requirements": [
+            "For sighted candidates: KCSE Mean Grade C+ (Plus) OR equivalent with C+ (Plus) in the subjects of specialization, C (Plain) in English, C (Plain) in Mathematics for Science based courses and D+ (Plus) in Mathematics for humanities and creative arts courses",
+            "For candidates with visual impairment: KCSE Mean Grade C (Plain) with C (Plain) in subjects of specialization, C- (Minus) in English, C- (Minus) in Mathematics for science based courses and D (Plain) in Mathematics for non-science based courses"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Teacher (career outcome); three (3) years course"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "Diploma in Teacher Education (DTE) Teacher Training Diploma FOR sighted candidates: KCSE Mean Grade C+(Plus) ... Three (3) years Teacher"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The handbook maps courses to careers in tables of TYPE / COURSE / LEVEL / ENTRY QUALIFICATIONS / DURATION / CAREER; it contains no employers, job grades, job groups or salaries, so grade entries above represent course levels, not employment ranks. Business course families covered include BES&GC stages I-III (KCPE entry; careers: copy typist, shorthand typist, personal/executive secretary, HR officer), BTEP artisan certificates (clerk/typist, salesmanship, storekeeping), and BTVE certificate/diploma/higher diploma levels. Technical courses (TEP/TVET) span hospitality, fashion and garment, textile, construction, water technology, mechanical, electrical/electronics, maritime (artisan seafarers, nautical science, marine engineering), aeronautical, baking, food processing, science laboratory, applied biology, analytical chemistry, and social work pathways, mostly KCSE D for Craft, KCPE for Artisan, KCSE C- for Diploma and a relevant diploma for Higher Diploma. Teacher education covers ECDE certificate/diploma/proficiency, PTE (P1) and DTE, plus Diploma in Special Needs Education (entry: P1 certificate, promoted P1, or KCSE D+ / KCE Division 3 with ECDE or DICECE certificate; 2 years). Pages 36-38 are institution advertisements (Nyanza Christian Teachers' Training College, Kisumu; Kiambu Institute of Science and Technology) with their own entry requirements and tuition fees (KSh 13,000-18,000 per term/semester at KIST; KASNEB courses via registration). Text extraction from tables is noisy (tab characters and split cells), so some career lists are joined across cells."
+}

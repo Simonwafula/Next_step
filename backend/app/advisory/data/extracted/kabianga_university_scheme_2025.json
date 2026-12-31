@@ -1,0 +1,793 @@
+{
+  "doc_id": "kabianga_university_scheme_2025",
+  "source_file": "/tmp/opencode/drive/by_content/2025_Kabianga_University_Scheme_of_Service.pdf",
+  "title": "University of Kabianga Scheme of Service 2025 (ISO 9001:2015 Certified)",
+  "issuer": "University of Kabianga",
+  "year": 2025,
+  "category": "scheme_of_service",
+  "page_count": 404,
+  "summary": "University of Kabianga's consolidated scheme of service covering academic staff ranks (Graduate Assistant AC-10 through Professor AC-15, plus Professor Emeritus) with appointment/promotion criteria, and a series of non-academic schemes of service for finance, internal audit, health services (medical officers, clinical officers, nursing officers), hostel, catering and other support cadres on Grade 1 to Grade 15. Promotions generally require three years in the previous grade plus a higher qualification.",
+  "cadres": [
+    {
+      "name": "Academic Staff",
+      "sector": "Education (University)",
+      "grades": [
+        {
+          "grade": "Graduate Assistant, AC-10",
+          "job_group_or_csg": "Rank Level AC-10",
+          "rank": 1,
+          "entry_requirements": ["Bachelors degree from University of Kabianga or a recognized/accredited University of at least upper Second Class honours level (or equivalent for Health Sciences non-classification disciplines)", "Must have been the best overall female and male student per Senate selection criteria (MMU)", "Demonstrate potential for university teaching and/or research at the appointment interview", "Must have registered for a Masters degree for further renewal"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Assist in teaching and assessment under the direction of the Head of Department", "Must undertake a Masters Degree programme", "Carry out other duties and responsibilities as may be assigned"],
+          "progression_to": "Tutorial Fellow / Assistant Lecturer, AC-11",
+          "salary": null,
+          "evidence": {"page": 29, "snippet": "GRADUATE ASSISTANT i. Must have a Bachelors degree from University of Kabianga or a recognized/accredited University of at least upper Second Class honours level."}
+        },
+        {
+          "grade": "Tutorial Fellow / Junior Research Fellow, AC-11",
+          "job_group_or_csg": "Rank Level AC-11",
+          "rank": 2,
+          "entry_requirements": ["Bachelors degree and a Masters degree from University of Kabianga or a recognized/accredited University", "First degree and Masters degree in the relevant field plus at least one year post qualification experience in a teaching or research institution or industry", "Demonstrate potential for university teaching and/or research during the interview and contract period", "Must be registerable for a PhD", "Recognized registered and/or registerable by relevant professional bodies"],
+          "experience": "1 year post qualification",
+          "professional_body": "Relevant professional bodies (registerable)",
+          "duties": ["Teach and assess courses; assist in supervision; carry out other duties as assigned"],
+          "progression_to": "Lecturer / Research Fellow, AC-12",
+          "salary": null,
+          "evidence": {"page": 29, "snippet": "TUTORIAL FELLOW/JUNIOR RESEARCH FELLOW i. a) Must have a Bachelors degree and a Masters degree from University of Kabianga or a recognized/accredited University. ... iv. Must be registerable for a PhD"}
+        },
+        {
+          "grade": "Assistant Lecturer / Junior Research Fellow, AC-11",
+          "job_group_or_csg": "Rank Level AC-11",
+          "rank": 3,
+          "entry_requirements": ["Bachelors degree and a Masters degree from University of Kabianga or a recognized/accredited University", "First degree and Masters degree in the relevant field plus at least one year post qualification experience in a teaching or research institution or industry", "Must be registerable for a PhD", "Recognized registered and/or registerable by relevant professional bodies"],
+          "experience": "1 year post qualification",
+          "professional_body": "Relevant professional bodies (registerable)",
+          "duties": [],
+          "progression_to": "Lecturer / Research Fellow, AC-12",
+          "salary": null,
+          "evidence": {"page": 29, "snippet": "ASSISTANT LECTURER/JUNIOR RESEARCH FELLOW GRADE 11 i. a) Must have a Bachelors degree and a Masters degree ... iv. Must be registerable for a PhD"}
+        },
+        {
+          "grade": "Lecturer / Research Fellow, AC-12",
+          "job_group_or_csg": "Rank Level AC-12",
+          "rank": 4,
+          "entry_requirements": ["Earned PhD or equivalent in relevant field from University of Kabianga or a recognized accredited academic institution; OR", "Masters of Medicine, Masters of Dental Surgery, Master of Pharmacy, MSc in Nursing or MSc in Clinical Medicine (clinical disciplines) or Masters Degree in Engineering; OR", "Master degree plus Bachelors degree from a recognized academic institution plus at least 3 years of full time university teaching/research/industry experience after obtaining the Masters", "At least two (2) publications in refereed journals or two (2) book chapters in relevant areas (for the Masters route)", "Registered with the relevant professional body (where applicable)", "For Health Sciences - valid practice license"],
+          "experience": "1 year post qualification (PhD route) or 3 years (Masters route)",
+          "professional_body": "Relevant professional body registration (where applicable)",
+          "duties": ["Teach and assess courses at undergraduate and postgraduate level", "Supervise undergraduate projects and dissertations/theses at graduate level", "Initiate, promote and participate in research projects and publish"],
+          "progression_to": "Senior Lecturer / Senior Research Fellow, AC-13",
+          "salary": null,
+          "evidence": {"page": 29, "snippet": "LECTURER/RESEARCH FELLOW: GRADE 12 i. Must have an earned Ph.D or equivalent in relevant field ... OR Must have a Master degree in addition to a Bachelors degree ... plus at least 3 years of full time teaching experience"}
+        },
+        {
+          "grade": "Senior Lecturer / Senior Research Fellow, AC-13",
+          "job_group_or_csg": "Rank Level AC-13",
+          "rank": 5,
+          "entry_requirements": ["Earned PhD or equivalent in relevant field", "At least 3 years of teaching and/or research experience at University level since becoming Lecturer/Research Fellow, or six years research/industry experience", "At least three (3) publications in refereed journals, or one refereed relevant book plus two publications, or two book chapters plus three publications, or three distinguished exhibitions/performance plus one publication, or one registered patent plus one publication since becoming a lecturer", "Evidence of two (2) postgraduate students supervision", "Health Sciences route: Masters of Medicine/Dental Surgery/Pharmacy/Health Sciences (clinical) or Masters in Engineering, 3 years university teaching/research since Lecturer, and at least six publications in refereed journals or three relevant books, or six book chapters plus three years clinical teaching at a teaching hospital plus one publication", "Valid practice license (Health Sciences); normally the last promotion rank for non-PhD holders in Nursing and Clinical Medicine"],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body registration (where applicable)",
+          "duties": ["Teach and assess courses at both undergraduate and postgraduate level", "Supervise dissertations/theses at the graduate level", "Participate in academic leadership programmes"],
+          "progression_to": "Associate Professor / Associate Research Professor, AC-14",
+          "salary": null,
+          "evidence": {"page": 30, "snippet": "SENIOR LECTURER/SENIOR RESEARCH FELLOW: GRADE 13 i. Must have an earned Ph. D ... ii. Must have at least 3 years of teaching and/or research experience at University level since becoming Lecturer/Research Fellow"}
+        },
+        {
+          "grade": "Associate Professor / Associate Research Professor, AC-14",
+          "job_group_or_csg": "Rank Level AC-14",
+          "rank": 6,
+          "entry_requirements": ["Earned PhD or equivalent (Health Sciences: Master's Degree with subspecialty experience for at least 3 years)", "At least 3 years of full time teaching and/or research at University level since becoming Senior Lecturer/Senior Research Fellow, or six (6) years research/industry experience", "At least four (4) publications in refereed journals, or two relevant books, four book chapters, or a patent/innovations since becoming Senior Lecturer (Health Sciences variants as listed)", "Supervision of at least 1 PhD and 2 Masters students to completion as a Senior Lecturer, or 4 Masters students to completion (Health Sciences: at least 1 PhD or 2 Masters supervised)", "Evidence of contribution to University life; recognized and registered by relevant professional bodies", "Normally the last promotion rank for non-PhD holders in medicine/dentistry/pharmacy/engineering"],
+          "experience": "3 years",
+          "professional_body": "Relevant professional bodies",
+          "duties": ["Teach and assess courses at both undergraduate and postgraduate level", "Supervise dissertations/theses at the graduate level", "Provide academic leadership through programme development, mentoring and research"],
+          "progression_to": "Professor / Research Professor, AC-15",
+          "salary": null,
+          "evidence": {"page": 31, "snippet": "ASSOCIATE PROFESSOR / ASSOCIATE RESEARCH PROFESSOR: GRADE 14 i. Must have an earned Ph.D or equivalent ... iv. Must have supervised at least 1 PhD student and 2 Masters students to completion as a Senior lecturer"}
+        },
+        {
+          "grade": "Professor / Research Professor, AC-15",
+          "job_group_or_csg": "Rank Level AC-15",
+          "rank": 7,
+          "entry_requirements": ["Earned PhD or equivalent in relevant field", "At least 3 years of teaching and/or research experience at University level since becoming Associate Professor, or research/industry experience", "At least six (6) publications in refereed journals, or 3 books, or 6 book chapters, or one (1) patent since becoming Associate Professor", "Supervision of at least 2 PhD students, or 1 PhD and 3 Masters students to completion as an Associate Professor", "Evidence of developing fundable proposals and attracting funding is an added advantage", "Recognized and registered by relevant professional bodies; valid practice license for Health Sciences"],
+          "experience": "3 years",
+          "professional_body": "Relevant professional bodies",
+          "duties": ["Teach and assess courses at both undergraduate and postgraduate level", "Supervise dissertations/theses at the graduate level", "Give an inaugural lecture normally within one (1) year after promotion", "Provide academic leadership through programme development, mentoring and research"],
+          "progression_to": "Professor Emeritus (honorific, on retirement)",
+          "salary": null,
+          "evidence": {"page": 32, "snippet": "PROFESSOR / RESEARCH PROFESSOR: GRADE 15 i. Must have an earned Ph.D ... iv. Must have supervised at least 2 PhD students or 1 PhD student and 3 Masters students to completion as an Associate Professor"}
+        },
+        {
+          "grade": "Professor Emeritus",
+          "job_group_or_csg": null,
+          "rank": 8,
+          "entry_requirements": ["Retired as a Professor of University of Kabianga", "Must have been an excellent lecturer and administrator", "Normally served for at least 10 years as a professor of University of Kabianga"],
+          "experience": "At least 10 years as Professor",
+          "professional_body": null,
+          "duties": ["Undertake minimal teaching and assess courses at postgraduate level", "Supervise dissertations/theses at the graduate level", "May give an inaugural lecture"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 32, "snippet": "PROFESSOR EMERITUS i. She/he must have retired as a Professor of University of Kabianga. ... Must normally have served for at least 10 years as a professor"}
+        }
+      ]
+    },
+    {
+      "name": "Medical Officer (Health Services Department)",
+      "sector": "Health (University Health Services)",
+      "grades": [
+        {
+          "grade": "Medical Officer, Grade 12",
+          "job_group_or_csg": "Grade 12",
+          "rank": 1,
+          "entry_requirements": ["Bachelor of Medicine and Surgery (MBChB) from a recognized University", "Completed three years of post-internship experience", "Registration certificate from the Medical Practitioners, Pharmacists and Dentists Board with a valid practicing license", "Evidence of continuing professional development"],
+          "experience": "3 years post-internship",
+          "professional_body": "Medical Practitioners, Pharmacists and Dentists Board",
+          "duties": ["Attend to patients", "Conduct medical rounds"],
+          "progression_to": "Senior Medical Officer, Grade 13",
+          "salary": null,
+          "evidence": {"page": 99, "snippet": "MEDICAL OFFICER-GRADE12 ... i. Bachelor of Medicine and Surgery(MBChB) obtained from a recognized University. ii. Completed three years of post-internship experience"}
+        },
+        {
+          "grade": "Senior Medical Officer, Grade 13",
+          "job_group_or_csg": "Grade 13",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Medical Practitioners, Pharmacists and Dentists Board",
+          "duties": [],
+          "progression_to": "Deputy Chief Medical Officer, Grade 14",
+          "salary": null,
+          "evidence": {"page": 100, "snippet": "SENIOR MEDICAL OFFICER-GRADE13"}
+        },
+        {
+          "grade": "Deputy Chief Medical Officer, Grade 14",
+          "job_group_or_csg": "Grade 14",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Medical Practitioners, Pharmacists and Dentists Board",
+          "duties": [],
+          "progression_to": "Chief Medical Officer, Grade 15",
+          "salary": null,
+          "evidence": {"page": 101, "snippet": "DEPUTY CHIEF MEDICAL OFFICER-GRADE 14"}
+        },
+        {
+          "grade": "Chief Medical Officer, Grade 15",
+          "job_group_or_csg": "Grade 15",
+          "rank": 4,
+          "entry_requirements": ["Masters in Medicine (MMed) in a relevant field from a recognized University", "MBChB from a recognized University", "At least twelve (12) years relevant work experience", "Registered by the Kenya Medical Practitioners, Pharmacists & Dentists Board"],
+          "experience": "12 years",
+          "professional_body": "Kenya Medical Practitioners, Pharmacists & Dentists Board",
+          "duties": ["Advising the University Management on all health matters", "Referral and consultancy services", "Management of the Health Centres; ensure proper operation of clinical services"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "CHIEF MEDICAL OFFICER-GRADE 15 ... i. Masters in Medicine(MMed)in a relevant field from a recognized University. ... iii. At least twelve (12)years relevant work experience"}
+        }
+      ]
+    },
+    {
+      "name": "Clinical Officer (Health Services Department)",
+      "sector": "Health (University Health Services)",
+      "grades": [
+        {
+          "grade": "Clinical Officer V, Grade 7",
+          "job_group_or_csg": "Grade 7",
+          "rank": 1,
+          "entry_requirements": ["Diploma in Clinical Medicine & Surgery from a recognized institution", "At least one (1) year relevant working experience after internship", "Registered with the Clinical Officer's Council with a valid practicing license", "Basic Life Support and Advanced Cardiovascular Life Support Certificate", "Certificate in Computer Applications from a recognized institution"],
+          "experience": "1 year after internship",
+          "professional_body": "Clinical Officers Council",
+          "duties": ["Examining patients; screening patients for referral", "Diagnosing and treating patient ailments", "Planning and conducting community health care activities; health education of patients"],
+          "progression_to": "Clinical Officer IV, Grade 8",
+          "salary": null,
+          "evidence": {"page": 103, "snippet": "CLINICAL OFFICER V-GRADE 7 ... i. A Diplomain Clinical Medicine & Surgery from a recognized institution. ii. Atleast one(1) year relevant working experience after internship."}
+        },
+        {
+          "grade": "Clinical Officer IV, Grade 8",
+          "job_group_or_csg": "Grade 8",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Clinical Officers Council",
+          "duties": [],
+          "progression_to": "Clinical Officer III, Grade 9",
+          "salary": null,
+          "evidence": {"page": 104, "snippet": "CLINICAL OFFICER I V-GRADE8"}
+        },
+        {
+          "grade": "Clinical Officer III, Grade 9",
+          "job_group_or_csg": "Grade 9",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Clinical Officers Council",
+          "duties": [],
+          "progression_to": "Clinical Officer II, Grade 10",
+          "salary": null,
+          "evidence": {"page": 104, "snippet": "CLINICAL OFFICER III-GRADE9"}
+        },
+        {
+          "grade": "Clinical Officer II, Grade 10",
+          "job_group_or_csg": "Grade 10",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Clinical Officers Council",
+          "duties": [],
+          "progression_to": "Clinical Officer I, Grade 11",
+          "salary": null,
+          "evidence": {"page": 105, "snippet": "CLINICAL OFFICER II-GRADE10"}
+        },
+        {
+          "grade": "Clinical Officer I, Grade 11",
+          "job_group_or_csg": "Grade 11",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Clinical Officers Council",
+          "duties": [],
+          "progression_to": "Senior Clinical Officer II, Grade 12",
+          "salary": null,
+          "evidence": {"page": 106, "snippet": "CLINICAL OFFICER 1-GRADE11"}
+        },
+        {
+          "grade": "Senior Clinical Officer II, Grade 12",
+          "job_group_or_csg": "Grade 12",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Clinical Officers Council",
+          "duties": [],
+          "progression_to": "Senior Clinical Officer I, Grade 13",
+          "salary": null,
+          "evidence": {"page": 107, "snippet": "SENIOR CLINICAL OFFICER II-GRADE12"}
+        },
+        {
+          "grade": "Senior Clinical Officer I, Grade 13",
+          "job_group_or_csg": "Grade 13",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Clinical Officers Council",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 108, "snippet": "SENIOR CLINICAL OFFICER I- GRADE13"}
+        }
+      ]
+    },
+    {
+      "name": "Nursing Officer (Health Services Department)",
+      "sector": "Health (University Health Services)",
+      "grades": [
+        {
+          "grade": "Nursing Officer V, Grade 7",
+          "job_group_or_csg": "Grade 7",
+          "rank": 1,
+          "entry_requirements": ["Diploma in Nursing from a recognized institution", "At least two (2) years post qualification experience", "Registered by the Nursing Council of Kenya with a valid Practicing Licence", "Basic Life Support and Advanced Cardiovascular Life Support Certificate", "Certificate in Computer Applications from a recognized institution"],
+          "experience": "2 years post qualification",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": ["Evaluating and providing nursing care of patients", "Organizing and coordinating nursing services within a section in the Health Unit", "Carry out triage activities"],
+          "progression_to": "Nursing Officer IV, Grade 8",
+          "salary": null,
+          "evidence": {"page": 109, "snippet": "NURSING OFFICER V -GRADE 7 ... i. DiplomainNursing from a recognized institution ii. Atleast two (2) years post qualification experience. iii. Registered by Nursing Council of Kenya."}
+        },
+        {
+          "grade": "Nursing Officer IV, Grade 8",
+          "job_group_or_csg": "Grade 8",
+          "rank": 2,
+          "entry_requirements": ["Diploma in Nursing from a recognized institution", "At least three (3) years relevant work experience as a Nursing Officer V grade 7 or its equivalent"],
+          "experience": "3 years",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [],
+          "progression_to": "Nursing Officer III, Grade 9",
+          "salary": null,
+          "evidence": {"page": 109, "snippet": "NURSING OFFICERI V GRADE 8 ... Atleast three (3)years relevant work experience as a Nursing Officer V grade 7 or its equivalent."}
+        },
+        {
+          "grade": "Nursing Officer III, Grade 9",
+          "job_group_or_csg": "Grade 9",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [],
+          "progression_to": "Nursing Officer II, Grade 10",
+          "salary": null,
+          "evidence": {"page": 110, "snippet": "NursingOfficer III Grade 9"}
+        },
+        {
+          "grade": "Nursing Officer II, Grade 10",
+          "job_group_or_csg": "Grade 10",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [],
+          "progression_to": "Nursing Officer I, Grade 11",
+          "salary": null,
+          "evidence": {"page": 111, "snippet": "NursingOfficer II Grade 10"}
+        },
+        {
+          "grade": "Nursing Officer I, Grade 11",
+          "job_group_or_csg": "Grade 11",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [],
+          "progression_to": "Senior Nursing Officer II, Grade 12",
+          "salary": null,
+          "evidence": {"page": 112, "snippet": "NursingOfficer I Grade 11"}
+        },
+        {
+          "grade": "Senior Nursing Officer II, Grade 12",
+          "job_group_or_csg": "Grade 12",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [],
+          "progression_to": "Senior Nursing Officer I, Grade 13",
+          "salary": null,
+          "evidence": {"page": 113, "snippet": "SeniorNursingOfficer II Grade 12"}
+        },
+        {
+          "grade": "Senior Nursing Officer I, Grade 13",
+          "job_group_or_csg": "Grade 13",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 114, "snippet": "Senior Nursing Officer I Grade 13"}
+        }
+      ]
+    },
+    {
+      "name": "Finance Staff (Accountant cadre)",
+      "sector": "Finance (University)",
+      "grades": [
+        {
+          "grade": "Accounts Assistant II, Grade 5",
+          "job_group_or_csg": "Grade 5",
+          "rank": 1,
+          "entry_requirements": ["CPA 1", "KCSE mean grade C and above or its equivalent", "Diploma in a business related field is an added advantage", "At least three (3) years relevant work experience as an Accounts Clerk I grade 4 or its equivalent"],
+          "experience": "3 years",
+          "professional_body": "KASNEB/CPA (studying)",
+          "duties": ["Training grade: on-the-job training supplemented by formal training", "Processing of vouchers and imprests", "Maintenance of cash books; posting of entries in various ledgers"],
+          "progression_to": "Accounts Assistant I, Grade 6",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "ACCOUNTS ASSISTANT II - GRADE 5 ... Requirements for Direct appointment i. CPA 1 ii. KCSE mean grade C and above or its equivalent ... iv. At least three (3) years relevant work experience as an AccountsClerk I grade 4or its equivalent"}
+        },
+        {
+          "grade": "Accounts Assistant I, Grade 6",
+          "job_group_or_csg": "Grade 6",
+          "rank": 2,
+          "entry_requirements": ["CPA 1", "KCSE mean grade C and above or its equivalent", "Diploma in a business related field is an added advantage", "At least three (3) years relevant work experience as an Accounts Assistant II grade 5 or its equivalent"],
+          "experience": "3 years",
+          "professional_body": "KASNEB/CPA (studying)",
+          "duties": [],
+          "progression_to": "Senior Accounts Assistant II, Grade 7",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "ACCOUNTS ASSISTANT I - GRADE 6 ... iv. At least three (3) years relevant work experience as an AccountsAssistant II grade 5or its equivalent"}
+        },
+        {
+          "grade": "Senior Accounts Assistant II, Grade 7",
+          "job_group_or_csg": "Grade 7",
+          "rank": 3,
+          "entry_requirements": ["Bachelors degree in business related field with CPA II", "At least three (3) years relevant work experience as an Accounts Assistant I grade 6 or its equivalent", "Computer literacy"],
+          "experience": "3 years",
+          "professional_body": "CPA II",
+          "duties": [],
+          "progression_to": "Senior Accounts Assistant I, Grade 8",
+          "salary": null,
+          "evidence": {"page": 189, "snippet": "SENIOR ACCOUNTS ASSISTANT II- GRADE 7 ... i. Bachelorsdegree in business relatedfield with CPA II"}
+        },
+        {
+          "grade": "Senior Accounts Assistant I, Grade 8",
+          "job_group_or_csg": "Grade 8",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Assistant Accountant II, Grade 9",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "Senior Accounts Assistant I Grade 8"}
+        },
+        {
+          "grade": "Assistant Accountant II, Grade 9",
+          "job_group_or_csg": "Grade 9",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Assistant Accountant I, Grade 10",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "Assistant Accountant II Grade 9"}
+        },
+        {
+          "grade": "Assistant Accountant I, Grade 10",
+          "job_group_or_csg": "Grade 10",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Accountant II, Grade 11",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "Assistant Accountant I Grade 10"}
+        },
+        {
+          "grade": "Accountant II, Grade 11",
+          "job_group_or_csg": "Grade 11",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Accountant I, Grade 12",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "Accountant II Grade 11"}
+        },
+        {
+          "grade": "Accountant I, Grade 12",
+          "job_group_or_csg": "Grade 12",
+          "rank": 8,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Senior Accountant, Grade 13",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "Accountant I Grade 12"}
+        },
+        {
+          "grade": "Senior Accountant, Grade 13",
+          "job_group_or_csg": "Grade 13",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Deputy Finance Officer, Grade 14",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "Senior Accountant Grade 13"}
+        },
+        {
+          "grade": "Deputy Finance Officer, Grade 14",
+          "job_group_or_csg": "Grade 14",
+          "rank": 10,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Finance Officer, Grade 15",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "Deputy Finance Officer Grade 14"}
+        },
+        {
+          "grade": "Finance Officer, Grade 15",
+          "job_group_or_csg": "Grade 15",
+          "rank": 11,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "Finance Officer Grade 15"}
+        }
+      ]
+    },
+    {
+      "name": "Internal Auditor (Internal Auditors cadre)",
+      "sector": "Audit (University)",
+      "grades": [
+        {
+          "grade": "Audit Assistant II, Grade 5",
+          "job_group_or_csg": "Grade 5",
+          "rank": 1,
+          "entry_requirements": ["KCSE mean grade C or its equivalent", "CPA I or KATC (Final)", "At least one (1) year relevant work experience", "Computer literacy"],
+          "experience": "1 year",
+          "professional_body": "KASNEB/CPA (studying)",
+          "duties": ["Examine all books of accounts to ascertain that transactions have been made in accordance with the regulations and vouch their accuracy and propriety"],
+          "progression_to": "Audit Assistant I, Grade 6",
+          "salary": null,
+          "evidence": {"page": 197, "snippet": "AUDIT ASSISTANT II - GRADE 5 ... i. KCSE mean grade C or its equivalent. ii. CPA I or KATC (Final) iii. At least one (1) year relevant work experience"}
+        },
+        {
+          "grade": "Audit Assistant I, Grade 6",
+          "job_group_or_csg": "Grade 6",
+          "rank": 2,
+          "entry_requirements": ["KCSE mean grade C or its equivalent", "CPA I or KATC (Final)", "At least three (3) years relevant work experience as an Audit Assistant II grade 5 or its equivalent", "Computer literacy"],
+          "experience": "3 years",
+          "professional_body": "KASNEB/CPA (studying)",
+          "duties": [],
+          "progression_to": "Senior Audit Assistant II, Grade 7",
+          "salary": null,
+          "evidence": {"page": 198, "snippet": "AUDIT ASSISTANT I - GRADE 6 ... iii. At least three(3) years relevant work experience as an Audit Assistant II grade 5 or its equivalent"}
+        },
+        {
+          "grade": "Senior Audit Assistant II, Grade 7",
+          "job_group_or_csg": "Grade 7",
+          "rank": 3,
+          "entry_requirements": ["CPA II", "Bachelors Degree in Commerce/Business Administration/Business Management or its equivalent from a recognized institution", "At least three (3) years relevant work experience as an Audit Assistant I grade 6 or its equivalent", "CIA is an added advantage; computer literacy"],
+          "experience": "3 years",
+          "professional_body": "CPA II",
+          "duties": [],
+          "progression_to": "Senior Audit Assistant I, Grade 8",
+          "salary": null,
+          "evidence": {"page": 199, "snippet": "SENIOR AUDIT ASSISTANT II- GRADE 7 ... i. CPA II ii. Bachelors Degree in Commerce/ business Administration/ business Management"}
+        },
+        {
+          "grade": "Senior Audit Assistant I, Grade 8",
+          "job_group_or_csg": "Grade 8",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Assistant Internal Auditor II, Grade 9",
+          "salary": null,
+          "evidence": {"page": 197, "snippet": "Senior Audit Assistant I Grade 8"}
+        },
+        {
+          "grade": "Assistant Internal Auditor II, Grade 9",
+          "job_group_or_csg": "Grade 9",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Assistant Internal Auditor I, Grade 10",
+          "salary": null,
+          "evidence": {"page": 197, "snippet": "Assistant Internal Auditor II Grade 9"}
+        },
+        {
+          "grade": "Assistant Internal Auditor I, Grade 10",
+          "job_group_or_csg": "Grade 10",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA",
+          "duties": [],
+          "progression_to": "Senior Assistant Internal Auditor, Grade 11",
+          "salary": null,
+          "evidence": {"page": 197, "snippet": "Assistant Internal Auditor I Grade 10"}
+        },
+        {
+          "grade": "Senior Assistant Internal Auditor, Grade 11",
+          "job_group_or_csg": "Grade 11",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA/CIA",
+          "duties": [],
+          "progression_to": "Internal Auditor, Grade 12",
+          "salary": null,
+          "evidence": {"page": 197, "snippet": "Senior Assistant Internal Auditor Grade 11"}
+        },
+        {
+          "grade": "Internal Auditor, Grade 12",
+          "job_group_or_csg": "Grade 12",
+          "rank": 8,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA/CIA",
+          "duties": [],
+          "progression_to": "Senior Internal Auditor, Grade 13",
+          "salary": null,
+          "evidence": {"page": 197, "snippet": "Internal Auditor Grade 12"}
+        },
+        {
+          "grade": "Senior Internal Auditor, Grade 13",
+          "job_group_or_csg": "Grade 13",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "CPA/CIA",
+          "duties": [],
+          "progression_to": "Deputy Chief Internal Auditor, Grade 14",
+          "salary": null,
+          "evidence": {"page": 197, "snippet": "Senior internal Auditor Grade 13"}
+        },
+        {
+          "grade": "Deputy Chief Internal Auditor, Grade 14",
+          "job_group_or_csg": "Grade 14",
+          "rank": 10,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CPA/CIA",
+          "duties": [],
+          "progression_to": "Chief Internal Auditor, Grade 15",
+          "salary": null,
+          "evidence": {"page": 197, "snippet": "Deputy Chief Internal Auditor Grade 14"}
+        },
+        {
+          "grade": "Chief Internal Auditor, Grade 15",
+          "job_group_or_csg": "Grade 15",
+          "rank": 11,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CPA/CIA",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 197, "snippet": "Chief Internal Auditor Grade 15"}
+        }
+      ]
+    },
+    {
+      "name": "Hostel Staff",
+      "sector": "Facilities (University)",
+      "grades": [
+        {
+          "grade": "Hostel Attendant II, Grade 1",
+          "job_group_or_csg": "Grade 1",
+          "rank": 1,
+          "entry_requirements": ["KCSE mean grade D+ and above", "Any other equivalent certification awarded by the Kenya National Qualification Authority (KNQA) as recognition of prior learning (RPL) is an added advantage", "Certificate of good conduct"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Collecting and disposal of garbage/litter", "Unblocking of drainage", "Ensure cleanliness of hostels and surroundings", "Report damages that require repair/maintenance"],
+          "progression_to": "Hostel Attendant I, Grade 2",
+          "salary": null,
+          "evidence": {"page": 235, "snippet": "HOSTEL ATTENDANT II-GRADE 1 ... i. KCSEmean grade D+ and above ... iii. Certificate of good conduct"}
+        },
+        {
+          "grade": "Hostel Attendant I, Grade 2",
+          "job_group_or_csg": "Grade 2",
+          "rank": 2,
+          "entry_requirements": ["KCSE mean grade D+ and above", "At least three (3) years relevant work experience as a Hostel Attendant II grade 1 or its equivalent", "Certificate of good conduct"],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Janitor/Assistant Housekeeper II, Grade 3",
+          "salary": null,
+          "evidence": {"page": 235, "snippet": "HOSTEL ATTENDANT I-GRADE 2 ... ii. At least three (3) years relevant work experience as a Hostel Attendant II grade 1 or its equivalent"}
+        },
+        {
+          "grade": "Assistant Janitor/Assistant Housekeeper II, Grade 3",
+          "job_group_or_csg": "Grade 3",
+          "rank": 3,
+          "entry_requirements": ["Minimum KCSE mean grade D+", "Certificate in Security Management", "KNQA recognition of prior learning is an added advantage"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Hostels Officer chain, Grade 4 onwards",
+          "salary": null,
+          "evidence": {"page": 236, "snippet": "ASSISTANT JANITOR II -GRADE 3 ... i. MinimumKCSEmean grade D+ ii. Certificate in Security Management"}
+        },
+        {
+          "grade": "Janitor/Housekeeper II, Grade 5",
+          "job_group_or_csg": "Grade 5",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Hostel Officer II, Grade 9",
+          "salary": null,
+          "evidence": {"page": 235, "snippet": "Janitor / HousekeeperII Grade 5"}
+        },
+        {
+          "grade": "Assistant Hostel Officer II, Grade 9",
+          "job_group_or_csg": "Grade 9",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Hostels Officer, Grade 12",
+          "salary": null,
+          "evidence": {"page": 235, "snippet": "Assistant Hostel OfficerII Grade 9"}
+        },
+        {
+          "grade": "Hostels Officer, Grade 12",
+          "job_group_or_csg": "Grade 12",
+          "rank": 12,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Hostel Officer, Grade 13",
+          "salary": null,
+          "evidence": {"page": 235, "snippet": "Hostels Officer Grade 12"}
+        },
+        {
+          "grade": "Catering and Hostel Manager, Grade 14",
+          "job_group_or_csg": "Grade 14",
+          "rank": 14,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 235, "snippet": "Senior Hostel Officer Grade 13 Catering and Hostel Manager Grade 14"}
+        }
+      ]
+    },
+    {
+      "name": "Catering Staff",
+      "sector": "Catering (University)",
+      "grades": [
+        {
+          "grade": "Kitchen Attendant II, Grade 1",
+          "job_group_or_csg": "Grade 1",
+          "rank": 1,
+          "entry_requirements": ["Minimum KCSE grade D+"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Responsible for general cleanliness of the kitchen and all areas assigned before, during and after service", "Assist the off-loading and issues of stores"],
+          "progression_to": "Kitchen Attendant I, Grade 2",
+          "salary": null,
+          "evidence": {"page": 252, "snippet": "KITCHEN ATTENDANT II-GRADE 1 ... Requirements for Direct Appointment i. MinimumKCSE grade D+."}
+        },
+        {
+          "grade": "Kitchen Attendant I, Grade 2",
+          "job_group_or_csg": "Grade 2",
+          "rank": 2,
+          "entry_requirements": ["Minimum KCSE grade D+", "At least three (3) years relevant work experience as a Kitchen Attendant II grade 1"],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Cook II, Grade 3",
+          "salary": null,
+          "evidence": {"page": 252, "snippet": "KITCHEN ATTENDANT I-GRADE 2 ... ii. At least three (3) years relevant work experience as a Kitchen Attendant II grade 1"}
+        },
+        {
+          "grade": "Cook II, Grade 3",
+          "job_group_or_csg": "Grade 3",
+          "rank": 3,
+          "entry_requirements": ["Minimum KCSE D+ (plus)", "Certificate in Food Production from a recognized institution plus at least three (3) years relevant work experience as a Kitchen Attendant I grade 2 or its equivalent"],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": ["Ensure that the working area is kept clean at all times", "Ensure that mise-en-place is ready in time"],
+          "progression_to": "Cook I, Grade 4",
+          "salary": null,
+          "evidence": {"page": 252, "snippet": "COOK II -GRADE 3 ... ii. Certificate in Food Production from a recognized institution plusat least three(3) yearrelevant work experience as an Kitchen Attendat I grade 2"}
+        },
+        {
+          "grade": "Assistant Cateress/Caterer II, Grade 3",
+          "job_group_or_csg": "Grade 3",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Catering Officer chain to Grade 14",
+          "salary": null,
+          "evidence": {"page": 251, "snippet": "Assistant Cateress/CatererII Grade3"}
+        },
+        {
+          "grade": "Catering Officer, Grade 12",
+          "job_group_or_csg": "Grade 12",
+          "rank": 12,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Catering Officer, Grade 13",
+          "salary": null,
+          "evidence": {"page": 251, "snippet": "Catering Officer Grade 12"}
+        },
+        {
+          "grade": "Catering and Hostel Manager, Grade 14",
+          "job_group_or_csg": "Grade 14",
+          "rank": 14,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 251, "snippet": "Senior Catering Officer Grade 13 Catering and Hostel Manager Grade 14"}
+        }
+      ]
+    }
+  ],
+  "notes": "Document is a consolidation of several schemes of service. The academic scheme (Part 1) is fully extracted: academic ranks AC-10 to AC-15 plus Professor Emeritus (Table 4.1, page 25-26); normal promotions run in November and May each year (page 28-29), with accelerated promotion available. Non-academic schemes whose full grading tables were extracted: Finance (page 187), Internal Audit (page 197), Health Services department (Medical Officers, Clinical Officers, Nursing Officers grade tables, page 98-114), Hostel (page 235), Catering (page 251). SCHEMES LISTED IN THE CONTENTS BUT NOT FULLY TRANSCRIBED: Messengers/Cleaners (Grades 1-4), Clerical Officers (Clerk II/Grade 3 to Clerical Officer I/Grade 6), Records Management Staff (Grades 5-12), Corporate Affairs (Public Relations and Marketing, Grades 7-13), Secretarial Staff (Secretary II/Grade 5 to Executive Secretary I/Grade 12), Technical Staff in Teaching Departments (Lab/Field/Nursery Attendants, Technologists, Morticians, Grades ~1-15), Games and Sports, Student Affairs Department, Student Counsellors. Their grade designations are recorded in the table of contents (PDF pages 10-14) but entry requirements were not transcribed for this pass. Text extraction loses some spacing/numerals in headings (e.g., 'CLINICAL OFFICER I V-GRADE8'); a few TOC entries show 'Error! Bookmark not defined.' in the PDF's own TOC. Some intermediate grade requirement blocks (Grades 8-13 of the finance/audit/hostel/catering cadres) were not transcribed individually; empty entry_requirements [] there means 'not transcribed', not 'none'."
+}

@@ -1,0 +1,559 @@
+{
+  "doc_id": "nursing_personnel_scheme_revised",
+  "source_file": "/tmp/opencode/drive/by_content/Nursing_Personnel_Scheme_Revised.pdf",
+  "title": "Revised Scheme of Service for Nursing Personnel",
+  "issuer": "Directorate of Public Service Management (Ministry of Devolution and Planning), effective May 2014; letter dated 17th June 2014",
+  "year": 2014,
+  "category": "scheme_of_service",
+  "page_count": 30,
+  "summary": "Revised Scheme of Service for Nursing Personnel, effective May 2014, establishing five grades of Enrolled Nurses (Job Groups G-L, certificate cadre), seven grades of Registered Nurses (Job Groups H-P, diploma cadre) and eight grades of Nursing Officers (Job Groups K-S, degree cadre). It sets duties and advancement requirements per grade and provides conversion tables from the previous designations.",
+  "cadres": [
+    {
+      "name": "Enrolled Nurse",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Enrolled Nurse III",
+          "job_group_or_csg": "Job Group 'G'",
+          "rank": 1,
+          "entry_requirements": [
+            "Certificate in any of the listed disciplines (Kenya Enrolled Nurse, Kenya Enrolled Community Health Nurse, Kenya Enrolled Midwife, Kenya Enrolled Psychiatric Nurse or Enrolled Nurse/Midwife) from a recognized training institution",
+            "Enrolment Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Entry and training grade; works under guidance of a senior officer",
+            "Assessing patients/clients and establishing health care needs; planning and implementing nursing care interventions",
+            "Providing appropriate healthcare services including immunization, ante-natal care and delivery; treating minor ailments"
+          ],
+          "progression_to": "Enrolled Nurse II, Job Group 'H'",
+          "salary": null,
+          "evidence": {
+            "page": 9,
+            "snippet": "I. \tENROLLED NURSE III, JOB GROUP 'G'"
+          }
+        },
+        {
+          "grade": "Enrolled Nurse II",
+          "job_group_or_csg": "Job Group 'H'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Enrolled Nurse III for a minimum period of two (2) years",
+            "Certificate in any of the listed disciplines (Kenya Enrolled Nurse, Kenya Enrolled Community Health Nurse, Kenya Enrolled Midwife, Kenya Enrolled Psychiatric Nurse or Enrolled Nurse/Midwife) from a recognized training institution",
+            "Enrolment Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "2 years in Enrolled Nurse III",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Providing appropriate healthcare services including immunization, PMTCT, ante-natal care and delivery",
+            "Facilitating patients' admission and discharge in a health facility",
+            "Implementing school health interventions and preparing periodic reports"
+          ],
+          "progression_to": "Enrolled Nurse I, Job Group 'J'",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "II. ENROLLED NURSE II, JOB GROUP 'H'"
+          }
+        },
+        {
+          "grade": "Enrolled Nurse I",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Enrolled Nurse II for a minimum period of three (3) years",
+            "Certificate in any of the listed disciplines (Kenya Enrolled Nurse, Kenya Enrolled Community Health Nurse, Kenya Enrolled Midwife, Kenya Enrolled Psychiatric Nurse or Enrolled Nurse/Midwife) from a recognized training institution",
+            "Enrolment Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Enrolled Nurse II",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Providing appropriate healthcare services including immunization, PMTCT, ante-natal care and delivery",
+            "Conducting assessment of school health needs and preparing periodic reports",
+            "Guiding and orienting students"
+          ],
+          "progression_to": "Senior Enrolled Nurse II, Job Group 'K'",
+          "salary": null,
+          "evidence": {
+            "page": 11,
+            "snippet": "III. ENROLLED NURSE I, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Senior Enrolled Nurse II",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Enrolled Nurse I for a minimum period of three (3) years",
+            "Certificate in any of the listed disciplines (Kenya Enrolled Nurse, Kenya Enrolled Community Health Nurse, Kenya Enrolled Midwife, Kenya Enrolled Psychiatric Nurse or Enrolled Nurse/Midwife) from a recognized training institution",
+            "Enrolment Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Enrolled Nurse I",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Conducting occupational health needs assessment",
+            "Guiding and orienting staff and students; carrying out health outreach activities",
+            "Making appropriate discharge plan for patients"
+          ],
+          "progression_to": "Senior Enrolled Nurse I, Job Group 'L'",
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "IV. SENIOR ENROLLED NURSE II, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Senior Enrolled Nurse I",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Senior Enrolled Nurse II for a minimum period of three (3) years",
+            "Certificate in any of the listed disciplines (Kenya Enrolled Nurse, Kenya Enrolled Community Health Nurse, Kenya Enrolled Midwife, Kenya Enrolled Psychiatric Nurse or Enrolled Nurse/Midwife) from a recognized training institution",
+            "Enrolment Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Enrolled Nurse II",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Conducting occupational health needs assessment, planning, implementing, evaluating and preparing periodic reports",
+            "Guiding and orienting staff, students and health personnel; carrying out health outreach activities"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "V. SENIOR ENROLLED NURSE I, JOB GROUP"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registered Nurse",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Registered Nurse III",
+          "job_group_or_csg": "Job Group 'H'",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing/Midwifery or Kenya Registered Nursing/Mental Health and Psychiatry) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Entry and training grade; works under guidance of a senior officer",
+            "Providing appropriate healthcare service including IMCI, immunization, PMTCT, ante-natal care and delivery",
+            "Facilitating patients' admission and initiating discharge plans"
+          ],
+          "progression_to": "Registered Nurse II, Job Group 'J'",
+          "salary": null,
+          "evidence": {
+            "page": 14,
+            "snippet": "I. \tREGISTERED NURSE III, JOB GROUP 'H'"
+          }
+        },
+        {
+          "grade": "Registered Nurse II",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Registered Nurse III for a minimum period of two (2) years",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing/Midwifery or Kenya Registered Nursing/Mental Health and Psychiatry) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "2 years in Registered Nurse III",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Diagnosing common health conditions",
+            "Providing appropriate healthcare service including IMCI, IMAI, immunization and reproductive health",
+            "Conducting clinical teaching and assessing nursing students"
+          ],
+          "progression_to": "Registered Nurse I, Job Group 'K'",
+          "salary": null,
+          "evidence": {
+            "page": 14,
+            "snippet": "II. REGISTERED NURSE II, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Registered Nurse I",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Registered Nurse II for a minimum period of three (3) years",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing/Midwifery or Kenya Registered Nursing/Mental Health and Psychiatry) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Registered Nurse II",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Collecting and collating data for research",
+            "Providing appropriate healthcare service including IMCI, IMAI, immunization and reproductive health",
+            "Identifying occupational health needs and making appropriate recommendations"
+          ],
+          "progression_to": "Senior Registered Nurse, Job Group 'L'",
+          "salary": null,
+          "evidence": {
+            "page": 15,
+            "snippet": "III. REGISTERED NURSE I, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Senior Registered Nurse",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Registered Nurse I for a minimum period of three (3) years",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing/Midwifery or Kenya Registered Nursing/Mental Health and Psychiatry) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Registered Nurse I",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Managing a health service delivery unit",
+            "Conducting nursing teaching and assessment of nursing staff and students",
+            "Implementing recommendations of research findings for improvement of nursing care"
+          ],
+          "progression_to": "Chief Registered Nurse, Job Group 'M'",
+          "salary": null,
+          "evidence": {
+            "page": 16,
+            "snippet": "IV. SENIOR REGISTERED NURSE, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Chief Registered Nurse",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Senior Registered Nurse for a minimum period of three (3) years",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing/Midwifery or Kenya Registered Nursing/Mental Health and Psychiatry) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Registered Nurse",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Managing a health service delivery section/units",
+            "Conducting desk reviews on health reports and implementing recommendations related to nursing",
+            "Monitoring healthcare outcomes at the service delivery unit and preparing reports"
+          ],
+          "progression_to": "Principal Registered Nurse, Job Group 'N'",
+          "salary": null,
+          "evidence": {
+            "page": 17,
+            "snippet": "V. CHIEF REGISTERED NURSE, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Principal Registered Nurse",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Chief Registered Nurse for a minimum period of three (3) years",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing/Midwifery or Kenya Registered Nursing/Mental Health and Psychiatry) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Shown a high degree of professional competence and administrative capability as well as possess broad experience in setting and evaluating nursing and healthcare standards and programmes"
+          ],
+          "experience": "3 years in Chief Registered Nurse",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Implementing application of the nursing process at the health service delivery point",
+            "Managing a service delivery department; monitoring and evaluating health care",
+            "Preparing training plans/programmes for nurses at the service delivery department"
+          ],
+          "progression_to": "Senior Principal Registered Nurse, Job Group 'P'",
+          "salary": null,
+          "evidence": {
+            "page": 18,
+            "snippet": "IV. PRINCIPAL REGISTERED NURSE, JOB GROUP 'N'"
+          }
+        },
+        {
+          "grade": "Senior Principal Registered Nurse",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Principal Registered Nurse for a minimum period of three (3) years",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing/Midwifery or Kenya Registered Nursing/Mental Health and Psychiatry) from a recognized institution",
+            "Higher Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Registered Anaesthetic Nursing, Kenya Registered Psychiatric Nursing, Kenya Registered Peri-operative Nursing, Kenya Registered Ophthalmology Nursing, Kenya Registered Paediatric Nursing, Kenya Registered Critical Care Nursing, Kenya Registered Accident & Emergency Nursing, Kenya Registered Neonatal Nursing, Kenya Registered Nephrology Nursing or Kenya Registered Palliative Nursing), OR Diploma in Advanced Nursing (Nursing, Education Psychology, Nursing Administration, Community Health Nursing, Mental Health and Psychiatric Nursing or Clinical Care), from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Shown a high degree of professional competence and administrative capability as well as possess broad experience in setting and evaluating nursing and healthcare standards and programmes"
+          ],
+          "experience": "3 years in Principal Registered Nurse",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Initiating development of nursing policies, standards and guidelines in the provision of nursing services in area of specialization",
+            "Managing nursing services at a health facility",
+            "Providing specifications for procurement of nursing commodities and supplies"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 19,
+            "snippet": "VII. SENIOR PRINCIPAL REGISTERED NURSE, JOB GROUP"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nursing Officer",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Nursing Officer (Intern)",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors Degree in either Nursing or Midwifery from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Entry and training grade; works under guidance of a senior officer",
+            "Assessing, formulating, planning and implementing evidence-based nursing care for client/patient",
+            "Participating in quality improvement and quality assurance procedures; diagnosing common health conditions"
+          ],
+          "progression_to": "Senior Nursing Officer, Job Group 'L'",
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "I.- NURSING OFFICER/INTERN, JOB GROUP 'K'"
+          }
+        },
+        {
+          "grade": "Senior Nursing Officer",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Nursing Officer for a minimum period of two (2) years",
+            "Bachelors Degree in either Nursing or Midwifery from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "2 years in Nursing Officer",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Conducting community diagnosis and providing feedback",
+            "Following up convalescing patients referred from higher facilities for continuity of care",
+            "Conducting desk review, collecting data and implementing recommendations of the findings"
+          ],
+          "progression_to": "Chief Nursing Officer, Job Group 'M'",
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "II. SENIOR NURSING OFFICER, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Chief Nursing Officer",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Senior Nursing Officer for a minimum period of three (3) years",
+            "Bachelors Degree in either Nursing or Midwifery from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Nursing Officer",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Conducting nursing teaching and assessment of nursing staff and students",
+            "Conducting ward rounds and reviewing patients' conditions",
+            "Coaching and mentoring nursing staff"
+          ],
+          "progression_to": "Principal Nursing Officer, Job Group 'N'",
+          "salary": null,
+          "evidence": {
+            "page": 22,
+            "snippet": "III. CHIEF NURSING OFFICER, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Principal Nursing Officer",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Chief Nursing Officer for a minimum period of three (3) years",
+            "Bachelors Degree in either Nursing or Midwifery from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Chief Nursing Officer",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Managing nursing commodities and other resources",
+            "Conducting studies and surveys in various health care areas and disseminating findings",
+            "Developing standard operating procedures for the unit; coordinating occupational health and safety activities"
+          ],
+          "progression_to": "Assistant Director, Nursing Services, Job Group 'P'",
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "IV. PRINCIPAL NURSING OFFICER, JOB GROUP 'N'"
+          }
+        },
+        {
+          "grade": "Assistant Director, Nursing Services",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Principal Nursing Officer for a minimum period of three (3) years",
+            "Bachelors Degree in either Nursing or Midwifery from a recognized institution",
+            "Masters Degree in any of the listed disciplines (Nursing, Midwifery, Medical Surgical Nursing, Paediatric Nursing, Critical Care Nursing, Oncology and Palliative Care Nursing, Forensic Nursing, Community Health Nursing, Nursing Education, Nursing Management or Geriatric Nursing) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Demonstrated a high degree of professional competence and administrative capability"
+          ],
+          "experience": "3 years in Principal Nursing Officer",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Coordinating development of policies, standards and guidelines in the provision of nursing services",
+            "Coordinating implementation of nursing related projects and programmes",
+            "Advising Health/Hospital Management Team (HMT) on matters relating to Nursing Services"
+          ],
+          "progression_to": "Senior Assistant Director, Nursing Services, Job Group 'Q'",
+          "salary": null,
+          "evidence": {
+            "page": 24,
+            "snippet": "V. ASSISTANT DIRECTOR, NURSING SERVICES, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director, Nursing Services",
+          "job_group_or_csg": "Job Group 'Q'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director, Nursing Services for a minimum period of three (3) years",
+            "Bachelors Degree in either Nursing or Midwifery from a recognized institution",
+            "OR Higher Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Registered Anaesthetic Nursing, Kenya Registered Psychiatric Nursing, Kenya Registered Peri-operative Nursing, Kenya Registered Ophthalmology Nursing, Kenya Registered Paediatric Nursing, Kenya Registered Critical Care Nursing, Kenya Registered Accident & Emergency Nursing, Kenya Registered Neonatal Nursing, Kenya Registered Nephrology Nursing or Kenya Registered Palliative Nursing), OR Diploma in Advanced Nursing (Nursing, Education Psychology, Nursing Administration, Community Health Nursing, Mental Health and Psychiatric Nursing or Clinical Care), from a recognized institution",
+            "Masters Degree in any of the listed disciplines (Nursing, Midwifery, Medical Surgical Nursing, Paediatric Nursing, Critical Care Nursing, Oncology and Palliative Care Nursing, Forensic Nursing, Community Health Nursing, Nursing Education, Nursing Management or Geriatric Nursing) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Demonstrated a high degree of professional competence and administrative capability"
+          ],
+          "experience": "3 years in Assistant Director, Nursing Services",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Developing of policies, standards and guidelines in the provision of nursing services",
+            "Designing training needs assessment tools, curriculum and programmes",
+            "Coordinating development of strategic/work planning and performance contracts for Nurses"
+          ],
+          "progression_to": "Deputy Director, Nursing Services, Job Group 'R'",
+          "salary": null,
+          "evidence": {
+            "page": 26,
+            "snippet": "V. SENIOR ASSISTANT DIRECTOR, NURSING SERVICES,"
+          }
+        },
+        {
+          "grade": "Deputy Director, Nursing Services",
+          "job_group_or_csg": "Job Group 'R'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Senior Assistant Director, Nursing Services for a minimum period of three (3) years",
+            "Bachelors Degree in either Nursing or Midwifery from a recognized institution",
+            "OR Higher Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Registered Anaesthetic Nursing, Kenya Registered Psychiatric Nursing, Kenya Registered Peri-operative Nursing, Kenya Registered Ophthalmology Nursing, Kenya Registered Paediatric Nursing, Kenya Registered Critical Care Nursing, Kenya Registered Accident & Emergency Nursing, Kenya Registered Neonatal Nursing, Kenya Registered Nephrology Nursing or Kenya Registered Palliative Nursing), OR Diploma in Advanced Nursing (Nursing, Education Psychology, Nursing Administration, Community Health Nursing, Mental Health and Psychiatric Nursing or Clinical Care), from a recognized institution",
+            "Masters Degree in any of the listed disciplines (Nursing, Midwifery, Medical Surgical Nursing, Paediatric Nursing, Critical Care Nursing, Oncology and Palliative Care Nursing, Forensic Nursing, Community Health Nursing, Nursing Education, Nursing Management or Geriatric Nursing) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Demonstrated a high degree of professional competence and administrative capability as well as broad experience in Nursing and Health Care Standards and programmes"
+          ],
+          "experience": "3 years in Senior Assistant Director, Nursing Services",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Deputizes the Director, Nursing Services or heads nursing services in Prisons Services, School Health Programme, Referral Hospital or any other relevant programme at the national level",
+            "Ensuring compliance with nursing standards, guidelines and ethics",
+            "Compiling monitoring and evaluation reports of nursing services at county/national government"
+          ],
+          "progression_to": "Director, Nursing Services, Job Group 'S'",
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "VII. DEPUTY DIRECTOR, NURSING SERVICES, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Director, Nursing Services",
+          "job_group_or_csg": "Job Group 'S'",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of Deputy Director, Nursing for a minimum period of three (3) years",
+            "Bachelors Degree in either Nursing or Midwifery from a recognized institution",
+            "OR Higher Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Registered Anaesthetic Nursing, Kenya Registered Psychiatric Nursing, Kenya Registered Peri-operative Nursing, Kenya Registered Ophthalmology Nursing, Kenya Registered Paediatric Nursing, Kenya Registered Critical Care Nursing, Kenya Registered Accident & Emergency Nursing, Kenya Registered Neonatal Nursing, Kenya Registered Nephrology Nursing or Kenya Registered Palliative Nursing), OR Diploma in Advanced Nursing (Nursing, Education Psychology, Nursing Administration, Community Health Nursing, Mental Health and Psychiatric Nursing or Clinical Care), from a recognized institution",
+            "Masters Degree in any of the listed disciplines (Nursing, Midwifery, Medical Surgical Nursing, Paediatric Nursing, Critical Care Nursing, Oncology and Palliative Care Nursing, Forensic Nursing, Community Health Nursing, Nursing Education, Nursing Management or Geriatric Nursing) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practising license from the Nursing Council of Kenya",
+            "Certificate in computer application skills from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Demonstrated a high degree of professional competence, thorough knowledge and understanding of national goals, policies and objectives and the ability to relate them to the management and functions of nursing services"
+          ],
+          "experience": "3 years in Deputy Director, Nursing",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Heads the Nursing Services Function, responsible to the Principal Secretary responsible for Health Services for provision of strategic leadership and direction",
+            "Ensuring compliance to the provisions of the Nurses Act Cap 257",
+            "Planning and budgeting for nursing services; managing facilities, assets and resources"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 28,
+            "snippet": "VIII. DIRECTOR, NURSING SERVICES, JOB GROUP S"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Scheme effective May 2014 (letter 17th June 2014). The extracted text is OCR-degraded: several Job Group letters are garbled (e.g. Enrolled Nurse I shown as 'X, Senior Enrolled Nurse II 'IC, Senior Enrolled Nurse I 'V, Registered Nurse II 'X, Registered Nurse I `1(', Senior Registered Nurse 'I;, Chief Registered Nurse 'NI, Senior Principal Registered Nurse `13', Chief Nursing Officer 'AV, Assistant Director `11', Deputy Director 'IV); the letters used here follow the Appendix grading lists and the standard G/H/J/K/L/M/N/P/Q/R/S ladder where readable. Some requirement lists have duplicated or misnumbered romanettes. No salary scales are stated."
+}

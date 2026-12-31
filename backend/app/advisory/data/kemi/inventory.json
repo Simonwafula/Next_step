@@ -1,0 +1,138 @@
+{
+ "types": {
+  "R": {
+   "name": "Realistic",
+   "tagline": "The Doer",
+   "desc": "Hands-on, practical, likes tools, machines, building and the outdoors.",
+   "careers": "Engineering, technical trades, agriculture, mechanics, construction."
+  },
+  "I": {
+   "name": "Investigative",
+   "tagline": "The Thinker",
+   "desc": "Curious and analytical, likes science, research, ideas and problem solving.",
+   "careers": "Medicine, science, research, data science, laboratory technology."
+  },
+  "A": {
+   "name": "Artistic",
+   "tagline": "The Creator",
+   "desc": "Creative and expressive, likes art, design, performance and originality.",
+   "careers": "Art & design, music, film, media, writing, performance."
+  },
+  "S": {
+   "name": "Social",
+   "tagline": "The Helper",
+   "desc": "Caring and cooperative, likes helping, teaching and working with people.",
+   "careers": "Teaching, counselling, health & nursing, social work, community work."
+  },
+  "E": {
+   "name": "Enterprising",
+   "tagline": "The Persuader",
+   "desc": "Confident and driven, likes leading, persuading, business and taking charge.",
+   "careers": "Business, entrepreneurship, law, leadership, sports management, sales."
+  },
+  "C": {
+   "name": "Conventional",
+   "tagline": "The Organiser",
+   "desc": "Orderly and precise, likes structure, records, numbers and clear procedures.",
+   "careers": "Accounting, ICT, finance, administration, records management."
+  }
+ },
+ "statements": [
+  {
+   "i": 0,
+   "s": "Fix or build things with tools and machines"
+  },
+  {
+   "i": 1,
+   "s": "Work outdoors, with plants, animals or the land"
+  },
+  {
+   "i": 2,
+   "s": "Take apart a gadget to see how it works"
+  },
+  {
+   "i": 3,
+   "s": "Do practical, hands-on tasks rather than sit and read"
+  },
+  {
+   "i": 4,
+   "s": "Solve puzzles and figure out why things happen"
+  },
+  {
+   "i": 5,
+   "s": "Do experiments and investigate scientific questions"
+  },
+  {
+   "i": 6,
+   "s": "Work with numbers, data and evidence"
+  },
+  {
+   "i": 7,
+   "s": "Read and learn deeply about how the world works"
+  },
+  {
+   "i": 8,
+   "s": "Draw, design or make creative work"
+  },
+  {
+   "i": 9,
+   "s": "Perform, act, sing, dance or play music"
+  },
+  {
+   "i": 10,
+   "s": "Come up with original ideas and imagine new things"
+  },
+  {
+   "i": 11,
+   "s": "Express myself through art, writing or media"
+  },
+  {
+   "i": 12,
+   "s": "Help, teach or care for other people"
+  },
+  {
+   "i": 13,
+   "s": "Listen to others and support them with their problems"
+  },
+  {
+   "i": 14,
+   "s": "Work in a team to help my community"
+  },
+  {
+   "i": 15,
+   "s": "Explain things so that others understand"
+  },
+  {
+   "i": 16,
+   "s": "Lead a group or take charge of a project"
+  },
+  {
+   "i": 17,
+   "s": "Persuade, sell or start a small business"
+  },
+  {
+   "i": 18,
+   "s": "Set goals and organise people to reach them"
+  },
+  {
+   "i": 19,
+   "s": "Speak up, pitch ideas and take the lead"
+  },
+  {
+   "i": 20,
+   "s": "Keep things neat, organised and in order"
+  },
+  {
+   "i": 21,
+   "s": "Work with records, numbers and clear procedures"
+  },
+  {
+   "i": 22,
+   "s": "Follow careful steps to get accurate results"
+  },
+  {
+   "i": 23,
+   "s": "Manage money, schedules or detailed information"
+  }
+ ]
+}

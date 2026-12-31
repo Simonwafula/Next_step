@@ -1,0 +1,226 @@
+{
+  "doc_id": "economists_statisticians_scheme_2016",
+  "source_file": "/tmp/opencode/drive/by_content/2016_Economists_Statisticians_Scheme_Revised.pdf",
+  "title": "Revised Scheme of Service for Economists/Statisticians",
+  "issuer": "Public Service Commission and Directorate of Public Service Management (Republic of Kenya)",
+  "year": 2016,
+  "category": "scheme_of_service",
+  "page_count": 21,
+  "summary": "Revised Scheme of Service for Economists/Statisticians issued April 2016, operational from 21 April 2016. It establishes nine grades from Economist II/Statistician II (Job Group K) to Economic Planning Secretary (Job Group T), with duties, appointment requirements, progression and recognized qualifications including economics/statistics degrees, Masters and professional body membership.",
+  "cadres": [
+    {
+      "name": "Economist/Statistician",
+      "sector": "Public Service",
+      "grades": [
+        {
+          "grade": "Economist II/Statistician II, Job Group 'K'",
+          "job_group_or_csg": "Job Group K",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors degree in Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics from a recognized institution",
+            "Certificate in computer application skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade; work under guidance and supervision of a senior officer",
+            "Collecting, collating and analyzing data in relevant sectors; compiling sector-specific draft reports",
+            "Providing support in preparation of policy briefs and reports; capturing data on budgetary requirements; uploading information in NIMES"
+          ],
+          "progression_to": "Economist I/Statistician I, Job Group 'L'",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "I. ECONOMIST II/STATISTICIAN II, JOB GROUP ‘K’ ... This is the entry and training grade for this cadre ... Bachelors degree in any of the following fields: Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics"}
+        },
+        {
+          "grade": "Economist I/Statistician I, Job Group 'L'",
+          "job_group_or_csg": "Job Group L",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Economist II/Statistician II for a minimum period of one (1) year",
+            "Bachelors degree in Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "1 year",
+          "professional_body": null,
+          "duties": [
+            "Collecting, analyzing and compiling data on relevant sectors; preparing sector-specific draft reports",
+            "Providing input in development and review of economic policies and strategies",
+            "Processing data on sector-specific projects and programmes; reporting on prefeasibility and feasibility studies; capturing budgetary data"
+          ],
+          "progression_to": "Senior Economist II/Senior Statistician II, Job Group 'M'",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "II. ECONOMIST I/STATISTICIAN I, JOB GROUP ‘L’ ... served in the grade of Economist II/ Statistician II for a minimum period of one (1) year"}
+        },
+        {
+          "grade": "Senior Economist II/Senior Statistician II, Job Group 'M'",
+          "job_group_or_csg": "Job Group M",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Economist I/Statistician I for a minimum period of three (3) years",
+            "Bachelors degree in Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics from a recognized institution",
+            "Membership to a relevant professional body",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body membership",
+          "duties": [
+            "Analyzing data on sector-specific projects and programmes; preparing sector-specific draft reports",
+            "Identifying and implementing sector-specific strategies, programmes and projects; conducting prefeasibility and feasibility studies",
+            "Conducting Programme Performance Reviews (PPRs) and sub-sector reports for MTEF; undertaking economic modelling and forecasting"
+          ],
+          "progression_to": "Senior Economist I/Senior Statistician I, Job Group 'N'",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "III. SENIOR ECONOMIST II/ SENIOR STATISTICIAN II, JOB GROUP ‘M’ ... served in the grade of Economist I/Statistician I for a minimum period of three (3) years; ... Membership to a relevant professional body"}
+        },
+        {
+          "grade": "Senior Economist I/Senior Statistician I, Job Group 'N'",
+          "job_group_or_csg": "Job Group N",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Senior Economist II/Statistician II for a minimum period of three (3) years",
+            "Bachelors degree in Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Membership to a relevant professional body",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body membership",
+          "duties": [
+            "National level: preparing sectoral policy briefs, reviews and reports; participating in formulation of economic planning policies",
+            "Initiating preparation of annual, mid-term and end-term Medium Term Plan progress reports; undertaking economic modelling and forecasting",
+            "Sub-County level: coordinating planning, monitoring and evaluation of national government functions at county level; tracking Vision 2030 flagship projects"
+          ],
+          "progression_to": "Principal Economist/Principal Statistician, Job Group 'P'",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "IV. SENIOR ECONOMIST I/SENIOR STATISTICIAN I, JOB GROUP ‘N’ ... served in the grade of Senior Economist II/ Statistician II for a minimum period of three (3) years ... Certificate in Senior Management Course"}
+        },
+        {
+          "grade": "Principal Economist/Principal Statistician, Job Group 'P'",
+          "job_group_or_csg": "Job Group P",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Senior Economist I/Senior Statistician I for a minimum period of three (3) years",
+            "Bachelors degree in Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics from a recognized institution",
+            "Masters degree in Economics (Policy Management, Econometrics, Public Finance, Development, Health, Agriculture, International Trade and Finance, etc.), Statistics, Project Planning and Management, Public Policy or Rural Economics from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Membership to a relevant professional body",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body membership",
+          "duties": [
+            "National level: participating in formulation of national development plans, policies and strategies; preparing policy briefs and reports on the status of the economy",
+            "Facilitating State and Non-State Actors to develop donor funding proposals; presenting statistical data in survey reports and bulletins",
+            "County level: overseeing planning, monitoring, evaluation and reporting of national government functions; providing technical support on development planning standards"
+          ],
+          "progression_to": "Deputy Chief Economist/Deputy Chief Statistician, Job Group 'Q'",
+          "salary": null,
+          "evidence": {"page": 13, "snippet": "V. PRINCIPAL ECONOMIST/PRINCIPAL STATISTICIAN, JOB GROUP ‘P’ ... served in the grade of Senior Economist I/Senior Statistician I for a minimum period of three (3) years; ... Masters degree"}
+        },
+        {
+          "grade": "Deputy Chief Economist/Deputy Chief Statistician, Job Group 'Q'",
+          "job_group_or_csg": "Job Group Q",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Principal Economist/Principal Statistician for a minimum period of three (3) years",
+            "Bachelors degree in Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics from a recognized institution",
+            "Masters degree in Economics, Statistics, Project Planning and Management, Public Policy or related fields from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Membership to a relevant professional body",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body membership",
+          "duties": [
+            "Initiating formulation, review and implementation of economic planning policies, strategies and programmes",
+            "Reporting on implementation of Medium Term Plans; analyzing policy briefs and reports on the status of the economy",
+            "Initiating position papers on regional and international economic cooperation; undertaking economic modelling and forecasting; monitoring and evaluating programmes"
+          ],
+          "progression_to": "Chief Economist/Chief Statistician, Job Group 'R'",
+          "salary": null,
+          "evidence": {"page": 15, "snippet": "VI. DEPUTY CHIEF ECONOMIST/DEPUTY CHIEF STATISTICIAN, JOB GROUP ‘Q’ ... served in the grade of Principal Economist/Principal Statistician for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Chief Economist/Chief Statistician, Job Group 'R'",
+          "job_group_or_csg": "Job Group R",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Deputy Chief Economist/Deputy Chief Statistician for a minimum period of three (3) years",
+            "Bachelors degree in Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics from a recognized institution",
+            "Masters degree in Economics, Statistics, Project Planning and Management, Public Policy or related fields from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Membership to a relevant professional body",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body membership",
+          "duties": [
+            "Coordinating implementation of national development planning policies, strategies and programmes",
+            "Coordinating and presenting sectoral policy briefs, reviews and reports; providing technical support to bilateral and multilateral negotiations",
+            "Coordinating preparation of Annual, Mid-term and End-term MTP Progress Reports; overseeing formulation of NIMES; supervising and mentoring staff"
+          ],
+          "progression_to": "Director, Economic Planning, Job Group 'S'",
+          "salary": null,
+          "evidence": {"page": 16, "snippet": "VII.  CHIEF ECONOMIST/CHIEF STATISTICIAN, JOB GROUP ‘R’ ... served in the grade of Deputy Chief Economist/Deputy Chief Statistician for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Director, Economic Planning, Job Group 'S'",
+          "job_group_or_csg": "Job Group S",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of Chief Economist/Chief Statistician for a minimum period of three (3) years",
+            "Bachelors degree in Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics from a recognized institution",
+            "Masters degree in Economics, Statistics, Project Planning and Management, Public Policy or related fields from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Membership to a relevant professional body",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results",
+            "Demonstrated a clear understanding of National development policies, goals and objectives and ability to integrate them into the Economic Planning function"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body membership",
+          "duties": [
+            "Overseeing implementation of national development planning policies, sessional papers, strategies and programmes",
+            "Developing and reviewing guidelines for County Integrated Development Plans and Ministerial Strategic Plans",
+            "Monitoring regional trade and investment trends; spearheading formulation of NIMES; overseeing performance management, finances and staff in the division"
+          ],
+          "progression_to": "Economic Planning Secretary, Job Group 'T'",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "VIII. DIRECTOR, ECONOMIC PLANNING, JOB GROUP ‘S’ ... served in the grade of Chief Economist/Chief Statistician for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Economic Planning Secretary, Job Group 'T'",
+          "job_group_or_csg": "Job Group T",
+          "rank": 9,
+          "entry_requirements": [
+            "Served in the grade of Director, Economic Planning for a minimum period of three (3) years",
+            "Bachelors degree in Economics, Statistics, Economics and Mathematics, Economics and Finance or Economics and Statistics from a recognized institution",
+            "Masters degree in Economics, Statistics, Project Planning and Management, Public Policy or related fields from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Membership to a relevant professional body",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results",
+            "Demonstrated a clear understanding of National development policies, goals and objectives and ability to integrate them into the Economic Planning function"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body membership",
+          "duties": [
+            "Responsible to the Principal Secretary for overseeing administration and planning of the Economic Planning Function",
+            "Overseeing formulation, review and implementation of national development planning policies, Sessional Papers, strategies and programmes",
+            "Ensuring implementation of five (5) year Medium Term Plans; providing policy briefs and reports on the status of the economy; providing leadership in analysis"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "IX. ECONOMIC PLANNING SECRETARY, JOB GROUP ‘T’ ... served in the grade of Director, Economic Planning for a minimum period of three (3) years"}
+        }
+      ]
+    }
+  ],
+  "notes": "No salary bands stated. Cover page text has duplicated-character OCR artifacts. Obsolete Assistant Economist/Statistician Job Group J converts to Economist II/Statistician II Job Group K. Grades K/L form a common establishment. Multiple Masters specializations abbreviated in this extraction; see pages 7-8 for the full list."
+}

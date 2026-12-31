@@ -1,0 +1,359 @@
+{
+  "doc_id": "vihiga_enforcement_cpg_2026_draft",
+  "source_file": "/tmp/opencode/schemes/vihiga_county_enforcement_cpg_2026_draft.pdf",
+  "title": "The Career Progression Guidelines for Vihiga County Enforcement Officers",
+  "issuer": "Vihiga County Government (administered by the Chief Officer responsible for the County Enforcement function, in consultation with the County Public Service Board)",
+  "year": 2026,
+  "category": "career_guideline",
+  "page_count": 5,
+  "summary": "Draft career progression guidelines establishing a two-track grading structure for county enforcement staff: four grades of General Enforcement Officers (CPSB 13 to CPSB 10) and eight grades of Cadet Enforcement Officers (CPSB 10 to CPSB 3), with new designations mapped from current designations and former job groups F to R. It covers the enforcement function, conversion of serving officers, entry requirements, and job/appointment specifications for every grade. It is a draft guideline (per file name) and does not itself constitute authority for creating or upgrading posts.",
+  "cadres": [
+    {
+      "name": "General Enforcement Officer",
+      "sector": "Public Service / County Enforcement",
+      "grades": [
+        {
+          "grade": "Enforcement Assistant III (Constable)",
+          "job_group_or_csg": "Job Group 'F' / CPSB 13",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenyan citizen aged 18-29 years",
+            "KCSE mean grade C- or equivalent",
+            "Medical certificate from a Government hospital",
+            "Police Certificate of Good Conduct",
+            "Computer Studies certificate"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Enforcing county laws",
+            "Carrying out parking/traffic patrols",
+            "Responding to safety alerts",
+            "Verifying identification",
+            "Maintaining market order",
+            "Guarding county properties",
+            "Attending court"
+          ],
+          "progression_to": "Enforcement Assistant II (Corporal)",
+          "salary": null,
+          "evidence": {
+            "page": 3,
+            "snippet": "1. Enforcement Assistant III (Constable) — Job Grade CPSB 13"
+          }
+        },
+        {
+          "grade": "Enforcement Assistant II (Corporal)",
+          "job_group_or_csg": "Job Group 'G' / CPSB 12",
+          "rank": 2,
+          "entry_requirements": [
+            "3 years as Enforcement Assistant III",
+            "KCSE C- or equivalent",
+            "Certificate of Good Conduct",
+            "Computer Studies certificate",
+            "Demonstrated merit"
+          ],
+          "experience": "3 years as Enforcement Assistant III",
+          "professional_body": null,
+          "duties": [
+            "Enforcing county laws",
+            "Parking/traffic control",
+            "Emergency response",
+            "Crowd control",
+            "Intelligence reporting",
+            "Guarding installations"
+          ],
+          "progression_to": "Enforcement Assistant I (Sergeant)",
+          "salary": null,
+          "evidence": {
+            "page": 3,
+            "snippet": "2. Enforcement Assistant II (Corporal) — Job Grade CPSB 12"
+          }
+        },
+        {
+          "grade": "Enforcement Assistant I (Sergeant)",
+          "job_group_or_csg": "Job Group 'H' / CPSB 11",
+          "rank": 3,
+          "entry_requirements": [
+            "3 years experience as Enforcement Assistant II",
+            "KCSE C-",
+            "Security Management certificate (at least 4 weeks)",
+            "Supervisory course certificate (at least 2 weeks)",
+            "Certificate of Good Conduct",
+            "Computer Studies"
+          ],
+          "experience": "3 years as Enforcement Assistant II",
+          "professional_body": null,
+          "duties": [
+            "Supervising staff",
+            "Maintaining records",
+            "Enforcing discipline",
+            "Conducting surveillance",
+            "Intelligence collection",
+            "Preparing duty rosters",
+            "OB monitoring"
+          ],
+          "progression_to": "Senior Enforcement Assistant (Senior Sergeant)",
+          "salary": null,
+          "evidence": {
+            "page": 3,
+            "snippet": "3. Enforcement Assistant I (Sergeant) — Job Grade CPSB 11"
+          }
+        },
+        {
+          "grade": "Senior Enforcement Assistant (Senior Sergeant)",
+          "job_group_or_csg": "Job Group 'J' / CPSB 10",
+          "rank": 4,
+          "entry_requirements": [
+            "3 years as Enforcement Assistant I",
+            "KCSE C-",
+            "Security Management certificate",
+            "Initial Enforcement Training certificate",
+            "Physical fitness",
+            "Medical certificate",
+            "Certificate of Good Conduct",
+            "Computer Studies"
+          ],
+          "experience": "3 years as Enforcement Assistant I",
+          "professional_body": null,
+          "duties": [
+            "Overseeing law enforcement operations",
+            "Staff supervision",
+            "OB tracking",
+            "Surveillance coordination",
+            "Patrol management"
+          ],
+          "progression_to": "Enforcement Officer II (cadet track, CPSB 10)",
+          "salary": null,
+          "evidence": {
+            "page": 3,
+            "snippet": "4. Senior Enforcement Assistant (Senior Sergeant) — Job Grade CPSB 10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cadet Enforcement Officer",
+      "sector": "Public Service / County Enforcement",
+      "grades": [
+        {
+          "grade": "Enforcement Officer II (Inspector II)",
+          "job_group_or_csg": "Job Group 'J' / CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenyan citizen aged 18-30 years",
+            "Bachelor's Degree in Security Management, Criminology, ICT, Sociology or equivalent",
+            "Medical certificate from a Government hospital",
+            "Computer Studies certificate",
+            "Chapter Six compliance"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry training grade",
+            "Enforcing laws",
+            "Traffic marshal duties",
+            "Intelligence collection",
+            "Compilation of surveillance reports",
+            "Court attendance"
+          ],
+          "progression_to": "Enforcement Officer I (Inspector I)",
+          "salary": null,
+          "evidence": {
+            "page": 4,
+            "snippet": "1. Enforcement Officer II (Inspector II) — Job Grade CPSB 10"
+          }
+        },
+        {
+          "grade": "Enforcement Officer I (Inspector I)",
+          "job_group_or_csg": "Job Group 'K' / CPSB 9",
+          "rank": 2,
+          "entry_requirements": [
+            "3 years as Enforcement Officer II",
+            "Relevant Bachelor's Degree",
+            "Computer Studies certificate",
+            "Chapter Six compliance"
+          ],
+          "experience": "3 years as Enforcement Officer II",
+          "professional_body": null,
+          "duties": [
+            "Enforcing county acts",
+            "Traffic management",
+            "Workstation orderliness",
+            "Surveillance reporting",
+            "Intelligence compilation"
+          ],
+          "progression_to": "Senior Enforcement Officer (Senior Inspector)",
+          "salary": null,
+          "evidence": {
+            "page": 4,
+            "snippet": "2. Enforcement Officer I (Inspector I) — Job Grade CPSB 9"
+          }
+        },
+        {
+          "grade": "Senior Enforcement Officer (Senior Inspector)",
+          "job_group_or_csg": "Job Group 'L' / CPSB 8",
+          "rank": 3,
+          "entry_requirements": [
+            "3 years as Enforcement Officer I",
+            "Bachelor's Degree",
+            "Specialized Investigation Skills training",
+            "Medical certificate",
+            "Computer Studies",
+            "Chapter Six compliance"
+          ],
+          "experience": "3 years as Enforcement Officer I",
+          "professional_body": null,
+          "duties": [
+            "Coordinating traffic marshals",
+            "OB recordings",
+            "Morning call-ups and evening briefs",
+            "Security installation records",
+            "Staff appraisals"
+          ],
+          "progression_to": "Chief Enforcement Officer (Chief Inspector)",
+          "salary": null,
+          "evidence": {
+            "page": 4,
+            "snippet": "3. Senior Enforcement Officer (Senior Inspector) — Job Grade CPSB 8"
+          }
+        },
+        {
+          "grade": "Chief Enforcement Officer (Chief Inspector)",
+          "job_group_or_csg": "Job Group 'M' / CPSB 7",
+          "rank": 4,
+          "entry_requirements": [
+            "3 years as Senior Enforcement Officer",
+            "Bachelor's Degree",
+            "Investigation Skills certificate",
+            "Medical certificate",
+            "Computer Studies",
+            "Chapter Six compliance"
+          ],
+          "experience": "3 years as Senior Enforcement Officer",
+          "professional_body": null,
+          "duties": [
+            "Supervising regular patrols",
+            "Maintaining subordinate discipline",
+            "Court testimony",
+            "Pound yard safety",
+            "Implementing enforcement programs"
+          ],
+          "progression_to": "Principal Enforcement Officer (Assistant Superintendent)",
+          "salary": null,
+          "evidence": {
+            "page": 4,
+            "snippet": "4. Chief Enforcement Officer (Chief Inspector) — Job Grade CPSB 7"
+          }
+        },
+        {
+          "grade": "Principal Enforcement Officer (Assistant Superintendent)",
+          "job_group_or_csg": "Job Group 'N' / CPSB 6",
+          "rank": 5,
+          "entry_requirements": [
+            "3 years as Chief Enforcement Officer",
+            "Bachelor's Degree",
+            "Senior Management Course (at least 4 weeks)",
+            "Investigation Skills certificate",
+            "Chapter Six compliance"
+          ],
+          "experience": "3 years as Chief Enforcement Officer",
+          "professional_body": null,
+          "duties": [
+            "Organizing enforcement activities",
+            "Developing operational programs",
+            "Analyzing intelligence",
+            "Liaising with external security agencies"
+          ],
+          "progression_to": "Assistant Director, Enforcement Services (Superintendent)",
+          "salary": null,
+          "evidence": {
+            "page": 4,
+            "snippet": "5. Principal Enforcement Officer (Assistant Superintendent) — Job Grade CPSB 6"
+          }
+        },
+        {
+          "grade": "Assistant Director, Enforcement Services (Superintendent)",
+          "job_group_or_csg": "Job Group 'P' / CPSB 5",
+          "rank": 6,
+          "entry_requirements": [
+            "3 years as Principal Enforcement Officer",
+            "Bachelor's Degree",
+            "Master's Degree in relevant field",
+            "Senior Management Course",
+            "Strategic Leadership Development Programme (at least 6 weeks)",
+            "Investigation Skills certificate"
+          ],
+          "experience": "3 years as Principal Enforcement Officer",
+          "professional_body": null,
+          "duties": [
+            "Implementing enforcement policies",
+            "Coordinating drills",
+            "Internal investigations",
+            "Uniforms/tools management",
+            "Staff appraisals"
+          ],
+          "progression_to": "Deputy Director, Enforcement Services (Senior Superintendent)",
+          "salary": null,
+          "evidence": {
+            "page": 4,
+            "snippet": "6. Assistant Director, Enforcement Services (Superintendent) — Job Grade CPSB 5"
+          }
+        },
+        {
+          "grade": "Deputy Director, Enforcement Services (Senior Superintendent)",
+          "job_group_or_csg": "Job Group 'Q' / CPSB 4",
+          "rank": 7,
+          "entry_requirements": [
+            "3 years as Assistant Director",
+            "Bachelor's and Master's Degrees",
+            "Strategic Leadership Development Programme (SLDP) certificate",
+            "Investigation Skills certificate",
+            "Chapter Six compliance"
+          ],
+          "experience": "3 years as Assistant Director",
+          "professional_body": null,
+          "duties": [
+            "Coordinating policies",
+            "Budget preparation",
+            "Performance management",
+            "Inter-agency security liaison",
+            "Overall operational leadership of the Directorate"
+          ],
+          "progression_to": "Director, Enforcement Services",
+          "salary": null,
+          "evidence": {
+            "page": 4,
+            "snippet": "7. Deputy Director, Enforcement Services (Senior Superintendent) — Job Grade CPSB"
+          }
+        },
+        {
+          "grade": "Director, Enforcement Services",
+          "job_group_or_csg": "Job Group 'R' / CPSB 3",
+          "rank": 8,
+          "entry_requirements": [
+            "3 years as Deputy Director",
+            "Bachelor's and Master's Degrees in relevant discipline",
+            "Strategic Leadership Development Programme certificate",
+            "Specialized Investigation Skills certificate",
+            "Chapter Six compliance"
+          ],
+          "experience": "3 years as Deputy Director",
+          "professional_body": null,
+          "duties": [
+            "Principal advisor to the County Government on enforcement matters",
+            "Overseeing departmental workplans",
+            "Strategic leadership",
+            "Ethics compliance"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 5,
+            "snippet": "8. Director, Enforcement Services — Job Grade CPSB 3"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "File name identifies the document as a 2026 draft and as Vihiga County, but the body text repeatedly references the Kakamega County Public Service Board and the 'County Government of Kakamega' - an internal inconsistency (the guidelines appear adapted from Kakamega's text without updating the board name). Document is 5 pages; no salary bands are stated. that direct entry typically occurs at Enforcement Assistant III (CPSB 13) and Enforcement Officer II (CPSB 10), and that Enforcement Assistant III/II and Enforcement Officers II/I form a common establishment. Serving officers may convert without initial minimum requirements but must acquire prescribed minimums for future promotions (SRC circular SRC/TS/JE/CG/3/33/6 VOL. 3 (30) of 8 July 2020 referenced)."
+}

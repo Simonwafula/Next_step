@@ -1,0 +1,393 @@
+{
+  "doc_id": "master_plan_scarce_skills_2020",
+  "source_file": "/tmp/opencode/schemes/master_plan_scarce_skills_2020.pdf",
+  "title": "Master Plan for Scarce and High Priority Skills in the Public Service",
+  "issuer": "Ministry of Public Service and Gender, State Department for Public Service, in collaboration with the Council of Governors and the Kenya School of Government",
+  "year": 2020,
+  "category": "priority_plan",
+  "page_count": 95,
+  "summary": "Released November 2020 as a strategy for filling skills gaps in public sector agencies implementing the 'Big Four' agenda (Manufacturing, Food and Nutrition Security, Affordable Housing, Universal Health). It reviews the labour market and civil service career management, analyses skills gaps at national and county government levels from the CARPS study, MTP III and County Integrated Development Plans, identifies scarce and high-priority skills per sector, and proposes strategic interventions with an implementation plan and budget. It is a workforce planning document, not a scheme of service: the only structured role lists are nine cadre tables by job family, given without grades, entry requirements or salaries.",
+  "cadres": [
+    {
+      "name": "Industrial Development Officers",
+      "sector": "Public Service - Manufacturing (Trade and Industry Services, Table 12)",
+      "grades": []
+    },
+    {
+      "name": "Weights and Measures Personnel",
+      "sector": "Public Service - Manufacturing (Trade and Industry Services, Table 12)",
+      "grades": []
+    },
+    {
+      "name": "Tourism Personnel",
+      "sector": "Public Service - Manufacturing (Trade and Industry Services, Table 12)",
+      "grades": []
+    },
+    {
+      "name": "Enterprise Development Officers",
+      "sector": "Public Service - Manufacturing (Trade and Industry Services, Table 12)",
+      "grades": []
+    },
+    {
+      "name": "Trade Development Officers",
+      "sector": "Public Service - Manufacturing (Trade and Industry Services, Table 12)",
+      "grades": []
+    },
+    {
+      "name": "Agriculture Personnel/Officer",
+      "sector": "Public Service - Food and Nutrition Security (Agricultural, Livestock and Fisheries Services, Table 13)",
+      "grades": []
+    },
+    {
+      "name": "Fisheries Personnel",
+      "sector": "Public Service - Food and Nutrition Security (Agricultural, Livestock and Fisheries Services, Table 13)",
+      "grades": []
+    },
+    {
+      "name": "Livestock Production Personnel",
+      "sector": "Public Service - Food and Nutrition Security (Agricultural, Livestock and Fisheries Services, Table 13)",
+      "grades": []
+    },
+    {
+      "name": "Veterinary Services Personnel",
+      "sector": "Public Service - Food and Nutrition Security (Agricultural, Livestock and Fisheries Services, Table 13)",
+      "grades": []
+    },
+    {
+      "name": "Leather Development Officer",
+      "sector": "Public Service - Food and Nutrition Security (Agricultural, Livestock and Fisheries Services, Table 13)",
+      "grades": []
+    },
+    {
+      "name": "Hides and Skins Personnel",
+      "sector": "Public Service - Food and Nutrition Security (Agricultural, Livestock and Fisheries Services, Table 13)",
+      "grades": []
+    },
+    {
+      "name": "Range Management Officers",
+      "sector": "Public Service - Food and Nutrition Security (Agricultural, Livestock and Fisheries Services, Table 13)",
+      "grades": []
+    },
+    {
+      "name": "Irrigation Personnel",
+      "sector": "Public Service - Food and Nutrition Security (Agricultural, Livestock and Fisheries Services, Table 13)",
+      "grades": []
+    },
+    {
+      "name": "Architects and Architectural Assistants",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Housing Infrastructure Officers",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Social Infrastructure Officers",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Inspectors (Building)",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Housing Planning Officers",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Quantity Surveyors and Quality Survey Assistants",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Building Surveyors",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Estate Management Personnel",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Rent Inspectors",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Graphic Design Personnel",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Structural Assistants",
+      "sector": "Public Service - Affordable Housing (Building Services, Table 14)",
+      "grades": []
+    },
+    {
+      "name": "Plant Operators",
+      "sector": "Public Service - Affordable Housing (Operations Function, Table 15)",
+      "grades": []
+    },
+    {
+      "name": "Artisans",
+      "sector": "Public Service - Affordable Housing (Operations Function, Table 15)",
+      "grades": []
+    },
+    {
+      "name": "Tailors",
+      "sector": "Public Service - Affordable Housing (Operations Function, Table 15)",
+      "grades": []
+    },
+    {
+      "name": "Mechanics",
+      "sector": "Public Service - Affordable Housing (Operations Function, Table 15)",
+      "grades": []
+    },
+    {
+      "name": "Technicians",
+      "sector": "Public Service - Affordable Housing (Operations Function, Table 15)",
+      "grades": []
+    },
+    {
+      "name": "Gardens Personnel",
+      "sector": "Public Service - Affordable Housing (Operations Function, Table 15)",
+      "grades": []
+    },
+    {
+      "name": "Equipment Technicians",
+      "sector": "Public Service - Affordable Housing (Operations Function, Table 15)",
+      "grades": []
+    },
+    {
+      "name": "Boiler Attendants",
+      "sector": "Public Service - Affordable Housing (Operations Function, Table 15)",
+      "grades": []
+    },
+    {
+      "name": "Mechanical Engineers",
+      "sector": "Public Service - Affordable Housing (Engineering and Related Service Personnel, Table 16)",
+      "grades": []
+    },
+    {
+      "name": "Electrical/Electronics Engineers",
+      "sector": "Public Service - Affordable Housing (Engineering and Related Service Personnel, Table 16)",
+      "grades": []
+    },
+    {
+      "name": "Structural Engineers",
+      "sector": "Public Service - Affordable Housing (Engineering and Related Service Personnel, Table 16)",
+      "grades": []
+    },
+    {
+      "name": "Civil Engineers",
+      "sector": "Public Service - Affordable Housing (Engineering and Related Service Personnel, Table 16)",
+      "grades": []
+    },
+    {
+      "name": "Mining Engineers",
+      "sector": "Public Service - Affordable Housing (Engineering and Related Service Personnel, Table 16)",
+      "grades": []
+    },
+    {
+      "name": "Agriculture Engineers",
+      "sector": "Public Service - Affordable Housing (Engineering and Related Service Personnel, Table 16)",
+      "grades": []
+    },
+    {
+      "name": "Water Engineers",
+      "sector": "Public Service - Affordable Housing (Engineering and Related Service Personnel, Table 16)",
+      "grades": []
+    },
+    {
+      "name": "Oil and Gas Engineers",
+      "sector": "Public Service - Affordable Housing (Engineering and Related Service Personnel, Table 16)",
+      "grades": []
+    },
+    {
+      "name": "Medical Officer/Specialist",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Dental Personnel",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Medical Laboratory Technologists and Technicians",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Pharmaceutical Personnel",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Plaster Technicians",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Orthopedic Technologists and Technicians",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Medical Engineering Technologists and Technicians",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Nursing Personnel",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Clinical Personnel",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Physiotherapists",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Occupational Therapists",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Radiography Personnel",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Radiographic Film Processors",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Medical Parasitologist",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Entomologist",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Mortuary Attendants",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Medical Social Workers",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Medical Psychological Counselors",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Health Administrative Officers",
+      "sector": "Public Service - Universal Health (Curative Health Services, Table 17)",
+      "grades": []
+    },
+    {
+      "name": "Health Education Personnel",
+      "sector": "Public Service - Universal Health (Preventive Health Services, Table 18)",
+      "grades": []
+    },
+    {
+      "name": "Family Planning Educators Personnel",
+      "sector": "Public Service - Universal Health (Preventive Health Services, Table 18)",
+      "grades": []
+    },
+    {
+      "name": "Public Health Personnel",
+      "sector": "Public Service - Universal Health (Preventive Health Services, Table 18)",
+      "grades": []
+    },
+    {
+      "name": "Community Oral Health Officers",
+      "sector": "Public Service - Universal Health (Preventive Health Services, Table 18)",
+      "grades": []
+    },
+    {
+      "name": "Inspectors of Drugs",
+      "sector": "Public Service - Universal Health (Preventive Health Services, Table 18)",
+      "grades": []
+    },
+    {
+      "name": "Radiation Protection Officers",
+      "sector": "Public Service - Universal Health (Preventive Health Services, Table 18)",
+      "grades": []
+    },
+    {
+      "name": "Nutrition Personnel",
+      "sector": "Public Service - Universal Health (Preventive Health Services, Table 18)",
+      "grades": []
+    },
+    {
+      "name": "Physicists",
+      "sector": "Public Service - Universal Health (Science Services, Table 19)",
+      "grades": []
+    },
+    {
+      "name": "Water Research Personnel",
+      "sector": "Public Service - Universal Health (Science Services, Table 19)",
+      "grades": []
+    },
+    {
+      "name": "Chemists/Analysts/Biochemists",
+      "sector": "Public Service - Universal Health (Science Services, Table 19)",
+      "grades": []
+    },
+    {
+      "name": "Zoologists/Botanists",
+      "sector": "Public Service - Universal Health (Science Services, Table 19)",
+      "grades": []
+    },
+    {
+      "name": "Natural Research Scientists",
+      "sector": "Public Service - Universal Health (Science Services, Table 19)",
+      "grades": []
+    },
+    {
+      "name": "Resource Surveys and Remote Sensing Personnel",
+      "sector": "Public Service - Universal Health (Science Services, Table 19)",
+      "grades": []
+    },
+    {
+      "name": "Laboratory Technologists and Technicians",
+      "sector": "Public Service - Universal Health (Science Services, Table 19)",
+      "grades": []
+    },
+    {
+      "name": "Parasitologists",
+      "sector": "Public Service - Universal Health (Science Services, Table 19)",
+      "grades": []
+    },
+    {
+      "name": "Science Secretaries",
+      "sector": "Public Service - Universal Health (Science Services, Table 19)",
+      "grades": []
+    },
+    {
+      "name": "Health Records and Information Personnel",
+      "sector": "Public Service - Universal Health (Records and Documentation Services, Table 20)",
+      "grades": []
+    }
+  ],
+  "notes": "Text-layer extraction (clean, no OCR artefacts). Evidence for the cadre lists (grades are empty by design, so the table evidence is recorded here): Table 12 'Cadres in Trade and Industry' on PDF page 41; Table 13 'Cadres in Agriculture, livestock and fisheries' on page 46; Table 14 'Cadres in Building Services' and Table 15 'Operations Function cadres' on page 48; Table 16 'Engineering and Related Service Personnel' spanning pages 48-49; Table 17 'Cadres in Curative Health Services' and Table 18 'Cadres in Preventive Health' on page 52; Table 19 'Science Service Cadres' and Table 20 'Cadres in Health Records' on page 53. Evidence page numbers follow the '=== PAGE n ===' markers of the extracted text; the document's printed folios are offset (e.g. Table 12 is printed folio 30). The document supports no grade ladders, entry requirements, professional-body rules or salaries for these cadres, so grades is [] for each and nothing was invented. Additional structured lists NOT modelled as cadres because they are skill areas/specialisations rather than established cadres: national scarce-skill lists per sector (Industrial Development Officer specialisations, page 41-42; national housing scarce skills incl. IT/GIS specialists, artisans, surveyors, construction managers, page 49; Agriculture/Livestock/Fisheries state department high-priority skills tables, pages 46-47), county-identified skill gaps (Figures 9-13) and Annex 3 county-by-county scarce/high-priority skills lists (pages 67-93). Background facts also carried in the document: CARPS 2016 identified priority shortage fields (doctors, nurses, clinical officers, medical laboratory technologists/technicians; civil, structural, electrical, mechanical, water and agricultural engineers; architects, ICT specialists, geologists and miners, physical planners, weights and measures specialists, environmentalists, meteorologists, accountants, economists, R&D and legal service personnel). Tables 4 and 5 reproduce generic civil-service designations and entry points (CSG 17 for auxiliary staff up to CSG 8 for 5-year degrees with internship) sourced from 'A Guide to Career Management in the Civil Service, 2018' - generic, not cadre-specific. The chapter-four numbering reuses 3.x headings and chapter five reuses 4.x headings, a numbering artefact in the source document itself."
+}

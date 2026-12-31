@@ -1,0 +1,244 @@
+{
+  "doc_id": "admin_officers_scheme_2007",
+  "source_file": "/tmp/opencode/drive/by_content/2007_Administrative_Officers_Scheme_Revised.pdf",
+  "title": "Revised Scheme of Service for Administrative Officers",
+  "issuer": "Ministry of State for Public Service, Office of the President (Republic of Kenya)",
+  "year": 2007,
+  "category": "scheme_of_service",
+  "page_count": 16,
+  "summary": "Revised Scheme of Service for Administrative Officers issued March 2007, establishing the career structure, grading, duties and advancement requirements for Administrative Officers in field administration and Central Government. Operational from 1 July 2006; covers grades from District Officer Cadet/Assistant Secretary Cadet (Job Group J) up to Provincial Commissioner (Job Group T1).",
+  "cadres": [
+    {
+      "name": "Administrative Officer",
+      "sector": "Public Service",
+      "grades": [
+        {
+          "grade": "District Officer Cadet/Assistant Secretary Cadet, Job Group 'J'",
+          "job_group_or_csg": "Job Group J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors Degree in any Social Science or its equivalent qualification from a recognized Institution",
+            "Proficiency in computer applications from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for the Administrative Officers Cadre",
+            "General office administration, assets management and inventory",
+            "Exposure to planning and maintaining security, coordination of Government functions, disaster mitigation, counter-terrorism, peace building and implementation of Government development projects"
+          ],
+          "progression_to": "District Officer III/Assistant Secretary III, Job Group 'K'",
+          "salary": null,
+          "evidence": {"page": 8, "snippet": "I.  DISTRICT OFFICER CADET/ASSISTANT SECRETARY CADET, JOB GROUP ‘J’ ... a Bachelors Degree in any Social Science or its equivalent qualification from a recognized Institution; and Proficiency in computer applications"}
+        },
+        {
+          "grade": "District Officer III/Assistant Secretary III, Job Group 'K'",
+          "job_group_or_csg": "Job Group K",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as District Officer Cadet/Assistant Secretary Cadet for at least two (2) years",
+            "Attended an Administrative Officers' Induction Course lasting not less than three (3) months and passed its exams and had at least three (3) months attachment with a Senior Officer",
+            "Attended a twelve (12) weeks Paramilitary Course at the Administrative Police Training College (APTC)",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "2 years",
+          "professional_body": null,
+          "duties": [
+            "Coordinating Government activities and dealing with issues from the public",
+            "Supervision of Chiefs, Assistant Chiefs and Administration Police Personnel",
+            "Assisting in policy formulation, management of Government resources and general office support services"
+          ],
+          "progression_to": "District Officer II/Assistant Secretary II, Job Group 'L'",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "II.  DISTRICT OFFICER III /ASSISTANT SECRETARY III, JOB GROUP ‘K’ ... served as District Officer Cadet/Assistant Secretary Cadet for at least two (2) years"}
+        },
+        {
+          "grade": "District Officer II/Assistant Secretary II, Job Group 'L'",
+          "job_group_or_csg": "Job Group L",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of District Officer III/Assistant Secretary III for a minimum of three (3) years",
+            "Passed Administrative Officers' Examination",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Deployed in a Division; planning and organizing security initiatives",
+            "Coordination of Government functions, disaster mitigation, counter-terrorism and peace building",
+            "Co-ordination of Ministerial/Departmental activities and response to Parliamentary business"
+          ],
+          "progression_to": "District Officer I/Assistant Secretary I, Job Group 'M'",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "III.  DISTRICT OFFICER II/ASSISTANT SECRETARY II, JOB GROUP ‘L’ ... served in the grade of District Officer III/Assistant Secretary III for a minimum of three (3) years; passed Administrative Officers’ Examination"}
+        },
+        {
+          "grade": "District Officer I/Assistant Secretary I, Job Group 'M'",
+          "job_group_or_csg": "Job Group M",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of District Officer II/Assistant Secretary II for at least three (3) years",
+            "Attained an Advanced Public Administration (APA) Certificate",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Head a busy Division with complex socio-economic and political activities",
+            "Planning and organizing security initiatives and coordinating Government functions",
+            "Coordination of ministerial activities and supervision of office operations at headquarters"
+          ],
+          "progression_to": "Senior District Officer/Senior Assistant Secretary, Job Group 'N'",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "IV. DISTRICT OFFICER I/ ASSISTANT SECRETARY I, JOB GROUP ‘M’ ... served in the grade of District Officer II/Assistant Secretary II for at least three (3) years; attained an Advanced Public Administration (APA) Certificate"}
+        },
+        {
+          "grade": "Senior District Officer/Senior Assistant Secretary, Job Group 'N'",
+          "job_group_or_csg": "Job Group N",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of District Officer I/Assistant Secretary I for at least three (3) years",
+            "Attended a Senior Management Course from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Head a Sub-District or assist in the Provincial Commissioner's Office",
+            "Management of welfare, training and discipline of field staff (DOs, Chiefs, Assistant Chiefs and Administration Police)",
+            "Secretary to District/Provincial Commissioners' Meetings including District Security and Intelligence Committees"
+          ],
+          "progression_to": "District Commissioner II/Under Secretary, Job Group 'P'",
+          "salary": null,
+          "evidence": {"page": 11, "snippet": "V. SENIOR DISTRICT OFFICER /SENIOR ASSISTANT SECRTEARY, JOB GROUP ‘N’ ... served in the grade of District Officer I/ Assistant Secretary I for at least three (3) years; attended a Senior Management Course"}
+        },
+        {
+          "grade": "District Commissioner II/Under Secretary, Job Group 'P'",
+          "job_group_or_csg": "Job Group P",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Senior District Officer/Senior Assistant Secretary for at least three (3) years",
+            "A Masters Degree or Post Graduate Diploma in any Social Science from a recognized Institution",
+            "Attended a Strategic Leadership Development Programme from a recognized Institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Head a District or be deployed in the Provincial Commissioner's Office",
+            "Efficient management and coordination of Government functions in the District",
+            "At headquarters, handle complex administrative duties, staff welfare, discipline and drafting concept papers"
+          ],
+          "progression_to": "District Commissioner I/Deputy Secretary, Job Group 'Q'",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "VI. DISTRICT COMMISSIONER II/UNDER SECRETARY, JOB GROUP ‘P’ ... served in the grade of Senior District Officer/Senior Assistant Secretary for at least three (3) years; a Masters Degree or Post Graduate Diploma in any Social Science"}
+        },
+        {
+          "grade": "District Commissioner I/Deputy Secretary, Job Group 'Q'",
+          "job_group_or_csg": "Job Group Q",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of District Commissioner II/Under Secretary for at least three (3) years",
+            "A Masters Degree or Post Graduate Diploma in any Social Science from a recognized institution",
+            "Attended a Strategic Leadership Development Programme from a recognized Institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Head a District with complex development activities and diverse socio-economic and political background",
+            "At headquarters, head special units in a Ministry/Department",
+            "Coordination of Public Service Reforms, briefs, policy, parliamentary business and administrative staff matters"
+          ],
+          "progression_to": "Senior District Commissioner/Senior Deputy Secretary, Job Group 'R'",
+          "salary": null,
+          "evidence": {"page": 13, "snippet": "VII. DISTRICT COMMISSIONER I/DEPUTY SECRETARY, JOB GROUP ‘Q’ ... served in the grade of District Commissioner II/Under Secretary for at least three (3) years"}
+        },
+        {
+          "grade": "Senior District Commissioner/Senior Deputy Secretary, Job Group 'R'",
+          "job_group_or_csg": "Job Group R",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of District Commissioner I/Deputy Secretary for at least three (3) years",
+            "A Masters Degree or Post Graduate Diploma in any Social Science from a recognized Institution",
+            "Attended a Strategic Leadership Development Programme from a recognized Institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Head a District with highly complex development activities",
+            "At headquarters, coordinate Government business, state corporations/statutory bodies and parliamentary business",
+            "Represent the Permanent Secretary in meetings and stakeholders fora"
+          ],
+          "progression_to": "Director of Administration, Job Group 'S'",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "VIII. SENIOR DISTRICT COMMISSIONER /SENIOR DEPUTY SECRETARY, JOB GROUP ‘R’ ... served in the grade of District Commissioner I/Deputy Secretary for at least three (3) years"}
+        },
+        {
+          "grade": "Director of Administration, Job Group 'S'",
+          "job_group_or_csg": "Job Group S",
+          "rank": 9,
+          "entry_requirements": [
+            "Served in the grade of Senior District Commissioner/Senior Deputy Secretary for at least three (3) years",
+            "A Masters Degree or Post Graduate Diploma in any Social Science from a recognized Institution",
+            "Attended a Strategic Leadership Development Programme from a recognized Institution",
+            "Demonstrated a clear understanding of National development policies, goals and objectives and ability to integrate them into the Administrative Officers' Function"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Deployed at the headquarters of a large Ministry; assist the Permanent Secretary in strategic leadership and policy direction",
+            "Formulation and dissemination of policies, programmes and strategic plans",
+            "Supervision, management and development of Central Government and Field Offices"
+          ],
+          "progression_to": "Senior Director of Administration, Job Group 'T2'",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "IX. DIRECTOR OF ADMINISTRATION, JOB GROUP ‘S’ ... served in the grade of Senior District Commissioner /Senior Deputy Secretary for at least three (3) years"}
+        },
+        {
+          "grade": "Senior Director of Administration, Job Group 'T2'",
+          "job_group_or_csg": "Job Group T2",
+          "rank": 10,
+          "entry_requirements": [
+            "Served in the grade of Director of Administration for at least three (3) years",
+            "A Masters Degree or Post Graduate Diploma in any Social Science from a recognized Institution",
+            "Attended a Strategic Leadership Development Programme from a recognized Institution",
+            "Demonstrated outstanding leadership and managerial qualities required at this level",
+            "Demonstrated a clear understanding of National development policies, goals and objectives and ability to integrate them into the Administrative Officers' Function"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Restricted to the Ministry of State for Provincial Administration & Internal Security headquarters; principal deputy to the Permanent Secretary",
+            "Co-ordination and supervision of field administrative activities",
+            "Formulation and dissemination of policies, programmes and strategic plans; organization of state functions"
+          ],
+          "progression_to": "Provincial Commissioner, Job Group 'T1'",
+          "salary": null,
+          "evidence": {"page": 15, "snippet": "X.  SENIOR DIRECTOR OF ADMINISTRATION, JOB GROUP ‘T2’ ... served in the grade of Director of Administration for at least three (3) years"}
+        },
+        {
+          "grade": "Provincial Commissioner, Job Group 'T1'",
+          "job_group_or_csg": "Job Group T1",
+          "rank": 11,
+          "entry_requirements": [
+            "Demonstrated outstanding leadership and managerial qualities required at this level",
+            "Demonstrated a clear understanding of National development policies, goals and objectives and ability to integrate them into the Administrative Officers' Function"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Overall coordinator and liaison officer of all Government business in a Province",
+            "Strategic leadership on interpretation, implementation, monitoring and review of Government administrative policies",
+            "Supervision and coordination of Government programmes and projects in the Province"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 15, "snippet": "XI PROVINCIAL COMMISSIONER, JOB GROUP ‘T 1’ ... demonstrated outstanding leadership and managerial qualities required at this level"}
+        }
+      ]
+    }
+  ],
+  "notes": "Scheme states it establishes nine (9) grades in the field and ten (10) in Central Government; the grading table lists 11 designations from Job Group J through T2 and T1 (Provincial Commissioner). Common establishment J/K for Cadet and DO III/AS III noted on page 6. No salary bands stated. Scanned/OCR text has minor typos (e.g. SECRTEARY)."
+}

@@ -1,0 +1,173 @@
+{
+  "doc_id": "career_booklet_scanned",
+  "source_file": "/tmp/opencode/drive/by_content/Career_Booklet_SCANNED.pdf",
+  "title": "Career Progression Guidelines for the Economists Cadre",
+  "issuer": "The National Treasury and Planning, State Department for Planning (Republic of Kenya)",
+  "year": 2020,
+  "category": "career_guideline",
+  "page_count": 72,
+  "summary": "Career Progression Guidelines for the Economists cadre in the Civil Service, dated September 2020, developed by the State Department for Planning after the Public Service Commission approved a new organization structure and staff establishment for Economists in July 2020. The Guidelines replace the Scheme of Service for Economists/Statisticians (2016) and compress the old 21-tier job-group structure into Civil Service Grades (CSG), setting out a grade ladder from Economist II (CSG 10) to Secretary, Planning (CSG 4), directorate functions, and a job description and specification matrix for each directorate. Editor's comment markers in the OCR (e.g. 'Commented[up2]') suggest a pre-final working copy.",
+  "cadres": [
+    {
+      "name": "Economist",
+      "sector": "Economic Planning (State Department for Planning, The National Treasury and Planning; line ministries and National Government County Planning Offices)",
+      "grades": [
+        {
+          "grade": "Economist II",
+          "job_group_or_csg": "CSG 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in any of the following fields: Economics, Statistics, Economics and Mathematics, Economics and Finance, or Economics and Statistics from a recognized institution",
+            "Certificate in computer application skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Preparing concept notes, policy briefs and reports",
+            "Undertaking data collection and analysis for formulation, review and implementation of economic planning policies, strategies and programmes",
+            "Organizing the convening of meetings on regional and international cooperation frameworks (TICAD, South-South, UNECA, ECOSOC, ACP-EU)",
+            "Undertaking economic research, modelling and forecasting",
+            "Initiating Programme Performance Reviews (PPRs) and preparing MTEF sub-sector/sector reports"
+          ],
+          "progression_to": "Economist I (CSG 9)",
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "Designation Economistll Grade CSG10 ... This isthe entry and traininggradefor theEconomists cadre."}
+        },
+        {
+          "grade": "Economist I",
+          "job_group_or_csg": "CSG 9",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's degree in any of the following fields: Economics, Statistics, Economics and Mathematics, Economics and Finance, or Economics and Statistics from a recognized institution",
+            "Shown satisfactory performance"
+          ],
+          "experience": "1 year as Economist II (CSG 10)",
+          "professional_body": null,
+          "duties": [
+            "Preparing concept notes, policy briefs and reports",
+            "Reviewing county development plans and preparing budgetary requirements",
+            "Uploading and updating projects and programmes information in the electronic National Integrated Monitoring and Evaluation System (e-NIMES)"
+          ],
+          "progression_to": "Senior Economist (CSG 8)",
+          "salary": null,
+          "evidence": {"page": 25, "snippet": "Experience ... ServedasanEconomistll for1year"}
+        },
+        {
+          "grade": "Senior Economist",
+          "job_group_or_csg": "CSG 8",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelor's degree in any of the following fields: Economics, Statistics, Economics and Mathematics, Economics and Finance, or Economics and Statistics from a recognized institution",
+            "Certificate in Senior Management Course from a recognized institution",
+            "Membership to a relevant professional body"
+          ],
+          "experience": "Service in the grade of Economist I; the Economic Development Coordination matrix states seven (7) years cumulative as an Economist, three of which in the grade of Economist I, and the Social and Governance matrix states four (4) years as an Economist (matrix requirements vary)",
+          "professional_body": "Membership to a relevant professional body",
+          "duties": [
+            "Undertaking data analysis for preparation of policy briefs and reports",
+            "Initiating the preparation of Medium-Term Plans (MTP) and Mid-Term Reviews of the MTPs",
+            "Analyzing emerging macroeconomic and cross-cutting socio-economic issues and their impact on the economy",
+            "Providing technical input on Programme Performance Reviews (PPRs) and preparing MTEF sub-sector/sector reports"
+          ],
+          "progression_to": "Principal Economist (CSG 7)",
+          "salary": null,
+          "evidence": {"page": 25, "snippet": "Designation SeniorEconomist Grade CSG8 ... Certificate in Senior Management Course from a recognized institution"}
+        },
+        {
+          "grade": "Principal Economist",
+          "job_group_or_csg": "CSG 7",
+          "rank": 4,
+          "entry_requirements": [
+            "Bachelor's degree in any of the following fields: Economics, Statistics, Economics and Mathematics, Economics and Finance, or Economics and Statistics from a recognized institution",
+            "Master's degree in any of the following fields: Economics (Policy Management, Multilateral Trading Systems, Econometrics, Public Finance, Development, Environment, Health, Agriculture, International Trade and Finance, Cooperation and Human Development, Transport, Labour, Industrial), Statistics, Project Planning and Management, Philosophy in Economics, Public Policy, Economics of Development or Rural Economics from a recognized institution",
+            "Certificate in Senior Management Course from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "Served as an Economist for 8 years (Macroeconomic Planning matrix; other directorate matrices state 7-10 years cumulative, three of which in the grade of Senior Economist)",
+          "professional_body": null,
+          "duties": [
+            "Preparing national development plans, policies and strategies",
+            "Reviewing, updating and formulating macroeconomic strategies and programmes",
+            "Preparing policy briefs on macroeconomic issues",
+            "Preparing Country Position Papers and briefs on international economic partnerships",
+            "Managing South-South and Triangular Cooperation in Kenya"
+          ],
+          "progression_to": "Chief Economist (CSG 6)",
+          "salary": null,
+          "evidence": {"page": 27, "snippet": "Experience i. ServedasanEconomistfor8years"}
+        },
+        {
+          "grade": "Chief Economist",
+          "job_group_or_csg": "CSG 6",
+          "rank": 5,
+          "entry_requirements": [
+            "Bachelor's degree in any of the following fields: Economics, Statistics, Economics and Mathematics, Economics and Finance, or Economics and Statistics from a recognized institution",
+            "Master's degree in any of the fields: Economics, Economic Policy Management, Multilateral Trading Systems, Econometrics, Public Finance, Development, Environmental Economics, Health Economics, Agricultural Economics, Demography, International Economics, Economic Cooperation and Human Development, Transport Economics, Labour Economics, Industrial Economics, Energy Economics, Mining Economics, Petroleum Economics, Statistics, Project Planning and Management, Philosophy in Economics, Public Policy, Economics of Development, Economics of Rural Development, Monitoring and Evaluation or equivalent from a recognized institution",
+            "Certificate in a Leadership Programme from a recognized institution",
+            "Demonstrated a clear understanding of National development policies, goals and objectives and ability to integrate them into the Economic Planning function"
+          ],
+          "experience": "Served in the economic planning field for a minimum of 10 years (Macroeconomic Planning matrix; other directorate matrices state 12 years)",
+          "professional_body": null,
+          "duties": [
+            "Preparing national and sectoral development plans, policies, sessional papers, strategies and programmes",
+            "Implementing regional and international economic partnerships frameworks/programmes",
+            "Preparing status of the economy reports and co-convening the Macro Working Group",
+            "Conducting Mid-Term Review of Medium-Term Plans"
+          ],
+          "progression_to": "Director, Planning (CSG 5)",
+          "salary": null,
+          "evidence": {"page": 28, "snippet": "Servedintheeconomicplanningfieldforaminimumof10years"}
+        },
+        {
+          "grade": "Director, Planning",
+          "job_group_or_csg": "CSG 5",
+          "rank": 6,
+          "entry_requirements": [
+            "Bachelor's degree in any of the following fields: Economics, Statistics, Economics and Mathematics, Economics and Finance, or Economics and Statistics from a recognized institution",
+            "Master's degree in any of the fields: Economics, Economic Policy Management, Multilateral Trading Systems, Econometrics, Public Finance, Development, Environmental Economics, Health Economics, Agricultural Economics, Demography, International Economics, Economic Cooperation and Human Development, Transport Economics, Labour Economics, Industrial Economics, Energy Economics, Mining Economics, Petroleum Economics, Statistics, Project Planning and Management, Philosophy in Economics, Public Policy, Economics of Development, Economics of Rural Development, Monitoring and Evaluation or equivalent from a recognized institution",
+            "Certificate in Project Management, Negotiating Skills or Performance Management",
+            "Certificate in Leadership Programme from a recognized institution",
+            "Must demonstrate leadership and managerial capability, professional competence and a clear understanding of National development policies, goals and objectives"
+          ],
+          "experience": "Served in the economic planning field for fifteen (15) years, two of which at a senior level (Macroeconomic Planning matrix; the Monitoring and Evaluation matrix states thirteen (13) years, three in a Senior position)",
+          "professional_body": null,
+          "duties": [
+            "Guiding preparation of national and sectoral development plans, policies, sessional papers, strategies and programmes and tracking their implementation",
+            "Coordinating preparation of status of economy reports",
+            "Spearheading economic research, modelling and forecasting",
+            "Co-convening the macro working group and various MTEF sectors in the annual budgetary preparation process",
+            "Supervising, developing and managing staff in the Directorate"
+          ],
+          "progression_to": "Secretary, Planning (CSG 4)",
+          "salary": null,
+          "evidence": {"page": 29, "snippet": "Must have served in theeconomicplanningfield forfifteen15 years2of which shouldbe at a senior level"}
+        },
+        {
+          "grade": "Secretary, Planning",
+          "job_group_or_csg": "CSG 4",
+          "rank": 7,
+          "entry_requirements": [
+            "A Bachelor's degree in any of the following disciplines: Economics, Statistics, Economics and Mathematics, Economics and Finance, or Economics and Statistics from a University recognized in Kenya",
+            "Master's degree in any of the fields: Economics, Economic Policy Management, Multilateral Trading Systems, Econometrics, Public Finance, Development, Environmental Economics, Health Economics, Agricultural Economics, Demography, International Economics, Economic Cooperation and Human Development, Transport Economics, Labour Economics, Industrial Economics, Energy Economics, Mining Economics, Petroleum Economics, Statistics, Project Planning and Management, Philosophy in Economics, Public Policy, Economics of Development, Economics of Rural Development, Monitoring and Evaluation or equivalent from a recognized institution",
+            "Training in Strategic Leadership",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results",
+            "Demonstrated a clear understanding of national development policies, goals and objectives and ability to integrate them into the economic planning function"
+          ],
+          "experience": "Served for a cumulative period of 20 years in the economic planning field, two of which in a top management/senior leadership position in the public sector",
+          "professional_body": null,
+          "duties": [
+            "Responsible to the Principal Secretary for the Economic Planning function and head of the technical directorates",
+            "Ensuring the formulation, review and implementation of national development planning policies, Sessional Papers, strategies and programmes",
+            "Steering the implementation of Medium-Term Plans (MTPs) and coordinating their Annual Progress Reports, mid-term and end-term reviews",
+            "Coordinating management of Public Investments",
+            "Supervising, managing and developing technical staff in the economist cadre"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 22, "snippet": "6.1EconomicPlanningSecretary ... Grade CSG4 ... Servedforacumulativeperiodof20yearsin theeconomic planning field"}
+        }
+      ]
+    }
+  ],
+  "notes": "This scanned 'Career_Booklet' is in fact the Career Progression Guidelines for the Economists Cadre (September 2020), not a general student guide, so the cadre ladder above is extracted rather than returning cadres=[]. The 2.4 grading structure table (pages 13-14) lists the seven designations with CSGs: Secretary, Planning 4; Director, Planning 5; Chief Economist 6; Principal Economist 7; Senior Economist 8; Economist I 9; Economist II 10; grades Economist I/II (CSG 9/10) form a common establishment. OCR is heavily glued and sometimes drops the CSG value for Economist I/II in later directorate matrices; the table and page 21/38 matrix (Economist I 'Grade CSG9') support CSG 9. Experience requirements differ between directorate matrices (Senior Economist 3-4 years in grade; Principal Economist 7-10 years; Chief Economist 10-12 years; Director 13-15 years) and were not reconciled by the document; the first full ladder (Macroeconomic Planning and International Economic Partnerships Directorate, 6.2, pages 23-29) is used as the primary source. Several OCR sections are truncated mid-line (e.g. Senior Economist experience 'Served in the position of Economist I for...'). The document carries editor comment markers ('Commented[WM1]', 'Commented[up2]', 'Commented[up4]', 'Commented[up6]: Not clear', 'PSC to provide') and blank placeholder sections (5.1 Broad Classifications, 5.3 Key Duties, 5.4 Performance Appraisal Frequency), indicating an un-finalized working draft. Approved by the Public Service Commission per section 2.10; effective date stated as the date of PSC approval. No salaries stated."
+}

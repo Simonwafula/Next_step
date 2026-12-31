@@ -1,0 +1,1852 @@
+{
+  "doc_id": "mps_technical_support_cadres_2026_draft",
+  "source_file": "/tmp/opencode/drive/by_content/2026_MPS_Technical_Support_Cadres_Career_Guidelines_DRAFT.pdf",
+  "title": "Career Guidelines for Technical and Support Cadres Administered by the State Department for Public Service and Human Capital Development",
+  "issuer": "State Department for Public Service and Human Capital Development (prepared), approved by the Public Service Commission",
+  "year": 2026,
+  "category": "career_guideline",
+  "page_count": 166,
+  "summary": "February 2026 career guidelines covering seven technical/support cadres administered by the State Department for Public Service and Human Capital Development: Human Capital Management and Development (Assistants and Officers, plus a Director General), Psychological Counsellors, Office Administrators and Assistants, Hospitality Services Personnel (Housekeeping Assistants, Cooks, Waiters, Hospitality Officers), Clerical Officers, Drivers, and Office Assistants. Each cadre section gives a grading structure with Civil Service Grades (CSG), conversion tables from old Job Groups, recognized qualifications, and job descriptions and appointment specifications per grade. The source file is labelled DRAFT; the cover states the guidelines are approved by the Public Service Commission, and the table of contents contains 'Error! Bookmark not defined.' entries, indicating a draft-stage document.",
+  "cadres": [
+    {
+      "name": "Human Capital Management and Development Assistant",
+      "sector": "Public Service / Human Resources",
+      "grades": [
+        {
+          "grade": "Human Capital Management & Development Assistant III",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Human Resource Management, Human Resource Development, Industrial Relations, Labour Relations or equivalent qualification from a recognized institution; OR Part I Certified Human Resource Professional (CHRP) from HRMPEB",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "IHRM membership applies at higher grades in this cadre",
+          "duties": [
+            "Processing human capital management matters including appointments, promotions and leave applications",
+            "Capturing and updating human capital data in Government human resource information systems",
+            "Drafting correspondences"
+          ],
+          "progression_to": "Human Capital Management & Development Assistant II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "I. HUMAN CAPITAL MANAGEMENT & DEVELOPMENT ASSISTANT III, CSG 12 ... This will be the entry and training grade for this cadre. ... (i) Diploma in Human Resource Management, Human Resource Development, Industrial Relations, Labour Relations or equivalent qualification from a recognized institution; OR Part I Certified Human Resource Professional (CHRP) from HRMPEB"}
+        },
+        {
+          "grade": "Human Capital Management & Development Assistant II",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for a cumulative period of three (3) years in the grade of Human Capital Management & Development Assistant III",
+            "Diploma in HRM/HRD/Industrial Relations/Labour Relations or Part I CHRP (HRMPEB)",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Processing human capital management matters including appointments and promotions",
+            "Capturing and updating human resource data in Government HR information systems",
+            "Drafting Ministerial Human Resource Advisory Committee Agenda",
+            "Processing appointments, salaries, leave and pension documents"
+          ],
+          "progression_to": "Human Capital Management & Development Assistant I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative period of three (3) years in the grade of Human Capital Management & Development Assistant III"}
+        },
+        {
+          "grade": "Human Capital Management & Development Assistant I",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of six (6) years in the Public Service, three (3) of which must have been in the grade of Human Capital Management & Development Assistant II",
+            "Diploma in HRM/HRD/Industrial Relations/Labour Relations or Part II CHRP (HRMPEB)",
+            "Proficiency in computer applications",
+            "Shown merit and ability"
+          ],
+          "experience": "6 years in Public Service, 3 in the previous grade",
+          "professional_body": null,
+          "duties": [
+            "Verifying information relating to recruitment, appointment, transfers, training and development, discipline, establishment and complement control",
+            "Implementing human resource management and development decisions",
+            "Verifying human resource data in Government HRIS",
+            "Processing pension documents"
+          ],
+          "progression_to": "Senior Human Capital Management & Development Assistant, CSG 9",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative period of six (6) years in the Public Service, three (3) of which must have been in the grade of Human Capital Management & Development Assistant II"}
+        },
+        {
+          "grade": "Senior Human Capital Management & Development Assistant",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for a cumulative period of nine (9) years in the Public Service, three (3) of which should have been in the grade of Human Capital Management & Development Assistant I",
+            "Diploma in HRM/HRD/Industrial Relations/Labour Relations or Part II CHRP (HRMPEB)",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks",
+            "Membership to the IHRM",
+            "Proficiency in computer applications",
+            "Shown merit and ability"
+          ],
+          "experience": "9 years in Public Service, 3 in the previous grade",
+          "professional_body": "Institute of Human Resource Management (IHRM)",
+          "duties": [
+            "Preparing cases for the Ministerial HRM Advisory Committee and the HRD Committee",
+            "Verifying information relating to recruitment, appointments, transfers, training, discipline and establishment",
+            "Verifying human resource data in HRIS and verifying pension documents",
+            "May head a Human Capital Management and Development section"
+          ],
+          "progression_to": "Principal Human Capital Management & Development Assistant, CSG 8",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative period of nine (9) years in the Public Service, three (3) of which should have been in the grade of Human Capital Management & Development Assistant I; ... (iv) Membership to the IHRM"}
+        },
+        {
+          "grade": "Principal Human Capital Management & Development Assistant",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "Served for a cumulative period of twelve (12) years in the public service, three (3) of which should have been in the grade of Senior Human Capital Management & Development Assistant",
+            "Higher Diploma in HRM/Industrial Relations/Labour Relations or Part III CHRP (HRMPEB)",
+            "Certificate in Supervisory skills lasting not less than two (2) weeks",
+            "Proficiency in computer applications; member of IHRM",
+            "Demonstrated administrative and professional competence required at this level"
+          ],
+          "experience": "12 years in public service, 3 in the previous grade",
+          "professional_body": "IHRM",
+          "duties": [
+            "Participating in planning of human resource management and development activities including recruitment, appointment, promotion, discipline",
+            "Management of Government human resource information systems",
+            "Payroll management",
+            "Preparing agenda and minutes for the Ministerial HRM Advisory Committee and HRD Committee"
+          ],
+          "progression_to": "Senior Principal Human Capital Management & Development Assistant, CSG 7",
+          "salary": null,
+          "evidence": {"page": 21, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative period of twelve (12) years in the public service, three (3) of which should have been in the grade of Senior Human Capital Management & Development Assistant"}
+        },
+        {
+          "grade": "Senior Principal Human Capital Management & Development Assistant",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "Served for a cumulative period of fifteen (15) years, three (3) of which should have been at the level of Principal Human Capital Management and Development Assistant",
+            "Higher Diploma in HRM/Industrial Relations/Labour Relations or Part III CHRP (HRMPEB)",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks",
+            "Proficiency in computer applications; member of IHRM",
+            "Demonstrated administrative and professional competence"
+          ],
+          "experience": "15 years, 3 in the previous grade",
+          "professional_body": "IHRM",
+          "duties": [
+            "Participating in planning of human resource management and development activities",
+            "Management of Government human resource information systems",
+            "Payroll management",
+            "Preparing agenda and minutes for Ministerial HR committees",
+            "May head a Human Capital Management and Development section"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "VI. SENIOR PRINCIPAL HUMAN CAPITAL MANAGEMENT & DEVELOPMENT ASSISTANT, CSG 7 ... For appointment to this grade, an officer must have: (i) Served for cumulative period of fifteen (15) years, three (3) of which should have been at the level of Principal Human Capital Management and Development Assistant"}
+        }
+      ]
+    },
+    {
+      "name": "Human Capital Management and Development Officer",
+      "sector": "Public Service / Human Resources",
+      "grades": [
+        {
+          "grade": "Human Capital Management and Development Officer",
+          "job_group_or_csg": "CSG 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Human Resource Management, Human Resource Development, Human Resource Planning, Labour Relations or equivalent; OR Bachelor's degree in Business Administration, Education, Psychology, Counselling, Public Policy, Economics or equivalent PLUS Diploma in HRM/HRD/Industrial Relations/Labour Relations or Part II CHRP (HRMPEB)",
+            "Proficiency in Computer applications",
+            "Member of IHRM"
+          ],
+          "experience": null,
+          "professional_body": "Institute of Human Resource Management (IHRM)",
+          "duties": [
+            "Verifying information relating to recruitment, appointments, promotions, transfers and HRM information systems",
+            "Implementing human resource management decisions within existing rules",
+            "Collecting and collating data for assessing training needs",
+            "Preparing training projections and committee agenda/minutes"
+          ],
+          "progression_to": "Senior Human Resource Management and Development Officer, CSG 9",
+          "salary": null,
+          "evidence": {"page": 24, "snippet": "For appointment to this grade, a candidate must have: (i) Bachelor's degree in Human Resource Management, Human Resource Development, Human Resource Planning, Labour Relations or equivalent qualification from a recognized institution; ... (iii) Proficiency in Computer applications. (iv) Member of IHRM"}
+        },
+        {
+          "grade": "Senior Human Resource Management and Development Officer",
+          "job_group_or_csg": "CSG 9",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Human Capital Management and Development Officer for a minimum period of three (3) years",
+            "Bachelor's degree in HRM/HRD/HR Planning/Labour Relations; OR a Bachelor's degree in Business Administration, Education, Law, Psychology, Counselling, Sociology, Political Science/Government, Public Policy, Anthropology, Economics PLUS Diploma in HRM or Part II CHRP (HRMPEB)",
+            "Membership to IHRM in good standing",
+            "Proficiency in Computer applications"
+          ],
+          "experience": "3 years",
+          "professional_body": "IHRM",
+          "duties": [
+            "Initiating action on HR services in appointment, promotion, payroll management, discipline, pensions, establishment and complement control",
+            "Preparing reports on implementation of Performance Management Systems",
+            "Participating in training needs assessment and preparing training plans",
+            "May head a Human Capital Management and Development section"
+          ],
+          "progression_to": "Principal Human Capital Management and Development Officer, CSG 8",
+          "salary": null,
+          "evidence": {"page": 25, "snippet": "For appointment to this grade, an officer must have: (i) Served in the grade of Human Capital Management and Development Officer for a minimum period of three (3) year; ... (iv) Membership to IHRM and in good standing"}
+        },
+        {
+          "grade": "Principal Human Capital Management and Development Officer",
+          "job_group_or_csg": "CSG 8",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of six (6) years in the public service, three (3) of which must have been at the grade of Senior Human Capital Management and Development Officer",
+            "Bachelor's degree in HRM/HRD/HR Planning/Labour Relations; OR a relevant Bachelor's degree PLUS Diploma in HRM or Part II CHRP (HRMPEB)",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks",
+            "Membership to IHRM in good standing",
+            "Proficiency in computer applications"
+          ],
+          "experience": "6 years in public service, 3 in previous grade",
+          "professional_body": "IHRM",
+          "duties": [
+            "Analyzing human resource management and development data from State Departments and Agencies",
+            "Analyzing staffing levels, succession planning and staff career progression",
+            "Ensuring correct interpretation and implementation of HR regulations, labour laws and statutes",
+            "Managing the human resource information systems; coordinating training programmes"
+          ],
+          "progression_to": "Assistant Director, Human Capital Management and Development, CSG 7",
+          "salary": null,
+          "evidence": {"page": 27, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative period of six (6) years in the public service, three (3) of which must have been at the grade of Senior Human Capital Management and Development Officer"}
+        },
+        {
+          "grade": "Assistant Director, Human Capital Management and Development",
+          "job_group_or_csg": "CSG 7",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for a cumulative period of nine (9) years in the Public Service, three (3) of which should have been at the grade of Principal Human Capital Management and Development Officer",
+            "Bachelor's degree in HRM/HRD/HR Planning/Labour Relations; OR a relevant Bachelor's degree PLUS Diploma in HRM or CHRP (K) from HRMPEB",
+            "Master Degree",
+            "Membership to IHRM in good standing",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years in Public Service, 3 in previous grade",
+          "professional_body": "IHRM",
+          "duties": [
+            "Interpretation of regulations relating to the human capital management and development function",
+            "Analyzing reports on human resource, training and development matters and initiating proposals",
+            "Coordinating implementation of technical training and capacity building programmes",
+            "Administering the medical, mortgage, car loan and pension schemes"
+          ],
+          "progression_to": "Deputy Director, Human Capital Management and Development, CSG 6",
+          "salary": null,
+          "evidence": {"page": 30, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative period of nine (9) years in the Public Service, three (3) of which should have been at the grade of Principal Human Capital Management and Development Officer ... (iv) Master Degree"}
+        },
+        {
+          "grade": "Deputy Director, Human Capital Management and Development",
+          "job_group_or_csg": "CSG 6",
+          "rank": 5,
+          "entry_requirements": [
+            "Served for a cumulative period of twelve (12) years in the public service, three (3) of which should have been at grade of Assistant Director, Human Capital Management and Development",
+            "Bachelor's degree in HRM/HRD/HR Planning/Labour Relations; OR a relevant Bachelor's degree PLUS Diploma in HRM or CHRP (K) from HRMPEB",
+            "Masters Degree",
+            "Membership to IHRM in good standing",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years in public service, 3 in previous grade",
+          "professional_body": "IHRM",
+          "duties": [
+            "Innovating and designing human capital management and development strategies and translating them to policies",
+            "Negotiating agreements with labour unions and monitoring their implementation; ensuring compliance with labour laws",
+            "Coordinating in-service training and forecasting human resource development requirements",
+            "Payroll management including auditing"
+          ],
+          "progression_to": "Director, Human Capital Management and Development, CSG 5",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative period of twelve (12) years in the public service', three (3) of which should have been at grade of Assistant Director, Human Capital Management and Development ... (iv) Masters Degree"}
+        },
+        {
+          "grade": "Director, Human Capital Management and Development",
+          "job_group_or_csg": "CSG 5",
+          "rank": 6,
+          "entry_requirements": [
+            "Served for a cumulative period of fifteen (15) years in public service, three (3) of which should have been at the grade of Deputy Director, Human Capital Management and Development",
+            "Bachelor's degree in HRM/HRD/HR Planning/Labour Relations; OR a relevant Bachelor's degree PLUS Diploma in HRM",
+            "Certified Human Resource Practitioner of Kenya (CHRP-K) or recognized equivalent",
+            "Master's degree in HRM, HRD, HR Planning, Industrial Relations, Education, Public Administration, Business Administration, Counselling Psychology, Economics or relevant equivalent",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Membership to IHRM in good standing"
+          ],
+          "experience": "15 years in public service, 3 in previous grade",
+          "professional_body": "IHRM / CHRP-K",
+          "duties": [
+            "Head of human capital services function in a Ministry/State Department",
+            "Advising the Public Service on career and succession management, human resource planning and optimal utilization of human resources",
+            "Coordinating implementation of performance management systems and the Competency Framework",
+            "Overseeing preparation of training projections and plans and payroll management"
+          ],
+          "progression_to": "Senior Director, Human Capital (Development/Management), CSG 4",
+          "salary": null,
+          "evidence": {"page": 36, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative period of fifteen (15) years in public service', three (3) of which should have been at the grade of Deputy Director, Human Capital Management and Development"}
+        },
+        {
+          "grade": "Senior Director, Human Capital Development",
+          "job_group_or_csg": "CSG 4",
+          "rank": 7,
+          "entry_requirements": [
+            "Served for a cumulative at least fifteen (15) years, three (3) of which should have been in grade of Director, Human Capital Development or comparable and relevant position",
+            "Bachelor's degree in HRM, HRD, HR Planning, Business Administration, Education, Sociology, Political Science/Government, Anthropology, Economics, Labour Relations or other relevant Social Science",
+            "Master's degree in HRM, HRD, HR Planning, Industrial Relations, Labour Relations, Public Policy, Project Planning & Management, Education, Public Administration, Business Administration, Counseling Psychology, Economics or equivalent",
+            "Certified Human Resource Practitioner of Kenya (CHRP-K) or equivalent",
+            "Certificate in Leadership/Governance Course lasting not less than six (6) weeks",
+            "Practicing member in good standing of a professional body of Human Resource recognized by law",
+            "Meets the requirements of Chapter Six of the Constitution of Kenya"
+          ],
+          "experience": "15 years, 3 in previous grade",
+          "professional_body": "Human resource professional body recognized by law (CHRP-K)",
+          "duties": [
+            "Heading the Human Capital Development Directorate, answerable to the Director General",
+            "Formulating, reviewing and interpreting human capital development policies, procedures, standards and strategies",
+            "Authorization of public service training; development and maintenance of skills inventory",
+            "Monitoring, evaluation and auditing the impact of human capital development activities"
+          ],
+          "progression_to": "Director General, Human Capital Management, CSG 3",
+          "salary": null,
+          "evidence": {"page": 38, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative at least fifteen (15) years, three (3) of which should have been in grade of Director, Human Capital Development or in a comparable and relevant position in the Public Service"}
+        },
+        {
+          "grade": "Senior Director, Human Capital Management",
+          "job_group_or_csg": "CSG 4",
+          "rank": 8,
+          "entry_requirements": [
+            "Served for a cumulative period of eighteen (18) years in the Public Service, three (3) of which should have been in at the level of Director, Human Resource Management and Development",
+            "Bachelor's degree in HRM, HRD, HR Planning, Business Administration, Education, Sociology, Political Science/Government, Anthropology, Economics, Labour Relations or relevant Social Science",
+            "Master's degree in HRM, HRD, HR Planning, Industrial Relations, Labour Relations, Public Policy, Project Planning & Management, Education, Public Administration, Business Administration, Counseling Psychology, Economics or equivalent",
+            "Certified Human Resource Practitioner of Kenya (CHRP-K) or equivalent",
+            "Certificate in Leadership Course lasting not less than six (6) weeks",
+            "Practicing member in good standing of a professional body of Human Resource recognized by law",
+            "Meets the requirements of Chapter Six of the Constitution"
+          ],
+          "experience": "18 years in Public Service, 3 in previous grade",
+          "professional_body": "Human resource professional body recognized by law (CHRP-K)",
+          "duties": [
+            "Heading the Human Resource Management Technical Support and Administration Directorate",
+            "Providing overall policy direction in the Human Resource Management function in the MDACs",
+            "Providing advisory role on staff rationalization and staffing levels on cadres administered by the State Department",
+            "Benchmarking with regional and international bodies on HR management and development"
+          ],
+          "progression_to": "Director General, Human Capital Management, CSG 3",
+          "salary": null,
+          "evidence": {"page": 40, "snippet": "For appointment to this grade, an officer must have: (i) Served for cumulative period of eighteen (18) years in the Public Service, three (3) of which should have been in at the level of Director, Human Resource Management and Development"}
+        },
+        {
+          "grade": "Director General, Human Capital Management",
+          "job_group_or_csg": "CSG 3",
+          "rank": 9,
+          "entry_requirements": [
+            "Served for a cumulative period of twenty-one (21) years in the Public Service, five (5) of which should have been in a relevant senior management position",
+            "Bachelor's degree in HRM, HRD, HR Planning, Business Administration, Education, Sociology, Political Science/Government, Anthropology, Economics, Labour Relations, Counselling Psychology or relevant equivalent",
+            "Master's degree from a recognized institution preferably in HRM, HRD, HR Planning, Industrial Relations, Education, Public Administration, Public Policy, Project Planning & Management, Business Administration, Counselling Psychology or equivalent",
+            "Certified Human Resource Practitioner of Kenya (CHRP-K) or recognized equivalent",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Membership to a professional body where applicable and in good standing",
+            "Met the requirements of Chapter Six (6) of the Constitution"
+          ],
+          "experience": "21 years in the Public Service, 5 in senior management",
+          "professional_body": "CHRP-K / professional body where applicable",
+          "duties": [
+            "Responsible to the Principal Secretary for overall management and coordination of Human Capital Services",
+            "Providing strategic direction and leadership in HRM, HRD, counselling and wellness services in the Public Service",
+            "Administering Government shared services cadres including HCM Officers/Assistants, Office Administrative Services Personnel, Hospitality Personnel, Clerical Officers, Drivers, Office Assistants and Gardeners",
+            "Spearheading management of employee relations including CBAs with the Union of Kenya Civil Servants"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 43, "snippet": "For appointment to this grade, an officer must have: - (i) Served for cumulative period of twenty-one (21) years in the Public Service, five (5) of which should have been in a relevant senior management position"}
+        }
+      ]
+    },
+    {
+      "name": "Psychological Counsellor",
+      "sector": "Public Service / Counselling and Wellness",
+      "grades": [
+        {
+          "grade": "Psychological Counsellor I",
+          "job_group_or_csg": "CSG 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Counselling, Counseling Psychology, Psychology (Counselling) or relevant equivalent; OR Bachelor's Degree in Psychology plus a Diploma in Counselling Psychology or equivalent",
+            "Valid practicing license from the Counsellors and Psychologists Board",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Counsellors and Psychologists Board (valid practicing license)",
+          "duties": [
+            "Undertaking initial client assessment",
+            "Administering counselling contract and conducting individual counselling sessions",
+            "Developing psychological explanation of client issues",
+            "Referring clients to specialists; documenting counselling records"
+          ],
+          "progression_to": "Senior Psychological Counsellor, CSG 9",
+          "salary": null,
+          "evidence": {"page": 47, "snippet": "I. PSYCHOLOGICAL COUNSELOR I, CSG 10 ... This is the entry and training grade for this cadre. ... (ii) Valid practicing license from the Counsellors and Psychologists Board"}
+        },
+        {
+          "grade": "Senior Psychological Counsellor",
+          "job_group_or_csg": "CSG 9",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Psychological Counsellor I or comparable and relevant position for a minimum period of three (3) years",
+            "Bachelor's Degree in Counselling/Counselling Psychology/Psychology (Counselling); OR Bachelor's in Psychology plus Diploma in Counselling Psychology",
+            "Membership to a relevant professional body in good standing",
+            "Valid practicing license from the Counsellors and Psychologists Board",
+            "Certificate in Psychological Debriefing Course lasting not less than two (2) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "3 years",
+          "professional_body": "Counsellors and Psychologists Board; relevant professional body",
+          "duties": [
+            "Providing individual, group or families counselling services",
+            "Developing appropriate psychological counselling therapeutic and treatment plans",
+            "Assessing and evaluating individuals' issues using counselling skills, methods and techniques"
+          ],
+          "progression_to": "Principal Psychological Counsellor, CSG 8",
+          "salary": null,
+          "evidence": {"page": 49, "snippet": "For appointment to this grade, an officer must have: (i) Served in the grade of Psychological Counsellor I or in a comparable and relevant position in the Public Service for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Principal Psychological Counsellor",
+          "job_group_or_csg": "CSG 8",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in a cumulative period of six (6) years in the Public Service, three (3) of which should have been in the grade of Senior Psychological Counsellor",
+            "Bachelor's Degree in Counselling/Counselling Psychology/Psychology (Counselling); OR Bachelor's in Psychology plus Diploma in Counselling Psychology",
+            "Membership to a relevant professional body in good standing",
+            "Valid practicing license from the Counsellors and Psychologists Board",
+            "Certificate in Psychological Debriefing (min 2 weeks); Certificate in Counselor Supervision Course (min 2 weeks); Certificate in Senior Management Course (min 4 weeks)"
+          ],
+          "experience": "6 years in Public Service, 3 in previous grade",
+          "professional_body": "Counsellors and Psychologists Board; relevant professional body",
+          "duties": [
+            "Providing individual, group, families and trauma counseling services",
+            "Conducting psychological counselling research and providing consultancy services",
+            "Coordinating psychological counselling programmes and activities"
+          ],
+          "progression_to": "Assistant Director, Counselling & Wellness Services, CSG 7",
+          "salary": null,
+          "evidence": {"page": 50, "snippet": "For appointment to this grade, an officer must have: (i) Served in a cumulative period of six (6) years in the Public Service, three (3) of which should have been in the grade of Senior Psychological Counsellor"}
+        },
+        {
+          "grade": "Assistant Director, Counselling & Wellness Services",
+          "job_group_or_csg": "CSG 7",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in a cumulative period of nine (9) years in the Public Service, three (3) of which should have been in the grade of Principal Psychological Counsellor",
+            "Bachelor's Degree in Counselling/Counselling Psychology/Psychology (Counselling); OR Bachelor's Degree in Psychology",
+            "Master's Degree in Counselling Psychology or relevant equivalent",
+            "Certificate in Senior Management Course (min 4 weeks); Certificate in Counsellor Supervision Course (min 2 weeks)",
+            "Membership to a relevant professional body in good standing",
+            "Valid practicing license from the Counsellors and Psychologists Board"
+          ],
+          "experience": "9 years in Public Service, 3 in previous grade",
+          "professional_body": "Counsellors and Psychologists Board; relevant professional body",
+          "duties": [
+            "Developing and implementing psychological counselling policies, standards, guidelines and programmes",
+            "Providing counsellor supervision to psychological counsellors",
+            "Coordinating psychological counselling programmes, research and consultancy services"
+          ],
+          "progression_to": "Deputy Director, Counselling & Wellness Services, CSG 6",
+          "salary": null,
+          "evidence": {"page": 52, "snippet": "For appointment to this grade, an officer must have: (i) Served in a cumulative period of nine (9) years in the Public Service, three (3) of which should have been in the grade of Principal Psychological Counsellor ... (iii) Master's Degree in Counselling Psychology or in a relevant and equivalent qualification"}
+        },
+        {
+          "grade": "Deputy Director, Counselling & Wellness Services",
+          "job_group_or_csg": "CSG 6",
+          "rank": 5,
+          "entry_requirements": [
+            "Served for a cumulative of twelve (12) years in the Public Service, three (3) of which should have been in the grade of Assistant Director, Counselling and Wellness Services",
+            "Bachelor's Degree in Counselling/Counselling Psychology/Psychology (Counselling); OR Bachelor's Degree in Psychology",
+            "Master's Degree in Counselling Psychology or relevant equivalent",
+            "Certificate in Strategic Leadership Development Programme (min 6 weeks); Counsellor Supervision Course (min 2 weeks); Psychological Debriefing Course (min 2 weeks)",
+            "Membership to a relevant professional body in good standing; valid practicing license"
+          ],
+          "experience": "12 years in Public Service, 3 in previous grade",
+          "professional_body": "Counsellors and Psychologists Board; relevant professional body",
+          "duties": [
+            "Developing, implementing, reviewing and interpreting psychological counseling policies, standards, guidelines and programmes",
+            "Coordinating implementation of psychological counseling and wellness programmes",
+            "Undertaking counsellor supervision and evaluating therapeutic and treatment plans"
+          ],
+          "progression_to": "Director, Counselling & Wellness Services, CSG 5",
+          "salary": null,
+          "evidence": {"page": 53, "snippet": "For appointment to this grade, an officer must have: - (i) Served for a cumulative of twelve (12) years in the Public three (3) of which should have been in the grade of Assistant Director, Counselling and Wellness Services"}
+        },
+        {
+          "grade": "Director, Counselling & Wellness Services",
+          "job_group_or_csg": "CSG 5",
+          "rank": 6,
+          "entry_requirements": [
+            "Served for a cumulative fifteen years (15) in the Public Service, three (3) of which should have been in the grade of Deputy Director, Counselling and Wellness Services",
+            "Bachelor's Degree in Counselling/Counselling Psychology/Psychology (Counselling); OR Bachelor's Degree in Psychology",
+            "Master's Degree in Counselling Psychology or equivalent",
+            "Certificate in Strategic Leadership Development Programme (min 6 weeks); Counselling supervision (min 2 weeks); Diploma in Counsellor Supervision",
+            "Membership to a relevant professional body in good standing; valid practicing license from the Counsellors and Psychologists Board"
+          ],
+          "experience": "15 years in Public Service, 3 in previous grade",
+          "professional_body": "Counsellors and Psychologists Board; relevant professional body",
+          "duties": [
+            "Coordinating policies, strategies, guidelines and standards on workplace counselling and wellness, HIV and AIDS, and substance use",
+            "Managing the Public Service Psychological Assessment Centre",
+            "Overseeing Psychological First Aid and trauma counselling during disasters/crises"
+          ],
+          "progression_to": "Senior Director, Counselling & Wellness Services, CSG 4",
+          "salary": null,
+          "evidence": {"page": 56, "snippet": "For appointment to this grade, an officer must have: - (i) Served for a cumulative fifteen years (15) in the Public Service, three (3) of which should have been in the grade of Deputy Director, Counselling and Wellness Services"}
+        },
+        {
+          "grade": "Senior Director, Counselling & Wellness Services",
+          "job_group_or_csg": "CSG 4",
+          "rank": 7,
+          "entry_requirements": [
+            "Served for a cumulative period of eighteen (18) years in the Public Service, three (3) of which should have been in the grade of Director, Counselling and Wellness Services",
+            "Bachelor's Degree in Counselling/Counselling Psychology/Psychology (Counselling); OR Bachelor's Degree in Psychology",
+            "Master's Degree in Counselling Psychology or relevant equivalent",
+            "Certificate in Strategic Leadership Development Programme (min 6 weeks); Diploma in Counselor Supervision",
+            "Membership to a relevant professional body in good standing; valid practicing license",
+            "Met the requirements of Chapter six (6) of Constitution"
+          ],
+          "experience": "18 years in Public Service, 3 in previous grade",
+          "professional_body": "Counsellors and Psychologists Board; relevant professional body",
+          "duties": [
+            "Initiating development, implementation and review of policies, strategies, guidelines and standards on workplace counselling and wellness",
+            "Overseeing implementation of the Kenya Mental Health Policy and Kenya Mental Health Action Plan in the Public Service",
+            "Overseeing establishment of the Public Service Psychological Assessment Centre"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 58, "snippet": "For appointment to this grade, an officer must have: - (i) Served for a cumulative period of eighteen (18) years in the Public Service, three (3) of which should have been in the grade of Director, Counselling and Wellness Services"}
+        }
+      ]
+    },
+    {
+      "name": "Office Administrator / Office Administrative Assistant",
+      "sector": "Public Service / Office Administrative Services",
+      "grades": [
+        {
+          "grade": "Assistant Office Administrator III",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Secretarial Studies from a recognised institution; OR Business Education Single and Group Certificates (BES & GC) from KNEC (Typewriting III 50 w.p.m./Computerized Document Processing III; Shorthand III 100 w.p.m.; Business English III/Communications Skills II; Office Practice II/Office Procedures II; Secretarial Duties II; Commerce II; Office Management III/Office Administration and Management III)",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Membership to a relevant professional body for Office Administrative Services Personnel (required from the next grade up)",
+          "duties": [
+            "Taking oral dictation and transcribing; word and data processing; managing e-office",
+            "Ensuring security of office records, documents and equipment; maintaining filing system",
+            "Operating office equipment; managing office protocol; handling telephone calls and appointments"
+          ],
+          "progression_to": "Assistant Office Administrator II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 66, "snippet": "For appointment to this grade, a candidate must have: (i) Diploma in Secretarial Studies from a recognised institution; OR Business Education Single and Group Certificates (BES & GC) from the Kenya National Examinations Council"}
+        },
+        {
+          "grade": "Assistant Office Administrator II",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Assistant Office Administrator III for a minimum period of three (3) years at CSG 12 in the Public Service",
+            "Diploma in Secretarial Studies OR BES & GC from KNEC as listed",
+            "Certificate in Public Relations and Customer Care Course lasting not less than two (2) weeks from the Kenya School of Government",
+            "Proficiency in computer applications; membership to the relevant professional body"
+          ],
+          "experience": "3 years",
+          "professional_body": "Professional body for Office Administrative Services Personnel",
+          "duties": [
+            "Taking oral dictation; word and data processing; managing e-office",
+            "Establishing and monitoring procedures for record keeping of correspondence and file movements",
+            "Managing office protocol; ensuring security of office records including classified materials"
+          ],
+          "progression_to": "Office Administrative Personnel I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 67, "snippet": "For appointment to this grade, an officer must have: (i) Served in the grade of Assistant Office Administrator III for a minimum period of three (3) years at CSG 12 in the Public Service"}
+        },
+        {
+          "grade": "Office Administrative Personnel I",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of six (6) years, three (3) of which must have been in the grade of CSG 11 in the Public Service",
+            "Diploma in Secretarial Studies OR BES & GC Stages II and III from KNEC as listed",
+            "Certificate in Public Relations and Customer Care Course (min 2 weeks) from KSG",
+            "Proficiency in computer applications; membership to a professional body for Office Administrative Services Personnel"
+          ],
+          "experience": "6 years, 3 in the previous grade",
+          "professional_body": "Professional body for Office Administrative Services Personnel",
+          "duties": [
+            "Taking oral dictation; managing e-office; word and data processing",
+            "Preparing responses to simple routine correspondence; managing petty cash",
+            "Ensuring security, integrity and confidentiality of data"
+          ],
+          "progression_to": "Senior Assistant Office Administrator, CSG 9",
+          "salary": null,
+          "evidence": {"page": 68, "snippet": "For appointment to this grade, an officer must have: (i) Served for a cumulative period of six (6) years, three (3) of which must have been in the grade of CSG 11 in the Public Service"}
+        },
+        {
+          "grade": "Senior Assistant Office Administrator",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for a cumulative period of nine (9) years, three (3) of which must have been at CSG 10 or a comparable and relevant position in the wider Public Service or Private Sector",
+            "Diploma in Secretarial Studies OR BES & GC Stages I, II and III from KNEC as listed",
+            "Certificate in Public Relations and Customer Care Course (min 2 weeks) and Certificate in Supervisory Skills Development Course (min 2 weeks) from KSG",
+            "Proficiency in computer applications; membership to a professional body"
+          ],
+          "experience": "9 years, 3 in previous grade",
+          "professional_body": "Professional body for Office Administrative Services Personnel",
+          "duties": [
+            "Taking oral dictation; managing e-office; coordinating schedules of meetings",
+            "Preparing responses to simple routine correspondence; managing petty cash",
+            "Ensuring security, integrity and confidentiality of data"
+          ],
+          "progression_to": "Principal Assistant Office Administrator, CSG 8",
+          "salary": null,
+          "evidence": {"page": 70, "snippet": "For appointment to this grade, an officer must have: (a) Served for a cumulative period of nine (9) years, three (3) of which must have been at CSG 10 or a comparable and relevant position in the wider Public Service or Private Sector"}
+        },
+        {
+          "grade": "Principal Assistant Office Administrator",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "Served for a cumulative period of twelve (12) years, three (3) of which must have been at CSG 9 or a comparable and relevant position in the wider Public Service or Private Sector",
+            "Diploma in Secretarial Studies OR BES & GC Stages I, II and III from KNEC (Shorthand III minimum 120 w.p.m. listed)",
+            "Certificate in Management Course for Office Administrators or Secretarial Management Course (min 4 weeks, KSG); Supervisory Skills Development Course (min 2 weeks)",
+            "Essentials of Counselling in the Public Service (min 2 weeks); Mentorship Programme for Office Administrative Services Personnel (min 2 weeks)",
+            "Proficiency in computer applications; membership to a professional body",
+            "Demonstrated professional competence in office administrative services"
+          ],
+          "experience": "12 years, 3 in previous grade",
+          "professional_body": "Professional body for Office Administrative Services Personnel",
+          "duties": [
+            "Taking oral dictation; using e-office to research and process data",
+            "Handling customer inquiries and complaints; coordinating travel arrangements",
+            "Guiding and supervising other office administrative services personnel"
+          ],
+          "progression_to": "Senior Principal Office Administrative Personnel, CSG 7",
+          "salary": null,
+          "evidence": {"page": 71, "snippet": "For appointment to this grade, an officer must have: (i) Served for a cumulative period of twelve (12) years, three (3) of which must have been at CSG 9 or a comparable and relevant position in the wider Public Service or Private Sector"}
+        },
+        {
+          "grade": "Senior Principal Office Administrative Personnel",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "Served for a cumulative period of fifteen (15) years, three (3) of which must have been at CSG 8 or a comparable and relevant position in the wider Public Service or Private Sector",
+            "Higher Diploma in Secretarial Studies from a recognised institution",
+            "Certificate in Senior Management Course (min 4 weeks); Management Course for Office Administrators or Secretarial Management Course (min 4 weeks, KSG); Supervisory Skills Development Course (min 2 weeks, KSG)",
+            "Essentials of Counselling in the Public Service (min 2 weeks); Mentorship Programme for Office Administrative Services Personnel (min 2 weeks)",
+            "Proficiency in computer applications; membership to a professional body"
+          ],
+          "experience": "15 years, 3 in previous grade",
+          "professional_body": "Professional body for Office Administrative Services Personnel",
+          "duties": [
+            "Taking oral dictation; using e-office to research and process data",
+            "Carrying out research and developing reports; attending meetings and writing minutes",
+            "Preparing responses to correspondence in an executive office; overseeing office protocol and etiquette"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 74, "snippet": "For appointment to this grade, an officer must have: (i) Served for a cumulative period of fifteen (15) years, three (3) of which must have been at CSG 8 or a comparable and relevant position in the wider Public Service or Private Sector; (ii) Higher Diploma in Secretarial Studies from a recognised institution"}
+        },
+        {
+          "grade": "Office Administrator",
+          "job_group_or_csg": "CSG 10 (degree entry grade; grading table also lists Office Administrator II CSG 11 and I CSG 10)",
+          "rank": 7,
+          "entry_requirements": [
+            "Bachelor's Degree in Technology (Office Administration and Technology); Management and Office Administration; Business Office Management; Office and Information Management; or Secretarial Management and Administration; OR Bachelor's Degree in Social Sciences plus Diploma in Secretarial Studies",
+            "Proficiency in computer applications",
+            "Membership to a professional body for Office Administrative Services Personnel"
+          ],
+          "experience": null,
+          "professional_body": "Professional body for Office Administrative Services Personnel",
+          "duties": [
+            "Taking oral dictation; managing e-office; word and data processing",
+            "Preparing responses to simple routine correspondence; managing office protocol and etiquette",
+            "Managing petty cash; supervising office cleanliness"
+          ],
+          "progression_to": "Senior Office Administrator, CSG 9",
+          "salary": null,
+          "evidence": {"page": 75, "snippet": "For appointment to this grade, an officer must have: (i) Bachelors' Degree in Technology (Office Administration and Technology); Bachelors' Degree in Management and Office Administration; Bachelors' Degree in Business Office Management; Bachelors' Degree in Office and Information Management; and Bachelors' Degree in Secretarial Management and Administration; OR Bachelors' Degree in Social Sciences from a recognized institution plus Diploma in Secretarial Studies"}
+        },
+        {
+          "grade": "Senior Office Administrator",
+          "job_group_or_csg": "CSG 9",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of Office Administrator I for a period of three (3) of which must be in CSG 10 or a comparable and relevant position in the wider Public Service or Private Sector",
+            "Bachelor's degree as for Office Administrator OR Bachelor's in Social Sciences plus Diploma in Secretarial Studies (KNEC)",
+            "Certificate in Public Relations and Customer Care Course (min 2 weeks) and Supervisory Skills Development Course (min 2 weeks) from KSG",
+            "Membership to a professional body; Proficiency in computer applications"
+          ],
+          "experience": "3 years",
+          "professional_body": "Professional body for Office Administrative Services Personnel",
+          "duties": [
+            "Taking oral dictation; managing e-office; coordinating schedules of meetings and appointments",
+            "Preparing responses to routine correspondence",
+            "Guiding and supervising other office administrative services personnel"
+          ],
+          "progression_to": "Principal Office Administrator, CSG 8",
+          "salary": null,
+          "evidence": {"page": 76, "snippet": "For appointment to this grade, an officer must have: (i) Served in the grade of Office Administrator I for a period of three (3) of which must be in CSG 10 or a comparable and relevant position in the wider Public Service or Private Sector"}
+        },
+        {
+          "grade": "Principal Office Administrator",
+          "job_group_or_csg": "CSG 8",
+          "rank": 9,
+          "entry_requirements": [
+            "Served in the grade of Senior Office Administrator for a cumulative period of six (6) years, three (3) of which should be on CSG 9 in a comparable and relevant position in the Public Service",
+            "Bachelor's degree as for Office Administrator OR Bachelor's in Social Sciences plus Diploma in Secretarial Studies (KNEC)",
+            "Certificates: Public Relations and Customer Care (min 2 weeks), Supervisory Skills Development (min 2 weeks) from KSG; Management Course for Office Administrators or Secretarial Management Course (min 3 weeks)",
+            "Proficiency in computer applications; membership to a professional body"
+          ],
+          "experience": "6 years, 3 in previous grade",
+          "professional_body": "Professional body for Office Administrative Services Personnel",
+          "duties": [
+            "Using e-office to research and process data; handling customer inquiries and complaints",
+            "Coordinating travel arrangements and meeting schedules",
+            "Guiding and supervising other office administrative services personnel"
+          ],
+          "progression_to": "Assistant Director, Office Administrative Services, CSG 7",
+          "salary": null,
+          "evidence": {"page": 77, "snippet": "For appointment to this grade, an officer must have: (i) Served in the grade of Senior Office Administrator for cumulative period of six (6) years, three (3) of which should be on CSG 9 in a comparable and relevant position in the Public Service"}
+        },
+        {
+          "grade": "Assistant Director, Office Administrative Services",
+          "job_group_or_csg": "CSG 7",
+          "rank": 10,
+          "entry_requirements": [
+            "Served cumulative period of nine (9) years, three (3) of which should be in the grade of Principal Office Administrator in the Public Service",
+            "A Master's degree in any social sciences field from a recognised institution",
+            "Bachelor's degree in Office Administration/Management fields OR Bachelor's in Social Sciences plus Diploma in Secretarial Studies (KNEC)",
+            "Management Course for Office Administrators/Secretarial Management Course (min 3 weeks); Senior Management Course (min 4 weeks) from KSG",
+            "Essentials of Counselling in the Public Service (min 2 weeks); proficiency in computer applications; membership to a professional body"
+          ],
+          "experience": "9 years, 3 in previous grade",
+          "professional_body": "Professional body for Office Administrative Services Personnel",
+          "duties": [
+            "Carrying out research and developing reports; attending meetings and writing minutes",
+            "Overseeing office protocol and etiquette; guiding and supervising other office administrative services personnel",
+            "Preparing responses to correspondence"
+          ],
+          "progression_to": "Deputy Director, Office Administrative Services, CSG 6",
+          "salary": null,
+          "evidence": {"page": 79, "snippet": "For appointment to this grade, an officer must have: (i) Served cumulative period of nine (9) years, three (3) of which should be in the grade of Principal Office Administrator in the Public Service; (ii) A Masters' degree in any social sciences field from a recognised institution"}
+        },
+        {
+          "grade": "Deputy Director, Office Administrative Services",
+          "job_group_or_csg": "CSG 6",
+          "rank": 11,
+          "entry_requirements": [
+            "Served period of a cumulative period of twelve (12) years, three (3) of which should be in the grade of Assistant Director, Office Administrative Services in the Public Service",
+            "Master's Degree in any Social Sciences field from a recognised institution",
+            "Bachelor's degree in Office Administration/Management fields OR Bachelor's in Social Sciences plus Diploma in Secretarial Studies (KNEC)",
+            "Strategic Leadership Development Programme from KSG (min 6 weeks); Management Course for Office Administrators (min 3 weeks); Senior Management Course (min 4 weeks)",
+            "Essentials of Counselling in the Public Service (min 2 weeks); proficiency in computer applications"
+          ],
+          "experience": "12 years, 3 in previous grade",
+          "professional_body": null,
+          "duties": [
+            "In charge of administration and management of the Office Administrative services function at the State Department",
+            "Undertaking selection and recruitment of office administrative services personnel",
+            "Providing technical advice on recruitment and promotion of office administrative services personnel"
+          ],
+          "progression_to": "Director, Office Administrative Services, CSG 5",
+          "salary": null,
+          "evidence": {"page": 80, "snippet": "For appointment to this grade, an officer must have: (i) Served period of a cumulative period of twelve (12) years, three (3) of which should be in the grade of Assistant Director, Office Administrative Services in the Public Service; (ii) Masters' Degree in any Social Sciences field from a recognised institution"}
+        },
+        {
+          "grade": "Director, Office Administrative Services",
+          "job_group_or_csg": "CSG 5",
+          "rank": 12,
+          "entry_requirements": [
+            "Served for a cumulative period of fifteen (15) years, three (3) of which must be at the level of Deputy Director, Office Administrative Services in the Public Service",
+            "Master's Degree in any Social Sciences Field from a recognised Institution",
+            "Bachelor's degree in Office Administration/Management fields OR Bachelor's in Social Sciences plus Diploma in Secretarial Studies (KNEC)",
+            "Essentials of Counseling in the Public Service (min 2 weeks)",
+            "Restricted to the State Department responsible for Public Service"
+          ],
+          "experience": "15 years, 3 in previous grade",
+          "professional_body": null,
+          "duties": [
+            "Highest grade in the office administrative services cadre; responsible to the Secretary Human Capital Management, Government Shared Services function",
+            "Implementing uniform office administrative services norms and standards in the Public Service",
+            "Coordinating management, placement and deployment of Office Administrative Services Personnel and Office Assistants",
+            "Developing, implementing and reviewing career guidelines and transfer frameworks for the cadre"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 83, "snippet": "For appointment to this grade, an officer must have: (i) Served for a cumulative period of fifteen (15) years, three (3) of which must be at the level of Deputy Director, Office Administrative Services in in the Public Service; (ii) Masters' Degree in any Social Sciences Field from a recognised Institution"}
+        }
+      ]
+    },
+    {
+      "name": "Housekeeping Assistant / Housekeeper",
+      "sector": "Public Service / Hospitality Services",
+      "grades": [
+        {
+          "grade": "Housekeeping Assistant III",
+          "job_group_or_csg": "Civil Service Grade 15",
+          "rank": 1,
+          "entry_requirements": [
+            "Certificate course not lasting less than three (3) months in Housekeeping and Laundry Operations, Housekeeping, Housekeeping and Accommodation, Housekeeping and Laundry Techniques, Housekeeping and Cookery, Housekeeping, Laundry and Catering, Catering and Accommodation or equivalent from a recognized institution",
+            "Proficiency in Computer Application"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Dusting and cleaning rooms and corridors; spreading beds; cleaning public areas",
+            "Washing linen and guest laundry; replenishing cleaning materials and supplies",
+            "Noting and reporting defects; maintaining cleanliness of the laundry area"
+          ],
+          "progression_to": "Housekeeping Assistant II, Civil Service Grade 14",
+          "salary": null,
+          "evidence": {"page": 92, "snippet": "I. HOUSEKEEPING ASSISTANT III, CIVIL SERVICE GRADE 15 ... This is the entry grade for Housekeeping Assistants cadre. ... (i) Certificate course not lasting less than three (3) months in any of the following disciplines: Housekeeping and Laundry Operations, Housekeeping"}
+        },
+        {
+          "grade": "Housekeeping Assistant II",
+          "job_group_or_csg": "Civil Service Grade 14",
+          "rank": 2,
+          "entry_requirements": [
+            "A minimum of three (3) years relevant work experience in the public service",
+            "Certificate in Housekeeping and Laundry Management, Housekeeping and Front Office Management, Accommodation Management or equivalent",
+            "Certificate in Computer Application Skills; demonstrated ability and merit"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Dusting and cleaning rooms, corridors and conference halls",
+            "Washing and ironing linen and guest laundry; reporting major defects to the supervisor"
+          ],
+          "progression_to": "Housekeeping Assistant I, Civil Service Grade 13",
+          "salary": null,
+          "evidence": {"page": 93, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of three (3) years relevant work experience in the public service"}
+        },
+        {
+          "grade": "Housekeeping Assistant I",
+          "job_group_or_csg": "Civil Service Grade 13",
+          "rank": 3,
+          "entry_requirements": [
+            "A minimum of six (6) years relevant work experience in the public service",
+            "Certificate in Housekeeping and Laundry Management, Catering and Hotel Management, Housekeeping and Front Office Management, Accommodation Management or equivalent",
+            "Certificate in computer applications; shown merit and ability"
+          ],
+          "experience": "6 years",
+          "professional_body": null,
+          "duties": [
+            "Overseeing the cleanliness and maintenance of rooms and conference halls",
+            "Care and maintenance of furnishings, equipment and linen",
+            "Filling in the occurrence book"
+          ],
+          "progression_to": "Senior Housekeeping Assistant, Civil Service Grade 12",
+          "salary": null,
+          "evidence": {"page": 94, "snippet": "For appointment to this grade, an officer must have: (ii) A minimum of six (6) years relevant work experience in the public service"}
+        },
+        {
+          "grade": "Senior Housekeeping Assistant",
+          "job_group_or_csg": "Civil Service Grade 12",
+          "rank": 4,
+          "entry_requirements": [
+            "A minimum of nine (9) years relevant work experience in the public service",
+            "Certificate in Housekeeping and Laundry Management, Catering and Hotel Management, Housekeeping and Front Office Management, Accommodation Management or equivalent",
+            "Refresher Course in Housekeeping and Laundry (min 1 month); Supervisory Skills Course (min 2 weeks); certificate in computer applications",
+            "Diploma in Housekeeping/Housekeeping and Laundry is an added advantage"
+          ],
+          "experience": "9 years",
+          "professional_body": null,
+          "duties": [
+            "Keeping proper records of sundry and linen stores; stock taking; ordering, receiving, storing and issuing cleaning materials",
+            "Carrying out on-the-job training for staff; supervision of staff"
+          ],
+          "progression_to": "Head Housekeeper/Principal Housekeeping Assistant, Civil Service Grade 11",
+          "salary": null,
+          "evidence": {"page": 95, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of nine (9) years relevant work experience in the public service ... (v) Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution"}
+        },
+        {
+          "grade": "Head Housekeeper / Principal Housekeeping Assistant",
+          "job_group_or_csg": "Civil Service Grade 11",
+          "rank": 5,
+          "entry_requirements": [
+            "A minimum of twelve (12) years relevant work experience in the public service",
+            "Certificate in Housekeeping and Laundry Management, Catering and Hotel Management, Housekeeping and Front Office Management or equivalent",
+            "Refresher Course in Housekeeping and Laundry (min 1 month); Supervisory Skills Course (min 2 weeks); certificate in computer applications",
+            "Diploma in Housekeeping/Housekeeping and Laundry is an added advantage"
+          ],
+          "experience": "12 years",
+          "professional_body": null,
+          "duties": [
+            "Ensuring efficient and proper organization and management of housekeeping services",
+            "Managing stock levels; supervising issuance of linen and guest laundry; supervising staff"
+          ],
+          "progression_to": "Senior Principal Housekeeping Assistant, Civil Service Grade 10",
+          "salary": null,
+          "evidence": {"page": 97, "snippet": "V. HEAD HOUSEKEEPING, PRINCIPAL HOUSEKEEPING ASSISTANT CIVIL SERVICE GRADE 11 ... For appointment to this grade, an officer must have: (i) A minimum of twelve (12) years relevant work experience in the public service"}
+        },
+        {
+          "grade": "Senior Principal Housekeeping Assistant",
+          "job_group_or_csg": "Civil Service Grade 10",
+          "rank": 6,
+          "entry_requirements": [
+            "A minimum of fifteen (15) years relevant work experience in the public service",
+            "Certificate in Housekeeping and Laundry Management, Catering and Hotel Management, Housekeeping and Front Office Management or equivalent",
+            "Refresher Course in Housekeeping and Laundry (min 1 month); Supervisory Skills Course (min 2 weeks); certificate in computer applications"
+          ],
+          "experience": "15 years",
+          "professional_body": null,
+          "duties": [
+            "Ensuring efficient and proper organization and management of housekeeping services",
+            "Overseeing stock taking; managing stock levels; supervising staff"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 99, "snippet": "VI. SENIOR PRINCIPAL HOUSEKEEPING ASSISTANT CIVIL SERVICE GRADE 10 ... For appointment to this grade, an officer must have: (i) A minimum of fifteen (15) years relevant work experience in the public service"}
+        },
+        {
+          "grade": "Housekeeper III (Diploma entry)",
+          "job_group_or_csg": "Civil Service Grade 12",
+          "rank": 7,
+          "entry_requirements": [
+            "Diploma in Housekeeping, Housekeeping and Laundry, Accommodation Management or equivalent from a recognized institution",
+            "Proficiency Certificate in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry grade for the Housekeepers (Diploma) cadre; junior supervisor",
+            "Ensuring efficient and proper organization and management of housekeeping services",
+            "Managing stock levels; supervising staff"
+          ],
+          "progression_to": "Housekeeper II, Civil Service Grade 11",
+          "salary": null,
+          "evidence": {"page": 100, "snippet": "HOUSEKEEPING ASSISTANTS (DIPLOMA HOLDERS) APPENDIX 'A2' (i) HOUSEKEEPING ASSISTANT III, HOUSEKEEPER III CIVIL SERVICE GRADE 12 ... This is the entry grade for Housekeepers cadre. ... (i) Diploma in any of the following disciplines: Housekeeping, Housekeeping and Laundry, Accommodation Management or any other equivalent qualification"}
+        },
+        {
+          "grade": "Housekeeper II",
+          "job_group_or_csg": "Civil Service Grade 11",
+          "rank": 8,
+          "entry_requirements": [
+            "A minimum of three (3) years at the grade of Housekeeper III or any other equivalent position in the public service",
+            "Diploma in Housekeeping/Housekeeping and Laundry or equivalent",
+            "Supervisory Skills Course (min 2 weeks); Proficiency Certificate in computer applications"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Scheduling staff; assisting in budgeting; managing stock levels",
+            "Ordering, receiving and storing cleaning supplies; supervising staff"
+          ],
+          "progression_to": "Housekeeper I, Civil Service Grade 10",
+          "salary": null,
+          "evidence": {"page": 101, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of three (3) years at the grade of Housekeeper III or any other equivalent position in the public service; (ii) Diploma in any of the following disciplines: Housekeeping, Housekeeping and Laundry"}
+        },
+        {
+          "grade": "Housekeeper I",
+          "job_group_or_csg": "Civil Service Grade 10",
+          "rank": 9,
+          "entry_requirements": [
+            "Relevant work experience in the public service (document states 'A minimum of twelve (6) years relevant work experience'; the numeral is inconsistent in the source)",
+            "Diploma in Housekeeping/Housekeeping and Laundry or equivalent",
+            "Supervisory Skills Course (min 2 weeks); Proficiency Certificate in computer applications"
+          ],
+          "experience": "6 or 12 years (source text garbled: 'twelve (6) years')",
+          "professional_body": null,
+          "duties": [
+            "Training staff; assisting in budgeting; setting standard operating procedures",
+            "Monitoring staff performance; resolving customer complaints; managing inventory"
+          ],
+          "progression_to": "Senior Housekeeper, Civil Service Grade 9",
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of twelve (6) years relevant work experience in the public service"}
+        },
+        {
+          "grade": "Senior Housekeeper",
+          "job_group_or_csg": "Civil Service Grade 9",
+          "rank": 10,
+          "entry_requirements": [
+            "Relevant work experience in the public service (document states 'A minimum of twelve (9) years'; the numeral is inconsistent in the source)",
+            "Diploma in Housekeeping/Housekeeping and Laundry or equivalent",
+            "Refresher course in Housekeeping and Laundry (min 1 month); Supervisory Skills Course (min 2 weeks); Proficiency Certificate in computer applications"
+          ],
+          "experience": "9 or 12 years (source text garbled: 'twelve (9) years')",
+          "professional_body": null,
+          "duties": [
+            "Training staff; cost control; resolving guest complaints",
+            "Ensuring compliance to statutory regulations; scheduling staff"
+          ],
+          "progression_to": "Principal Housekeeper, Civil Service Grade 8",
+          "salary": null,
+          "evidence": {"page": 104, "snippet": "For appointment to this grade, an officer must have: (ii) A minimum of twelve (9) years relevant work experience in the public service"}
+        },
+        {
+          "grade": "Principal Housekeeper",
+          "job_group_or_csg": "Civil Service Grade 8",
+          "rank": 11,
+          "entry_requirements": [
+            "A minimum of twelve (12) years relevant work experience in the public service",
+            "Diploma in Housekeeping/Housekeeping and Laundry or equivalent",
+            "Refresher course in Housekeeping and Laundry (min 1 month); Supervisory Skills Course (min 2 weeks); Senior Management Course",
+            "Proficiency Certificate in computer applications"
+          ],
+          "experience": "12 years",
+          "professional_body": null,
+          "duties": [
+            "Staff management and training; cost control; quality checks and inspections",
+            "Ensuring compliance to statutory regulations; scheduling staff"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 105, "snippet": "PRINCIPAL HOUSEKEEPER- CIVIL SERVICE GRADE 8 ... For appointment to this grade, an officer must have: (i) A minimum of twelve (12) years relevant work experience in the public service ... (v) Senior Management Course"}
+        }
+      ]
+    },
+    {
+      "name": "Cook / Chef",
+      "sector": "Public Service / Hospitality Services",
+      "grades": [
+        {
+          "grade": "Cook III",
+          "job_group_or_csg": "Civil Service Grade 15",
+          "rank": 1,
+          "entry_requirements": [
+            "Certificate in Food and Beverage Production, Food and Beverage Services and Sales, Food and Beverage Production and Services, Food and Beverage Production (Cookery) or equivalent from a recognized institution",
+            "Valid Certificate of Health for food handlers",
+            "Certificate in Computer Application Skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Preparing raw foods for cooking; cleaning equipment used in production",
+            "Maintaining hygiene by ensuring cleaning of the kitchen and its surroundings",
+            "Setting up and preparing equipment for food preparation and production"
+          ],
+          "progression_to": "Cook II, Civil Service Grade 14",
+          "salary": null,
+          "evidence": {"page": 106, "snippet": "I. COOK III, CIVIL SERVICE GRADE 15 ... This will be the entry grade for the Cooks cadre. ... (i) Certificate in any of the following disciplines: Food and Beverage Production Food and Beverage Services and Sales ... (ii) Valid Certificate of Health for food handlers"}
+        },
+        {
+          "grade": "Cook II",
+          "job_group_or_csg": "Civil Service Grade 14",
+          "rank": 2,
+          "entry_requirements": [
+            "A minimum of three (3) years relevant work experience in the public service",
+            "Certificate in Food and Beverage Production/Services and Sales or equivalent",
+            "Valid certificate of health for food handlers; certificate in Computer Application Skills"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Assembling food supplies and equipment for daily preparation",
+            "Preparing raw foods for cooking; maintaining kitchen hygiene"
+          ],
+          "progression_to": "Cook I, Civil Service Grade 13",
+          "salary": null,
+          "evidence": {"page": 107, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of three (3) years relevant work experience in the public service"}
+        },
+        {
+          "grade": "Cook I",
+          "job_group_or_csg": "Civil Service Grade 13",
+          "rank": 3,
+          "entry_requirements": [
+            "A minimum of six (6) years relevant work experience in the public service",
+            "Certificate in Food Production, Food and Beverage Production, Food and Beverage Service and Sales or equivalent",
+            "Valid Certificate of Health for food handlers; certificate in Computer Application Skills"
+          ],
+          "experience": "6 years",
+          "professional_body": null,
+          "duties": [
+            "Proper storage of foodstuffs; setting up buffet service areas",
+            "Placement of foods in serving line; replenishing foodstuffs during service"
+          ],
+          "progression_to": "Assistant Chef / Senior Cook / Chef III, Civil Service Grade 12",
+          "salary": null,
+          "evidence": {"page": 108, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of six (6) years relevant work experience in the public service"}
+        },
+        {
+          "grade": "Assistant Chef / Senior Cook / Chef III",
+          "job_group_or_csg": "Civil Service Grade 12",
+          "rank": 4,
+          "entry_requirements": [
+            "A minimum of nine (9) years relevant work experience in the public service (certificate holders), OR a Diploma in Food Production/Food and Beverage Production/Service for DIRECT ENTRY",
+            "Certificate in Food Production, Food and Beverage Production, Food and Beverage Services and Sales or equivalent",
+            "Valid Certificate of Health for food handlers; Proficiency Certificate in Computer Application Skills",
+            "Supervisory Skills Course lasting not less than two (2) weeks"
+          ],
+          "experience": "9 years (certificate route); direct entry with Diploma",
+          "professional_body": null,
+          "duties": [
+            "Food preparation and production; setting up and directing placement of foods in serving line",
+            "Maintaining correct stock levels and proper stock rotation; ordering foodstuffs",
+            "Carrying out on-the-job training for staff"
+          ],
+          "progression_to": "Chef / Principal Cook / Chef II, Civil Service Grade 11",
+          "salary": null,
+          "evidence": {"page": 110, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of nine (9) years relevant work experience in the public service ... (iii) Diploma in any of the following disciplines: Food Production, Food and Beverage Production, Food and Beverage Service and Sales or its equivalent qualification from a recognized institution FOR DIRECT ENTRY"}
+        },
+        {
+          "grade": "Chef / Principal Cook / Chef II",
+          "job_group_or_csg": "Civil Service Grade 11",
+          "rank": 5,
+          "entry_requirements": [
+            "A minimum period of twelve (12) years for certificate holders and three (3) years for diploma holders, relevant work experience in the public service",
+            "Certificate or Diploma in Food Production, Food and Beverage Production, Food and Beverage Services and Sales or equivalent",
+            "Valid Certificate of Health for food handlers; Computer Application Skills; Supervisory Skills Course (min 2 weeks)"
+          ],
+          "experience": "12 years (certificate holders) / 3 years (diploma holders)",
+          "professional_body": null,
+          "duties": [
+            "Coordinating efficient and proper organization and management of food production services",
+            "Overseeing monthly stock-taking; reviewing menus; identifying staff for training"
+          ],
+          "progression_to": "Chef / Senior Principal Cook / Senior Chef, Civil Service Grade 10",
+          "salary": null,
+          "evidence": {"page": 111, "snippet": "For appointment to this grade, an officer must have: (i) A minimum period of twelve (12) years, for certificate holders and (3) years for diploma holders, relevant work experience in the public service"}
+        },
+        {
+          "grade": "Chef / Senior Principal Cook / Senior Chef",
+          "job_group_or_csg": "Civil Service Grade 10",
+          "rank": 6,
+          "entry_requirements": [
+            "A minimum period stated as 'twelve (15) years, for certificate holders and (6) years for Diploma holders' (numerals inconsistent in source)",
+            "Certificate and Diploma in Food Production, Food and Beverage Production, Food and Beverage Services and Sales or equivalent",
+            "Refresher Course in Food Production (min 1 month); valid food handlers' health certificate; computer application skills; Supervisory Skills Course (min 2 weeks)"
+          ],
+          "experience": "12-15 years (certificate) / 6 years (diploma); source numerals inconsistent",
+          "professional_body": null,
+          "duties": [
+            "Coordinating food production services; ensuring strict food safety compliance",
+            "Monitoring inventory; training, mentoring and supervising staff; reviewing menus"
+          ],
+          "progression_to": "Chief Chef, Civil Service Grade 9",
+          "salary": null,
+          "evidence": {"page": 112, "snippet": "For appointment to this grade, an officer must have: (i) A minimum period of twelve (15) years, for certificate holders and (6) years for Diploma holders, relevant work experience in the public service"}
+        },
+        {
+          "grade": "Chief Chef",
+          "job_group_or_csg": "Civil Service Grade 9",
+          "rank": 7,
+          "entry_requirements": [
+            "A minimum period of nine (9) years relevant work experience in the public service",
+            "MUST BE a Diploma holder in Food Production, Food and Beverage Production, Food and Beverage Service and Sales or equivalent",
+            "Refresher Course in Food Production (min 1 month); valid food handlers' health certificate; Supervisory Skills Course (min 2 weeks); Management Skills Development Course (min 1 month)"
+          ],
+          "experience": "9 years",
+          "professional_body": null,
+          "duties": [
+            "Directing operations; assisting in hiring and training new staff; scheduling",
+            "Ensuring strict food safety compliance; managing kitchen inventory; reviewing menus"
+          ],
+          "progression_to": "Principal Chef, Civil Service Grade 8",
+          "salary": null,
+          "evidence": {"page": 114, "snippet": "For appointment to this grade, an officer must have: (i) A minimum period of nine (9) years relevant work experience in the public service; (ii) MUST BE A Diploma holder in any of the following disciplines: Food Production, Food and Beverage Production, Food and Beverage Service and Sales"}
+        },
+        {
+          "grade": "Principal Chef",
+          "job_group_or_csg": "Civil Service Grade 8",
+          "rank": 8,
+          "entry_requirements": [
+            "A minimum period of twelve (12) years relevant work experience in the public service",
+            "MUST BE a Diploma holder in Food Production, Food and Beverage Production, Food and Beverage Service and Sales or equivalent",
+            "Refresher Course in Food Production (min 1 month); Supervisory Skills Course (min 2 weeks); Management Skills Development Course (min 1 month); Senior Management Course",
+            "Valid Certificate of Health for food handlers; Proficiency Certificate in Computer Application Skills"
+          ],
+          "experience": "12 years",
+          "professional_body": null,
+          "duties": [
+            "Directing operations and staff management; kitchen management",
+            "Budgeting and food cost control; quality control; menu development"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 115, "snippet": "PRINCIPAL CHEF - CIVIL SERVICE GRADE 8 ... For appointment to this grade, an officer must have: (i) A minimum period of twelve (12) years relevant work experience in the public service; (ii) MUST BE A Diploma holder"}
+        }
+      ]
+    },
+    {
+      "name": "Waiter",
+      "sector": "Public Service / Hospitality Services",
+      "grades": [
+        {
+          "grade": "Waiter Assistant II",
+          "job_group_or_csg": "Civil Service Grade 14",
+          "rank": 1,
+          "entry_requirements": [
+            "Certificate not lasting less than three (3) months in Food and Beverage Service and Sales (1.5), Hospitality Services (1), Food and Beverage Services, Food Production and Service (0.6), Professional Waiters Certificate Course, Waiter's Proficiency Course (2 months) or equivalent",
+            "Valid Certificate of Health for food handlers",
+            "Proficiency Certificate in Computer Application Skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Cleaning floors and windows within the service area; cleaning and wiping glassware, plates, cups, trays and cutlery",
+            "Setting the table; guiding customers; replenishing cutlery; clearing the table"
+          ],
+          "progression_to": "Waiter Assistant I, Civil Service Grade 13",
+          "salary": null,
+          "evidence": {"page": 117, "snippet": "II. WAITER ASSISTANT II, CIVIL SERVICE GRADE 14 ... This will be the entry grade for this cadre. ... (i) Certificate not lasting less than three (3) months in the following fields: Food and Beverage Service and Sales (1.5), Hospitality Services (1)"}
+        },
+        {
+          "grade": "Waiter Assistant I",
+          "job_group_or_csg": "Civil Service Grade 13",
+          "rank": 2,
+          "entry_requirements": [
+            "A minimum of three (3) years relevant work experience in the public service",
+            "Certificate in Food and Beverage Production Sales and Service or equivalent",
+            "Valid Certificate of Health for food handlers; Proficiency Certificate in Computer Application Skills"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Serving food and beverages; setting the table; replenishing cutlery; clearing the table"
+          ],
+          "progression_to": "Waiter I / Senior Waiter / Waiter III, Civil Service Grade 12",
+          "salary": null,
+          "evidence": {"page": 119, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of three (3) years relevant work experience in the public service; (ii) Certificate in Food and Beverage Production Sales and Service"}
+        },
+        {
+          "grade": "Waiter I / Senior Waiter / Waiter III",
+          "job_group_or_csg": "Civil Service Grade 12",
+          "rank": 3,
+          "entry_requirements": [
+            "A minimum period of six (6) years relevant work experience in the public service, OR Diploma in Food Production Sales and Service or equivalent FOR DIRECT ENTRY",
+            "Certificate in Food and Beverage Production Sales and Service or equivalent",
+            "Valid Certificate of Health for food handlers; Proficiency Certificate in Computer Application Skills"
+          ],
+          "experience": "6 years (certificate route); direct entry with Diploma",
+          "professional_body": null,
+          "duties": [
+            "Serving food and beverage; ensuring glassware, plates, cups, trays and cutlery are ready for service",
+            "Setting up out-station service points; replenishing conference rooms; laying and clearing tables"
+          ],
+          "progression_to": "Senior Waiter / Principal Waiter / Waiter II, Civil Service Grade 11",
+          "salary": null,
+          "evidence": {"page": 120, "snippet": "For appointment to this grade, an officer must have: (i) A minimum period of six (6) years relevant work experience in the public service; (iii) Diploma in Food Production Sales and Service or its equivalent qualification from a recognized institution FOR DIRECT ENTRY"}
+        },
+        {
+          "grade": "Senior Waiter / Principal Waiter / Waiter II",
+          "job_group_or_csg": "Civil Service Grade 11",
+          "rank": 4,
+          "entry_requirements": [
+            "A minimum period of nine (9) years for certificate holders, three (3) years for diploma holders, relevant work experience in the public service",
+            "Certificate in Food and Beverage Production Sales and Service; Diploma in Food and Beverage Production Sales and Service, Catering and Hotel Management, Hotel Management, Food and Beverage Production and Service, Hospitality Management or equivalent",
+            "Valid Certificate of Health for food handlers; Supervisory Skills Course (min 2 weeks)"
+          ],
+          "experience": "9 years (certificate) / 3 years (diploma)",
+          "professional_body": null,
+          "duties": [
+            "Preparing the duty roster; coordinating food and beverage services",
+            "Making reservations in the food service areas; handling guest complaints or requests during service"
+          ],
+          "progression_to": "Chief Waiter / Senior Principal Waiter / Senior Waiter, Civil Service Grade 10",
+          "salary": null,
+          "evidence": {"page": 121, "snippet": "For appointment to this grade, an officer must have: (i) A minimum period of nine (9) years (for certificate holders), three (3) years (for diploma holders) relevant work experience in the public service"}
+        },
+        {
+          "grade": "Chief Waiter / Senior Principal Waiter / Senior Waiter",
+          "job_group_or_csg": "Civil Service Grade 10",
+          "rank": 5,
+          "entry_requirements": [
+            "A minimum of twelve (12) years for certificate holders, six (6) years for diploma holders, relevant work experience in the public service",
+            "Certificate in Food and Beverage Production Sales and Service; Diploma in Food and Beverage Service and Sales, Catering and Hotel Management, Hotel Management, Food and Beverage Production and Service, Hospitality Management or equivalent",
+            "Valid Certificate of Health for food handlers; Supervisory Skills Course (min 2 weeks); Refresher Certificate in Food and Beverage Service (min 2 weeks)"
+          ],
+          "experience": "12 years (certificate) / 6 years (diploma)",
+          "professional_body": null,
+          "duties": [
+            "Ensuring preparation of the duty roster; coordinating food and beverage services",
+            "Undertaking on-the-job training for staff; supervising staff; coordinating briefings"
+          ],
+          "progression_to": "Principal Waiter, Civil Service Grade 9",
+          "salary": null,
+          "evidence": {"page": 122, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of twelve (12) years (for certificate holders), six (6) years (for diploma holders) relevant work experience in the public service"}
+        },
+        {
+          "grade": "Principal Waiter",
+          "job_group_or_csg": "Civil Service Grade 9",
+          "rank": 6,
+          "entry_requirements": [
+            "A minimum of nine (9) years relevant work experience in the public service",
+            "MUST BE a Diploma holder in Food and Beverage Service and Sales, Food and Beverage Production Sales and Service, Catering and Hotel Management, Hotel Management, Food and Beverage Production and Service, Hospitality Management or equivalent",
+            "Valid Certificate of Health for food handlers; Supervisory Skills Course (min 2 weeks); Refresher Certificate in Food and Beverage Service (min 2 weeks)"
+          ],
+          "experience": "9 years",
+          "professional_body": null,
+          "duties": [
+            "Scheduling staff; maintaining inventory; assisting with pricing",
+            "Handling customer complaints; ensuring adherence to all hygiene and safety regulations"
+          ],
+          "progression_to": "Senior Principal Waiter, Civil Service Grade 8",
+          "salary": null,
+          "evidence": {"page": 123, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of nine (9) years relevant work experience in the public service; (ii) MUST BE A Diploma holder in any of the following disciplines: Food and Beverage Service and Sales"}
+        },
+        {
+          "grade": "Senior Principal Waiter",
+          "job_group_or_csg": "Civil Service Grade 8",
+          "rank": 7,
+          "entry_requirements": [
+            "A minimum of twelve (12) years relevant work experience in the public service",
+            "Diploma holder in Food and Beverage Service and Sales, Food and Beverage Production Sales and Service, Catering and Hotel Management, Hotel Management, Food and Beverage Production and Service, Hospitality Management or equivalent",
+            "Valid Certificate of Health for food handlers; Supervisory Skills Course (min 2 weeks); Management skills development course (min 1 month); Senior Management Course",
+            "Refresher Certificate in Food and Beverage Service (min 2 weeks)"
+          ],
+          "experience": "12 years",
+          "professional_body": null,
+          "duties": [
+            "Scheduling staff; maintaining inventory; assisting with pricing",
+            "Handling customer complaints; supervising staff; ensuring hygiene and safety"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 125, "snippet": "VII SENIOR PRINCIPAL WAITER - CIVIL SERVICE GRADE 8 ... For appointment to this grade, an officer must have: (i) A minimum of twelve (12) years relevant work experience in the public service; (ii) Diploma holder"}
+        }
+      ]
+    },
+    {
+      "name": "Hospitality Officer",
+      "sector": "Public Service / Hospitality Services",
+      "grades": [
+        {
+          "grade": "Hospitality Officer II",
+          "job_group_or_csg": "Civil Service Grade 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Hotel and Hospitality Management, Hotel and Catering Management, Hospitality and Institutional Management, Catering and Hotel Management, Food and Beverage Production and Service, Food and Beverage Management, Institutional and Catering Management, Institutional Catering and Accommodation, Hotel and Restaurant Management, Hospitality Management or equivalent",
+            "Valid Certificate of Health for food handlers",
+            "Certificate in Computer Application Skills"
+          ],
+          "experience": null,
+          "professional_body": "Professional body membership 'where applicable' at higher grades",
+          "duties": [
+            "Collecting data on the implementation of hospitality policies and standards",
+            "Carrying out the provision of catering, accommodation and conferencing services",
+            "Ensuring quality service standards to guests and participants"
+          ],
+          "progression_to": "Hospitality Officer I, Civil Service Grade 10",
+          "salary": null,
+          "evidence": {"page": 127, "snippet": "a. HOSPITALITY OFFICER II, CIVIL SERVICE GRADE 11 ... This will be the entry grade for this cadre. ... (i) Bachelor's degree in any of the following disciplines: Hotel and Hospitality Management; Hotel and Catering Management"}
+        },
+        {
+          "grade": "Hospitality Officer I",
+          "job_group_or_csg": "Civil Service Grade 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Hospitality Officer II for a minimum period of one (1) year",
+            "Bachelor's degree in the listed hospitality disciplines or equivalent",
+            "Valid Certificate of Health for food handlers; Certificate in Computer Application Skills",
+            "Met the requirements of Chapter Six of the Constitution; shown merit and ability"
+          ],
+          "experience": "1 year",
+          "professional_body": null,
+          "duties": [
+            "Collating and analyzing data on the implementation of hospitality policies and standards",
+            "Analyzing and evaluating data on customers' feedback",
+            "Maintaining service standards to guests and participants"
+          ],
+          "progression_to": "Senior Hospitality Officer, Civil Service Grade 9",
+          "salary": null,
+          "evidence": {"page": 128, "snippet": "For appointment to this grade, an officer must have: (i) Served in the grade of Hospitality Officer II for a minimum period of one (1) year"}
+        },
+        {
+          "grade": "Senior Hospitality Officer",
+          "job_group_or_csg": "Civil Service Grade 9",
+          "rank": 3,
+          "entry_requirements": [
+            "A minimum of four (4) years relevant work experience in the public service",
+            "Bachelor's degree in the listed hospitality disciplines or equivalent",
+            "Valid Certificate of Health for food handlers; Supervisory course lasting not less than two (2) weeks",
+            "Certificate in Computer Application Skills; Chapter Six requirements"
+          ],
+          "experience": "4 years",
+          "professional_body": null,
+          "duties": [
+            "Monitoring compliance with hospitality policies, standards, regulations and statutory requirements",
+            "Directing the daily operations of the hospitality services",
+            "Managing hospitality services as distinguished clientele and patronage"
+          ],
+          "progression_to": "Principal Hospitality Officer, Civil Service Grade 8",
+          "salary": null,
+          "evidence": {"page": 129, "snippet": "For appointment to this grade, an officer must have: - (i) A minimum of four (4) years relevant work experience in the public service; (iv) Supervisory course lasting not less than two (2) weeks"}
+        },
+        {
+          "grade": "Principal Hospitality Officer",
+          "job_group_or_csg": "Civil Service Grade 8",
+          "rank": 4,
+          "entry_requirements": [
+            "A minimum of six (6) years relevant work experience in the public service",
+            "Bachelor's degree in the listed hospitality disciplines or equivalent",
+            "Professional qualification and membership to a relevant professional body where applicable and in good standing",
+            "Certificate in Senior Managing Course lasting not less than four (4) weeks",
+            "Valid Certificate of Health for food handlers; Chapter Six requirements"
+          ],
+          "experience": "6 years",
+          "professional_body": "Relevant professional body where applicable",
+          "duties": [
+            "Ensuring compliance with hospitality policies, standards and statutory requirements",
+            "Planning and organizing provision of quality catering, housekeeping, accommodation and conferencing services",
+            "Organizing fire and evacuation drills; supervising staff"
+          ],
+          "progression_to": "Assistant Director, Hospitality Services, Civil Service Grade 7",
+          "salary": null,
+          "evidence": {"page": 131, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of six (6) years relevant work experience in the public service; (iv) Certificate in Senior Managing Course lasting not less than four (4) weeks from a recognized institution"}
+        },
+        {
+          "grade": "Assistant Director, Hospitality Services",
+          "job_group_or_csg": "Civil Service Grade 7",
+          "rank": 5,
+          "entry_requirements": [
+            "A minimum of eight (8) years relevant work experience in the public service",
+            "Bachelor's degree in the listed hospitality disciplines or equivalent",
+            "Master's Degree in Hotel and Catering Management, Hotel and Hospitality Management, Hospitality and Tourism Management or equivalent",
+            "Professional qualification and membership to a relevant professional body where applicable",
+            "Certificate in Senior Management Course (min 4 weeks); Strategic Leadership Development Programme",
+            "Valid Certificate of Health for food handlers; Chapter Six requirements"
+          ],
+          "experience": "8 years",
+          "professional_body": "Relevant professional body where applicable",
+          "duties": [
+            "Developing hospitality policies and standards",
+            "Coordinating implementation of hospitality service standards",
+            "Managing provision of quality catering, housekeeping, accommodation and conferencing services"
+          ],
+          "progression_to": "Deputy Director, Hospitality Services, Civil Service Grade 6",
+          "salary": null,
+          "evidence": {"page": 133, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of eight (8) years relevant work experience in the public service; (iii) Master's Degree in any of the following disciplines: Hotel and Catering Management ... (x) Strategic Leadership Development Programme"}
+        },
+        {
+          "grade": "Deputy Director, Hospitality Services",
+          "job_group_or_csg": "Civil Service Grade 6",
+          "rank": 6,
+          "entry_requirements": [
+            "A minimum of twelve (12) years relevant work experience, three (3) of which must have been in Senior management level in the public service",
+            "Bachelor's degree in the listed hospitality disciplines or equivalent",
+            "Master's Degree in Hotel and Catering Management, Hotel and Hospitality Management, Hospitality and Tourism Management or equivalent",
+            "Professional qualification and membership to a relevant professional body where applicable",
+            "Strategic Leadership Development Programme (min 6 weeks); Senior Management Course (min 4 weeks)",
+            "Valid food handlers' health certificate; Chapter Six requirements"
+          ],
+          "experience": "12 years, 3 in senior management",
+          "professional_body": "Relevant professional body where applicable",
+          "duties": [
+            "Overseeing the formulation, monitoring, review and implementation of hospitality services policies and standards",
+            "Overseeing provision of catering, accommodation and conferencing services",
+            "Managing the development and implementation of hospitality standard operating procedures"
+          ],
+          "progression_to": "Director, Hospitality Services, Civil Service Grade 5",
+          "salary": null,
+          "evidence": {"page": 135, "snippet": "For appointment to this grade, an officer must have: (i) A minimum of twelve (12) years relevant work experience three (3) of which must have been in Senior management level in the public service"}
+        },
+        {
+          "grade": "Director, Hospitality Services",
+          "job_group_or_csg": "Civil Service Grade 5",
+          "rank": 7,
+          "entry_requirements": [
+            "A minimum of fifteen (15) years relevant work experience, three (3) of which must have been in Senior management level in the public service",
+            "Bachelor's degree in the listed hospitality disciplines or equivalent",
+            "Master's Degree in Hotel and Catering Management, Hotel and Hospitality Management, Hospitality and Tourism Management or equivalent",
+            "Professional qualification and membership to a relevant professional body where applicable",
+            "Strategic Leadership Development Programme (min 6 weeks); Senior Management Course (min 4 weeks)",
+            "Valid food handlers' health certificate; Chapter Six requirements"
+          ],
+          "experience": "15 years, 3 in senior management",
+          "professional_body": "Relevant professional body where applicable",
+          "duties": [
+            "Highest level in this cadre; overseeing formulation, monitoring, review and implementation of hospitality services policies and standards",
+            "Overseeing provision of catering, accommodation and conferencing services",
+            "Managing and developing staff; ensuring maintenance of quality in all hospitality services"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 136, "snippet": "g. DIRECTOR, HOSPITALITY SERVICES, CIVIL SERVICE GRADE 5 ... For appointment to this grade, an officer must have: (xi) A minimum of fifteen (15) years relevant work experience three (3) of which must have been in Senior management level in the public service"}
+        }
+      ]
+    },
+    {
+      "name": "Clerical Officer",
+      "sector": "Public Service / Office Services",
+      "grades": [
+        {
+          "grade": "Clerical Officer",
+          "job_group_or_csg": "CSG 13",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenya Certificate of Secondary Education (KCSE) Mean Grade C- (Minus) or equivalent qualification from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Collecting statistical records; filing receipts",
+            "Receiving, filing and dispatching correspondence",
+            "Photocopying and scanning documents; indexing of documents and records"
+          ],
+          "progression_to": "Senior Clerical Officer, CSG 12",
+          "salary": null,
+          "evidence": {"page": 141, "snippet": "I. CLERICAL OFFICER, CSG 13 ... This is the entry and training grade for this Cadre. ... (b) Job Specifications For appointment to this grade, a candidate must have: (i) Kenya Certificate of Secondary Education (KCSE) Mean Grade C- (Minus) or its equivalent qualification"}
+        },
+        {
+          "grade": "Senior Clerical Officer",
+          "job_group_or_csg": "CSG 12",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for a period of three (3) years at the grade of Clerical Officer CSG 13",
+            "KCSE Mean Grade C- (Minus) or approved equivalent",
+            "Certificate in Proficiency Examination for Clerical Officers in the relevant option",
+            "Certificate in computer application skills; shown merit and ability"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Collecting statistical records; supporting processing of documents for public services",
+            "Receiving, sorting out, filing and dispatching correspondence",
+            "Keeping safe custody of equipment, documents and records"
+          ],
+          "progression_to": "Chief Clerical Officer, CSG 11",
+          "salary": null,
+          "evidence": {"page": 143, "snippet": "II. SENIOR CLERICAL OFFICER, CSG 12 ... For appointment to this grade, an officer must have: (i) Served for a period of three (3) years at the grade of Clerical Officer CSG,13"}
+        },
+        {
+          "grade": "Chief Clerical Officer",
+          "job_group_or_csg": "CSG 11",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of six (6) years in the Public Service, three (3) of which should have been at the level of Senior Clerical Officer",
+            "KCSE Mean Grade C- (Minus) or approved equivalent",
+            "Certificate in Proficiency Examination for Clerical Officers in the relevant option",
+            "Diploma in Human Resource Management (HRM), Business Administration, ICT, Kenya Accounts Technician Certificate (KATC), Supply Chain Management, Records Management or equivalent"
+          ],
+          "experience": "6 years in Public Service, 3 in previous grade",
+          "professional_body": null,
+          "duties": [
+            "Compiling statistical records; verifying pension claims",
+            "Controlling movements of records and files; managing registers"
+          ],
+          "progression_to": "Principal Clerical Officer, CSG 10",
+          "salary": null,
+          "evidence": {"page": 143, "snippet": "III. CHIEF CLERICAL OFFICER, CSG 11 ... For appointment to this grade, an officer must have: - (i) Served for cumulative period of six (6) years in the Public Service, three (3) of which should have been at the level of Senior Clerical Officer"}
+        },
+        {
+          "grade": "Principal Clerical Officer",
+          "job_group_or_csg": "CSG 10",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for a cumulative period of nine (9) years, three (3) of which should have been at the level of Chief Clerical Officer",
+            "KCSE Mean Grade C- (Minus) or approved equivalent",
+            "Certificate in Proficiency Examination for Clerical Officers in the relevant option",
+            "Diploma in HRM, Business Administration, ICT, KATC, Supply Chain Management, Records Management or equivalent",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks"
+          ],
+          "experience": "9 years, 3 in previous grade",
+          "professional_body": null,
+          "duties": [
+            "Compiling statistical records; drafting correspondences",
+            "Maintaining an efficient filing system and safe keeping of invoices; managing registers"
+          ],
+          "progression_to": "Senior Principal Clerical Officer, CSG 9",
+          "salary": null,
+          "evidence": {"page": 144, "snippet": "IV. PRINCIPAL CLERICAL OFFICER, CSG 10 ... For appointment to this grade, an officer must have: - (i) Served for cumulative period of nine (9) years, three (3) of which should have been at the level of Chief Clerical Officer"}
+        },
+        {
+          "grade": "Senior Principal Clerical Officer",
+          "job_group_or_csg": "CSG 9",
+          "rank": 5,
+          "entry_requirements": [
+            "Served for a cumulative period of twelve (12) years in the Public Service, three (3) of which should have been at the level of Principal Clerical Officer",
+            "KCSE Mean Grade C- (Minus) or approved equivalent",
+            "Certificate in Proficiency Examination for Clerical Officers in the relevant option",
+            "Diploma in HRM, Business Administration, ICT, KATC, Supply Chain Management, Records Management or equivalent",
+            "Certificate in Supervisory Skills Course (min 2 weeks); certificate in computer application skills"
+          ],
+          "experience": "12 years in Public Service, 3 in previous grade",
+          "professional_body": null,
+          "duties": [
+            "Verifying compiled statistical records for accuracy",
+            "Computing financial or statistical records; drafting complex routine correspondences",
+            "Inducting new clerical personnel; mentoring and guiding other clerical officers"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 145, "snippet": "V. SENIOR PRINCIPAL CLERICAL OFFICER, CSG 9 ... For appointment to this grade, an officer must have: - (i) Served for cumulative period of twelve (12) years in the Public Service three (3) of which should have been at the level of Principal Clerical Officer"}
+        }
+      ]
+    },
+    {
+      "name": "Driver",
+      "sector": "Public Service / Transport",
+      "grades": [
+        {
+          "grade": "Driver II",
+          "job_group_or_csg": "CSG 15",
+          "rank": 1,
+          "entry_requirements": [
+            "At least two (2) years driving experience",
+            "KCSE 'D' (plain) mean grade or equivalent",
+            "A valid driving license free from any current endorsement(s)",
+            "Basic knowledge in mechanics",
+            "Suitability Test for Drivers Grade III conducted by the Directorate of Roads and Public Works",
+            "Valid First-Aid certificate (min 1 week) from St. John Ambulance/KIHBT or other recognized institution",
+            "Valid Clearance Certificate from the Kenya Police",
+            "Certificate in Computer application skills"
+          ],
+          "experience": "2 years driving experience",
+          "professional_body": null,
+          "duties": [
+            "Driving a motor vehicle as authorized",
+            "Carrying out routine checks on the vehicle's cooling, oil, electrical and brake systems, tyre pressure",
+            "Maintaining work tickets; ensuring security and safety of the vehicle, passengers and/or goods",
+            "Reporting accidents promptly and following up on police abstracts"
+          ],
+          "progression_to": "Driver I, CSG 14",
+          "salary": null,
+          "evidence": {"page": 150, "snippet": "For appointment to this grade, a candidate must have: (i) At least two (2) years driving experience; (ii) Kenya Certificate of Secondary Education (KCSE) 'D'(plain) mean grade ... (iii) A valid driving license free from any current endorsement(s)"}
+        },
+        {
+          "grade": "Driver I",
+          "job_group_or_csg": "CSG 14",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Driver II for a minimum period of three (3) years or a cumulative service period of five (5) years in a comparable and relevant position in the Public Service",
+            "KCSE 'D' (plain) mean grade or equivalent",
+            "Valid driving license free from any current endorsement(s) for the required vehicle class(es)",
+            "Passed Occupational Trade Test for Driver Grade II",
+            "Customer Care/Public Relations Certificate (min 1 month); Defensive Driving Certificate (AA of Kenya or equivalent)",
+            "Refresher course in First-Aid (min 1 week) and refresher course for Drivers (min 1 week within every 3 years) at KIHBT or other recognized institution",
+            "Valid Clearance Certificate from the Kenya Police"
+          ],
+          "experience": "3 years in grade, or 5 years cumulative",
+          "professional_body": null,
+          "duties": [
+            "Driving a motor vehicle as authorized; routine vehicle checks",
+            "Maintaining an inventory of vehicles; preparing driving and transport reports"
+          ],
+          "progression_to": "Senior Driver, CSG 13",
+          "salary": null,
+          "evidence": {"page": 151, "snippet": "For appointment to this grade, an officer must have: - (i) Served in the grade of Driver II for a minimum period of three (3) years or a cumulative service period of five (5) years in a comparable and relevant position in the Public Service"}
+        },
+        {
+          "grade": "Senior Driver",
+          "job_group_or_csg": "CSG 13",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Driver I for a minimum period of three (3) years or a cumulative service period of eight (8) years in a comparable and relevant position",
+            "KCSE 'D' (plain) mean grade or equivalent; valid driving license",
+            "Refresher course for Drivers (min 1 week within every 3 years) and First-Aid refresher (min 1 week) at KIHBT/St John Ambulance or other recognized institution",
+            "Defensive Driving Certificate (AA of Kenya or equivalent); Passed Occupational Trade Test for Driver Grade II",
+            "Trade Test Certificate in Motor Vehicle Mechanic Grade III; valid Kenya Police Clearance Certificate"
+          ],
+          "experience": "3 years in grade, or 8 years cumulative",
+          "professional_body": null,
+          "duties": [
+            "Driving a motor vehicle as authorized; basic motor vehicle maintenance services",
+            "Coaching and mentoring other drivers; preparing driving and transport reports"
+          ],
+          "progression_to": "Chief Driver, CSG 12",
+          "salary": null,
+          "evidence": {"page": 152, "snippet": "III. SENIOR DRIVER, CSG 13 ... For appointment to this grade an officer must have: - (i) Served in the grade of Driver I for a minimum period of three (3) years or a cumulative service period of eight (8) years"}
+        },
+        {
+          "grade": "Chief Driver",
+          "job_group_or_csg": "CSG 12",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Senior Driver for a minimum period of three (3) years or a cumulative service period of eleven (11) years in a comparable and relevant position",
+            "KCSE 'D' (plain) mean grade or equivalent; valid driving license",
+            "Refresher courses for Drivers (min 1 week within every 3 years) and First-Aid (min 1 week) at KIHBT/St John Ambulance or other recognized institution",
+            "Valid Clearance Certificate from the Kenya Police; computer application skills",
+            "Demonstrated outstanding professional competence and integrity"
+          ],
+          "experience": "3 years in grade, or 11 years cumulative",
+          "professional_body": null,
+          "duties": [
+            "Driving a motor vehicle as authorized; basic motor vehicle maintenance services",
+            "Coaching and mentoring other drivers; maintaining vehicle inventory; preparing transport reports"
+          ],
+          "progression_to": "Principal Driver, CSG 11",
+          "salary": null,
+          "evidence": {"page": 153, "snippet": "IV. CHIEF DRIVER, CSG 12 ... For appointment to this grade an officer must have: - (i) Served in the grade of Senior Driver for a minimum period of three (3) years or a cumulative service period of eleven (11) years"}
+        },
+        {
+          "grade": "Principal Driver",
+          "job_group_or_csg": "CSG 11",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Chief Driver for a minimum period of three (3) years or a cumulative service period of fifteen (15) years in a comparable and relevant position",
+            "KCSE 'D' (Plain) mean grade or equivalent; valid driving license",
+            "Refresher courses for Drivers (min 1 week within every 3 years) and First-Aid (min 1 week) at KIHBT/St John Ambulance or other recognized institution",
+            "Valid Clearance Certificate from the Kenya Police; proficiency in computer application",
+            "Demonstrated outstanding professional competence and integrity"
+          ],
+          "experience": "3 years in grade, or 15 years cumulative",
+          "professional_body": null,
+          "duties": [
+            "Driving a motor vehicle as authorized; basic motor vehicle maintenance",
+            "Coaching and mentoring other drivers; inducting new Drivers and supervising them",
+            "Preparing driving and transport reports"
+          ],
+          "progression_to": "Principal Driver, CSG 10",
+          "salary": null,
+          "evidence": {"page": 155, "snippet": "V. PRINCIPAL DRIVER, CSG 11 ... For appointment to this grade an officer must have: - (i) Served in the grade of Chief Driver for a minimum period of three (3) years or a cumulative service period of fifteen (15) years"}
+        },
+        {
+          "grade": "Principal Driver",
+          "job_group_or_csg": "CSG 10",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Chief Driver for a minimum period of three (3) years or a cumulative service period of fifteen (15) years in a comparable and relevant position",
+            "KCSE 'D' (Plain) mean grade or equivalent; valid driving license",
+            "Refresher courses for Drivers (min 1 week within every 3 years) and First-Aid (min 1 week) at KIHBT/St John Ambulance or other recognized institution",
+            "Valid Clearance Certificate from the Kenya Police",
+            "Supervisory course lasting not less than two (2) weeks; proficiency in computer application"
+          ],
+          "experience": "3 years in grade, or 15 years cumulative",
+          "professional_body": null,
+          "duties": [
+            "Driving a motor vehicle as authorized; basic motor vehicle maintenance",
+            "Coaching and mentoring other drivers; inducting new Drivers and supervising them"
+          ],
+          "progression_to": "Principal Driver, CSG 9",
+          "salary": null,
+          "evidence": {"page": 156, "snippet": "VI. PRINCIPAL DRIVER, CSG 10 ... For appointment to this grade an officer must have: - (i) Served in the grade of Chief Driver for a minimum period of three (3) years or a cumulative service period of fifteen (15) years"}
+        },
+        {
+          "grade": "Principal Driver",
+          "job_group_or_csg": "CSG 9",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Chief Driver for a minimum period of three (3) years or a cumulative service period of fifteen (15) years in a comparable and relevant position",
+            "KCSE 'D' (Plain) mean grade or equivalent; valid driving license",
+            "Refresher courses for Drivers (min 1 week within every 3 years) and First-Aid (min 1 week) at KIHBT/St John Ambulance or other recognized institution",
+            "Supervisory course lasting not less than two (2) weeks",
+            "Valid Clearance Certificate from the Kenya Police; proficiency in computer application"
+          ],
+          "experience": "3 years in grade, or 15 years cumulative",
+          "professional_body": null,
+          "duties": [
+            "Driving a motor vehicle as authorized; basic motor vehicle maintenance",
+            "Coaching and mentoring other drivers; inducting new Drivers and supervising them"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 158, "snippet": "VII. PRINCIPAL DRIVER, CSG 9 ... For appointment to this grade an officer must have: - (i) Served in the grade of Chief Driver for a minimum period of three (3) years or a cumulative service period of fifteen (15) years"}
+        }
+      ]
+    },
+    {
+      "name": "Office Assistant",
+      "sector": "Public Service / Office Services",
+      "grades": [
+        {
+          "grade": "Office Assistant II",
+          "job_group_or_csg": "CSG 15",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenya Certificate of Secondary Education (KCSE) mean grade D or equivalent qualification from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Undertaking general messengerial duties; maintaining office cleanliness",
+            "Distributing incoming and outgoing mails; recording file movements and documents",
+            "Arranging meeting venues; photocopying documents; preparing and serving refreshments"
+          ],
+          "progression_to": "Office Assistant I, CSG 14",
+          "salary": null,
+          "evidence": {"page": 162, "snippet": "I. OFFICE ASSISTANT II, CSG 15 ... This is the entry and training grade for this cadre. ... (a) Job Specifications For appointment to this grade, an officer must have: - (i) Kenya Certificate of Secondary Education (KSCE) mean grade D or its equivalent qualification"}
+        },
+        {
+          "grade": "Office Assistant I",
+          "job_group_or_csg": "CSG 14",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for a cumulative period of three (3) years at the level of Office Assistant II",
+            "KCSE mean grade D (Plain) or equivalent",
+            "Certificate of not less than one (1) month in Communication Skills, Office Etiquette, Housekeeping, Basic Computer Applications, Customer Care, Public Relations, First Aid or equivalent",
+            "Shown merit and ability as reflected in work performance"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Maintaining office cleanliness; distributing incoming and outgoing mails",
+            "Receiving and recording messages; undertaking general customer care",
+            "Keeping inventory of kitchen equipment"
+          ],
+          "progression_to": "Senior Office Assistant II, CSG 13",
+          "salary": null,
+          "evidence": {"page": 163, "snippet": "II. OFFICE ASSISTANT I, CSG 14 ... For appointment to this grade, an officer must have: - (i) Served for cumulative period of three (3) years at the level of Office Assistant II"}
+        },
+        {
+          "grade": "Senior Office Assistant II",
+          "job_group_or_csg": "CSG 13",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of six (6) years, three (3) of which should have been at the level of Office Assistant II",
+            "KCSE mean grade D (Plain) or equivalent",
+            "Certificate of not less than one (1) month in Communication Skills, Office Etiquette, Housekeeping, Basic Computer Applications, Customer Care, Public Relations, First Aid or equivalent",
+            "Shown merit and ability as reflected in work performance"
+          ],
+          "experience": "6 years, 3 in previous grade",
+          "professional_body": null,
+          "duties": [
+            "Overseeing the overall cleanliness of offices; overseeing preparation and distribution of documents and mail",
+            "Assigning responsibility for different tasks for office assistants",
+            "Overseeing provision of customer care services and arrangements of meeting venues"
+          ],
+          "progression_to": "Senior Office Assistant I, CSG 12",
+          "salary": null,
+          "evidence": {"page": 164, "snippet": "III. SENIOR OFFICE ASSISTANT II, CSG 13 ... For appointment to this grade, an officer must have: - (i) Served for cumulative period of six (6) years, three (3) of which should have been at the level of Office Assistant II"}
+        },
+        {
+          "grade": "Senior Office Assistant I",
+          "job_group_or_csg": "CSG 12",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for a cumulative period of nine (9) years, three (3) of which should have been at the level of Senior Office Assistant II",
+            "KCSE mean grade D (Plain) or equivalent",
+            "Courses of not less than or in aggregate of one (1) month in Communication Skills, Office Etiquette, House Keeping, Basic Computer Applications, Customer Care, Public Relations, Skills Improvement, First Aid or relevant qualification",
+            "A professional certificate lasting not less than six (6) months"
+          ],
+          "experience": "9 years, 3 in previous grade",
+          "professional_body": null,
+          "duties": [
+            "Facilitating the formulation, implementation and review of office assistants' policies, strategies, procedures, guidelines and standards",
+            "Overseeing cleanliness, mail distribution, meeting arrangements and record keeping"
+          ],
+          "progression_to": "Chief Office Assistant, CSG 11",
+          "salary": null,
+          "evidence": {"page": 165, "snippet": "IV. SENIOR OFFICE ASSISTANT I, CSG 12 ... For appointment to this grade, an officer must have: - (i) Served for cumulative period of nine (9) years', three (3) of which should have been at the level of Senior Office Assistant II"}
+        },
+        {
+          "grade": "Chief Office Assistant",
+          "job_group_or_csg": "CSG 11",
+          "rank": 5,
+          "entry_requirements": [
+            "Served for a cumulative period of twelve (12) years, three (3) of which should have been at the level of Senior Office Assistant I",
+            "KCSE mean grade D (Plain) or equivalent",
+            "Courses of not less than or in aggregate of one (1) month in Communication Skills, Office Etiquette, House Keeping, Basic Computer Applications, Customer Care, Public Relations, Skills Improvement, First Aid or relevant qualification",
+            "A professional certificate lasting not less than one (1) year"
+          ],
+          "experience": "12 years, 3 in previous grade",
+          "professional_body": null,
+          "duties": [
+            "Facilitating the formulation, implementation and review of office assistants' policies, strategies, procedures, guidelines and standards",
+            "Overseeing cleanliness, mail distribution, meeting arrangements, record keeping and requisition of supplies"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 166, "snippet": "V. CHIEF OFFICE ASSISTANT, CSG 11 ... For appointment to this grade, an officer must have: - (i) Served for cumulative period of twelve (12) years', three (3) of which should have been at the level of Senior Office Assistant I"}
+        }
+      ]
+    }
+  ],
+  "notes": "Draft-stage document: the source filename is labelled DRAFT, the table of contents shows 'Error! Bookmark not defined.' entries, and the hospitality section contains editing artifacts ('may be remove the training', 'Menu Planning Skills-remove'), so figures may change before finalization. The pre-extracted text file ended at PDF page 83; pages 84-166 (Hospitality Services, Clerical Officers, Drivers, Office Assistants) were extracted with pypdf text extraction (no OCR) and the page numbers here refer to PDF pages consistently. Known inconsistencies preserved as-is: (1) Drivers: the grading table lists six grades ending at Principal Driver I CSG 10, but the specifications list three Principal Driver grades (CSG 11, 10 and 9) with identical entry requirements referencing Chief Driver; (2) Office Assistants: the grading table lists six grades (CSG 17 to 12), but serving officers at CSG 16/17 advance to Office Assistant II CSG 15 on implementation and the specifications cover CSG 15 to 11 (Chief Office Assistant appears only in the conversion table and specifications, not the grading table); the section heading erroneously says 'six (6) grades of Clerical Officers'; (3) Clerical Officers: the grading table lists Clerical Officer II CSG 14 and I CSG 13, but serving officers at CSG 14 advance to Clerical Officer CSG 13 and the specifications use 'Clerical Officer, CSG 13' as entry; (4) some hospitality grade names differ between the grading table (e.g. 'Assistant Housekeeper', 'Head Waiter') and the specifications (e.g. 'Senior Housekeeping Assistant', 'Senior Waiter'); (5) Housekeeper I and Senior Housekeeper experience numerals are garbled in the source ('twelve (6) years', 'twelve (9) years'). No salary bands are stated anywhere (salary: null throughout). Common-establishment notes: Assistant HCM&D Officer III/II (CSG 12/11), HCM&D Officer/Senior (CSG 10/9), Psychological Counsellor I/II (11/10), Assistant Office Administrator III/II and Office Administrator I/Senior, Housekeeping/Cook/Waiter/Hospitality lower grades, Clerical Officer II/I (CSG 13/12), Driver II/I/Senior/Chief (CSG 15/14/13/12), and Office Assistant II/I/Senior II/I (CSG 15/14/13/12)."
+}

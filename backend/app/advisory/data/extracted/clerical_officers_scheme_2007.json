@@ -1,0 +1,101 @@
+{
+  "doc_id": "clerical_officers_scheme_2007",
+  "source_file": "/tmp/opencode/drive/by_content/2007_Clerical_Officers_Scheme_Revised.pdf",
+  "title": "Revised Scheme of Service for Clerical Officers",
+  "issuer": "Ministry of State for Public Service, Office of the President (Republic of Kenya)",
+  "year": 2007,
+  "category": "scheme_of_service",
+  "page_count": 9,
+  "summary": "Revised Scheme of Service for Clerical Officers issued March 2007, operational from 1 January 2007. It establishes four grades of Clerical Officers (Job Groups F, G, H and J), their duties, appointment requirements and advancement conditions. Job Group E became obsolete and serving officers advanced to Clerical Officer II, Job Group F.",
+  "cadres": [
+    {
+      "name": "Clerical Officer",
+      "sector": "Public Service",
+      "grades": [
+        {
+          "grade": "Clerical Officer II, Job Group 'F'",
+          "job_group_or_csg": "Job Group F",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenya Certificate of Secondary Education (KCSE) mean grade C Plain or its approved equivalent",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for the Clerical Cadre; work under close supervision",
+            "Compiling statistical records, sorting, filing and dispatching letters; maintaining a filing system",
+            "Processing appointments, promotions, discipline, transfers and other HR duties; preparing payment vouchers; drafting simple letters"
+          ],
+          "progression_to": "Clerical Officer I, Job Group 'G'",
+          "salary": null,
+          "evidence": {"page": 7, "snippet": "I. CLERICAL OFFICER II, JOB GROUP ‘F’ ... Kenya Certificate of Secondary Education (KCSE) mean grade C Plain or its approved equivalent; and Proficiency in computer applications"}
+        },
+        {
+          "grade": "Clerical Officer I, Job Group 'G'",
+          "job_group_or_csg": "Job Group G",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Clerical Officer II for a minimum period of three (3) years",
+            "Passed the Proficiency Examination for Clerical Officers",
+            "Proficient in computer applications"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Compiling statistical records; sorting and filing letters; dispatching letters and maintaining a filing system",
+            "Processing appointments, promotions, discipline cases, transfers and other HR duties",
+            "Preparing payment vouchers, computing financial or statistical records and drafting simple letters"
+          ],
+          "progression_to": "Senior Clerical Officer, Job Group 'H'",
+          "salary": null,
+          "evidence": {"page": 7, "snippet": "II. CLERICAL OFFICER I, JOB GROUP ‘G’ ... served in the grade of Clerical Officer II for a minimum period of three (3) years; have passed the Proficiency Examination for Clerical Officers"}
+        },
+        {
+          "grade": "Senior Clerical Officer, Job Group 'H'",
+          "job_group_or_csg": "Job Group H",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Clerical Officer I for a minimum period of three (3) years",
+            "Passed the Proficiency Examination for Clerical Officers",
+            "Possess a Certificate in Human Resource Management, Business Administration, Kenya Accounts Technician Certificate (KATC), Kenya Administration and Management Examination (KAME) or any other approved equivalent qualification from a recognized institution",
+            "In possession of an Information Communication Technology (ICT) certificate and proficient in Word Processors, Spread Sheets, Presentation and Database",
+            "Have shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Supervise and provide guidance to officers working under him/her",
+            "Verify compiled statistical records; process human resource statistics; prepare indents and pension documents",
+            "Prepare agenda for MHRMAC and MTC meetings; maintain stores, records and equipment inventory; ensure proper maintenance of filing system"
+          ],
+          "progression_to": "Chief Clerical Officer, Job Group 'J'",
+          "salary": null,
+          "evidence": {"page": 8, "snippet": "III. SENIOR CLERICAL OFFICER, JOB GROUP ‘H’ ... served in the grade of Clerical Officer I for a minimum period of three (3) years; have passed the Proficiency Examination for Clerical Officers"}
+        },
+        {
+          "grade": "Chief Clerical Officer, Job Group 'J'",
+          "job_group_or_csg": "Job Group J",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Senior Clerical Officer for at least three (3) years",
+            "Possess a Certificate in Human Resource Management, Business Administration, Kenya Accounts Technician Certificate (KATC), Kenya Administration and Management Examination (KAME) or any other approved equivalent qualification from a recognized institution",
+            "In possession of an ICT certificate and proficient in Word Processors, Spread Sheets, Presentation and Database",
+            "Have shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Highest grade in the cadre; handle complex clerical tasks of diverse nature",
+            "In charge of Clerical Officers within a section or deployed as a Caretaker",
+            "Coordinate clerical work, plan office accommodation and layout, process documents for issue of licenses/certificates, induct new Clerical Officers and supervise staff"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "IV. CHIEF CLERICAL OFFICER, JOB GROUP ‘J’ ... This is the highest grade in the cadre ... have served in the grade of Senior Clerical Officer for at least three (3) years"}
+        }
+      ]
+    }
+  ],
+  "notes": "No salary bands stated. Page 4 conversion table notes Job Group 'E' becomes obsolete on implementation and serving officers advance to Clerical Officer II, Job Group 'F'. Grades F/G form a common establishment."
+}

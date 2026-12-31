@@ -1,0 +1,366 @@
+{
+  "doc_id": "cooperative_officers_scheme_2012",
+  "source_file": "/tmp/opencode/drive/by_content/2012_Cooperative_Officers_Scheme_SCANNED.pdf",
+  "title": "Revised Scheme of Service for Co-operative Officers (Assistant Co-operative Officers and Co-operative Officers)",
+  "issuer": "Ministry of State for Public Service, Office of the Prime Minister",
+  "year": 2012,
+  "category": "scheme_of_service",
+  "page_count": 21,
+  "summary": "Revised Scheme of Service for Co-operative Officers effective from 1st April 2012 (covering letter dated 10th May 2012, Ref. MSPS/HRM/4/1 Vol.VI(2)). It establishes six grades of Assistant Co-operative Officers (Appendix 'A') and ten grades of Co-operative Officers (Appendix 'B'), with job descriptions and appointment specifications at all levels. Administered by the Principal Secretary responsible for the Co-operative Development and Marketing Function in conjunction with the Public Service Commission.",
+  "cadres": [
+    {
+      "name": "Assistant Co-operative Officer",
+      "sector": "Co-operative Development and Marketing",
+      "grades": [
+        {
+          "grade": "Assistant Co-operative Officer III, Job Group 'H'",
+          "job_group_or_csg": "H",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Co-operative Management, Marketing or Finance from a recognized institution",
+            "Certificate in computer applications from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Promoting co-operative societies and enforcing compliance with co-operative legislation"
+          ],
+          "progression_to": "Assistant Co-operative Officer II, Job Group 'J'",
+          "salary": null,
+          "evidence": {"page": 7, "snippet": "ASSISTANTCO-OPERATIVEOFFICERIII,JOBGROUP'H' ... This is the entry and training grade for this cadre."}
+        },
+        {
+          "grade": "Assistant Co-operative Officer II, Job Group 'J'",
+          "job_group_or_csg": "J",
+          "rank": 2,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Co-operative Management, Marketing or Finance from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated merit and shown ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Assistant Co-operative Officer III",
+          "professional_body": null,
+          "duties": [
+            "Promoting and advising co-operative societies on specialized activities such as marketing, credit, financing, governance, budgeting, training, education, accounts and management",
+            "Advising on co-operative investments and elections",
+            "Collecting data on potential areas for analysis and policy formulation",
+            "Enforcing compliance with co-operative legislation"
+          ],
+          "progression_to": "Assistant Co-operative Officer I, Job Group 'K'",
+          "salary": null,
+          "evidence": {"page": 8, "snippet": "ASSISTANTCO-OPERATIVEOFFICERII,JOBGROUPJ ... served in the grade of Assistant Co-operative Officer II for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Assistant Co-operative Officer I, Job Group 'K'",
+          "job_group_or_csg": "K",
+          "rank": 3,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Co-operative Management, Marketing or Finance from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated merit and shown ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Assistant Co-operative Officer II",
+          "professional_body": null,
+          "duties": [
+            "Advising on co-operative investments and overseeing co-operative elections",
+            "Developing and monitoring work plans for co-operative extension services",
+            "Overseeing co-operative activities in several co-operative societies",
+            "Enforcing compliance with co-operative legislation"
+          ],
+          "progression_to": "Senior Assistant Co-operative Officer, Job Group 'L'",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "IV. SENIORASSISTANTCO-OPERATIVEOFFICER,JOBGROUPL' ... served in the grade of Assistant Co-operative OfficerIfor a minimum period ofthree (3) years"}
+        },
+        {
+          "grade": "Senior Assistant Co-operative Officer, Job Group 'L'",
+          "job_group_or_csg": "L",
+          "rank": 4,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Co-operative Management, Marketing or Finance from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated merit and shown ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Assistant Co-operative Officer I",
+          "professional_body": null,
+          "duties": [
+            "May be deployed as a subject matter specialist in areas such as education and training, savings and credit, entrepreneurship, marketing, housing, transport, investment, finance, governance, ICT, inspections and inquiries, liquidation and statistics",
+            "Promoting co-operative societies and advising on co-operative investments",
+            "Overseeing co-operative elections and activities in several societies",
+            "Enforcing compliance with co-operative legislation"
+          ],
+          "progression_to": "Chief Assistant Co-operative Officer, Job Group 'M'",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "SENIORASSISTANTCO-OPERATIVEOFFICER,JOBGROUPL' ... may be deployed as a subject matter specialist in any of the following areas"}
+        },
+        {
+          "grade": "Chief Assistant Co-operative Officer, Job Group 'M'",
+          "job_group_or_csg": "M",
+          "rank": 5,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Co-operative Management, Marketing or Finance from a recognized institution",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated merit and shown ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Senior Assistant Co-operative Officer",
+          "professional_body": null,
+          "duties": [
+            "May be deployed as a subject matter specialist for co-operative development projects and programmes",
+            "Evaluating co-operative activities and trends for promoting the co-operative movement",
+            "Developing and monitoring work plans for co-operative extension services"
+          ],
+          "progression_to": "Principal Assistant Co-operative Officer, Job Group 'N'",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "V. CHIEFASSISTANTCO-OPERATIVEOFFICER,JOBGROUPM' ... served in the grade of Senior Assistant Co-operative Officer for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Principal Assistant Co-operative Officer, Job Group 'N'",
+          "job_group_or_csg": "N",
+          "rank": 6,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Co-operative Management, Marketing or Finance from a recognized institution",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated professional and administrative competence in work performance and results"
+          ],
+          "experience": "3 years in the grade of Chief Assistant Co-operative Officer or a comparable and relevant position in the Public Service",
+          "professional_body": null,
+          "duties": [
+            "Providing technical advice in area of specialization (highest grade for this cadre)",
+            "Advising on co-operative investments and analyzing data for policy formulation",
+            "Enforcing compliance with co-operative legislation",
+            "Ensuring implementation of work plans for co-operative extension services"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "VI. PRINCIPALASSISTANTCO-OPERATIVEOFFICER,JOBGROUP?N' ... This is the highest grade for this cadre."}
+        }
+      ]
+    },
+    {
+      "name": "Co-operative Officer",
+      "sector": "Co-operative Development and Marketing",
+      "grades": [
+        {
+          "grade": "Co-operative Officer II, Job Group 'J'",
+          "job_group_or_csg": "J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Co-operative Management, Business Administration, Sociology, Law, Commerce, Entrepreneurship, Management and Organizational Development or Economics (Lower 2nd) from a recognized institution",
+            "Certificate in computer applications from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Enforcing the co-operative legislation",
+            "Advising societies on proper conduct of meetings",
+            "Implementing co-operative development policies"
+          ],
+          "progression_to": "Co-operative Officer I, Job Group 'K'",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "CO-OPERATIVEOFFICERII,JOBGROUP'J ... This is the entry and training grade for this cadre."}
+        },
+        {
+          "grade": "Co-operative Officer I, Job Group 'K'",
+          "job_group_or_csg": "K",
+          "rank": 2,
+          "entry_requirements": [
+            "Direct appointment: Bachelors degree in any of the following disciplines: Commerce, Agriculture, Economics (Upper 2nd), Agricultural Economics, Agri-business, Co-operative Management, Law or Finance from a recognized institution, plus a certificate in computer applications",
+            "Promotion: Bachelors degree in any of the following disciplines: Commerce, Business Administration, Agriculture, Economics, Sociology, Law, Agricultural Economics, Co-operative Management, Marketing, Entrepreneurship, Management and Organizational Development, Finance or Agri-business from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated merit and shown ability as reflected in work performance and results"
+          ],
+          "experience": "For promotion: 3 years in the grade of Co-operative Officer II",
+          "professional_body": null,
+          "duties": [
+            "Implementing co-operative development activities/programmes",
+            "Advising co-operative societies on proper conduct of meetings",
+            "Evaluating new and existing co-operative societies",
+            "Enforcing co-operative legislation"
+          ],
+          "progression_to": "Senior Co-operative Officer, Job Group 'L'",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "CO-OPERATIVEOFFICERI,JOBGROUP'K ... Direct Appointment ... Bachelors degree in any of the following disciplines:- Commerce, Agriculture, Economics (Upper 2\"d)"}
+        },
+        {
+          "grade": "Senior Co-operative Officer, Job Group 'L'",
+          "job_group_or_csg": "L",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Commerce, Business Administration, Agriculture, Economics, Sociology, Law, Agricultural Economics, Co-operative Management, Marketing, Entrepreneurship, Management and Organizational Development, Finance or Agri-business from a recognized institution",
+            "Postgraduate Diploma in Co-operative Management lasting not less than six (6) months from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated merit and shown ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Co-operative Officer I",
+          "professional_body": null,
+          "duties": [
+            "Implementing co-operative development activities/programmes",
+            "Advising co-operative societies on proper conduct of meetings",
+            "Evaluating new and existing co-operative societies",
+            "Developing work plans for co-operative extension services"
+          ],
+          "progression_to": "Chief Co-operative Officer, Job Group 'M'",
+          "salary": null,
+          "evidence": {"page": 13, "snippet": "III. SENIORCO-OPERATIVEOFFICER,JOBGROUPL ... PostgraduateDiplomainCo-operativeManagementlastingnotlessthansix (6) months"}
+        },
+        {
+          "grade": "Chief Co-operative Officer, Job Group 'M'",
+          "job_group_or_csg": "M",
+          "rank": 4,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Commerce, Business Administration, Agriculture, Economics, Sociology, Law, Agricultural Economics, Co-operative Management, Marketing, Entrepreneurship, Management and Organizational Development, Finance or Agri-business from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated merit and shown ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Senior Co-operative Officer",
+          "professional_body": null,
+          "duties": [
+            "May be deployed as a subject matter specialist for co-operative development projects and programmes",
+            "Analyzing data for policy formulation",
+            "Evaluating co-operative activities and trends for promoting the co-operative movement"
+          ],
+          "progression_to": "Principal Co-operative Officer, Job Group 'N'",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "IV. CHIEFCO-OPERATIVEOFFICER,JOBGROUPM' ... served in the grade ofSenior Co-operative Officer for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Principal Co-operative Officer, Job Group 'N'",
+          "job_group_or_csg": "N",
+          "rank": 5,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Commerce, Business Administration, Agriculture, Economics, Sociology, Law, Agricultural Economics, Co-operative Management, Marketing, Entrepreneurship, Management and Organizational Development, Finance or Agri-business from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated merit and shown ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Chief Co-operative Officer",
+          "professional_body": null,
+          "duties": [
+            "May be deployed as a subject matter specialist in education and training, marketing, finance, savings and credit, projects, accounts, governance or statistics",
+            "Analyzing data for policy formulation",
+            "Enforcing compliance with co-operative legislation"
+          ],
+          "progression_to": "Assistant Commissioner for Co-operative Development, Job Group 'P'",
+          "salary": null,
+          "evidence": {"page": 15, "snippet": "V. PRINCIPALCO-OPERATIVEOFFICER,JOBGROUP'N ... served in the grade ofChief Co-operative Officer for a minimum period of three (3)years"}
+        },
+        {
+          "grade": "Assistant Commissioner for Co-operative Development, Job Group 'P'",
+          "job_group_or_csg": "P",
+          "rank": 6,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Commerce, Business Administration, Agriculture, Economics, Sociology, Law, Agricultural Economics, Co-operative Management, Marketing, Entrepreneurship, Management and Organizational Development, Finance or Agri-business from a recognized institution",
+            "Masters degree in any of the same disciplines from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated administrative ability and professional competence in work performance"
+          ],
+          "experience": "3 years in the grade of Principal Co-operative Officer",
+          "professional_body": null,
+          "duties": [
+            "May be deployed to head a specialized Unit",
+            "Providing technical advice in area of specialization",
+            "Carrying out market research and disseminating research findings",
+            "Conducting co-operative banking inspections and co-operative risk assessment"
+          ],
+          "progression_to": "Senior Assistant Commissioner for Co-operative Development, Job Group 'Q'",
+          "salary": null,
+          "evidence": {"page": 15, "snippet": "VI. ASSISTANTCOMMISSIONERFORCO-OPERATIVEDEVELOPMENT, JOBGROUP'P' ... may be deployed to head a'specialized Unit."}
+        },
+        {
+          "grade": "Senior Assistant Commissioner for Co-operative Development, Job Group 'Q'",
+          "job_group_or_csg": "Q",
+          "rank": 7,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Commerce, Business Administration, Agriculture, Economics, Sociology, Law, Agricultural Economics, Co-operative Management, Marketing, Entrepreneurship, Management and Organizational Development, Finance or Agri-business from a recognized institution",
+            "Masters degree in any of the same disciplines from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated administrative ability and a high degree of professional competence in planning, conducting and supervising co-operative work"
+          ],
+          "experience": "3 years in the grade of Assistant Commissioner for Co-operative Development",
+          "professional_body": null,
+          "duties": [
+            "May head a technical Division/Section",
+            "Designing, coordinating and monitoring implementation of co-operative activities, programmes and policies",
+            "Developing new financial products and credit policies"
+          ],
+          "progression_to": "Deputy Commissioner for Co-operative Development, Job Group 'R'",
+          "salary": null,
+          "evidence": {"page": 16, "snippet": "VII. SENIOR ASSISTANT COMMISSIONER FOR CO-OPERATIVE DEVELOPMENT,JOBGROUP'Q' ... may headatechnicalDivision/Section."}
+        },
+        {
+          "grade": "Deputy Commissioner for Co-operative Development, Job Group 'R'",
+          "job_group_or_csg": "R",
+          "rank": 8,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Commerce, Business Administration, Agriculture, Economics, Sociology, Law, Agricultural Economics, Co-operative Management, Marketing, Entrepreneurship, Management and Organizational Development, Finance or Agri-business from a recognized institution",
+            "Masters degree in any of the same disciplines from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated managerial, administrative and professional competence in work performance and a thorough understanding of national goals, policies, objectives and ability to relate them to the Co-operative Development and Marketing Function"
+          ],
+          "experience": "3 years in the grade of Senior Assistant Commissioner for Co-operative Development",
+          "professional_body": null,
+          "duties": [
+            "May head a Directorate/Division",
+            "Preparing and validating registration and de-registration of co-operative societies' documents",
+            "Monitoring co-operative societies' liquidation process",
+            "Responsible for staff supervision, development and appraisal in the Directorate/Division"
+          ],
+          "progression_to": "Commissioner for Co-operative Development, Job Group 'S'",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "VIII.DEPUTYCOMMISSIONERFORCO-OPERATIVEDEVELOPMENT,JOB GROUP'R' ... may head a Directorate/Division."}
+        },
+        {
+          "grade": "Commissioner for Co-operative Development, Job Group 'S'",
+          "job_group_or_csg": "S",
+          "rank": 9,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Commerce, Business Administration, Agriculture, Economics, Sociology, Law, Agricultural Economics, Co-operative Management, Marketing, Entrepreneurship, Management and Organizational Development, Finance or Agri-business from a recognized institution",
+            "Masters degree in any of the same disciplines from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated managerial, administrative and professional competence and a thorough understanding of national goals, policies, objectives and an ability to relate them to proper management of the Co-operative Movement"
+          ],
+          "experience": "3 years in the grade of Deputy Commissioner for Co-operative Development",
+          "professional_body": null,
+          "duties": [
+            "Responsible to the Secretary, Co-operative Development for all technical aspects",
+            "Co-operative policy formulation and implementation",
+            "Ensuring efficient and effective provision of extension, management, legal and registration services",
+            "Ensuring good corporate governance practices in the co-operative movement"
+          ],
+          "progression_to": "Secretary for Co-operative Development, Job Group 'T'",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "IX.COMMISSIONERFORCO-OPERATIVEDEVELOPMENT,JOBGROUP S, ... responsible to the Secretary, Co-operative Development for all technical aspects."}
+        },
+        {
+          "grade": "Secretary for Co-operative Development, Job Group 'T'",
+          "job_group_or_csg": "T",
+          "rank": 10,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Commerce, Business Administration, Agriculture, Economics, Sociology, Law, Agricultural Economics, Co-operative Management, Marketing, Entrepreneurship, Management and Organizational Development, Finance or Agri-business from a recognized institution",
+            "Masters degree in any of the same disciplines from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer applications from a recognized institution",
+            "Demonstrated managerial, administrative and professional competence and a thorough understanding of national goals, policies, objectives and an ability to relate them to proper management of the Co-operative Movement"
+          ],
+          "experience": "3 years in the grade of Commissioner for Co-operative Development or a comparable and relevant position in the Public Service",
+          "professional_body": null,
+          "duties": [
+            "Head of the Technical Departments and Chief Advisor on issues relating to Co-operative Legislation and related statutes",
+            "Overseeing formulation and implementation of co-operative policies, legislation and programmes",
+            "Developing linkages with development partners and other relevant stakeholders nationally, regionally and internationally",
+            "Securing and managing financial support for development plans"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "X. SECRETARYFORCO-OPERATIVEDEVELOPMENT,JOBGROUP?T' ... served in the grade ofCommissioner for Co-operativeDevelopment or in a comparable and relevant position in thePublic Servicefor a minimum period ofthree (3)years"}
+        }
+      ]
+    }
+  ],
+  "notes": "Scanned document with glued OCR text. Letter on page 2 says the Scheme is effective 1st April 2012. Note on page 5: Assistant Co-operative Officer III/II/I/Senior (Job Groups H/J/K/L) for general degree holders and Co-operative Officer I/Senior/Chief/Principal (Job Groups K/L/M/N) for professional degree holders form a common establishment. Direct appointment normally at Assistant Co-operative Officer III (H), Co-operative Officer II (J) and Co-operative Officer I (K). No salary bands stated. OCR of the grading table shows 'Assistant Co-operative Officer HII' (III) and repeated '(ix)' numbering in recognized qualifications. The Secretary grade specification references Strategic Leadership Development Programme; the letter's grade count ('six grades ... and ten grades') matches the two appendices."
+}

@@ -1,0 +1,529 @@
+{
+  "doc_id": "public_universities_generic_career_2026",
+  "source_file": "/tmp/opencode/schemes/public_universities_generic_career_2026.pdf",
+  "title": "Generic Career Guidelines for Public Universities & University Constituent Colleges in Kenya (approved by the Public Service Commission, July 2026)",
+  "issuer": "Public Service Commission (approved for Public Universities & Constituent Colleges)",
+  "year": 2026,
+  "category": "career_guideline",
+  "page_count": 400,
+  "summary": "PSC-approved generic career guidelines for all Kenyan public universities and constituent colleges (July 2026). They define a university job grade structure (Grade 1 Vice-Chancellor to Grade 12 support cadres, with CSG/JG equivalents for allowances), academic staff ladders (Graduate Assistant II Grade 9 to Professor Grade 3), and about forty professional, health, library, technical and support cadres each with their own grade ladders, duties and appointment specifications. Qualification matrices, publication points and common-establishment grades are prescribed centrally.",
+  "cadres": [
+    {
+      "name": "University Management (Vice-Chancellor / Constituent College Principal)",
+      "sector": "Education (University Administration)",
+      "grades": [
+        {
+          "grade": "Vice-Chancellor, Grade 1",
+          "job_group_or_csg": "Grade 1 (CSG 3 / JG 'U' equivalent for allowances)",
+          "rank": 1,
+          "entry_requirements": ["Be a professor and holder of an earned doctorate degree or equivalent from a recognised and accredited university", "At least fifteen (15) years of relevant administrative, academic and research experience, three (3) at the level of DVC or Principal of a Constituent College", "Accomplished scholar with a proven track record of research and publications and Masters/PhD supervision record", "Demonstrable knowledge and experience in the structural, legislative and regulatory framework for administering University Education", "Membership to a professional body where applicable", "Leadership course lasting not less than four (4) weeks"],
+          "experience": "15 years (3 at DVC/Principal level)",
+          "professional_body": "Membership where applicable",
+          "duties": ["Accounting and Authorised Officer of the University", "Overall responsible for policy formulation and implementation, academic affairs, finance and resource allocation", "Secretary to the Council; spokesperson of the University"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 21, "snippet": "2.1 JOB DESCRIPTION AND SPECIFICATION FOR VICE-CHANCELLOR, GRADE 1 ... (i) Be a professor and a holder of an earned doctorate degree ... (ii) Have at least fifteen (15) years of relevant administrative, academic and research experience"}
+        },
+        {
+          "grade": "Principal, Constituent College, Grade 2",
+          "job_group_or_csg": "Grade 2 (CSG 4 / JG 'T' equivalent for allowances)",
+          "rank": 2,
+          "entry_requirements": ["Be a professor and holder of an earned doctorate degree or equivalent from a recognised and accredited university", "At least fifteen (15) years of relevant administrative, academic and research experience, three (3) at the level of Dean, Academic Director, Chair of department or comparable position", "Accomplished scholar with a proven track record of research and publications and supervision record"],
+          "experience": "15 years (3 at Dean/Director/Chair level)",
+          "professional_body": "Membership where applicable",
+          "duties": ["Overall responsibility for the management and administration of the Constituent College"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "2.2 JOB DESCRIPTION AND SPECIFICATION FOR PRINCIPAL, CONSTITUENT COLLEGE, GRADE 2 ... Be a professor and a holder of an earned doctorate degree"}
+        },
+        {
+          "grade": "Deputy Vice Chancellor, Grade 2",
+          "job_group_or_csg": "Grade 2",
+          "rank": 3,
+          "entry_requirements": ["At least an Associate Professor and holder of an earned doctorate degree or equivalent from a recognised and accredited university", "Minimum of twelve (12) years of relevant administrative, academic and research experience, three (3) at the level of Dean, Academic Director, Chair of department or comparable position", "Proven track record of research and publications in peer-reviewed journals, monographs and books", "Understands the structural, legislative and regulatory framework for administering University Education in Kenya"],
+          "experience": "12 years (3 at Dean/Director/Chair level)",
+          "professional_body": "Membership where applicable",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "2.3 JOB DESCRIPTION AND SPECIFICATION FOR DEPUTY VICE CHANCELLOR, GRADE 2 ... (i) Be at least an Associate Professor and a holder of an earned doctorate degree"}
+        },
+        {
+          "grade": "Deputy Principal, Constituent College / Principal, College Campus",
+          "job_group_or_csg": "Grade 2/3 (per section 2.4-2.5)",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 28, "snippet": "2.4 JOB DESCRIPTION AND SPECIFICATION FOR DEPUTY PRINCIPAL CONSTITUENT COLLEGE"}
+        }
+      ]
+    },
+    {
+      "name": "Academic Staff",
+      "sector": "Education (University)",
+      "grades": [
+        {
+          "grade": "Graduate Assistant II, Grade 9",
+          "job_group_or_csg": "Grade 9",
+          "rank": 1,
+          "entry_requirements": ["Bachelor's degree in the relevant field with at least an Upper Second Class Honours from a recognised and accredited university", "Be registered for a Master's Degree programme"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Entry position on contractual terms", "Lecturing in the area of specialisation up to diploma level", "Setting and marking of examinations", "Carrying out research work under the guidance and supervision of a senior lecturer"],
+          "progression_to": "Graduate Assistant I / Research Assistant, Grade 8",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "2.6.1 GRADUATE ASSISTANT II, GRADE 9 ... This is an entry position for this cadre on contractual terms of service. ... (i) Bachelor's degree in the relevant field with at least an Upper Second Class Honours"}
+        },
+        {
+          "grade": "Graduate Assistant I / Research Assistant, Grade 8",
+          "job_group_or_csg": "Grade 8",
+          "rank": 2,
+          "entry_requirements": ["Cumulative service period of three (3) years' relevant work experience at the Grade of Graduate Assistant II or comparable", "Bachelor's degree in the relevant field with at least Upper Second Class Honours", "Master's degree from a recognised and accredited university in the relevant field"],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Tutorial/Junior Research Fellow, Grade 7",
+          "salary": null,
+          "evidence": {"page": 34, "snippet": "2.6.2 GRADUATE ASSISTANT I/ RESEARCH ASSISTANT GRADE 8 ... (i) Cumulative service period of three (3) years' relevant work experience at the Grade of Graduate Assistant II"}
+        },
+        {
+          "grade": "Tutorial Fellow / Junior Research Fellow, Grade 7",
+          "job_group_or_csg": "Grade 7",
+          "rank": 3,
+          "entry_requirements": ["Bachelor's degree from a recognised and accredited university in the relevant field", "Master's degree from a recognised and accredited university in the relevant field", "Registered or registrable for a Doctor of Philosophy (PhD) or equivalent doctoral degree", "Registered or registrable with the relevant professional body (where applicable)"],
+          "experience": null,
+          "professional_body": "Relevant professional body (registerable)",
+          "duties": ["Contractual terms of three (3) years renewable once", "Lecturing up to Bachelor's level", "Carrying out research under supervision of a senior academic member of staff", "Preparing publications and/or books"],
+          "progression_to": "Lecturer / Research Fellow, Grade 6",
+          "salary": null,
+          "evidence": {"page": 34, "snippet": "2.6.3 TUTORIAL FELLOW / JUNIOR RESEARCH FELLOW, GRADE 7 ... (i) Bachelor's degree ... (ii) Master's degree ... (iii) Registered or Registrable for a Doctor of Philosophy (PhD)"}
+        },
+        {
+          "grade": "Lecturer / Research Fellow, Grade 6",
+          "job_group_or_csg": "Grade 6",
+          "rank": 4,
+          "entry_requirements": ["Earned PhD or equivalent in the relevant area (or Master's degree in special cases - Pharmacy, Dentistry, Medicine, Architecture, Engineering) from a recognised/accredited university", "Those with Master's degree (special areas) must have at least three (3) years' university teaching, research or industry experience", "Direct appointment: minimum of 24 publication points, of which sixteen (16) from refereed journal papers", "Registered or registrable with the relevant professional body (where applicable)"],
+          "experience": "3 years (Master's route)",
+          "professional_body": "Relevant professional body (registerable)",
+          "duties": ["Lecturing in area of specialisation", "Carrying out research work in relevant field", "Developing and reviewing academic programmes/curricula", "Supervising Tutorial/Junior Research Fellows and students"],
+          "progression_to": "Senior Lecturer / Senior Research Fellow, Grade 5",
+          "salary": null,
+          "evidence": {"page": 35, "snippet": "2.6.4 LECTURER / RESEARCH FELLOW, GRADE 6 ... (i) An earned PhD, or equivalent degree qualification in the relevant area ... (iii) A minimum of 24 publication points, of which sixteen (16) should be from refereed journal papers"}
+        },
+        {
+          "grade": "Senior Lecturer / Senior Research Fellow, Grade 5",
+          "job_group_or_csg": "Grade 5",
+          "rank": 5,
+          "entry_requirements": ["Earned PhD or equivalent in the relevant area (or Master's degree in special cases)", "At least three (3) years teaching/research experience at university level as a Lecturer/Research Fellow, or six (6) years research/industry experience", "Minimum of thirty-two (32) publication points as a Lecturer, of which twenty-four (24) from refereed scholarly journals", "Supervised at least three (3) postgraduate students to completion as a Lecturer/Research Fellow", "Valid practising professional certificate (where applicable)"],
+          "experience": "3 years (as Lecturer) or 6 years research/industry",
+          "professional_body": "Relevant professional body",
+          "duties": ["Lecturing specific units of specialisation", "Supervising Lecturers, Tutorial/Junior Research Fellows and students", "Peer-reviewing publications; developing linkages and collaborations"],
+          "progression_to": "Associate Professor / Associate Research Professor, Grade 4",
+          "salary": null,
+          "evidence": {"page": 36, "snippet": "2.6.5 SENIOR LECTURER / SENIOR RESEARCH FELLOW, GRADE 5 ... (iii) A minimum of thirty-two (32) publication points as a Lecturer or equivalent of which twenty-four (24) should be from refereed scholarly journals"}
+        },
+        {
+          "grade": "Associate Professor / Associate Research Professor, Grade 4",
+          "job_group_or_csg": "Grade 4",
+          "rank": 6,
+          "entry_requirements": ["Earned PhD or equivalent degree qualification in the relevant area from a recognised and accredited university", "At least three (3) years teaching/research experience at university level as a Senior Lecturer/Senior Research Fellow/Senior Researcher or equivalent", "Minimum of forty-eight (48) publication points as a Senior Lecturer or equivalent"],
+          "experience": "3 years (as Senior Lecturer)",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Professor / Research Professor, Grade 3",
+          "salary": null,
+          "evidence": {"page": 37, "snippet": "2.6.6 ASSOCIATE PROFESSOR/ASSOCIATE RESEARCH PROFESSOR, GRADE 4 ... (iii) A minimum of forty-eight (48) publication points as a Senior Lecturer or equivalent"}
+        },
+        {
+          "grade": "Professor / Research Professor, Grade 3",
+          "job_group_or_csg": "Grade 3",
+          "rank": 7,
+          "entry_requirements": ["Earned PhD or equivalent degree qualification in the relevant area from a recognised and accredited university", "At least three (3) years teaching and research experience since being appointed Associate Professor/Associate Research Professor", "Minimum of sixty (60) publication points since attaining Associate Professorship, of which at least forty (40) from refereed scholarly journals", "Supervised at least six (6) postgraduate students to completion, two (2) of whom must be doctoral students, since attaining Associate Professorship"],
+          "experience": "3 years (as Associate Professor)",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 38, "snippet": "2.6.7 PROFESSOR/RESEARCH PROFESSOR, GRADE 3 ... (iii) A minimum of sixty (60) publication points since attaining Associate Professorship ... (iv) Supervised at least six (6) postgraduate students to completion, two (2) of whom must be doctoral students"}
+        }
+      ]
+    },
+    {
+      "name": "Administrative Officer",
+      "sector": "Administration (University)",
+      "grades": [
+        {
+          "grade": "Administrative Officer II, Grade 10",
+          "job_group_or_csg": "Grade 10",
+          "rank": 1,
+          "entry_requirements": ["Bachelor's degree from a recognised and accredited institution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Entry level for this cadre", "Providing administrative support services in the university", "Providing secretariat services during meetings; preparing and analysing reports"],
+          "progression_to": "Administrative Officer I, Grade 9",
+          "salary": null,
+          "evidence": {"page": 44, "snippet": "2.8.1 ADMINISTRATIVE OFFICER II, GRADE 10 This is the entry level for this cadre. ... (i) Bachelor's degree from a recognised and accredited institution."}
+        },
+        {
+          "grade": "Administrative Officer I, Grade 9",
+          "job_group_or_csg": "Grade 9",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Administrative Officer II, Grade 8",
+          "salary": null,
+          "evidence": {"page": 44, "snippet": "2.8.2 ADMINISTRATIVE OFFICER I, GRADE 9"}
+        },
+        {
+          "grade": "Senior Administrative Officer II, Grade 8",
+          "job_group_or_csg": "Grade 8",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Administrative Officer I, Grade 7",
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "2.8.3 SENIOR ADMINISTRATIVE OFFICER II, GRADE 8"}
+        },
+        {
+          "grade": "Senior Administrative Officer I, Grade 7",
+          "job_group_or_csg": "Grade 7",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Registrar / Assistant Director Administration, Grade 6",
+          "salary": null,
+          "evidence": {"page": 46, "snippet": "2.8.4 SENIOR ADMINISTRATIVE OFFICER I, GRADE 7"}
+        },
+        {
+          "grade": "Assistant Registrar / Assistant Director Administration, Grade 6",
+          "job_group_or_csg": "Grade 6",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Deputy Registrar / Deputy Director Administration, Grade 5",
+          "salary": null,
+          "evidence": {"page": 46, "snippet": "2.8.5 ASSISTANT REGISTRAR/ASSISTANT DIRECTOR ADMINISTRATION, GRADE 6"}
+        },
+        {
+          "grade": "Deputy Registrar / Deputy Director Administration, Grade 5",
+          "job_group_or_csg": "Grade 5",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Registrar / Director, Grade 4",
+          "salary": null,
+          "evidence": {"page": 48, "snippet": "2.8.6 DEPUTY REGISTRAR /DEPUTY DIRECTOR ADMINISTRATION, GRADE 5"}
+        },
+        {
+          "grade": "Registrar / Director, Grade 4",
+          "job_group_or_csg": "Grade 4",
+          "rank": 7,
+          "entry_requirements": ["Cumulative service period of fifteen (15) years' relevant work experience, three (3) at the level of Deputy Registrar/Deputy Director Administration or comparable", "Bachelor's degree from a recognised and accredited institution", "Master's degree from a recognised and accredited institution", "Earned PhD (for academic and research services)", "Leadership course lasting not less than four (4) weeks"],
+          "experience": "15 years (3 at Deputy Registrar level)",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 50, "snippet": "2.8.7 REGISTRAR/DIRECTOR, GRADE 4 ... (i) Cumulative service period of fifteen (15) years' relevant work experience, three (3) of which should be at Deputy Registrar/Deputy Director"}
+        }
+      ]
+    },
+    {
+      "name": "Library Personnel (Librarian track)",
+      "sector": "Library (University)",
+      "grades": [
+        {
+          "grade": "Librarian II, Grade 10",
+          "job_group_or_csg": "Grade 10",
+          "rank": 1,
+          "entry_requirements": ["Bachelor's degree in library studies, Library Science, Information Science or equivalent qualification from a recognised and accredited institution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Librarian I, Grade 9",
+          "salary": null,
+          "evidence": {"page": 60, "snippet": "2.9.10 LIBRARIAN II, GRADE 10 ... (i) Bachelor's degree in library studies, Library Science, Information Science or equivalent qualification"}
+        },
+        {
+          "grade": "Librarian I, Grade 9",
+          "job_group_or_csg": "Grade 9",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Librarian II, Grade 8",
+          "salary": null,
+          "evidence": {"page": 61, "snippet": "2.9.11 LIBRARIAN I, GRADE 9"}
+        },
+        {
+          "grade": "Senior Librarian II, Grade 8",
+          "job_group_or_csg": "Grade 8",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Librarian I, Grade 7",
+          "salary": null,
+          "evidence": {"page": 62, "snippet": "2.9.12 SENIOR LIBRARIAN II, GRADE 8"}
+        },
+        {
+          "grade": "Senior Librarian I, Grade 7",
+          "job_group_or_csg": "Grade 7",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Director Library / Deputy Director Library / Director Library (Grades 6-4, per the library cadre)",
+          "salary": null,
+          "evidence": {"page": 63, "snippet": "2.9.13 SENIOR LIBRARIAN I GRADE 7"}
+        }
+      ]
+    },
+    {
+      "name": "Library Personnel (Attendant/Assistant Officer track)",
+      "sector": "Library (University)",
+      "grades": [
+        {
+          "grade": "Library Attendant III, Grade 12",
+          "job_group_or_csg": "Grade 12",
+          "rank": 1,
+          "entry_requirements": ["Certificate in Information Science or equivalent qualification lasting not less than one (1) year from a recognised institution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Library Attendant II, Grade 11",
+          "salary": null,
+          "evidence": {"page": 54, "snippet": "2.9.1 LIBRARY ATTENDANT III, GRADE 12 ... (i) Certificate in Information Science or equivalent qualification lasting not less than one (1) year"}
+        },
+        {
+          "grade": "Library Attendant II, Grade 11",
+          "job_group_or_csg": "Grade 11",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Library Attendant I, Grade 10",
+          "salary": null,
+          "evidence": {"page": 54, "snippet": "2.9.2 LIBRARY ATTENDANT II, GRADE 11"}
+        },
+        {
+          "grade": "Library Attendant I, Grade 10",
+          "job_group_or_csg": "Grade 10",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Library Attendant, Grade 9",
+          "salary": null,
+          "evidence": {"page": 55, "snippet": "2.9.3 LIBRARY ATTENDANT I, GRADE 10"}
+        },
+        {
+          "grade": "Senior Library Attendant, Grade 9",
+          "job_group_or_csg": "Grade 9",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 56, "snippet": "2.9.4 SENIOR LIBRARY ATTENDANT, GRADE 9"}
+        },
+        {
+          "grade": "Assistant Library Officer III, Grade 11 (through Senior Assistant Library Officer I, Grade 7)",
+          "job_group_or_csg": "Grades 11 to 7",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Librarian II, Grade 10",
+          "salary": null,
+          "evidence": {"page": 57, "snippet": "2.9.5 ASSISTANT LIBRARY OFFICER III, GRADE 11 ... 2.9.9 SENIOR ASSISTANT LIBRARY OFFICER I, GRADE 7"}
+        }
+      ]
+    },
+    {
+      "name": "ICT Personnel",
+      "sector": "ICT (University)",
+      "grades": [
+        {
+          "grade": "Assistant ICT Officer III, Job Grade 11",
+          "job_group_or_csg": "Job Grade 11",
+          "rank": 1,
+          "entry_requirements": ["Diploma in Information Communication Technology or related disciplines from a recognised institution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant ICT Officer II, Job Grade 10",
+          "salary": null,
+          "evidence": {"page": 69, "snippet": "2.10.1 ASSISTANT ICT OFFICER III, JOB GRADE 11 ... (i) Diploma in any of the following disciplines: Information Communication"}
+        },
+        {
+          "grade": "ICT Officer II, Job Grade 10",
+          "job_group_or_csg": "Job Grade 10",
+          "rank": 5,
+          "entry_requirements": ["Bachelor's degree in ICT-related disciplines (degree entry route)"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "ICT Officer I, Job Grade 9",
+          "salary": null,
+          "evidence": {"page": 74, "snippet": "2.10.6 ICT OFFICER II, JOB GRADE 10"}
+        },
+        {
+          "grade": "Senior ICT Officer I, Job Grade 7",
+          "job_group_or_csg": "Job Grade 7",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Director, ICT Services, Job Grade 6",
+          "salary": null,
+          "evidence": {"page": 77, "snippet": "2.10.9 SENIOR ICT OFFICER I, JOB GRADE 7"}
+        },
+        {
+          "grade": "Assistant Director, ICT Services, Job Grade 6",
+          "job_group_or_csg": "Job Grade 6",
+          "rank": 8,
+          "entry_requirements": ["Cumulative service period of twelve (12) years' relevant work experience, three (3) at the grade of Senior ICT Officer I or comparable", "Bachelor's degree in Information Communication Technology, Computer Science, Software Engineering, ICT Project Management, Computer Engineering, Information Systems, Business Management and Information Technology or equivalent", "Master's degree in the same or related disciplines"],
+          "experience": "12 years (3 as Senior ICT Officer I)",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Deputy Director, ICT Services, Job Grade 5, then Director, ICT Services, Job Grade 4",
+          "salary": null,
+          "evidence": {"page": 78, "snippet": "2.10.10 ASSISTANT DIRECTOR, ICT SERVICES, JOB GRADE 6 ... (i) Cumulative service period of twelve (12) years' relevant work experience, three (3) of which should have been at the grade of Senior ICT Officer I"}
+        },
+        {
+          "grade": "Director, ICT Services, Job Grade 4",
+          "job_group_or_csg": "Job Grade 4",
+          "rank": 10,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 80, "snippet": "2.10.12 DIRECTOR, ICT SERVICES, JOB GRADE 4"}
+        }
+      ]
+    },
+    {
+      "name": "Laboratory Personnel (Technician / Technologist ladder)",
+      "sector": "Laboratory (University)",
+      "grades": [
+        {
+          "grade": "Laboratory Technician III, Grade 12",
+          "job_group_or_csg": "Grade 12",
+          "rank": 1,
+          "entry_requirements": ["Certificate in the relevant area of specialisation lasting not less than one (1) year or its equivalent from an accredited examining body"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Laboratory Technician II, Grade 11",
+          "salary": null,
+          "evidence": {"page": 84, "snippet": "2.11.1 LABORATORY TECHNICIAN III, GRADE 12 ... (i) Certificate in the relevant area of specialisation lasting not less than one (1) year or its equivalent"}
+        },
+        {
+          "grade": "Laboratory Technician II, Grade 11",
+          "job_group_or_csg": "Grade 11",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Laboratory Technician I, Grade 10",
+          "salary": null,
+          "evidence": {"page": 84, "snippet": "2.11.2 LABORATORY TECHNICIAN II, GRADE 11"}
+        },
+        {
+          "grade": "Senior Laboratory Technician, Job Grade 9",
+          "job_group_or_csg": "Job Grade 9",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Laboratory Technologist chain (Grades 11-7), then Laboratory Technologist II, Grade 10",
+          "salary": null,
+          "evidence": {"page": 85, "snippet": "2.11.4 SENIOR LABORATORY TECHNICIAN, JOB GRADE 9"}
+        },
+        {
+          "grade": "Laboratory Technologist II, Grade 10",
+          "job_group_or_csg": "Grade 10",
+          "rank": 10,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Laboratory Technologist I, Grade 9; Senior Laboratory Technologist II/I (Grades 8-7); Chief Laboratory Technologist II/I (Grades 6-5)",
+          "salary": null,
+          "evidence": {"page": 89, "snippet": "2.11.10 LABORATORY TECHNOLOGIST II, GRADE 10 ... 2.11.15 CHIEF LABORATORY TECHNOLOGIST I, GRADE 5"}
+        }
+      ]
+    },
+    {
+      "name": "Finance and Accounting Personnel",
+      "sector": "Finance (University)",
+      "grades": [
+        {
+          "grade": "Accounts Assistant III, Grade 11",
+          "job_group_or_csg": "Grade 11",
+          "rank": 1,
+          "entry_requirements": ["Accounting Technicians Diploma or Diploma in Accountancy, Accounting and Finance or its equivalent qualification from an accredited examination body"],
+          "experience": null,
+          "professional_body": "KASNEB (ATD)",
+          "duties": [],
+          "progression_to": "Accounts Assistant II, Grade 10",
+          "salary": null,
+          "evidence": {"page": 284, "snippet": "2.33.1 ACCOUNTS ASSISTANT III, GRADE 11 ... (i) Accounting Technicians Diploma or Diploma in Accountancy, Accounting and Finance or its equivalent qualification"}
+        },
+        {
+          "grade": "Finance and Accounts Officer II, Grade 10",
+          "job_group_or_csg": "Grade 10",
+          "rank": 5,
+          "entry_requirements": ["Bachelor's degree in Commerce, Accounting, Finance or equivalent (degree entry route)"],
+          "experience": null,
+          "professional_body": "CPA(K) at senior levels",
+          "duties": [],
+          "progression_to": "Finance and Accounts Officer I, Grade 9",
+          "salary": null,
+          "evidence": {"page": 287, "snippet": "2.33.6 FINANCE AND ACCOUNTS OFFICER II, GRADE 10"}
+        },
+        {
+          "grade": "Assistant Director, Finance and Accounts, Grade 6",
+          "job_group_or_csg": "Grade 6",
+          "rank": 10,
+          "entry_requirements": ["Cumulative service period of twelve (12) years' relevant work experience, three (3) at the grade of Senior Finance and Accounts Officer I or comparable", "Bachelor's degree in Commerce, Accounting, Finance or equivalent", "Master's degree in Commerce, Accounting, Finance or equivalent", "Certified Public Accountant (K) or equivalent from an accredited examination body"],
+          "experience": "12 years (3 as Senior Finance and Accounts Officer I)",
+          "professional_body": "CPA(K)",
+          "duties": [],
+          "progression_to": "Deputy Director, Finance and Accounts, Grade 5, then Director, Finance and Accounts, Grade 4",
+          "salary": null,
+          "evidence": {"page": 292, "snippet": "2.33.10 ASSISTANT DIRECTOR, FINANCE AND ACCOUNTS, GRADE 6 ... (i) Cumulative service period of twelve (12) years' relevant work experience ... (iv) Certified Public Accountant (K) or equivalent qualification"}
+        }
+      ]
+    }
+  ],
+  "notes": "This is a very long consolidated guideline covering about forty cadres. FULLY OR SUBSTANTIALLY TRANSCRIBED above: university management (sections 2.1-2.5), academic staff (2.6, including the conversion table on page 32 mapping old Graduate Assistant 10/8, Tutorial Fellow 11, Lecturer 12, Senior Lecturer 13 to approved grades 9/8/7/6/5, and publication-point criteria), administrative officers (2.8), library personnel (2.9, three parallel tracks), ICT personnel (2.10), laboratory personnel (2.11), finance and accounting (2.33). CADRES WITH LADDERS PRESENT IN THE DOCUMENT BUT NOT TRANSCRIBED HERE: medical laboratory technologists (2.12), pharmaceutical technologists and pharmacists (2.13), public health officers (2.14), medical officers (2.15), dental personnel (2.16), clinical personnel (2.17), nursing officers (2.18), nutrition and dietetics (2.19), physiotherapists (2.20), health records and information (2.21), morticians (2.22), chaplaincy (2.23), games and sports (2.24), counsellors (2.25), deans' student affairs (2.26), catering services (2.27), housekeeping (2.28), HR management and development (2.29), records management (2.30), clerical officers (2.31), office administrative personnel (2.32), supply chain management (2.34), planning officers (2.35), legal personnel (2.36), internal auditors (2.37), corporate communication (2.38), estate personnel (2.39), artisans (2.40), security officers (2.41), graphic designers (2.42), and deployment positions (2.7). All follow the same grade patterns (diploma entry around Grade 11-12, degree entry around Grade 9-10, directors at Grade 4-6) and can be extracted from the same text file if needed. Intermediate grades in the included cadres whose person specifications were not read are given empty entry_requirements (not transcribed, not 'none'). Year: the cover says 'APPROVED BY: PUBLIC SERVICE COMMISSION JULY 2026'."
+}

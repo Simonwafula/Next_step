@@ -1,0 +1,410 @@
+{
+  "doc_id": "clinical_personnel_scheme_2017",
+  "source_file": "/tmp/opencode/drive/by_content/2017_Clinical_Personnel_Revised_Scheme.pdf",
+  "title": "Revised Scheme of Service for Clinical Personnel",
+  "issuer": "Approved by the Public Service Commission; issued by the Directorate of Public Service Management",
+  "year": 2017,
+  "category": "scheme_of_service",
+  "page_count": 28,
+  "summary": "Approved (March 2017) Revised Scheme of Service for Clinical Personnel, covering Registered Clinical Officers (Diploma cadre, 7 grades, Job Groups H-P) and Clinical Officers (Degree cadre, 8 grades, Job Groups K-S). It defines duties, appointment requirements and advancement rules for each grade; no salary scales are stated.",
+  "cadres": [
+    {
+      "name": "Registered Clinical Officer",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Registered Clinical Officer, Job Group 'H' (also shown as Registered Clinical Officer (Intern) in the conversion table)",
+          "job_group_or_csg": "H",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized institution",
+            "Certificate of Registration by Clinical Officers' Council",
+            "Certificate in Computer Application Skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Taking history, examining, diagnosing and treating patients' common ailments at an outpatient or inpatient health facility",
+            "Implementing Community Health Care activities in liaison with other health workers",
+            "Guiding and counseling patients, clients and staff on health issues",
+            "Carrying out minor surgical procedures as per training and skill",
+            "Collecting and compiling clinical data; referring patients and clients to appropriate health facilities"
+          ],
+          "progression_to": "Registered Clinical Officer II, Job Group 'J'",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "This is the entry grade into this cadre."
+          }
+        },
+        {
+          "grade": "Registered Clinical Officer II, Job Group 'J'",
+          "job_group_or_csg": "J",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Registered Clinical Officer for a minimum period of three (3) years",
+            "Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Registered Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Taking history, examining, diagnosing and treating patients' common ailments",
+            "Providing clinical outreach and school health services",
+            "Carrying out minor surgical procedures as per training and skill",
+            "Assessing, preparing and presenting medico-legal reports"
+          ],
+          "progression_to": "Registered Clinical Officer I, Job Group 'K'",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "II. REGISTEREDCLINICALOFFICERII,JOBGROUP‘J’"
+          }
+        },
+        {
+          "grade": "Registered Clinical Officer I, Job Group 'K'",
+          "job_group_or_csg": "K",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Registered Clinical Officer II for a minimum period of three (3) years",
+            "Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Computer Application Skills from a recognized institution"
+          ],
+          "experience": "3 years in Registered Clinical Officer II",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Organizing health management teams and convening health management committee meetings",
+            "Assessing, preparing and presenting medico-legal reports",
+            "Providing clinical outreach and school health services"
+          ],
+          "progression_to": "Senior Registered Clinical Officer, Job Group 'L'",
+          "salary": null,
+          "evidence": {
+            "page": 11,
+            "snippet": "III REGISTEREDCLINICALOFFICERI,JOBGROUP‘K’"
+          }
+        },
+        {
+          "grade": "Senior Registered Clinical Officer, Job Group 'L'",
+          "job_group_or_csg": "L",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Registered Clinical Officer I for a minimum period of three (3) years",
+            "Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Registered Clinical Officer I",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Conducting ward rounds, reviewing and making appropriate referrals",
+            "Offering specialized clinical services including Ear, Nose and Throat/Audiology, Orthopedics and Trauma, Child Health and Pediatrics, Reproductive Health, Ophthalmology, Anesthesia, Lungs and Skin, Dermatology and Venereology",
+            "Coaching and mentoring students on attachment"
+          ],
+          "progression_to": "Chief Registered Clinical Officer, Job Group 'M'",
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "IV. SENIORREGISTEREDCLINICALOFFICER,JOBGROUP‘L’"
+          }
+        },
+        {
+          "grade": "Chief Registered Clinical Officer, Job Group 'M'",
+          "job_group_or_csg": "M",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Senior Registered Clinical Officer for a minimum period of three (3) years",
+            "Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized institution",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Registered Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Providing clinical services in a health facility",
+            "Carrying out disease surveillance and recommending appropriate control measures",
+            "Offering specialized clinical services including Ear, Nose and Throat/Audiology, Orthopedics and Trauma, Child Health and Pediatrics, Reproductive Health, Ophthalmology, Anesthesia, Lungs and Skin, Dermatology and Venereology"
+          ],
+          "progression_to": "Principal Registered Clinical Officer II, Job Group 'N'",
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "V. CHIEFREGISTEREDCLINICALOFFICER,JOBGROUP‘M’"
+          }
+        },
+        {
+          "grade": "Principal Registered Clinical Officer II, Job Group 'N'",
+          "job_group_or_csg": "N",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Chief Registered Clinical Officer for a minimum period of three (3) years",
+            "Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized institution",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Chief Registered Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Implementing clinical service procedures, guidelines, quality assurance standards in the provision of clinical services",
+            "Undertaking disease surveillance, control and management",
+            "Providing emergency clinical care during disasters"
+          ],
+          "progression_to": "Principal Registered Clinical Officer I, Job Group 'P'",
+          "salary": null,
+          "evidence": {
+            "page": 14,
+            "snippet": "VI. PRINCIPALREGISTEREDCLINICALOFFICERII, JOBGROUP‘N’"
+          }
+        },
+        {
+          "grade": "Principal Registered Clinical Officer I, Job Group 'P'",
+          "job_group_or_csg": "P",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Principal Registered Clinical Officer for a minimum period of three (3) years",
+            "Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Anesthesia, ENT/Audiology, Child Health and Pediatrics, Lung and Skin, Orthopedics and Trauma, Reproductive Health, Epidemiology, Ophthalmology and Cataract Surgery, Dermatology and Venereology, Medical Education, Clinical Oncology and Palliative Care, Sonography, Mental Health and Psychiatry, Chronic Disease Management and Nephrology, or equivalent)",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Principal Registered Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Highest grade in the Diplomas cadre; may head Disease Surveillance or Quality Assurance, HIV, TB, Malaria, IMCI Programmes/Units at the National/County level",
+            "Maintaining standards, ethics and quality assurance systems in the provision of clinical services",
+            "Capacity building for disaster preparedness and emergency response"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 15,
+            "snippet": "VI. PRINCIPALREGISTEREDCLINICALOFFICERI,JOBGROUP‘P’"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clinical Officer (Degree cadre)",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Clinical Officer (Intern), Job Group 'K'",
+          "job_group_or_csg": "K",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Clinical Medicine from a recognized institution",
+            "OR Bachelor's degree in Community Health and Development, Clinical Psychology, Public Health, Medical Education, Health Systems Management, Medical Sociology, Ophthalmology and Cataract Surgery, Sports Medicine, or Health Promotion plus a Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Entry and training grade; works under guidance of a senior officer",
+            "Taking history, examining, diagnosing and treating patients' common ailments",
+            "Collecting and compiling data for research on clinical services issues"
+          ],
+          "progression_to": "Senior Clinical Officer, Job Group 'L'",
+          "salary": null,
+          "evidence": {
+            "page": 17,
+            "snippet": "Thiswillbetheentryandtraininggradeforthiscadre."
+          }
+        },
+        {
+          "grade": "Senior Clinical Officer, Job Group 'L'",
+          "job_group_or_csg": "L",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Clinical Officer Intern for a minimum period of one (1) year",
+            "Bachelor's degree in Clinical Medicine, or a Bachelor's degree in the listed disciplines plus a Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health, from a recognized institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "1 year in Clinical Officer Intern",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Conducting ward rounds, reviewing and making appropriate referrals",
+            "Offering specialized clinical services including Ear, Nose and Throat/Audiology, Orthopedics and Trauma, Child Health and Pediatrics, Reproductive Health, Ophthalmology, Anesthesia, Lungs and Skin, Dermatology and Venereology",
+            "Coaching and mentoring students and interns on attachment"
+          ],
+          "progression_to": "Chief Clinical Officer, Job Group 'M'",
+          "salary": null,
+          "evidence": {
+            "page": 17,
+            "snippet": "II. SENIORCLINICALOFFICER,JOBGROUP‘L’"
+          }
+        },
+        {
+          "grade": "Chief Clinical Officer, Job Group 'M'",
+          "job_group_or_csg": "M",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Senior Clinical Officer for a minimum period of three (3) years",
+            "Bachelor's degree in Clinical Medicine, or a Bachelor's degree in the listed disciplines plus a Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health, from a recognized institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Providing clinical services in a health facility",
+            "Carrying out disease surveillance and recommending appropriate control measures",
+            "Coaching and mentoring staff and students on attachment"
+          ],
+          "progression_to": "Principal Clinical Officer, Job Group 'N'",
+          "salary": null,
+          "evidence": {
+            "page": 19,
+            "snippet": "III. CHIEFCLINICALOFFICER,JOBGROUP‘M’"
+          }
+        },
+        {
+          "grade": "Principal Clinical Officer, Job Group 'N'",
+          "job_group_or_csg": "N",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Chief Clinical Officer for a minimum period of three (3) years",
+            "Bachelor's degree in Clinical Medicine, or a Bachelor's degree in the listed disciplines plus a Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health, from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Chief Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Implementing clinical programmes, procedures, guidelines and quality assurance standards",
+            "Undertaking disease surveillance, control and management",
+            "Providing emergency clinical care during disasters"
+          ],
+          "progression_to": "Assistant Director, Clinical Services, Job Group 'P'",
+          "salary": null,
+          "evidence": {
+            "page": 20,
+            "snippet": "IV. PRINCIPALCLINICALOFFICER,JOBGROUP‘N’"
+          }
+        },
+        {
+          "grade": "Assistant Director, Clinical Services, Job Group 'P'",
+          "job_group_or_csg": "P",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Principal Clinical Officer for a minimum period of three (3) years",
+            "Bachelor's degree in Clinical Medicine, or a Bachelor's degree in the listed disciplines plus a Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health, from a recognized institution",
+            "Masters degree in any of the listed disciplines (Clinical Medicine, Public Health, Reproductive Health, Tropical Medicine, Coroner and Forensic Medicine, Medical Education, Family Health, Health Systems Management, International Health, Community Health and Development, Health Economics, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Biostatistics, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability"
+          ],
+          "experience": "3 years in Principal Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "May head Disease Surveillance, Quality Assurance, HIV, TB, Malaria or IMCI Programmes/Units at the National/County level",
+            "Implementing clinical service programmes, procedures, guidelines, standards, ethics and quality assurance systems",
+            "Implementing referral strategies and guidelines in liaison with other stakeholders"
+          ],
+          "progression_to": "Senior Assistant Director, Clinical Services, Job Group 'Q'",
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "VII. ASSISTANTDIRECTOR,CLINICALSERVICES,JOBGROUP‘P’"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director, Clinical Services, Job Group 'Q'",
+          "job_group_or_csg": "Q",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director, Clinical Services for a minimum period of three (3) years",
+            "Bachelor's degree in Clinical Medicine, or a Bachelor's degree in Health Systems Management and related disciplines plus a Diploma in Clinical Medicine from a recognized institution",
+            "Masters degree in any of the listed disciplines",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown outstanding professional competence and administrative capability"
+          ],
+          "experience": "3 years in Assistant Director, Clinical Services",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Monitoring and reviewing implementation of clinical services policies, procedures and guidelines",
+            "Coordinating provision of clinical and family health care services in health institutions and communities",
+            "May deputize head of Clinical Services at the County"
+          ],
+          "progression_to": "Deputy Director, Clinical Services, Job Group 'R'",
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "VIII. SENIORASSISTANTDIRECTOR,CLINICALSERVICES,JOBGROUP‘Q’"
+          }
+        },
+        {
+          "grade": "Deputy Director, Clinical Services, Job Group 'R'",
+          "job_group_or_csg": "R",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Senior Assistant Director, Clinical Services for a minimum period of three (3) years",
+            "Bachelor's degree in Clinical Medicine, or a Bachelor's degree in Health Systems Management and related disciplines plus a Diploma in Clinical Medicine from a recognized institution",
+            "Masters degree in any of the listed disciplines",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown outstanding professional competence and administrative capability and initiative"
+          ],
+          "experience": "3 years in Senior Assistant Director, Clinical Services",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Deputy to the Director, Clinical Services at the National level or head Clinical Services at the County",
+            "Reviewing and developing clinical services policies, procedures and guidelines",
+            "Budgeting, capacity building and performance management for the department"
+          ],
+          "progression_to": "Director, Clinical Services, Job Group 'S'",
+          "salary": null,
+          "evidence": {
+            "page": 24,
+            "snippet": "IX. DEPUTYDIRECTOR CLINICALSERVICES,JOBGROUP‘R’"
+          }
+        },
+        {
+          "grade": "Director, Clinical Services, Job Group 'S'",
+          "job_group_or_csg": "S",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of Deputy Director, Clinical Services for a minimum period of three (3) years",
+            "Bachelor's degree in Clinical Medicine, or a Bachelor's degree in Health Systems Management and related disciplines plus a Diploma in Clinical Medicine from a recognized institution",
+            "Masters degree in any of the listed disciplines",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Demonstrated high degree of professional competence and administrative capability",
+            "Thorough understanding of national goals, policies and objectives and ability to relate them to the Clinical Services Function and aspirations of Vision 2030"
+          ],
+          "experience": "3 years in Deputy Director, Clinical Services",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Responsible for coordinating the Clinical Services Function",
+            "Formulating, developing, implementing and reviewing policies, procedures and guidelines for clinical services",
+            "Managing resources and assets; capacity building and performance management for the department"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 26,
+            "snippet": "X. DIRECTOR,CLINICALSERVICES,JOBGROUP‘S’"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Approved scheme (March 2017). Text layer has glued words from extraction. The document states nine (9) grades of Clinical Officers but lists eight grades (Clinical Officer Intern 'K' to Director 'S'); the conversion table adds Clinical Officer I 'K'. No salary scales are given. An entry-grade quirk: Appendix A grade 'H' is titled Registered Clinical Officer in the grading list but 'Registered Clinical Officer (Intern)' in the conversion table, and the job specification describes it as the entry grade."
+}

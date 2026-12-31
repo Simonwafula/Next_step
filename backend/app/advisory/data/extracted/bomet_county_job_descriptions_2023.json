@@ -1,0 +1,2133 @@
+{
+  "doc_id": "bomet_county_job_descriptions_2023",
+  "source_file": "/tmp/opencode/schemes/bomet_county_job_descriptions_2023.pdf",
+  "title": "Vacancies in Various County Departments - County Government of Bomet Public Service Board",
+  "issuer": "County Government of Bomet, Public Service Board (CPSB)",
+  "year": 2023,
+  "category": "job_descriptions",
+  "page_count": 59,
+  "summary": "A public service board recruitment advert dated 24 January 2023 (applications closed 14 February 2023) listing job descriptions and specifications for 59 posts across ten county departments, graded on the county CPSB 02-13 scale. Each post gives duties, appointment requirements and terms of service (mostly permanent and pensionable; four director-level posts are three-year renewable contracts). Grade ladders per cadre are only partially visible - the document advertises single grades of each cadre rather than full career structures.",
+  "cadres": [
+    {
+      "name": "Roads Engineering",
+      "sector": "Roads, Public Works and Transport",
+      "grades": [
+        {
+          "grade": "Superintending Engineer (Roads), CPSB 07",
+          "job_group_or_csg": "CPSB 07",
+          "rank": 1,
+          "entry_requirements": [
+            "Served in grade of Assistant Engineer I (Roads/Materials) or a comparable and relevant position for at least three (3) years",
+            "Bachelor's Degree in Civil Engineering or equivalent from a recognized institution",
+            "Registered with the Engineer's Registration Board of Kenya",
+            "Current valid annual practicing license from the Engineer's Registration Board of Kenya",
+            "Corporate Membership with Institution of Engineers of Kenya (IEK)",
+            "Project Development and Management Course lasting not less than four (4) weeks",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years at Assistant Engineer I (Roads/Materials)",
+          "professional_body": "Engineers Registration Board of Kenya; Institution of Engineers of Kenya (IEK)",
+          "duties": [
+            "Detailed design, supervision of construction and maintenance of classified and unclassified roads",
+            "Design of bridges and other drainage structures",
+            "Preparation of tender documents and assist to oversee Quality Control of County Projects"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 2,
+            "snippet": "i. Served in grade of Assistant Engineer I (Roads/Materials) or a comparable and relevant position for at least three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Architect",
+      "sector": "Roads, Public Works and Transport",
+      "grades": [
+        {
+          "grade": "Architect, CPSB 08",
+          "job_group_or_csg": "CPSB 08",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Architecture or an equivalent and relevant qualification from a recognized institution",
+            "Certificate in computer application"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade to the cadre",
+            "Preparation of sketch/scheme designs and production of drawings",
+            "Interpretation of clients' requirements and post contract administration"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 3,
+            "snippet": "This is the entry and training grade to the cadre. ... i. Bachelor's Degree in Architecture or an equivalent and relevant qualification"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Architectural Assistant",
+      "sector": "Roads, Public Works and Transport",
+      "grades": [
+        {
+          "grade": "Architectural Assistant II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma or Technician Certificate Part III in Building/Civil Engineering, Architecture or its equivalent from a recognized institution",
+            "Served in the grade of Architectural Assistant III or comparable position in the public service or private sector for at least three years",
+            "Certificate in computer applications",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years at Architectural Assistant III",
+          "professional_body": null,
+          "duties": [
+            "Interpretation of Architect's sketches into finished drawings",
+            "Preparation of sketch/scheme designs, production drawings, detailed drawings, specifications notes and schedules"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 3,
+            "snippet": "ii. Served in the grade of Architectural Assistant III or in a comparable and relevant position in the public service or private sector for at least three years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quantity Surveying",
+      "sector": "Roads, Public Works and Transport",
+      "grades": [
+        {
+          "grade": "Quantity Survey Assistant III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Quantity Surveying, Building/Civil Engineering or its equivalent from a recognized institution",
+            "Knowledge of drawing software is an added advantage",
+            "Computer skills (MS Project, MS Word, MS Excel, MS PowerPoint and MS Access)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for this cadre",
+            "Squaring dimensions and abstracting for preparation of bills of quantities",
+            "Assisting in preparation of payment certificates, cost estimates and monthly valuations"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 4,
+            "snippet": "i. Diploma in any of the following fields: Quantity Surveying, Building/Civil Engineering or its equivalent"
+          }
+        },
+        {
+          "grade": "Assistant Quantity Surveyor II, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's degree in Building Economics, Quantity Surveying or its equivalent from a recognized institution",
+            "Registered as graduate member of either the Architectural Association of Kenya or the Institute of Quantity Surveyors of Kenya",
+            "Knowledge of design and drawing software",
+            "Advanced computer skills (MS Project, MS Word, MS Excel, MS PowerPoint and MS Access)"
+          ],
+          "experience": null,
+          "professional_body": "Architectural Association of Kenya or Institute of Quantity Surveyors of Kenya (graduate member)",
+          "duties": [
+            "Entry and training grade into this cadre",
+            "Preparation of cost estimates, bills of quantities, variation orders and final accounts",
+            "Cost analysis and cost planning; contract supervision and documentation"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 4,
+            "snippet": "ii. Must have been registered as graduate member of either the Architectural Associations of Kenya or Institute of Quantity Surveyors of Kenya"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gender Development",
+      "sector": "Gender, Culture & Social Services",
+      "grades": [
+        {
+          "grade": "Gender Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Gender Studies, Gender and Development, Sociology, Business Administration (Finance/Entrepreneurship Option), Anthropology, Counselling and Psychology, Economics, Law or any other relevant Social Science",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for gender officers",
+            "Collects data on gender mainstreaming, social-economic empowerment, FGM and Sexual and Gender Based Violence programmes",
+            "Counsels victims of Gender Based Violence"
+          ],
+          "progression_to": "Deputy Director Gender Services, CPSB 04",
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "5. Gender Officer II - CPSB 10 (2 Posts) ... This is the entry and training grade for gender officers."
+          }
+        },
+        {
+          "grade": "Deputy Director Gender Services, CPSB 04",
+          "job_group_or_csg": "CPSB 04",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director, Gender or equivalent for a minimum of three (3) years",
+            "Bachelor's degree in Gender Studies, Gender and Development, Sociology, Business Administration (Finance/Entrepreneurship), Anthropology, Counselling and Psychology, Economics, Law or any other relevant Social Science",
+            "Master's degree in Gender and Development, Business Administration, Project Development and Management, Anthropology, Counselling, Project Planning and Management",
+            "Demonstrated managerial, administrative and professional competence on gender and social development",
+            "Management course lasting not less than four (4) weeks"
+          ],
+          "experience": "3 years at Assistant Director, Gender",
+          "professional_body": null,
+          "duties": [
+            "Implementing policy and legislation framework for gender development in the county",
+            "Coordinates and monitors the thirty percent affirmative action on gender representation",
+            "Coordinates awareness campaigns on harmful cultural practices such as FGM and GBV",
+            "Formulates budget proposals and expenditure controls"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 6,
+            "snippet": "i. Served in the grade of Assistant Director, Gender or equivalent position in the public service or private sector for a minimum period of three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Social Development",
+      "sector": "Gender, Culture & Social Services",
+      "grades": [
+        {
+          "grade": "Assistant Social Development Officer III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Social Work, Sociology, Psychology, Anthropology, Mental Health, Counselling or any other equivalent qualification",
+            "Certificate in computer application skills",
+            "Certificate in Kenya Sign Language"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Counselling and handling social problems",
+            "Facilitates communication between deaf or hard of hearing clients in one-on-one or group settings"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 7,
+            "snippet": "3. Assistant Social Development Officer III- CPSB 11 (2 Posts) ... i. Diploma in any of the following disciplines; Social Work, Sociology, Psychology, Anthropology, Mental Health, Counselling"
+          }
+        },
+        {
+          "grade": "Social Development Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor of Arts Degree in Social Work, Sociology, Psychology, Anthropology, Mental Health, Counselling or any other equivalent qualification",
+            "Proficiency in computer applications",
+            "Certificate in Kenya Sign Language"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Counselling; attending discharge boards, hobbies and handicraft scheme",
+            "Handling social problems"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 6,
+            "snippet": "2. Social Development Officer II- CPSB 10 (2 Posts) ... i. Bachelor of Arts Degree in any of the following disciplines; Social Work, Sociology, Psychology, Anthropology"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Social Welfare",
+      "sector": "Gender, Culture & Social Services",
+      "grades": [
+        {
+          "grade": "Social Welfare Officer III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Social Work, Sociology, Psychology, Anthropology, Mental Health, Counselling or any other equivalent qualification",
+            "Certificate in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Identifies those in need and refers clients to community resources",
+            "Works with individuals, families and groups",
+            "Addresses psychosocial effects and counsels cases associated with pandemic diseases, mental illness, HIV/AIDS, epilepsy"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 7,
+            "snippet": "4. Social Welfare Officer III - CPSB 11 (17 Posts) ... i. Diploma in any of the following disciplines; Social Work, Sociology, Psychology, Anthropology, Mental Health, Counselling"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Culture and Heritage",
+      "sector": "Gender, Culture & Social Services",
+      "grades": [
+        {
+          "grade": "Culture Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Social Sciences, Anthropology, Culture and Heritage Management, Information Studies, Culture and Hospitality Management, Leisure Culture and Environment, Business Administration or any other related field",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Identifies and prepares reports on Culture and Heritage products",
+            "Identifies Small and Medium Culture and Heritage Enterprises and community-based projects",
+            "Collects data for development of Culture and Heritage guide books and statistics"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 9,
+            "snippet": "i. Bachelor's degree in any of the following fields: - Social Sciences, Anthropology, Culture and heritage Management, Information Studies"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Library Services",
+      "sector": "Gender, Culture & Social Services",
+      "grades": [
+        {
+          "grade": "Librarian Assistant III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Library Studies or Information Science/Studies or recognized equivalent with at least one (1) year relevant experience",
+            "Proficiency in computer applications skills"
+          ],
+          "experience": "At least 1 year relevant experience",
+          "professional_body": null,
+          "duties": [
+            "Preparation of materials for binding and shelf arrangements",
+            "Provision of reference services to readers",
+            "Filing of catalogue cards and press cuttings; charging and discharging library materials"
+          ],
+          "progression_to": "Librarian II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "i. Diploma in Library Studies or Information Science/Studies or any other recognized equivalent qualification from a recognized institution with at least one (1) year relevant experience"
+          }
+        },
+        {
+          "grade": "Librarian II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Degree in Library Studies or Information Science/Studies or any other recognized equivalent qualification",
+            "Proficiency in computer applications skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Overseeing materials for binding and shelf arrangements",
+            "Supervising reference services to readers",
+            "Ensuring filing of catalogue cards and press cuttings; supervising library materials"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 9,
+            "snippet": "7. Librarian II- CPSB 10 (1 Post) ... i. Degree in Library Studies or Information Science/Studies or any other recognized equivalent qualification"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Film",
+      "sector": "Gender, Culture & Social Services",
+      "grades": [
+        {
+          "grade": "Assistant Film Officer III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Journalism, Mass Communication, Film Production, Music, Performing Arts or recognized equivalent",
+            "Proficiency in film creativity and production is an added advantage",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Scheduling clients and attending casting sessions; selecting actors",
+            "Identifying set locations for scenes within budgetary constraints",
+            "Linking with camera crew, art directors, costume designers and musical composers"
+          ],
+          "progression_to": "Film Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 11,
+            "snippet": "i. Diploma in Journalism, Mass Communication, Film Production, Music, Performing Arts or any other recognized equivalent qualification"
+          }
+        },
+        {
+          "grade": "Film Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Degree in Journalism, Mass Communication, Film Production, Music, Performing Arts or recognized equivalent",
+            "Proficiency in film creativity and production is an added advantage",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Coordinating clients and supervising casting sessions",
+            "Interpreting scripts and attending rehearsals to ensure actors understand artistic vision",
+            "Ensuring adherence to production schedule so the film is completed on time"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "9. Film Officer II - CPSB 10 (1 Post) ... i. Degree in Journalism, Mass Communication, Film Production, Music, Performing Arts"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Climate Change",
+      "sector": "Water, Sanitation, Environment, Natural Resources and Climate Change",
+      "grades": [
+        {
+          "grade": "Climate Change Officer I, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Environmental Science, Environmental Conservation and Natural Resource Management or any other equivalent qualification",
+            "Certificate in Computer Applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for this cadre",
+            "Collects and collates data and information related to Climate Change",
+            "Participates in awareness creation and advocacy; secretary to the Climate Change Unit"
+          ],
+          "progression_to": "Principal Climate Change Officer, CPSB 06",
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "2. Climate Change Officer I - CPSB 10 (5 Posts) ... This is the entry and training grade for this cadre."
+          }
+        },
+        {
+          "grade": "Principal Climate Change Officer, CPSB 06",
+          "job_group_or_csg": "CPSB 06",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Environmental Science, Environmental Conservation and Natural Resource Management or any other equivalent qualification",
+            "Served in the grade of Chief Climate Change Officer or comparable position for a minimum of three (3) years",
+            "Supervisory Course lasting not less than two (2) weeks",
+            "Certificate in Computer applications"
+          ],
+          "experience": "3 years at Chief Climate Change Officer",
+          "professional_body": null,
+          "duties": [
+            "Manages programmes and projects and carries out climate change outreach activities",
+            "Collates information and assists in preparing policies, legislation, strategies and action plans",
+            "Develops and maintains climate change databases and research proposals",
+            "Coordinates stakeholders and undertakes monitoring, evaluation and reporting"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "ii. Served in the grade of Chief Climate Change Officer or in a comparable and relevant position in the Public Service for a minimum period of (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Water and Sewerage",
+      "sector": "Water, Sanitation, Environment, Natural Resources and Climate Change",
+      "grades": [
+        {
+          "grade": "Inspector (Water & Sewerage), CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Three (3) years certificate in Technical Training from a recognized institution, OR Diploma in Water Supply Technology or Water Engineering from a recognized institution",
+            "Certificate in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Plans, supervises and evaluates water supply and sewerage work",
+            "Checks operation charts and monthly revenue returns",
+            "Maintenance of water supplies and sewerage treatment works"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "i. Three (3) years certificate in Technical Training from a recognized institution; OR ... Diploma in either Water Supply Technology or Water Engineering"
+          }
+        },
+        {
+          "grade": "Assistant Engineer II (Water & Sewerage), CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Civil Engineering or equivalent from a University recognized in Kenya",
+            "Certificate in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Coordinates water supply, sewerage works and pollution control",
+            "Ensures availability of water supply and provision of sewerage services",
+            "Collects and analyzes data and prepares technical reports"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "3. Assistant Engineer II (Water & Sewerage) - CPSB 09 (1 Post) ... i. Bachelor's Degree in Civil Engineering or equivalent and relevant qualification"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Forestry",
+      "sector": "Water, Sanitation, Environment, Natural Resources and Climate Change",
+      "grades": [
+        {
+          "grade": "Forest Assistant II, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Forestry or its relevant equivalent from a recognized institution",
+            "OR Certificate in Forestry or its relevant equivalent with a minimum experience of three (3) years",
+            "Proficiency in computer applications"
+          ],
+          "experience": "3 years (certificate route only)",
+          "professional_body": null,
+          "duties": [
+            "Implements forest legislation and related policies",
+            "Labels seed and seedlings beds; participates in data collection on seed germination",
+            "Carries out forest conservation activities and participates in forest survey and inventory",
+            "Monitors pest and disease outbreaks in the tree nursery and the field"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 14,
+            "snippet": "i. Diploma in Forestry or its relevant equivalent from recognized institution ... OR Certificate in Forestry ... with an minimum experience of three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enterprise Development",
+      "sector": "Trade, Energy, Tourism, Investment and Industry",
+      "grades": [
+        {
+          "grade": "Enterprise Development Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Degree in Economics, Commerce, Business Management, Entrepreneurship, Education Technology, Business Management Information Technology, or any other relevant qualification",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training level for this cadre",
+            "Recruits Micro and Small Entrepreneurs (MSEs) to participate in shows, exhibitions and trade fairs",
+            "Assists MSEs to register and form Saccos and Associations; manages the enterprise fund"
+          ],
+          "progression_to": "Chief Enterprise Development Officer, CPSB 07",
+          "salary": null,
+          "evidence": {
+            "page": 19,
+            "snippet": "7. Enterprise Development Officer II - CPSB 10 (4 Posts) ... This is the entry and training level for this cadre."
+          }
+        },
+        {
+          "grade": "Chief Enterprise Development Officer, CPSB 07",
+          "job_group_or_csg": "CPSB 07",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce, Business Administration, Statistics, Economics, Entrepreneurship, Business Management, Business and Information Technology, Education, Management Science or equivalent",
+            "Served in the grade of Senior Enterprise Development Officer or equivalent for a minimum of three (3) years",
+            "Certificate in computer applications"
+          ],
+          "experience": "3 years at Senior Enterprise Development Officer",
+          "professional_body": null,
+          "duties": [
+            "Development and execution of budget; oversees fiscal and information resource assets",
+            "Organizes trade fairs and exhibitions and is in charge of SME trainings",
+            "In charge of business entrepreneurship and innovation section"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 15,
+            "snippet": "ii. Served in the grade of Senior Enterprise Development Officer or equivalent for a minimum period of three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Energy",
+      "sector": "Trade, Energy, Tourism, Investment and Industry",
+      "grades": [
+        {
+          "grade": "Energy Technician II, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Electrical Engineering, Renewable Energy, Chemical Engineering or its equivalent",
+            "Minimum one (1) year experience as a technician in electrical maintenance",
+            "Strong analytical and troubleshooting skills of electrical systems; ability to read electrical drawings and schematics"
+          ],
+          "experience": "Minimum 1 year as a technician in electrical maintenance",
+          "professional_body": null,
+          "duties": [
+            "Responds to power failures and troubleshoots and repairs power equipment",
+            "Carries out preventive maintenance on electrical installations",
+            "Plans layout and installation of electrical wiring, equipment and fixtures"
+          ],
+          "progression_to": "Energy Engineer I, CPSB 09",
+          "salary": null,
+          "evidence": {
+            "page": 17,
+            "snippet": "ii. Minimum one (1) year experience as a technician in electrical maintenance"
+          }
+        },
+        {
+          "grade": "Energy Engineer I, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Electrical Engineering, Chemical Engineering, Bachelor of Science in Renewable Energy or its equivalent",
+            "Minimum experience of three (3) years",
+            "Membership to relevant professional body where applicable",
+            "Certificate in computer applications"
+          ],
+          "experience": "Minimum 3 years",
+          "professional_body": null,
+          "duties": [
+            "Promotes energy activities per the County Integrated Development Plan and Strategic Investment Plan",
+            "Undertakes monitoring and evaluation of energy projects; promotes use of renewable energy",
+            "Design, execution and maintenance of electrical installations works and energy systems",
+            "Participates in evaluation of bids"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 16,
+            "snippet": "i. A Bachelor's Degree in Electrical Engineering, Chemical Engineering, Bachelor of Science in Renewable Energy ... ii. Have a minimum experience of three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Industrial Development",
+      "sector": "Trade, Energy, Tourism, Investment and Industry",
+      "grades": [
+        {
+          "grade": "Industrial Development Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Chemical and Process Engineering, Industrial Engineering, Mechanical Production Engineering or Industrial Chemistry from a recognized university",
+            "Minimum two (2) years' experience in an industrial set up or equivalent",
+            "Good communication skills"
+          ],
+          "experience": "Minimum 2 years in an industrial set up",
+          "professional_body": null,
+          "duties": [
+            "Identifies opportunities for setting up small industries",
+            "Guides up-coming investors regarding industrial opportunities",
+            "Organizes and facilitates industrial/Jua kali exhibitions and training programmes"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 17,
+            "snippet": "i. Bachelor's Degree in Chemical and Process Engineering, Industrial Engineering, Mechanical Production Engineering or Industrial Chemistry ... ii. Minimum two (2) years' experience"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Trade Development",
+      "sector": "Trade, Energy, Tourism, Investment and Industry",
+      "grades": [
+        {
+          "grade": "Trade Development Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Commerce, Marketing, Business Administration, Business Management, Entrepreneurship, Economics or equivalent qualification",
+            "Computer proficiency"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Identifies opportunities for setting up small enterprises, retail and wholesale trade and service outlets",
+            "Organizes and facilitates trade exhibitions and training programmes for the business community",
+            "Administers and manages the Joint Loans Board scheme",
+            "Monitors movement of prices and supply position of essential commodities"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 18,
+            "snippet": "i. Bachelor's Degree in any of the following disciplines: Commerce, Marketing, Business Administration, Business Management, Entrepreneurship, Economics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Investment",
+      "sector": "Trade, Energy, Tourism, Investment and Industry",
+      "grades": [
+        {
+          "grade": "Investment Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce, Business Administration, Statistics, Economics, Entrepreneurship, Business Management, Graphic Design, Business and Information Technology, Management Science or equivalent",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Formulates, develops and implements county investment strategies and policies",
+            "Researches viability of proposed investments and recommends appropriate action",
+            "Designs control framework for investment risk assessment activities",
+            "Coordinates activities of investors and facilitates communication with the County government"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 19,
+            "snippet": "i. Bachelor's degree in any of the following disciplines: - Commerce, Business Administration, Statistics, Economics, Entrepreneurship"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Weights and Measures",
+      "sector": "Trade, Energy, Tourism, Investment and Industry",
+      "grades": [
+        {
+          "grade": "Weight and Measures Assistant III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Instrumentation, Metrology Science, Computer Science, Information Communication Technology, Legal Metrology, Engineering (Mechanical/Electrical/Electronic) or equivalent",
+            "Certificate in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Testing, stamping, sealing, adjusting and balancing of weights and machines at traders' premises",
+            "Implements weight and measures legislation and gives evidence in court on infringement cases",
+            "Maintains an updated traders' database in the assigned region"
+          ],
+          "progression_to": "Weight and Measures Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "i. Diploma in instrumentation, Metrology Science, Computer Science, Information Communication Technology, Legal Metrology, Engineering (Mechanical/Electrical/Electronic)"
+          }
+        },
+        {
+          "grade": "Weight and Measures Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's degree in Instrumentation, Metrology Science, Physics, Mathematics, Computer Science, Information Communication Technology, Legal Metrology, Engineering (Mechanical/Electrical/Electronic), Applied Statistics with Computing or equivalent",
+            "Certificate in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Testing, stamping, sealing, adjusting and balancing of weights and verified counter machines",
+            "Sampling pre-packaged goods for quantitative analysis",
+            "Gives evidence in court on cases arising from infringement of the Weight and Measures Act (Cap 513) and Trade Descriptions Act (Cap 505)"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 20,
+            "snippet": "i. Bachelors degree in Instrumentation, Metrology Science, Physics, Mathematics, Computer Science, Information Communication Technology, Legal Metrology"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tourism",
+      "sector": "Trade, Energy, Tourism, Investment and Industry",
+      "grades": [
+        {
+          "grade": "Tourism Assistant III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Tourism, or any other relevant qualification from a recognized institution",
+            "Relevant knowledge and experience of not less than 2 years"
+          ],
+          "experience": "Not less than 2 years",
+          "professional_body": null,
+          "duties": [
+            "Prepares reports and proposals and maintains statistical and financial records",
+            "Offers support in planning and development of tourism niche products",
+            "Organizes events that promote tourism and supports marketing of domestic tourism"
+          ],
+          "progression_to": "Tourism Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 22,
+            "snippet": "i. Be a holder of a Diploma in Tourism, or any other relevant qualification ... ii. Have relevant knowledge and experience of not less than 2 years"
+          }
+        },
+        {
+          "grade": "Tourism Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's degree in Tourism or any other relevant qualification",
+            "Certificate in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Reviews and advises on the tourist circuit; undertakes market research on tourism trends",
+            "Plans tourism development projects and coordinates public participation",
+            "Diversifies and develops tourism niche products and supports marketing of domestic tourism"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "10. Tourism Officer II - CPSB 10 (1 Post) ... i. Bachelor's degree in Tourism or any other relevant qualification"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agriculture (Extension)",
+      "sector": "Agriculture, Livestock, Fisheries and Cooperatives",
+      "grades": [
+        {
+          "grade": "Assistant Agricultural Officer III (Extension Services), CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenya Certificate of Secondary Education (KCSE) mean grade C or its equivalent",
+            "Diploma in Agriculture, Food Technology, Agriculture and Home Economics, Agriculture Education, Horticulture or any other relevant and equivalent qualification"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Trains and advises farmers on matters related to crop production and land development",
+            "Plans and manages demonstration plots"
+          ],
+          "progression_to": "Agricultural Officer, CPSB 09",
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "i. Kenya Certificate for secondary Education (KCSE) mean grade C or its equivalent; ii. A diploma in any of the following fields: Agriculture, Food Technology"
+          }
+        },
+        {
+          "grade": "Agricultural Officer, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 2,
+          "entry_requirements": [
+            "BSc. degree in Food Science, Home Economics, Agriculture, Horticulture, Agriculture Economics, Natural Resources Management, Agribusiness, Agriculture Extension, Agriculture Education, or any relevant and equivalent qualification",
+            "Certificate in computer application"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Crop production and land development",
+            "Agricultural extension",
+            "Project management"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 22,
+            "snippet": "i. Bachelors of Sciences (BSc.) degree in any of the following fields: Food Science, Home Economics, Agriculture, Horticulture, Agriculture Economics"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fisheries",
+      "sector": "Agriculture, Livestock, Fisheries and Cooperatives",
+      "grades": [
+        {
+          "grade": "Fisheries Officer, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 1,
+          "entry_requirements": [
+            "BSc. degree in Zoology, Aquatic Sciences, Natural Resources Management, Biochemistry, Food Science and Technology, Environmental Science, Biological Sciences, Physical Science, Chemistry or any relevant and equivalent qualification",
+            "Certificate in computer application"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade; receives and compiles fisheries related statistical data from field officers",
+            "Assists in monitoring, control and surveillance of the fisheries resource",
+            "Undertakes fisheries extension activities; inspects fish and fish handling facilities"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "2. Fisheries Officer - CPSB 09 (5 Posts) ... This is the entry and training grade for this grade."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Livestock Production",
+      "sector": "Agriculture, Livestock, Fisheries and Cooperatives",
+      "grades": [
+        {
+          "grade": "Assistant Livestock Production Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Animal Health and Production, Animal Husbandry, Dairy Science and Technology, Agribusiness, Animal Production, Farm Management, Apiculture, Range Management or Natural Resource Management",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade; carries out practical demonstrations relating to livestock production",
+            "Collects and collates livestock data and information for gross margins, market access and planning",
+            "Advises farmers on group formation and construction of farm structures"
+          ],
+          "progression_to": "Livestock Production Officer, CPSB 09",
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "i. Diploma in any of the following disciplines: - Animal Health and Production, Animal Husbandry, Dairy Science and Technology, Agribusiness"
+          }
+        },
+        {
+          "grade": "Livestock Production Officer, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 2,
+          "entry_requirements": [
+            "BSc. degree in Animal Science, Animal Production, Agriculture, Apiculture, Food Science and Technology, Range Management, Natural Resource Management, Livestock/Agricultural Economics, Dairy Technology or Agricultural Education and Extension",
+            "Certificate in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Provides technical advice in animal production, livestock marketing, range management, apiculture and ranching",
+            "Promotes economic livestock farming and participates in extension activities",
+            "Implements livestock production programmes/projects; captures and stores livestock data"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "3. Livestock Production Officer - CPSB 09 (5 Posts) ... This is the entry and training grade for this grade."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cooperatives",
+      "sector": "Agriculture, Livestock, Fisheries and Cooperatives",
+      "grades": [
+        {
+          "grade": "Assistant Cooperative Officer III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Co-operative Management, Marketing or Finance from a recognized institution",
+            "Certificate in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Promotes co-operative societies and enforces compliance with co-operative legislation"
+          ],
+          "progression_to": "Cooperative Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 26,
+            "snippet": "i. Diploma in any of the following disciplines: Co-operative Management. Marketing or Finance from a recognized institution"
+          }
+        },
+        {
+          "grade": "Cooperative Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's degree in Cooperative Management, Business Administration, Sociology, Law, Commerce, Entrepreneurship, Management and Organizational Development or Economics",
+            "OR Certified Secretary or Public Accountant Part III from a recognized institution",
+            "Certificate in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Promotes cooperative societies and enforces compliance with cooperative legislations",
+            "Advises societies on proper conduct during meetings",
+            "Implements cooperative development policies"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 26,
+            "snippet": "i. Bachelor's degree in any of the following disciplines: Cooperative Management, Business Administration, Sociology, Law, Commerce"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lands, Housing and Urban Planning",
+      "sector": "Lands, Housing and Urban Planning",
+      "grades": [
+        {
+          "grade": "Urban Development Assistant I, CPSB 13",
+          "job_group_or_csg": "CPSB 13",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Land Economics, Urban and Regional Planning, Administration or equivalent",
+            "OR Certificate in Land Economics, Urban and Regional Planning, Administration or equivalent with at least two (2) years relevant experience"
+          ],
+          "experience": "2 years relevant experience (certificate route only)",
+          "professional_body": null,
+          "duties": [
+            "Supervises garbage collection in designated areas and general cleaning of urban areas and offices",
+            "Performs and documents routine inspection and maintenance activities",
+            "Ensures adherence to health and safety regulations"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 29,
+            "snippet": "For appointment to this grade, an officer should have Diploma in Land Economics, Urban and Regional Planning, Administration or equivalent qualifications"
+          }
+        },
+        {
+          "grade": "Land Valuer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Land Economics or its equivalent from a recognized institution",
+            "Registered with relevant professional body",
+            "Certificate in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": "Relevant professional body (registration required, not named)",
+          "duties": [
+            "Develops automated and updated valuation database throughout the county",
+            "Prepares valuation rolls and reports; keeps asset register of values of government properties",
+            "Attends court and tribunals on matters relating to land valuation"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "1. Land Valuer II - CPSB 10 (3 Posts) ... Be in possession of Bachelor's Degree in Land Economics ... Be registered with relevant professional body"
+          }
+        },
+        {
+          "grade": "Land Administrator II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelor's degree in Land Economics, Land Management, Land Administration, Real Estate Management or equivalent qualification",
+            "Certificate in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Drafts letters of allotment and valuation requisitions",
+            "Establishes status of land, captures and updates land information",
+            "Conducts site inspections and receives and responds to complaints relating to land matters"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "2. Land Administrator II - CPSB 10 (2 Posts) ... i. Bachelor's degree in Land Economics, Land Management, Land Administration, Real Estate Management"
+          }
+        },
+        {
+          "grade": "Housing Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 4,
+          "entry_requirements": [
+            "Bachelor's degree in Community Development, Land/Building Economics, Statistics, Estate Management, Land Administration, Environmental Studies, Sociology, Geography or equivalent",
+            "Certificate in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for non-professional degree holders in this cadre",
+            "Collects data on housing to update the housing database",
+            "Establishes levels of demand and supply of housing; identifies land for housing development"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 28,
+            "snippet": "3. Housing Officer II - CPSB 10 (2 Posts) ... This will be the entry and training grade for non-professional degree holders in this cadre"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Accounting Services",
+      "sector": "Finance, ICT & Economic Planning",
+      "grades": [
+        {
+          "grade": "Principal Accountant, CPSB 06",
+          "job_group_or_csg": "CPSB 06",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce (Accounting or Finance option)",
+            "Passed Part III of Certified Public Accountants (CPA) Examination or its recognized equivalent",
+            "Served in the grade of Chief Accountant, Job Group 'M' or comparable position for a minimum of three (3) years",
+            "Registered with the Institute of Certified Public Accountants of Kenya (ICPAK)"
+          ],
+          "experience": "3 years at Chief Accountant, Job Group 'M'",
+          "professional_body": "Institute of Certified Public Accountants of Kenya (ICPAK)",
+          "duties": [
+            "Prepares revenue and expenditure returns in the County as required by Treasury regulations and law",
+            "Assists in developing supplementary financial regulations and procedures",
+            "Ensures safe custody of County Government assets and records",
+            "Guides officers under him/her to achieve the desired results"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 30,
+            "snippet": "iii. Served in the grade of Chief Accountant, Job Group 'M' or in a comparable and relevant position ... for a minimum period of three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Budget Management",
+      "sector": "Finance, ICT & Economic Planning",
+      "grades": [
+        {
+          "grade": "Budget Officer II, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Commerce (Finance option), Business Management or Finance, Economics, Business Administration",
+            "Certified Public Accountant (CPA) K or Association of Chartered Certified Accountant (ACCA) or Chartered Financial Analyst (CFA)",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Gathers, compiles and analyzes information on commitment and expenditure trends",
+            "Compiles information required on budget monitoring and expenditure control",
+            "Initial processing of reallocations within the budget"
+          ],
+          "progression_to": "Principal Budget Officer, CPSB 06",
+          "salary": null,
+          "evidence": {
+            "page": 31,
+            "snippet": "3. Budget Officer II - CPSB 09 (2 Posts) ... ii. Certified Public Accountant (CPA) K or Association of Chartered Certified Accountant (ACCA) or Chartered Financial Analyst (CFA)"
+          }
+        },
+        {
+          "grade": "Principal Budget Officer, CPSB 06",
+          "job_group_or_csg": "CPSB 06",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce (Accounting or Finance option)",
+            "Passed Part III of Certified Public Accountants (CPA) Examination or its recognized equivalent",
+            "Served in the grade of Chief Accountant, Job Group 'M' or comparable position for a minimum of three (3) years",
+            "Registered with the Institute of Certified Public Accountants of Kenya (ICPAK)",
+            "Capability in Financial Management"
+          ],
+          "experience": "3 years at Chief Accountant, Job Group 'M'",
+          "professional_body": "Institute of Certified Public Accountants of Kenya (ICPAK)",
+          "duties": [
+            "Assists in coordination of the preparation of budget estimates for various departments",
+            "Analyzes project proposals and budget estimates",
+            "Assists in monitoring and review of programme implementation and prepares fiscal reports"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 31,
+            "snippet": "iii. Served in the grade of Chief Accountant, Job Group 'M' or in a comparable and relevant position ... for a minimum period of three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Economics and Statistics",
+      "sector": "Finance, ICT & Economic Planning",
+      "grades": [
+        {
+          "grade": "Economist II / Statistician II, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Economics, Economics and Mathematics, Economics and Statistics or Applied Statistics from a recognized university/institution",
+            "Certificate in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry grade for Economist/Statistician cadre",
+            "Provides economic planning data and analyzes economic trends, phenomena and statistics",
+            "Identifies, prepares and evaluates development projects and programmes",
+            "Conducts feasibility studies, determines project viability and sets project priorities"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 32,
+            "snippet": "4. Economist II /Statistician II - CPSB 09 (5 Posts) ... This is the entry grade for Economist/Statistician cadre."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Information and Communication Technology",
+      "sector": "Finance, ICT & Economic Planning",
+      "grades": [
+        {
+          "grade": "ICT Officer III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Computer Science, Information Communication Technology, Electrical/Electronic Engineering with IT or its equivalent qualification from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for this cadre",
+            "Writes and tests simple computer programs according to instructions and specifications",
+            "Provides user support and repairs and maintenance of ICT equipment and peripherals",
+            "Monitors performance of ICT equipment and reports faults"
+          ],
+          "progression_to": "ICT Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "7. ICT Officer III - CPSB 11 (5 Posts) ... This will be the entry and training grade for this cadre. ... i. Diploma in any of the following fields: Computer Science, Information Communication Technology"
+          }
+        },
+        {
+          "grade": "ICT Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Degree in Computer Science, Information Communication Technology, Computer Engineering, Software Engineering, Telecommunication, Electronics/Electrical Engineering with IT or equivalent",
+            "OR Higher Diploma in Computer Science, ICT, Software Engineering or Electronics/Electrical Engineering with IT with minimum of three (3) years relevant experience"
+          ],
+          "experience": "3 years relevant experience (Higher Diploma route only)",
+          "professional_body": null,
+          "duties": [
+            "Analyzes, designs, codes, tests and implements computer programs",
+            "Maintains support systems and training of users",
+            "Repairs, installs, certifies and configures ICT equipment and peripherals"
+          ],
+          "progression_to": "ICT Officer I, CPSB 09",
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "OR Higher Diploma in Computer Science, Information Communication Technology, Software Engineering ... with minimum of three (3) years of relevant experience"
+          }
+        },
+        {
+          "grade": "ICT Officer I, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 3,
+          "entry_requirements": [
+            "Degree in Computer Science, Information Communication Technology, Software Engineering, Computer Engineering, Telecommunication, Electronics/Electrical Engineering with IT or its equivalent qualification",
+            "Minimum of three (3) years relevant experience",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Minimum 3 years relevant experience",
+          "professional_body": null,
+          "duties": [
+            "Installation and maintenance of computer systems",
+            "Configuration of Local Area Network and Wide Area Network",
+            "Carries out systems analysis, design and programme specifications in liaison with users",
+            "Draws up hardware specifications and oversees configuration of new ICT equipment"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 33,
+            "snippet": "5. ICT Officer I - CPSB 09 (5 Posts) ... ii. Minimum of three (3) years relevant experience"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Internal Audit",
+      "sector": "Finance, ICT & Economic Planning",
+      "grades": [
+        {
+          "grade": "Internal Auditor I, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Accounting and Finance or its equivalent from a recognized institution / CPA(K)",
+            "Member of a professionally recognized institute (ICPAK/IIA)",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "ICPAK / Institute of Internal Auditors (IIA)",
+          "duties": [
+            "Assists in undertaking audit assignments",
+            "Prepares internal audit reports on the County Government and submits recommendations",
+            "Monitors implementation of recommendations raised after review of internal audit report"
+          ],
+          "progression_to": "Chief Internal Auditor, CPSB 07",
+          "salary": null,
+          "evidence": {
+            "page": 36,
+            "snippet": "9. Internal Auditor I: CPSB 09 (5 Posts) ... i. Bachelor's degree in Accounting and Finance or its equivalent ... /CPA(K)"
+          }
+        },
+        {
+          "grade": "Chief Internal Auditor, CPSB 07",
+          "job_group_or_csg": "CPSB 07",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Commerce/Business Studies (Finance, Accounting or Procurement option), Computer Science, Economics, Mathematics, Statistics, Law, Engineering, Business Administration (Finance or Accounting option)",
+            "Served as an Internal Auditor I in a comparable position in the Public Service or Private Sector for at least five (5) years",
+            "Professional qualification: CIA II, CGAP, CISA, CFSA, Forensic Auditing, CFE or CPA II or equivalent",
+            "Member of Certified Public Accountants (CPA) and/or Institute of Internal Auditors (IIA) in good standing",
+            "Certificate in Senior Management Course"
+          ],
+          "experience": "At least 5 years as Internal Auditor I",
+          "professional_body": "ICPAK and/or Institute of Internal Auditors (IIA)",
+          "duties": [
+            "Evaluates effectiveness of risk management, controls and governance processes of a public entity",
+            "Prepares audit assignment engagement plan and leads an audit team",
+            "Prepares reports and preserves documentation pertaining to audits",
+            "Monitors implementation of audit recommendations"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 35,
+            "snippet": "ii. Served as an Internal Auditor I in a comparable and relevant position in the Public Service or Private Sector for at least five (5) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "County Law Office (Legal)",
+      "sector": "Office of the County Attorney",
+      "grades": [
+        {
+          "grade": "County Legal Assistant, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Higher National Diploma in Laws or equivalent with two (2) years of relevant experience",
+            "OR Diploma in Laws or equivalent with three (3) years' experience",
+            "Proficiency in computer application",
+            "Meets provisions of Chapter Six of the Constitution of Kenya, 2010"
+          ],
+          "experience": "2 years (HND route) or 3 years (Diploma route)",
+          "professional_body": null,
+          "duties": [
+            "Offers general administration and handling of clerical issues in the office",
+            "Filing court documents, serving court process and attending court to file pleadings",
+            "Maintains and updates the court register"
+          ],
+          "progression_to": "County Legal Counsel I, CPSB 09",
+          "salary": null,
+          "evidence": {
+            "page": 55,
+            "snippet": "i. A Higher National Diploma in Laws or equivalent qualification from a recognized institution with two (2) years of relevant experience OR A Diploma in Laws ... with three (3) years' experience"
+          }
+        },
+        {
+          "grade": "County Legal Counsel I, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of County Legal Counsel II or similar and relevant position for a minimum of three (3) years",
+            "Bachelor of Law (LLB) Degree from a recognized institution",
+            "Postgraduate Diploma in Legal studies from Kenya School of Law",
+            "Admission as an advocate in the High Court of Kenya",
+            "Current Practising Certificate",
+            "Fulfilled requirements of Chapter Six of the Constitution of Kenya, 2010"
+          ],
+          "experience": "3 years at County Legal Counsel II",
+          "professional_body": "Law Society of Kenya (practising certificate)",
+          "duties": [
+            "Undertakes research on assigned legal issues",
+            "Represents County Executive in court proceedings",
+            "Gives legal opinions on matters relating to County Executive Functions",
+            "Drafts, vets and interprets documents and agreements on behalf of the County Executive"
+          ],
+          "progression_to": "County Solicitor, CPSB 02",
+          "salary": null,
+          "evidence": {
+            "page": 54,
+            "snippet": "i. Served in the grade of County Legal Counsel II or in a similar and relevant position for a minimum period of three (3) years."
+          }
+        },
+        {
+          "grade": "County Solicitor, CPSB 02",
+          "job_group_or_csg": "CPSB 02",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelor of Laws (LLB) degree from a recognized University in Kenya or its equivalent",
+            "Advocate of the High Court of Kenya of not less than seven (7) years with relevant professional experience and a current practising certificate",
+            "Meets requirements of leadership and integrity in Chapter Six of the Constitution",
+            "Member of Law Society of Kenya in good standing",
+            "Master's Degree from a recognized university is an added advantage"
+          ],
+          "experience": "Not less than 7 years as an Advocate of the High Court",
+          "professional_body": "Law Society of Kenya",
+          "duties": [
+            "Organizes, coordinates and manages the administrative and legal functions of the office",
+            "Conducts or assigns and supervises all court cases including appeals on behalf of the County Attorney",
+            "Represents the County Government in Court, Tribunals and Commissions of Inquiry",
+            "Performs the duties of the Accounting Officer in the office of the County Attorney"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 53,
+            "snippet": "ii. Be an Advocate of the High Court of Kenya of not less than seven (7) years having relevant professional experience and hold a current practicing certificate"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Training and Management Consultancy",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Training and Management Analyst II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Social Sciences, Management Science, Education or Business/Public Administration or Human Resource Management"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for Training and Management Analysts",
+            "Facilitates trainings and development; works in a consultancy team",
+            "Assists in reconciliation of staff establishment and collection of data for organizational studies/surveys",
+            "Assists in drafting departmental curricula, schemes of service/career progression guidelines, policies and manuals"
+          ],
+          "progression_to": "Principal Training and Management Analyst, CPSB 06",
+          "salary": null,
+          "evidence": {
+            "page": 42,
+            "snippet": "7. Training and Management Analyst II - CPSB 10 (3 Posts) ... This will be the entry and training grade for Training and Management Analysts."
+          }
+        },
+        {
+          "grade": "Principal Training and Management Analyst, CPSB 06",
+          "job_group_or_csg": "CPSB 06",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Education, Public Administration and Governance, Human Resources Management/Development from a recognized institution",
+            "Must have served in a management position for a minimum period of three (3) years in public or private sector",
+            "Master's in relevant field is an added advantage",
+            "Knowledge in relevant laws and professional standards"
+          ],
+          "experience": "3 years in a management position",
+          "professional_body": null,
+          "duties": [
+            "Maintains records of all operations in the centre",
+            "Assists in development of training schedules and preparation of training curriculum",
+            "Assists in conducting job analysis and evaluation and prepares post training reports"
+          ],
+          "progression_to": "Director Management Consultancy Services, CPSB 03",
+          "salary": null,
+          "evidence": {
+            "page": 41,
+            "snippet": "ii. Must have served in a management position for minimum period of three (3) years in public or private sector"
+          }
+        },
+        {
+          "grade": "Director Management Consultancy Services, CPSB 03",
+          "job_group_or_csg": "CPSB 03",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelor's Degree in Education, Human Resource Development, Human Resources Management or its equivalent",
+            "Master's degree, Higher diploma in Human Resource Management, CPS (K) or post training courses",
+            "Must have served in a management position for a minimum period of five (5) years in public or private sector",
+            "Trainer of Trainers (ToT) certification is an added advantage",
+            "Proficiency in computer applications; attended a management course"
+          ],
+          "experience": "5 years in a management position",
+          "professional_body": null,
+          "duties": [
+            "Heads the Training and Management Centre and develops training schedules",
+            "Coordinates and facilitates training and capacity building programmes",
+            "Provides linkage with Kenya School of Government and other training institutions",
+            "Advises on optimum utilization of skills in the Public Service"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 40,
+            "snippet": "iii. Must have served in a management position for minimum period of five (5) years in public or private sector."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Communications",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Public Communications Officer III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Journalism, Mass Communication, International Relations, Communication Studies, Public Relations or equivalent",
+            "Good oral and written communication skills in both English and Kiswahili",
+            "Proficiency in Information Communication Technology"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Gathers information on topical issues and verifies its authenticity",
+            "Prepares and organizes media/press briefs on weekly or monthly basis",
+            "Organizes fora where Government policies, programmes and projects can be propagated and promoted"
+          ],
+          "progression_to": "Public Communications Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 44,
+            "snippet": "9. Public Communications Officer III- CPSB 11 (4 Posts) ... i. Diploma in any of the following disciplines: Journalism, Mass communication, international relations"
+          }
+        },
+        {
+          "grade": "Public Communications Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Degree in Journalism, Mass Communication, International Relations, Communication Studies, Public Relations or equivalent",
+            "Good oral and written communication skills in both English and Kiswahili",
+            "Proficiency in Information Communication Technology"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for degree holders",
+            "Gathers information on existing programmes, significant events and impact on citizens",
+            "Liaises with media practitioners and the public on issues of mutual concern"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 43,
+            "snippet": "8. Public Communications Officer II - CPSB 10 (2 Posts) ... This will be the entry and training grade for degree holders."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Information",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Information Officer III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Mass Communication, Communication Studies, Journalism, International Relations, Social Sciences or approved equivalent qualification",
+            "Good oral and written communication skills in both English and Kiswahili",
+            "Proficiency in Information Communication Technology"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Handles fairly sensitive and complex news items requiring objective judgement",
+            "Gathers, receives, edits and verifies news and features from different parts of the County",
+            "Receives news from sub counties, translating, sub-editing and writing of features"
+          ],
+          "progression_to": "Information Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 45,
+            "snippet": "i. Diploma in any of the following disciplines: Mass Communication, Communication Studies, Journalism, International Relations, Social Sciences"
+          }
+        },
+        {
+          "grade": "Information Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Mass Communication, Communication Studies, Journalism, International Relations, Social Sciences or approved equivalent qualification",
+            "Good oral and written communication skills in both English and Kiswahili",
+            "Proficiency in Information Communication Technology"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Gathers, receives, verifies, translates and edits news and features from various sources",
+            "Determines quality of news in relation to original stories filed and their relevance to Government policy",
+            "Monitors other media under guidance of a more senior officer"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 44,
+            "snippet": "10. Information Officer II - CPSB 10 (2 Posts) ... i. Have a Bachelors Degree in any of the following disciplines: Mass Communication, Communication Studies, Journalism"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Participation and Programs",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Program Assistant, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Social Science, Social Development, Business Administration, Public Administration or equivalent",
+            "OR Certificate in the same fields with work experience of at least three (3) years",
+            "Team player with good interpersonal and communication skills"
+          ],
+          "experience": "3 years (certificate route only)",
+          "professional_body": null,
+          "duties": [
+            "Updates framework for effective service delivery engagements between County departments and stakeholders",
+            "Participates in County Government Agenda projects, programmes and community support programmes"
+          ],
+          "progression_to": "Program Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 46,
+            "snippet": "14. Program Assistant - CPSB 11 (25 Posts) ... i. Diploma in Social Science, Social Development, Business Administration, Public Administration or equivalent. OR Certificate"
+          }
+        },
+        {
+          "grade": "Program Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Social Science, Social Development, Business Administration, Public Administration, Education or equivalent qualification",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Maintains periodic public needs research of thematic areas",
+            "Assists in preparation and consolidation of progress reports for County Government programmes",
+            "Participates in development of the annual work plan and budget"
+          ],
+          "progression_to": "Program Officer I, CPSB 09",
+          "salary": null,
+          "evidence": {
+            "page": 47,
+            "snippet": "13. Program Officer II - CPSB 10 (5 Posts) ... i. Bachelor's Degree in Social Science, Social Development, Business Administration, Public Administration, Education"
+          }
+        },
+        {
+          "grade": "Program Officer I, CPSB 09",
+          "job_group_or_csg": "CPSB 09",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelor's Degree in Social Science, Social Development, Business Administration, Public Administration, Education or equivalent qualification",
+            "Vast knowledge, experience of not less than three (3) years in governance",
+            "Excellent communication and problem-solving skills",
+            "Thorough understanding of Devolution and County Development objectives"
+          ],
+          "experience": "Not less than 3 years in governance",
+          "professional_body": null,
+          "duties": [
+            "Ensures effective service delivery engagements between County Government Departments and stakeholders",
+            "Implements and maintains service delivery standards",
+            "Prepares and consolidates progress reports and supervises Program Assistants"
+          ],
+          "progression_to": "Principal Public Participation Officer, CPSB 06",
+          "salary": null,
+          "evidence": {
+            "page": 46,
+            "snippet": "12. Program Officer I - CPSB 09 (1 Post) ... ii. Have vast knowledge, experience of not less than of three (3) years in governance."
+          }
+        },
+        {
+          "grade": "Principal Public Participation Officer, CPSB 06",
+          "job_group_or_csg": "CPSB 06",
+          "rank": 4,
+          "entry_requirements": [
+            "Bachelor's degree in Public Administration, Public Relations, Education, Business Administration/Management, Community Development or any other Social Science",
+            "Master's degree in Public Administration, Business Administration/Management, Community Development or related field is an added advantage",
+            "Relevant experience of not less than three (3) years at senior management level",
+            "Competence in computer applications",
+            "Demonstrated professional competence in Administration or Public Relations"
+          ],
+          "experience": "Not less than 3 years at senior management level",
+          "professional_body": null,
+          "duties": [
+            "Coordinates public participation activities of the County Government",
+            "Mobilizes and organizes the public, stakeholders and local communities for governance and decision-making",
+            "Establishes an appropriate feedback mechanism to the public",
+            "Receives and coordinates citizen petitions within the County Executive"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 38,
+            "snippet": "iii. Have relevant experience of not less than three (3) years at senior Management level"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human Resource Management",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Human Resource Management Assistant III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Human Resource Management, Records Management or its equivalent from a recognized institution",
+            "Active membership to the Institute of HR Management (IHRM)",
+            "Proficiency in computer applications",
+            "Meets requirements of Chapter 6 of the Constitution of Kenya 2010"
+          ],
+          "experience": null,
+          "professional_body": "Institute of Human Resource Management (IHRM)",
+          "duties": [
+            "Implements best-practice policy on human resource matters in compliance with labour laws",
+            "Implements human resource services in recruitment, induction, promotion, leave scheduling, welfare and benefits",
+            "Oversees the HRM function in a sub-county or unit; supervises clerical officers"
+          ],
+          "progression_to": "Human Resource Management Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 50,
+            "snippet": "i. Diploma in Human Resource Management, Records Management or its equivalent from a recognized institution; ii. Active membership to the Institute of HR Management (IHRM)"
+          }
+        },
+        {
+          "grade": "Human Resource Management Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Degree in Social Sciences such as Government, Sociology, Economics, Public/Business Administration, Human Resource/Personnel Management or any other relevant qualification",
+            "Proficiency in computer applications",
+            "Active membership to the Institute of HR Management (IHRM)"
+          ],
+          "experience": null,
+          "professional_body": "Institute of Human Resource Management (IHRM)",
+          "duties": [
+            "Entry and training grade for the HRM officers' cadre",
+            "Verifies information relating to recruitment, appointment, transfers, HRM records and complement control",
+            "Processes cases for the County Human Resource Management Advisory Committee"
+          ],
+          "progression_to": "Senior Human Resource Management Officer, CPSB 08",
+          "salary": null,
+          "evidence": {
+            "page": 49,
+            "snippet": "i. For appointment to this grade, a candidate must have a degree in Social Sciences such as Government, Sociology, Economics, Public/Business Administration, Human Resource/Personnel Management"
+          }
+        },
+        {
+          "grade": "Senior Human Resource Management Officer, CPSB 08",
+          "job_group_or_csg": "CPSB 08",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelor's Degree in Human Resources Management from a recognized institution",
+            "Certified Secretary (CS) Part II is an added advantage",
+            "Served in a comparable or similar position in the Public Service or private sector for a minimum of three (3) years",
+            "Active membership to the Institute of HR Management (IHRM)",
+            "Knowledge of Microsoft suite, relevant legislations, Labour Laws and HRM Regulations"
+          ],
+          "experience": "3 years in a comparable position",
+          "professional_body": "Institute of Human Resource Management (IHRM)",
+          "duties": [
+            "Provides guidance on implementation of HR policies, rules and regulations for County Departments",
+            "Implements HR policies in recruitment, induction, promotion, placement, leave, welfare, salaries and benefits",
+            "Coordinates training and staff development initiatives and supports OSH oversight",
+            "Supports management of the Integrated Payroll and Personnel Database (IPPD) system"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 48,
+            "snippet": "iii. Must have Served in a comparable or similar position in the Public Service or private sector for a minimum period of three (3) years; and iv. Active membership to the Institute of HR Management (IHRM)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Records Management",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Records Management Officer III, CPSB 11",
+          "job_group_or_csg": "CPSB 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Records Management, Library and Information Science or equivalent from a recognized institution",
+            "Conversant with Microsoft suite",
+            "Knowledge of relevant legislations and professional standards"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Storage and maintenance of files and employee records; manages file movement",
+            "File indexing and folioing; appraisal and disposal of dormant files",
+            "Digitizing of records; developing record distribution and storage policies"
+          ],
+          "progression_to": "Records Management Officer II, CPSB 10",
+          "salary": null,
+          "evidence": {
+            "page": 51,
+            "snippet": "19. Records Management Officer III - CPSB 11 (3 Posts) ... i. Diploma in Records Management, Library and Information Science or equivalent"
+          }
+        },
+        {
+          "grade": "Records Management Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Records Management, Library and Information Science or equivalent from a recognized institution",
+            "Conversant with Microsoft suite and relevant legislations"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for degree holders",
+            "Ensures security of files and documents and proper handling of documents and pending correspondence",
+            "Prepares disposal schedules and disposes retired files in accordance with government regulations"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 50,
+            "snippet": "18. Records Management Officer II - CPSB 10 (2 Posts) ... This is an entry and training grade for degree holders."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hospitality",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Hospitality Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Hotel and Catering Management or Hotel and Hospitality Management or equivalent",
+            "Certificate in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Ensures efficient and proper organization and management of hospitality services",
+            "Carries out on-the-job training of staff and supervises hospitality personnel",
+            "Carries out housekeeping services, reviews menus and ensures conformity with health standards"
+          ],
+          "progression_to": "Senior Hospitality Officer, CPSB 08",
+          "salary": null,
+          "evidence": {
+            "page": 52,
+            "snippet": "21. Hospitality Officer II - CPSB 10 (2 Posts) ... i. Bachelor's degree in either Hotel and Catering Management or Hotel and Hospitality Management"
+          }
+        },
+        {
+          "grade": "Senior Hospitality Officer, CPSB 08",
+          "job_group_or_csg": "CPSB 08",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's degree in either Hotel and Catering Management or Hotel and Hospitality Management or equivalent",
+            "Minimum of three (3) years relevant experience",
+            "Certificate in computer applications"
+          ],
+          "experience": "Minimum 3 years relevant experience",
+          "professional_body": null,
+          "duties": [
+            "Manages hospitality and catering services",
+            "Supervises housekeeping services and hospitality personnel",
+            "Ensures conformity with health standards and procedures"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 51,
+            "snippet": "20. Senior Hospitality Officer - CPSB 08 (1 Post) ... ii. Minimum of three (3) years relevant experience"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Alcohol and Beverage Control (BOCABCA)",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Director Bomet County Alcohol and Beverage Control Agency (BOCABCA), CPSB 03",
+          "job_group_or_csg": "CPSB 03",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Administration, Social Sciences or equivalent qualification",
+            "Master's Degree in a relevant field",
+            "Relevant knowledge and experience in public administration and management of not less than five (5) years at senior management level",
+            "Attended a management course from a recognized institution",
+            "Proven experience in handling issues dealing with Alcohol and Drug abuse is an added advantage"
+          ],
+          "experience": "Not less than 5 years at senior management level",
+          "professional_body": null,
+          "duties": [
+            "Supervision of implementation of county administrative policies and procedures",
+            "Oversees and coordinates administration and operational functions of the department",
+            "Serves as secretary to Bomet County Alcoholic Beverages Control Agency"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 37,
+            "snippet": "iii. Have relevant knowledge and experience in public administration and management of not less than five (5) years at senior Management level"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Resource Mobilization",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Director Resource Mobilization, CPSB 03",
+          "job_group_or_csg": "CPSB 03",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Communications, Marketing, Public Relations, Business Development, Development Studies, Economics, Social Sciences, International Relations, Education, Public Administration and Business Administration",
+            "Master's degree in relevant field from a recognized university",
+            "Relevant knowledge and experience of not less than five (5) years at a senior managerial position in administration in the public service or private sector equivalent",
+            "Attended a management course from a recognized institution"
+          ],
+          "experience": "Not less than 5 years at senior managerial position",
+          "professional_body": null,
+          "duties": [
+            "Development and implementation of external resources mobilization policies",
+            "Aid and grants resource mobilization; reviews MOUs, financing and agreements for loans, grants and donations",
+            "Negotiates with Development Partners to avail External Resources",
+            "Develops and executes the global investor relations programme"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 39,
+            "snippet": "iii. Have relevant knowledge and experience of not less than five (5) at a senior managerial position in the field of administration"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Disaster Management",
+      "sector": "Administration, Public Service & Special Programs",
+      "grades": [
+        {
+          "grade": "Principal Disaster Management Officer, CPSB 06",
+          "job_group_or_csg": "CPSB 06",
+          "rank": 1,
+          "entry_requirements": [
+            "Degree in Disaster Management, Clinical Medicine and Surgery or related field with relevant experience of at least seven (5) years",
+            "OR Diploma in Disaster Management, Clinical Medicine and Surgery or related field with a minimum of seven (7) years",
+            "Certificate course in firefighting/fire rescue, first aid or other disaster response course is an added advantage",
+            "Recommendation attesting previous work experience from a government or other recognized organization"
+          ],
+          "experience": "Degree route: at least 5-7 years; Diploma route: minimum 7 years",
+          "professional_body": null,
+          "duties": [
+            "Initiates and undertakes disaster and hazard mapping",
+            "Performs paramedic activities to victims at the disaster site",
+            "Undertakes emergency trainings and drills in all county establishments",
+            "Acts as duty officer as part of 24-hour duty system; ensures compliance with OSHA standards"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 42,
+            "snippet": "i. Degree in Disaster Management, Clinical Medicine and Surgery or related field ... with relevant experience of at least seven (5) years OR Diploma ... with a minimum of seven (7) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Education Quality Assurance",
+      "sector": "Education, Youth, Sports and Vocational Training",
+      "grades": [
+        {
+          "grade": "Principal Quality Assurance Officer, CPSB 06",
+          "job_group_or_csg": "CPSB 06",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Education or related field from a recognized institution",
+            "Relevant experience of at least five (5) years in senior management position",
+            "Proficiency in computer applications",
+            "Knowledge of Quality Assurance Standards"
+          ],
+          "experience": "At least 5 years in senior management position",
+          "professional_body": null,
+          "duties": [
+            "Supervises provision of quality assured ECDE & VTC services and oversees teacher management",
+            "Coordinates inspection of schools to ensure required standards are maintained",
+            "Carries out regular Quality Assurance and Standards assessment of ECDE & VTC institutions",
+            "Coordinates all research concerning ECDE & VTC services"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 55,
+            "snippet": "ii. Relevant experience of least five (5) years in senior management position; iv. Knowledge of Quality Assurance Standards."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sports Development",
+      "sector": "Education, Youth, Sports and Vocational Training",
+      "grades": [
+        {
+          "grade": "Sports Development Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Physical Education and Sports, Physical Education, Sports Science, Leisure and Recreation Management or equivalent",
+            "OR Bachelor's degree in Social sciences with a Post-Graduate Diploma in Sports Administration and Management lasting not less than two (2) years",
+            "Certificate in Computer Applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for the Sports Development Officers cadre",
+            "Develops and promotes sports activities in the division and identifies sports talent",
+            "Mobilizes and sensitizes local community to participate in sports"
+          ],
+          "progression_to": "Principal Sports Development Officer, CPSB 06",
+          "salary": null,
+          "evidence": {
+            "page": 58,
+            "snippet": "5. Sports Development Officer II - CPSB 10 (3 Posts) ... This is the entry and training grade for the Sports Development Officers cadre."
+          }
+        },
+        {
+          "grade": "Principal Sports Development Officer, CPSB 06",
+          "job_group_or_csg": "CPSB 06",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Chief Sports Development Officer or comparable position in the Public Service or private sector for a minimum of three (3) years",
+            "Bachelor's degree in Physical Education, Recreation Management, Social Science, Education, Exercise and Sports Science or other relevant and comparable qualification",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years at Chief Sports Development Officer",
+          "professional_body": null,
+          "duties": [
+            "Coordinates preparation of sports annual and quarterly work plans and reports",
+            "Liaises with stakeholders in identifying land for sports infrastructure development",
+            "Manages budget preparation, staff management, training and development"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 56,
+            "snippet": "i. Served in the grade of Chief Sports Development Officer or in a relevant and comparable position ... for a minimum period of three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Youth Development",
+      "sector": "Education, Youth, Sports and Vocational Training",
+      "grades": [
+        {
+          "grade": "Youth Development Officer II, CPSB 10",
+          "job_group_or_csg": "CPSB 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor Degree in any Social Science, Youth Development, Education or other related field from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Develops an evaluation strategy for implementation of youth development programmes in the county",
+            "Plans and facilitates group programmes, projects and youth events",
+            "Supports local outreach programmes, capacity building and education projects"
+          ],
+          "progression_to": "Chief Youth Development Officer, CPSB 07",
+          "salary": null,
+          "evidence": {
+            "page": 58,
+            "snippet": "4. Youth Development Officer II - CPSB 10 (3 Posts) ... i. Bachelor Degree in any Social Science, Youth Development, Education or other related field"
+          }
+        },
+        {
+          "grade": "Chief Youth Development Officer, CPSB 07",
+          "job_group_or_csg": "CPSB 07",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor Degree in any Social Science, Youth Development, Education or other related field",
+            "Served in the grade of Senior Youth Development Officer or equivalent for a minimum of three (3) years",
+            "Certificate in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years at Senior Youth Development Officer",
+          "professional_body": null,
+          "duties": [
+            "Coordinates implementation of youth programmes and projects",
+            "Sensitizes youth on health, employment, empowerment, gender mainstreaming, drug abuse and crime",
+            "Participates in the establishment of youth empowerment centres",
+            "Coordinates and monitors preparation of annual work plans and reports on youth activities"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 57,
+            "snippet": "ii. Served in the grade of Senior Youth Development Officer or equivalent for a minimum period of three (3) years"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Advert dated 24 January 2023; online applications closed 14 February 2023. Vacancy counts (total posts) are given per position in the document but omitted from the grade names here; they are visible in the evidence page headings. Terms of service are 'Permanent and Pensionable' for all posts except four three-year renewable contract posts: Director BOCABCA (CPSB 03), Director Resource Mobilization (CPSB 03), Director Management Consultancy Services (CPSB 03) and County Solicitor (CPSB 02). No salary bands are stated. The advert lists single grades per cadre rather than full ladders, so ladders above are reconstructed from promotion requirements where stated (e.g. Assistant Engineer I -> Superintending Engineer; County Legal Counsel II -> I -> County Solicitor). Parallel entry grades (degree vs diploma tracks, e.g. Quantity Surveying, Livestock, Fisheries, Social Development) are ordered by CPSB grade number in rank. Documents contains OCR typos: 'eights' for 'weights' in Weight and Measures duties, 'seven (5) years' inconsistency in Principal Disaster Management Officer requirements, and 'Culture and heritage Management' capitalization. Section F (Lands, Housing and Urban Planning) grades are four distinct parallel roles, not a ladder; rank order only reflects CPSB grade seniority."
+}

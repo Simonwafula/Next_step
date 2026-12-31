@@ -1,0 +1,937 @@
+{
+  "doc_id": "clinical_officers_guidelines_2024",
+  "source_file": "/tmp/opencode/drive/by_content/2024_Clinical_Officers_Career_Guidelines.pdf",
+  "title": "Career Guidelines for Clinical Officers",
+  "issuer": "Public Service Commission of Kenya (approved May 2024, effective 8th May 2024); Ministry of Health",
+  "year": 2024,
+  "category": "career_guideline",
+  "page_count": 59,
+  "summary": "Approved Career Guidelines for Clinical Officers (May 2024) covering National and County Governments. It establishes six cadres: Registered Clinical Officers (National services and County), Health Management Officers (National policy), Clinical Officers (National services and County) and Clinical Specialists, with job descriptions and appointment requirements per grade. The County ladders include a Chief grade without CSG numbering; conversion tables map old Job Groups to new CSG values.",
+  "cadres": [
+    {
+      "name": "Registered Clinical Officer (National Government - Services)",
+      "sector": "Health (National Government)",
+      "grades": [
+        {
+          "grade": "Registered Clinical Officer II",
+          "job_group_or_csg": "CSG 11 / Job Group 'J'",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized Institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Entry and training grade; works under guidance and supervision of a senior officer",
+            "Taking history, examining, diagnosing, ordering laboratory and imaging investigations; interpreting results",
+            "Treating patients' common ailments at an outpatient or inpatient health facility",
+            "Preparing medico-legal briefs on clinical services"
+          ],
+          "progression_to": "Registered Clinical Officer I, CSG '10'",
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "I. REGISTERED CLINICAL OFFICER II, CSG ‘11’ (NATIONAL GOVERNMENT \nSERVICES)."
+          }
+        },
+        {
+          "grade": "Registered Clinical Officer I",
+          "job_group_or_csg": "CSG 10 / Job Group 'K'",
+          "rank": 2,
+          "entry_requirements": [
+            "Direct appointment (Higher National Diploma holders): Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Promotion (Diploma holders): served for a period of three (3) years in the grade of Registered Clinical Officer II or a comparable position",
+            "Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized Institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Registered Clinical Officer II (promotion for Diploma holders)",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Providing clinical outreach and school health services",
+            "Organizing health management teams and convening health management committee meetings",
+            "Carrying out surgical procedures as per training and skill"
+          ],
+          "progression_to": "Senior Registered Clinical Officer, CSG '9'",
+          "salary": null,
+          "evidence": {
+            "page": 24,
+            "snippet": "II. REGISTERED CLINICAL OFFICER I, CSG ‘10’ (NATIONAL GOVERNMENT)."
+          }
+        },
+        {
+          "grade": "Senior Registered Clinical Officer",
+          "job_group_or_csg": "CSG 9 / Job Group 'L'",
+          "rank": 3,
+          "entry_requirements": [
+            "Promotion (Higher National Diploma holders): served for a period of three (3) years in the grade of Registered Clinical Officer I or a comparable position, with Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results",
+            "Promotion (Diploma holders): served for three (3) years in the grade of Registered Clinical Officer I or a comparable position, with Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized Institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Registered Clinical Officer I",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Leading and organizing health management teams at level 2 health facilities",
+            "Conducting ward rounds, reviewing and making appropriate referrals",
+            "Coaching and mentoring students on attachment"
+          ],
+          "progression_to": "Principal Registered Clinical Officer II, CSG '8'",
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "III. SENIOR REGISTERED CLINICAL OFFICER, CSG ‘9’ (NATIONAL"
+          }
+        },
+        {
+          "grade": "Principal Registered Clinical Officer II",
+          "job_group_or_csg": "CSG 8 / Job Group 'N'",
+          "rank": 4,
+          "entry_requirements": [
+            "Promotion (Higher National Diploma holders): cumulative service period of six (6) years, three (3) in the grade of Senior Registered Clinical Officer or comparable position, with Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized Institution",
+            "Promotion (Diploma holders): cumulative service period of nine (9) years, three (3) in the grade of Senior Registered Clinical Officer or comparable position, with Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized Institution",
+            "Certificate in Management Course lasting not less than four (4) weeks",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 6 years (HND route) or 9 years (Diploma route), 3 of which in Senior Registered Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Organizing health management teams at level III health facilities",
+            "Co-ordinating special clinical health care programs including HIV/AIDS, TB, leprosy, malaria, child health, reproductive health, non-communicable diseases",
+            "Providing emergency clinical and critical care"
+          ],
+          "progression_to": "Principal Registered Clinical Officer I, CSG '7'",
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "V. PRINCIPAL REGISTERED CLINICAL OFFICER II, CSG ‘8’ (NATIONAL"
+          }
+        },
+        {
+          "grade": "Principal Registered Clinical Officer I",
+          "job_group_or_csg": "CSG 7 / Job Group 'P'",
+          "rank": 5,
+          "entry_requirements": [
+            "For Higher National Diploma holders: cumulative service period of nine (9) years, three (3) in the grade of Principal Registered Clinical Officer II or comparable position, with Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results",
+            "For Diploma holders: cumulative service period of twelve (12) years, three (3) in the grade of Principal Registered Clinical Officer II or comparable position, with Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized Institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability"
+          ],
+          "experience": "Cumulative 9 years (HND route) or 12 years (Diploma route), 3 of which in Principal Registered Clinical Officer II",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Highest grade for the Diploma cadre; may head Special Clinical Health Care Programmes including Disease Surveillance, Quality Assurance, HIV/AIDS, TB, Malaria, IMCI",
+            "Leading and organizing health management teams at level 4 and 5 health facilities",
+            "Training and capacity building for clinical services"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 29,
+            "snippet": "VI. PRINCIPAL REGISTERED CLINICAL OFFICER I, CSG ‘7’ (NATIONAL"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registered Clinical Officer (County Governments)",
+      "sector": "Health (County Governments)",
+      "grades": [
+        {
+          "grade": "Registered Clinical Officer II",
+          "job_group_or_csg": "CSG 11 / Job Group 'J'",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized Institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Entry and training grade; works under guidance and supervision of a senior officer",
+            "Providing community health care services in liaison with other health workers",
+            "Referring patients and clients to appropriate health facilities"
+          ],
+          "progression_to": "Registered Clinical Officer I, Job Group 'K'",
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "REGISTERED CLINICAL OFFICER II, JOB GROUP ‘J’ (COUNTY \nGOVERNMENTS)."
+          }
+        },
+        {
+          "grade": "Registered Clinical Officer I",
+          "job_group_or_csg": "CSG 10 / Job Group 'K'",
+          "rank": 2,
+          "entry_requirements": [
+            "Promotion (Diploma holders): served for a period of three (3) years in the grade of Registered Clinical Officer II or a comparable position, with Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized Institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Registered Clinical Officer II",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Providing clinical outreach and school health services",
+            "Organizing health management teams and convening health management committee meetings"
+          ],
+          "progression_to": "Senior Registered Clinical Officer, Job Group 'L'",
+          "salary": null,
+          "evidence": {
+            "page": 24,
+            "snippet": "REGISTERED CLINICAL OFFICER I, JOB GROUP ‘K’ (COUNTY \nGOVERNMENT)."
+          }
+        },
+        {
+          "grade": "Senior Registered Clinical Officer",
+          "job_group_or_csg": "CSG 9 / Job Group 'L'",
+          "rank": 3,
+          "entry_requirements": [
+            "Promotion: served for three (3) years in the grade of Registered Clinical Officer I or a comparable position, with Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized Institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Registered Clinical Officer I",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Leading and organizing health management teams at level 2 health facilities",
+            "Conducting ward rounds, reviewing and making appropriate referrals"
+          ],
+          "progression_to": "Chief Registered Clinical Officer, Job Group 'M'",
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "SENIOR REGISTERED CLINICAL OFFICER, JOB GROUP ‘L’ (COUNTY \nGOVERNMENT)."
+          }
+        },
+        {
+          "grade": "Chief Registered Clinical Officer",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 4,
+          "entry_requirements": [
+            "Promotion (Higher National Diploma holders): served for a period of three (3) years in the grade of Senior Registered Clinical Officer or comparable position, with Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results",
+            "Promotion (Diploma holders): serviced for three (3) years in the grade of Senior Registered Clinical Officer or comparable position, with Diploma in Clinical Medicine and Surgery or Clinical Medicine and Community Health from a recognized Institution",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Registered Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Providing clinical services in a health facility",
+            "Offering specialized clinical services including ENT/Audiology, Ophthalmology, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma, Oncology and Palliative Care, Sonography, Nephrology, Emergency and Critical Care, Mental Health and Psychiatry, Family Medicine",
+            "Carrying out disease surveillance and recommending appropriate control measures; financial management"
+          ],
+          "progression_to": "Principal Registered Clinical Officer II, Job Group 'N'",
+          "salary": null,
+          "evidence": {
+            "page": 26,
+            "snippet": "IV. CHIEF REGISTERED CLINICAL OFFICER JOB GROUP ‘M’ (COUNTY"
+          }
+        },
+        {
+          "grade": "Principal Registered Clinical Officer II",
+          "job_group_or_csg": "CSG 8 / Job Group 'N'",
+          "rank": 5,
+          "entry_requirements": [
+            "Promotion: cumulative service period of six (6) years (HND route) or nine (9) years (Diploma route), three (3) of which in the grade of Senior Registered Clinical Officer or comparable position, with the respective Diploma or Higher Diploma",
+            "Certificate in Management Course lasting not less than four (4) weeks",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 6 years (HND) or 9 years (Diploma), 3 in Senior Registered Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Organizing health management teams at level III health facilities",
+            "Co-ordinating special clinical health care programs including HIV/AIDS, TB, malaria and non-communicable diseases"
+          ],
+          "progression_to": "Principal Registered Clinical Officer I, Job Group 'P'",
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "PRINCIPAL REGISTERED CLINICAL OFFICER II, JOB GROUP ‘N’ (COUNTY \nGOVERNMENT)"
+          }
+        },
+        {
+          "grade": "Principal Registered Clinical Officer I",
+          "job_group_or_csg": "CSG 7 / Job Group 'P'",
+          "rank": 6,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years (HND route) or twelve (12) years (Diploma route), three (3) in the grade of Principal Registered Clinical Officer II or comparable position, with the respective Higher Diploma or Diploma",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability"
+          ],
+          "experience": "Cumulative 9 years (HND) or 12 years (Diploma), 3 in Principal Registered Clinical Officer II",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Highest grade for the Diploma cadre; may head Special Clinical Health Care Programmes",
+            "Leading and organizing health management teams at level 4 and 5 health facilities"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 29,
+            "snippet": "PRINCIPAL REGISTERED CLINICAL OFFICER I, JOB GROUP ‘P’ (COUNTY \nGOVERNMENT)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Management Officer, Clinical Services (National Government - Policy)",
+      "sector": "Health (National Government)",
+      "grades": [
+        {
+          "grade": "Health Management Officer, Clinical Services",
+          "job_group_or_csg": "CSG 10 / Job Group 'K'",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Entry and training grade; under guidance of a senior officer",
+            "Collecting and collating data to inform policies, strategies, legislations, guidelines, frameworks, norms, tools, regulations, plans and standards on Clinical Services",
+            "Implementing Clinical Services projects and programs; undertaking Clinical Services surveys"
+          ],
+          "progression_to": "Senior Health Management Officer, Clinical Services, CSG 9",
+          "salary": null,
+          "evidence": {
+            "page": 41,
+            "snippet": "I. HEALTH MANAGEMENT OFFICER (CLINICAL SERVICES), CSG 10"
+          }
+        },
+        {
+          "grade": "Senior Health Management Officer, Clinical Services",
+          "job_group_or_csg": "CSG 9 / Job Group 'L'",
+          "rank": 2,
+          "entry_requirements": [
+            "One (1) year's relevant work experience in the grade of Health Management Officer (Clinical Services)",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "1 year in Health Management Officer (Clinical Services)",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Collating and analyzing data to inform Clinical Services policies and standards",
+            "Drafting reports on Clinical Services",
+            "Implementing Clinical Services projects and programs"
+          ],
+          "progression_to": "Principal Health Management Officer, Clinical Services, CSG 8",
+          "salary": null,
+          "evidence": {
+            "page": 42,
+            "snippet": "II. SENIOR HEALTH MANAGEMENT OFFICER (CLINICAL SERVICES), CSG 9"
+          }
+        },
+        {
+          "grade": "Principal Health Management Officer, Clinical Services",
+          "job_group_or_csg": "CSG 8 / Job Group 'N'",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of three (3) years at the grade of Senior Health Management Officer (Clinical Services) or comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Health Management Officer (Clinical Services)",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Implementing policies, strategies, legislations, guidelines, frameworks, norms, tools, regulations, plans and standards on Clinical Services",
+            "Implementing and monitoring Clinical Services projects and programs",
+            "Organizing periodic review meetings on Clinical Services matters"
+          ],
+          "progression_to": "Assistant Director, Health Management (Clinical Services), CSG 7",
+          "salary": null,
+          "evidence": {
+            "page": 43,
+            "snippet": "III. PRINCIPAL HEALTH MANAGEMENT OFFICER (CLINICAL SERVICES), CSG"
+          }
+        },
+        {
+          "grade": "Assistant Director, Health Management (Clinical Services)",
+          "job_group_or_csg": "CSG 7 / Job Group 'P'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for three (3) years minimum work experience at the grade of Principal Health Management Officer (Clinical Services) or comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability"
+          ],
+          "experience": "3 years in Principal Health Management Officer (Clinical Services)",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Developing, implementing and reviewing policies, strategies, legislations, guidelines, frameworks, norms, tools, regulations, plans and standards for Clinical Services",
+            "Designing, planning, implementing, monitoring and evaluating Clinical Services projects and programs",
+            "Organizing ICCs and TWGs/Committee of Experts on Clinical Services matters"
+          ],
+          "progression_to": "Deputy Director, Health Management (Clinical Services), CSG 6",
+          "salary": null,
+          "evidence": {
+            "page": 44,
+            "snippet": "IV. ASSISTANT DIRECTOR, HEALTH MANAGEMENT (CLINICAL SERVICES)"
+          }
+        },
+        {
+          "grade": "Deputy Director, Health Management (Clinical Services)",
+          "job_group_or_csg": "CSG 6 / Job Group 'R'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served for three (3) years at the grade of Assistant Director, Health Management (Clinical Services) or comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Leadership Course from a recognized Institution",
+            "Proficiency in computer applications",
+            "Demonstrated managerial, administrative and professional competencies in work performance and results"
+          ],
+          "experience": "3 years in Assistant Director, Health Management (Clinical Services)",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Co-ordinating development, implementation and review of policies, strategies, legislations, guidelines, frameworks, norms, tools, regulations, plans and standards for Clinical Services",
+            "Co-ordinating design and implementation of projects and programs; facilitating monitoring and evaluation",
+            "Reviewing proposals for resource mobilization for Clinical Services"
+          ],
+          "progression_to": "Director, Health Management (Clinical Services), CSG 5",
+          "salary": null,
+          "evidence": {
+            "page": 45,
+            "snippet": "V. DEPUTY DIRECTOR, HEALTH MANAGEMENT (CLINICAL SERVICES) CSG 6"
+          }
+        },
+        {
+          "grade": "Director, Health Management (Clinical Services)",
+          "job_group_or_csg": "CSG 5 / Job Group 'S'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served for three (3) years at the grade of Deputy Director, Health Management (Clinical Services) or comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Membership to a relevant professional body where applicable",
+            "Registration and licensing by the Clinical Officers' Council",
+            "Certificate in Leadership Course from a recognized Institution",
+            "Proficiency in computer applications",
+            "Demonstrated managerial, administrative and professional competencies",
+            "Exhibited a thorough understanding of national goals, policies, objectives and ability to relate them to proper management of Clinical Services function"
+          ],
+          "experience": "3 years in Deputy Director, Health Management (Clinical Services)",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Overseeing development, implementation, review, monitoring and dissemination of policies, strategies, legislations, guidelines, frameworks, norms, tools, regulations, plans and standards for Clinical Services",
+            "Overseeing the design, planning and implementation of Clinical Services projects and programs",
+            "Overseeing resources mobilization and the Division's annual work plans, budget and performance contract"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 52,
+            "snippet": "VI. DIRECTOR, HEALTH MANAGEMENT (CLINICAL SERVICES) CSG 5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clinical Officer (National Government - Services)",
+      "sector": "Health (National Government)",
+      "grades": [
+        {
+          "grade": "Clinical Officer",
+          "job_group_or_csg": "CSG 10 / Job Group 'K'",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Entry and training grade; works under guidance of a senior officer",
+            "Taking history of the patient; examining, diagnosing and treating patients' common ailments",
+            "Collecting and compiling data for research on clinical services issues"
+          ],
+          "progression_to": "Senior Clinical Officer, CSG '9'",
+          "salary": null,
+          "evidence": {
+            "page": 31,
+            "snippet": "I. CLINICAL OFFICER, CSG ‘10’ (NATIONAL GOVERNMENT - SERVICES)."
+          }
+        },
+        {
+          "grade": "Senior Clinical Officer",
+          "job_group_or_csg": "CSG 9 / Job Group 'L'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Clinical Officer for a minimum period of one (1) year",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "1 year in Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Conducting ward rounds, reviewing and making appropriate referrals",
+            "Leading and organizing health management teams at level 3 health facilities",
+            "Providing emergency clinical and critical care"
+          ],
+          "progression_to": "Principal Clinical Officer, CSG 8",
+          "salary": null,
+          "evidence": {
+            "page": 32,
+            "snippet": "II. SENIOR CLINICAL OFFICER, CSG ‘9’"
+          }
+        },
+        {
+          "grade": "Principal Clinical Officer",
+          "job_group_or_csg": "CSG 8 / Job Group 'N'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a period of three (3) years in the grade of Senior Clinical Officer in the National Government or a comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Implementing clinical programmes, procedures, guidelines and standards quality assurance",
+            "Managing special clinics including wellness clinics, accident and emergency units, gender based violence and recovery centers",
+            "Providing emergency clinical care; financial management"
+          ],
+          "progression_to": "Assistant Director, Clinical Services, CSG '7'",
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "IV. PRINCIPAL CLINICAL OFFICER CSG 8 (NATIONAL GOVERNMENT)"
+          }
+        },
+        {
+          "grade": "Assistant Director, Clinical Services",
+          "job_group_or_csg": "CSG 7 / Job Group 'P'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Principal Clinical Officer for a minimum period of three (3) years or comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability"
+          ],
+          "experience": "3 years in Principal Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "May head Disease Surveillance, Quality Assurance, HIV/AIDS, TB and Leprosy, Malaria or IMCI Programmes/Units at the National/County level",
+            "Ensuring implementation and enforcement of the Clinical Officers Act No 20 of 2017",
+            "Leading and organizing health management teams at level 4 and 5 health facilities"
+          ],
+          "progression_to": "Deputy Director, Clinical Services, CSG '6'",
+          "salary": null,
+          "evidence": {
+            "page": 35,
+            "snippet": "V. ASSISTANT DIRECTOR, CLINICAL SERVICES, CSG ‘7’ (NATIONAL"
+          }
+        },
+        {
+          "grade": "Deputy Director, Clinical Services",
+          "job_group_or_csg": "CSG 6 / Job Group 'R'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director, Clinical Services for a minimum period of three (3) years or comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Shown outstanding professional competence and administrative capability in the general organization and management of the Clinical Services Function"
+          ],
+          "experience": "3 years in Assistant Director, Clinical Services",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Deputizes the Director, Clinical Services at the National level",
+            "Reviewing and developing clinical services policies, procedures and guidelines",
+            "Planning, budgeting and managing performance for the department"
+          ],
+          "progression_to": "Director, Clinical Services, CSG '5'",
+          "salary": null,
+          "evidence": {
+            "page": 37,
+            "snippet": "VI. DEPUTY DIRECTOR, CLINICAL SERVICES/SENIOR, CSG ‘6"
+          }
+        },
+        {
+          "grade": "Director, Clinical Services",
+          "job_group_or_csg": "CSG 5 / Job Group 'S'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Deputy Director, Clinical Services for a minimum period of three (3) years",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated high degree of professional competence and administrative capability required for effective planning, direction, control and coordination of the Clinical Services Function",
+            "Thorough understanding of national goals, policies and objectives and ability to relate them to the Clinical Services Function and aspirations of Vision 2030"
+          ],
+          "experience": "3 years in Deputy Director, Clinical Services",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Responsible for coordinating the Clinical Services Function and overseeing implementation and enforcement of the Clinical Officers Act No. 20 of 2017",
+            "Overseeing provision of specialized clinical services across listed specialty areas",
+            "Overseeing preparation of work plans and budgets; managing resources and assets"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 38,
+            "snippet": "VII. DIRECTOR, CLINICAL SERVICES, CSG ‘5’ (NATIONAL GOVERNMENT -\nSERVICES)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clinical Officer (County Governments)",
+      "sector": "Health (County Governments)",
+      "grades": [
+        {
+          "grade": "Clinical Officer",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Entry and training grade; works under guidance of a senior officer",
+            "Organizing health management teams and convening health management committee meetings at level 2 health facilities"
+          ],
+          "progression_to": "Senior Clinical Officer, Job Group 'L'",
+          "salary": null,
+          "evidence": {
+            "page": 31,
+            "snippet": "CLINICAL OFFICER, JOB GROUP ‘K’ (COUNTY GOVERNMENT)."
+          }
+        },
+        {
+          "grade": "Senior Clinical Officer",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Clinical Officer for a minimum period of one (1) year",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "1 year in Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Conducting ward rounds and making appropriate referrals",
+            "Leading and organizing health management teams at level 3 health facilities"
+          ],
+          "progression_to": "Chief Clinical Officer, Job Group 'M'",
+          "salary": null,
+          "evidence": {
+            "page": 32,
+            "snippet": "SENIOR CLINICAL OFFICER, JOB GROUP ‘L’"
+          }
+        },
+        {
+          "grade": "Chief Clinical Officer",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a period of three (3) years in the grade of Senior Clinical Officer or comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Managing special clinics including wellness clinics, accident and emergency units, gender based violence and recovery center",
+            "Carrying out disease surveillance and recommending appropriate control measures",
+            "Providing emergency clinical care during disasters; financial management"
+          ],
+          "progression_to": "Principal Clinical Officer, Job Group 'N'",
+          "salary": null,
+          "evidence": {
+            "page": 33,
+            "snippet": "III. CHIEF CLINICAL OFFICER JOB GROUP M (COUNTY GOVERNMENT)"
+          }
+        },
+        {
+          "grade": "Principal Clinical Officer",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for a period of three (3) years in the grade of Chief Clinical Officer in the County Government or a comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Chief Clinical Officer (county route) or Senior Clinical Officer (national route)",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Implementing clinical programmes, procedures, guidelines and standards quality assurance",
+            "Organizing, convening and heading health management teams",
+            "Coordinating health programmes; financial management"
+          ],
+          "progression_to": "Assistant Director, Clinical Services, Job Group 'P'",
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "PRINCIPAL CLINICAL OFFICER JOB GROUP N (COUNTY GOVERNMENT)"
+          }
+        },
+        {
+          "grade": "Assistant Director, Clinical Services",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Principal Clinical Officer for a minimum period of three (3) years or comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability"
+          ],
+          "experience": "3 years in Principal Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "May head Disease Surveillance, Quality Assurance, HIV/AIDS, TB and Leprosy, Malaria or IMCI Programmes/Units at the County level",
+            "Training and capacity building for clinical services"
+          ],
+          "progression_to": "Deputy Director, Clinical Services, Job Group 'Q'",
+          "salary": null,
+          "evidence": {
+            "page": 35,
+            "snippet": "ASSISTANT DIRECTOR, CLINICAL SERVICES JOB GROUP ‘P’ (COUNTY \nGOVERNMENT)."
+          }
+        },
+        {
+          "grade": "Deputy Director, Clinical Services",
+          "job_group_or_csg": "Job Group 'Q'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director, Clinical Services for a minimum period of three (3) years or comparable position",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Shown outstanding professional competence and administrative capability"
+          ],
+          "experience": "3 years in Assistant Director, Clinical Services",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "At the County deputizes the clinical services function",
+            "Coordinating training and capacity building for clinical services",
+            "Coordinating development and dissemination of strategic/work plans"
+          ],
+          "progression_to": "Director, Clinical Services, Job Group 'R'",
+          "salary": null,
+          "evidence": {
+            "page": 37,
+            "snippet": "DEPUTY DIRECTOR, CLINICAL SERVICES, JOB GROUP ‘Q’"
+          }
+        },
+        {
+          "grade": "Director, Clinical Services",
+          "job_group_or_csg": "Job Group 'R'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Deputy Director, Clinical Services for a minimum period of three (3) years",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated high degree of professional competence and administrative capability",
+            "Thorough understanding of national goals, policies and objectives and ability to relate them to the Clinical Services Function and aspirations of Vision 2030"
+          ],
+          "experience": "3 years in Deputy Director, Clinical Services",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Responsible for coordinating the County Clinical Services Function",
+            "Setting standards, ethics and quality assurance systems in the provision of clinical services",
+            "Overseeing preparation of work plans and budgets; managing resources and assets"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 38,
+            "snippet": "DIRECTOR, CLINICAL SERVICES, JOB GROUP ‘R’ (COUNTY \nGOVERNMENT)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clinical Specialist (National and County Governments)",
+      "sector": "Health (National and County Governments)",
+      "grades": [
+        {
+          "grade": "Clinical Specialist",
+          "job_group_or_csg": "CSG 7 / Job Group 'P'",
+          "rank": 1,
+          "entry_requirements": [
+            "Served in the grade of Principal Clinical Officer for a minimum period of three (3) years",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability"
+          ],
+          "experience": "3 years in Principal Clinical Officer",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Providing specialized clinical services including ENT/head and neck surgery, audiology, ophthalmology, emergency and critical care, nephrology, oncology, cardiology, cardio-pulmonary perfusion, palliative and hospice care, mental health and psychiatry, anesthesia, orthopedics and trauma surgery, chest medicine, reproductive health, sonography",
+            "Arranging patient referrals or consultations to other health facilities for specialty or higher-level management",
+            "Undertaking research on critical specialized clinical health issues and emerging trends"
+          ],
+          "progression_to": "Senior Clinical Specialist, CSG '6'",
+          "salary": null,
+          "evidence": {
+            "page": 54,
+            "snippet": "I. CLINICAL SPECIALIST, CSG ‘7’ (NATIONAL GOVERNMENT - SERVICES)."
+          }
+        },
+        {
+          "grade": "Senior Clinical Specialist",
+          "job_group_or_csg": "CSG 6 / Job Group 'Q'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director, Clinical Services/Clinical Specialist for a minimum period of three (3) years",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Shown outstanding professional competence and administrative capability in the general organization and management of the Clinical Services Function"
+          ],
+          "experience": "3 years in Assistant Director, Clinical Services/Clinical Specialist",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Co-ordinating and monitoring clinical services to patients and communities",
+            "Co-ordinating patient referrals or consultations to other health facilities",
+            "Ensuring licensure and registration of personnel, facilities and studies and compliance to regulatory requirements"
+          ],
+          "progression_to": "Chief Clinical Specialist, CSG '5'",
+          "salary": null,
+          "evidence": {
+            "page": 55,
+            "snippet": "II. SENIOR CLINICAL SPECIALIST, CSG ‘6"
+          }
+        },
+        {
+          "grade": "Chief Clinical Specialist",
+          "job_group_or_csg": "CSG 5 / Job Group 'R'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Deputy Director, Clinical Services/Senior Clinical Specialist for a minimum period of three (3) years",
+            "Bachelors Degree in Clinical Medicine and Community Health from a recognized Institution, OR Bachelors Degree in Community Health and Development, Psychology, Public Health, Medical Education, Health Systems Management, Health Profession Education, Medical Sociology, Comprehensive Ophthalmology and Cataract Surgery, Sports Medicine or Health Promotion plus a Diploma in Clinical Medicine and Surgery from a recognized Institution, OR Higher Diploma in Clinical Medicine and Surgery in any of the listed disciplines (Ear, Nose, Throat, Head and Neck Surgery, Audiology and Hearing Care, Speech and Language Pathology, Ophthalmology (Cataract Surgery/Advanced Refraction and Low Vision), Emergency and Critical Care, Pediatric Emergency and Critical Care, Nephrology, Oncology, Cardiology, Cardio-Pulmonary Perfusion, Palliative and Hospice Care, Mental Health and Psychiatry, Clinical Services, Child Health and Pediatrics, Anesthesia, Orthopedics and Trauma Surgery, Epidemiology, Chest Medicine, Chronic Disease Management, Reproductive Health, Medical Education, Dermatology and Venereology, Family Health, Sonography, or equivalent)",
+            "Masters Degree in any of the listed disciplines (Clinical Medicine, Public Health, Maternal and Reproductive Health, Tropical Medicine and Infectious Diseases, Forensic Medicine, Medical Education, Health Profession Education, Clinical Services, Comprehensive Medicine, Health Care Management, Health Systems Management, International Health, Community Health and Development, Child and Adolescent Health, Health Economics, Health Economics and Policy, Epidemiology, Human Anatomy, Accidents and Emergency, Medical Sociology, Human Physiology, Psychology, Medical Biostatistics, Microbiology, Biochemistry, Oncology, Family Health, Disaster Management, or equivalent)",
+            "Certificate of Registration from the Clinical Officers' Council",
+            "Valid Professional Practice License from the Clinical Officers' Council",
+            "Certificate in Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Demonstrated high degree of professional competence and administrative capability required for effective planning, direction, control and coordination of the Clinical Services Function",
+            "Thorough understanding of national goals, policies and objectives and ability to relate them to the Clinical Services Function and aspirations of Vision 2030"
+          ],
+          "experience": "3 years in Deputy Director, Clinical Services/Senior Clinical Specialist",
+          "professional_body": "Clinical Officers' Council",
+          "duties": [
+            "Setting standards, ethics and quality assurance systems in the provision of clinical services",
+            "Carrying out specialized clinical services across the listed specialty areas",
+            "Overseeing specialized clinical outreach services activities and clinical trials support; supervising other health professional and technical staff"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 57,
+            "snippet": "III. CHIEF CLINICAL SPECIALIST, CSG ‘5’ (NATIONAL GOVERNMENT - \nSERVICES)."
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "The letter of approval (page 4) states the guidelines establish 5 grades of Registered Clinical Officers (National), 6 (County), 6 grades of Health Management Officers (National - Policy), 6 grades of Clinical Officers (National - Services), 7 grades of Clinical Officers (County) and 3 grades of Clinical Specialists. County Chief grades (Chief Registered Clinical Officer, Chief Clinical Officer) have Job Group letters but no CSG number in the tables. The source text has minor typos (e.g. 'REGISTERED CLINCAL OFFICERS', 'heath facilities', 'Serviced for three (3) years grade of...'); some experience sentences read 'Served for a period of three (3) of which should have been in the grade of...' - interpreted as three years, three of which in the stated grade. Senior Clinical Specialist section heading uses CSG '6 (unclosed quote in source). No salary scales are stated. Direct appointment is normally at Registered Clinical Officer II CSG 11 (Diploma) and Clinical Officer CSG 10 (Higher National Diploma and Degree holders) per section 1.9."
+}

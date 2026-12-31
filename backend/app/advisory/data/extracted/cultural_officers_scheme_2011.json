@@ -1,0 +1,218 @@
+{
+  "doc_id": "cultural_officers_scheme_2011",
+  "source_file": "/tmp/opencode/drive/by_content/2011_Cultural_Officers_Scheme_SCANNED.pdf",
+  "title": "Revised Scheme of Service for Cultural Officers",
+  "issuer": "Ministry of State for Public Service, Office of the Prime Minister (approved by the Public Service Commission of Kenya)",
+  "year": 2011,
+  "category": "scheme_of_service",
+  "page_count": 19,
+  "summary": "Approved Revised Scheme of Service for Cultural Officers, finalized with effect from 12 October 2011 (covering letter dated 15 December 2011). It establishes nine grades of Cultural Officers from Cultural Officer II (Job Group J) to Director of Culture (Job Group S), with job descriptions, appointment specifications, advancement rules and recognized qualifications. Issued by the Permanent Secretary, Ministry of State for Public Service, to the Permanent Secretary, Ministry of State for National Heritage & Culture.",
+  "cadres": [
+    {
+      "name": "Cultural Officer",
+      "sector": "Culture (Ministry of State for National Heritage & Culture)",
+      "grades": [
+        {
+          "grade": "Cultural Officer II, Job Group 'J'",
+          "job_group_or_csg": "J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Kiswahili and Literary Studies, Political Science, Psychology, indigenous languages or its equivalent from a recognized institution",
+            "Certificate in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Participating in identification and registration of cultural practitioners",
+            "Encouraging formation of associations and committees by cultural practitioners",
+            "Promoting Kiswahili and indigenous languages",
+            "Disseminating cultural information to the community",
+            "Participating in cultural development activities and preparing periodic reports"
+          ],
+          "progression_to": "Cultural Officer I, Job Group 'K'",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "CULTURALOFFICERII,JOBGROUP'J' ... This will be the entry and training grade for this cadre."}
+        },
+        {
+          "grade": "Cultural Officer I, Job Group 'K'",
+          "job_group_or_csg": "K",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Kiswahili and Literary Studies, Political Science, Psychology, indigenous languages or its equivalent from a recognized institution",
+            "Certificate in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Cultural Officer II or a comparable and relevant position in the Public Service",
+          "professional_body": null,
+          "duties": [
+            "Participating in identification and registration of cultural practitioners",
+            "Sensitizing communities to safeguard and appreciate cultural diversity",
+            "Educating the public on cultural rights",
+            "Participating in cultural development activities and preparing periodic reports"
+          ],
+          "progression_to": "Senior Cultural Officer, Job Group 'L'",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "served in the grade of Cultural Officer II or in a comparable and relevant position in the Public Service for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Cultural Officer, Job Group 'L'",
+          "job_group_or_csg": "L",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Kiswahili and Literary Studies, Political Science, Psychology, indigenous languages or its equivalent from a recognized institution",
+            "Certificate in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Cultural Officer I or a comparable and relevant position in the public service",
+          "professional_body": null,
+          "duties": [
+            "Identifying and verifying cultural practitioners for registration",
+            "Organizing community cultural festivals and the Kenya Music and Cultural Festival",
+            "Conducting workshops, seminars, exhibitions, concerts, competitions and festivals to promote culture",
+            "Participating in identification of viable elements of intangible cultural heritage for inscription and safeguarding"
+          ],
+          "progression_to": "Chief Cultural Officer, Job Group 'M'",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "II. SENIORCULTURALOFFICER,JOBGROUPL' ... served in the grade of Cultural Officer I or in a comparable and relevant position in the public service for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Chief Cultural Officer, Job Group 'M'",
+          "job_group_or_csg": "M",
+          "rank": 4,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Kiswahili and Literary Studies, Political Science, Psychology, indigenous languages or its equivalent from a recognized institution",
+            "Certificate in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Senior Cultural Officer or a comparable and relevant position in the Public Service",
+          "professional_body": null,
+          "duties": [
+            "Endorsing registration forms for cultural practitioners",
+            "Planning, coordinating and implementing cultural programmes and preparing periodic reports",
+            "Participating in the promotion of creative cultural industries",
+            "Identifying persons to be recommended for awards and honours as national heroes and heroines"
+          ],
+          "progression_to": "Principal Cultural Officer, Job Group 'N'",
+          "salary": null,
+          "evidence": {"page": 11, "snippet": "IV. CHIEFCULTURALOFFICERJOBGROUP?M' ... served in the grade of Senior Cultural Officer or in a comparable and relevant position in the Public Service for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Principal Cultural Officer, Job Group 'N'",
+          "job_group_or_csg": "N",
+          "rank": 5,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Kiswahili and Literary Studies, Political Science, Psychology, indigenous languages or its equivalent from a recognized institution",
+            "Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer applications",
+            "Shown outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Chief Cultural Officer or a comparable and relevant position in the Public Service",
+          "professional_body": null,
+          "duties": [
+            "Endorsing registration forms for cultural practitioners",
+            "Vetting cultural groups to participate during public functions",
+            "Promoting creative cultural industries",
+            "Mobilizing resources to empower cultural practitioners",
+            "Identifying development partners and strengthening existing linkages with stakeholders"
+          ],
+          "progression_to": "Assistant Director of Culture, Job Group 'P'",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "V. PRINCIPAL CULTURALOFFICERJOBGROUP*N' ... served in thegrade of Chief Cultural Officer or in a comparable and relevant position in the Public Service for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Assistant Director of Culture, Job Group 'P'",
+          "job_group_or_csg": "P",
+          "rank": 6,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Kiswahili and Literary Studies, Political Science, Psychology, indigenous languages or its equivalent from a recognized institution",
+            "Masters degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Literature, Theatre and Film Studies, Kiswahili and Literary Studies, Kiswahili, Linguistics (African Languages), Psychology, Political Science, International Relations, Cultural Tourism or its equivalent from a recognized institution",
+            "Certificate in computer applications",
+            "Shown outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Principal Cultural Officer or a comparable and relevant position in the Public Service",
+          "professional_body": null,
+          "duties": [
+            "Verifying and endorsing registration forms for cultural practitioners",
+            "Undertaking capacity building workshops, seminars, symposia, exhibitions, concerts, festivals, competitions, research meetings and disbursement of cultural grants",
+            "Writing cultural proposals for research and funding",
+            "Participating in cultural cooperation protocol meetings and organizing local, regional and international cultural exchange programmes"
+          ],
+          "progression_to": "Senior Assistant Director of Culture, Job Group 'Q'",
+          "salary": null,
+          "evidence": {"page": 13, "snippet": "ASSISTANT DIRECTOR OF CULTURE,JOB GROUP *P' ... served in the grade of Principal Cultural Officer or in a comparable and relevant position in the Public Service for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Assistant Director of Culture, Job Group 'Q'",
+          "job_group_or_csg": "Q",
+          "rank": 7,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Kiswahili and Literary Studies, Political Science, Psychology, indigenous languages or its equivalent from a recognized institution",
+            "Masters degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Literature, Theatre and Film Studies, Kiswahili and Literary Studies, Kiswahili, Linguistics (African Languages), Psychology, Political Science, International Relations, Cultural Tourism or its equivalent from a recognized institution",
+            "Strategic Leadership Development Course lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer applications",
+            "Demonstrated high degree of professional competence, administrative capabilities and initiative in the general organization and management of cultural development work"
+          ],
+          "experience": "3 years in the grade of Assistant Director of Culture or a comparable and relevant position in the Public Service",
+          "professional_body": null,
+          "duties": [
+            "Coordinating community activities to preserve and promote tangible and intangible cultural diversity",
+            "Monitoring the implementation of cultural programmes and preparing periodic reports",
+            "Validating the list of recommended persons for awards and honours as national heroes and heroines",
+            "Offering consultancy services on cultural matters"
+          ],
+          "progression_to": "Deputy Director of Culture, Job Group 'R'",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "SENIOR ASSISTANT DIRECTOR OF CULTURE,JOB GROUP'Q' ... served in the grade of Assistant Director of Culture or in a comparable and relevant position in the Public Service for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Deputy Director of Culture, Job Group 'R'",
+          "job_group_or_csg": "R",
+          "rank": 8,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Kiswahili and Literary Studies, Political Science, Psychology, indigenous languages or its equivalent from a recognized institution",
+            "Masters degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Literature, Theatre and Film Studies, Kiswahili and Literary Studies, Kiswahili, Linguistics (African Languages), Psychology, Political Science, International Relations, Cultural Tourism or its equivalent from a recognized institution",
+            "Strategic Leadership Development Course lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer applications",
+            "Demonstrated managerial, administrative and professional competence in work performance and a thorough understanding of national goals, policies, objectives and ability to relate them to the cultural function"
+          ],
+          "experience": "3 years in the grade of Senior Assistant Director of Culture or a comparable and relevant position in the Public Service",
+          "professional_body": null,
+          "duties": [
+            "Effective coordination of a Division and field activities",
+            "Coordinating the establishment of the National Council for Culture and Heritage, Endowment Fund for Cultural Practitioners and cultural committees",
+            "Monitoring and evaluating cultural programmes and preparing periodic reports",
+            "Developing and implementing departmental budget and strategic/work plans"
+          ],
+          "progression_to": "Director of Culture, Job Group 'S'",
+          "salary": null,
+          "evidence": {"page": 16, "snippet": "VIII.DEPUTYDIRECTOROFCULTURE,JOBGROUP?R' ... responsible for effective coordination of a Division and field activities."}
+        },
+        {
+          "grade": "Director of Culture, Job Group 'S'",
+          "job_group_or_csg": "S",
+          "rank": 9,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Kiswahili and Literary Studies, Political Science, Psychology, Indigenous Languages or its equivalent from a recognized institution",
+            "Masters degree in any of the following disciplines: Cultural Studies, Anthropology, Sociology, History, Philosophy, Archeology, Creative Arts, Theatre Arts, Music, Fine Arts, Literature, Theatre and Film Studies, Kiswahili and Literary Studies, Kiswahili, Linguistics (African Languages), Psychology, Political Science, International Relations, Cultural Tourism or its equivalent from a recognized institution",
+            "Strategic Leadership Development Course lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer applications",
+            "Demonstrated managerial, administrative and professional competence in work performance and exhibited a thorough understanding of national goals, policies, objectives and ability to relate them to the cultural function"
+          ],
+          "experience": "3 years in the grade of Deputy Director of Culture or a comparable and relevant position in the Public Service",
+          "professional_body": null,
+          "duties": [
+            "Answerable to the Permanent Secretary for the overall administrative and coordinative functions of the department",
+            "Overseeing the formulation and implementation of cultural policies, strategies and programmes",
+            "Spearheading the establishment of the National Council for Culture and Heritage, Endowment Fund for Cultural Practitioners and cultural committees",
+            "Participating in EAC, AU and UNESCO meetings and implementing decisions related to culture",
+            "Overall supervision, control, discipline, recruitment, staff training and development"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "IX. DIRECTOROFCULTURE,JOBGROUP'S' ... served in the grade of Deputy Director of Culture; or comparable and relevant position in the Public Service for a minimum period of three (3) years"}
+        }
+      ]
+    }
+  ],
+  "notes": "Scanned document; OCR text has frequent glued words (e.g. 'CULTURALOFFICERII,JOBGROUP'J''), so snippets are lightly normalized. Scheme operational from 12 October 2011. Grades Cultural Officer II/I/Senior/Chief (Job Groups J/K/L/M) form a common establishment. Conversion table (page 6) maps pre-existing designations onto the same nine grades; some OCR confusion between Q/R/S in that table ('.0,' for Q). No salaries stated anywhere in the document. Direct appointment normally at Cultural Officer II (Job Group J); incremental credit for approved experience. Roman numeral section labels in OCR have errors (VI used twice for Assistant Director and Senior Assistant Director); grade names follow the grading-structure table on page 6."
+}

@@ -1,0 +1,438 @@
+{
+  "doc_id": "medical_social_workers_scheme_2020",
+  "source_file": "/tmp/opencode/schemes/medical_social_workers_scheme_2020.pdf",
+  "title": "Revised Scheme of Service for Medical Social Workers",
+  "issuer": "Approved by the Public Service Commission; issued by the Directorate of Public Service Management (January 2020)",
+  "year": 2020,
+  "category": "scheme_of_service",
+  "page_count": 21,
+  "summary": "Revised Scheme of Service for Medical Social Workers (January 2020) establishing an Assistant Medical Social Worker cadre (Diploma holders, Job Groups H-P) and a Medical Social Worker cadre (Degree holders, Job Groups J-S). It sets duties, appointment requirements and advancement rules per grade, with conversion tables from the previous designations; provisions may be applied by County Governments as appropriate.",
+  "cadres": [
+    {
+      "name": "Assistant Medical Social Worker",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Assistant Medical Social Worker III",
+          "job_group_or_csg": "Job Group 'H'",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the following fields: Medical Social Work, Social Work, Sociology, Mental Health and Psychology or equivalent qualification from a recognized institution",
+            "Computer proficiency"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry grade for Diploma holders; works under supervision of a senior officer",
+            "Assessing and recording psycho-social history of patients/clients",
+            "Sensitizing and enabling enrolment of clients to NHIF or choice health insurance covers"
+          ],
+          "progression_to": "Assistant Medical Social Worker II, Job Group 'J'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 7,
+            "snippet": "This will be the entry grade for Diploma holders."
+          }
+        },
+        {
+          "grade": "Assistant Medical Social Worker II",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Assistant Medical Social Worker III for a minimum period of three (3) years",
+            "Diploma in any of the following fields: Medical Social Work, Social Work, Sociology, Mental Health and Psychology or equivalent qualification from a recognized institution",
+            "Computer proficiency",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Assistant Medical Social Worker III",
+          "professional_body": null,
+          "duties": [
+            "Assessing, recording and documenting psycho-social history of patients/clients",
+            "Documenting psycho-social interventions including counselling therapy, resettlement, placement and rehabilitation",
+            "Conducting home visits and follow-ups to discharged patients"
+          ],
+          "progression_to": "Assistant Medical Social Worker I, Job Group 'K'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 7,
+            "snippet": "II. ASSISTANT MEDICAL SOCIAL WORKER II, JOB GROUP ‘J’"
+          }
+        },
+        {
+          "grade": "Assistant Medical Social Worker I",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Assistant Medical Social Worker II for a minimum period of three (3) years",
+            "Diploma in any of the following fields: Medical Social Work, Social Work, Sociology, Mental Health and Psychology or equivalent qualification from a recognized institution",
+            "Computer proficiency",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Assistant Medical Social Worker II",
+          "professional_body": null,
+          "duties": [
+            "Providing and documenting psycho-social interventions including counselling therapy, resettlement, placement and rehabilitation",
+            "Forming part of health teams in addressing psychosocial needs of patients/clients",
+            "Organizing counselling and psycho-therapy activities for patients/clients, care givers and significant others"
+          ],
+          "progression_to": "Senior Assistant Medical Social Worker, Job Group 'L'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 8,
+            "snippet": "III. ASSISTANT MEDICAL SOCIAL WORKER I, JOB GROUP ‘K’"
+          }
+        },
+        {
+          "grade": "Senior Assistant Medical Social Worker",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Assistant Medical Social Worker I for a minimum period of three (3) years",
+            "Diploma in any of the following fields: Medical Social Work, Social Work, Sociology, Mental Health and Psychology or equivalent qualification from a recognized institution",
+            "Computer proficiency",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Assistant Medical Social Worker I",
+          "professional_body": null,
+          "duties": [
+            "Providing psychosocial support and outreach services to patients/clients under home and community based care",
+            "Participating in ward rounds and providing psycho-therapy and other relevant social interventions",
+            "Creating awareness on medical social issues"
+          ],
+          "progression_to": "Chief Assistant Medical Social Worker, Job Group 'M'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 8,
+            "snippet": "IV. SENIOR ASSISTANT MEDICAL SOCIAL WORKER, JOB GROUP ‘L’"
+          }
+        },
+        {
+          "grade": "Chief Assistant Medical Social Worker",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Senior Assistant Medical Social Worker for a minimum period of three (3) years",
+            "Diploma in any of the following fields: Medical Social Work, Social Work, Sociology, Mental Health and Psychology or equivalent qualification from a recognized institution",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Computer proficiency",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Assistant Medical Social Worker",
+          "professional_body": null,
+          "duties": [
+            "Formulating treatment plans for patients/clients",
+            "Taking part in ward rounds and providing psycho-therapy and other relevant social interventions",
+            "Analyzing research data and preparing reports on socio-medical issues; mentoring of staff and peers"
+          ],
+          "progression_to": "Principal Assistant Medical Social Worker, Job Group 'N'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 9,
+            "snippet": "V. CHIEF ASSISTANT MEDICAL SOCIAL WORKER, JOB GROUP ‘M’"
+          }
+        },
+        {
+          "grade": "Principal Assistant Medical Social Worker",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Assistant Chief Medical Social Worker for a minimum period of three (3) years (as written; the preceding grade in this scheme is Chief Assistant Medical Social Worker)",
+            "Diploma in any of the following fields: Medical Social Work, Social Work, Sociology, Mental Health and Psychology or equivalent qualification from a recognized institution",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Computer proficiency",
+            "Demonstrated technical and professional competence as reflected in work performance and results"
+          ],
+          "experience": "3 years in Chief Assistant Medical Social Worker (written as 'Assistant Chief Medical Social Worker')",
+          "professional_body": null,
+          "duties": [
+            "Assisting in rehabilitation and resettlement of mental patients back to society",
+            "Monitoring and reviewing psychosocial interventions programmes and activities",
+            "Identifying neglected and abandoned clients/patients for repatriation and general administration"
+          ],
+          "progression_to": "Senior Principal Assistant Medical Social Worker, Job Group 'P'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 10,
+            "snippet": "VI. PRINCIPAL ASSISTANT MEDICAL SOCIAL WORKER, JOB GROUP ‘N’"
+          }
+        },
+        {
+          "grade": "Senior Principal Assistant Medical Social Worker",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Principal Assistant Medical Social Worker for a minimum period of three (3) years",
+            "Diploma in any of the following fields: Medical Social Work, Social Work, Sociology, Mental Health and Psychology or equivalent qualification from a recognized institution",
+            "Higher Diploma in Psychiatric Social Work, Mental Health, Psychology or equivalent qualification from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Computer proficiency",
+            "be conversant with the Public Health Act, Mental Health Act, Social Assistance Act 2013 and other Health related Acts",
+            "Demonstrated professional competence and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Principal Assistant Medical Social Worker",
+          "professional_body": null,
+          "duties": [
+            "Developing and implementing Medical Social and rehabilitation strategies",
+            "Developing psychosocial rehabilitation programmes",
+            "Carrying out research and preparing reports on medical social issues and emerging trends"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 11,
+            "snippet": "VII. SENIOR PRINCIPAL ASSISTANT MEDICAL SOCIAL WORKER, JOB"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Medical Social Worker (Degree cadre)",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Medical Social Worker II",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Sociology, Social Work or equivalent qualification from a recognized institution",
+            "Computer proficiency"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for general degree holders; works under supervision of a senior officer",
+            "Documenting psycho-social interventions including counselling therapy, resettlement, placement and rehabilitation",
+            "Participating in counselling and psycho-therapy sessions for patients/clients, care givers and significant others"
+          ],
+          "progression_to": "Medical Social Worker I, Job Group 'K'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 13,
+            "snippet": "I. MEDICAL SOCIAL WORKER II, JOB GROUP ‘J’"
+          }
+        },
+        {
+          "grade": "Medical Social Worker I",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 2,
+          "entry_requirements": [
+            "Direct appointment (professional degree holders): Bachelors degree in any of the following disciplines: Medical Social Work, Mental Health, Psychology or equivalent qualification from a recognized institution and computer proficiency",
+            "Promotion: served in the grade of Medical Social Worker II for a minimum period of one (1) year, with Bachelors degree in any of the following disciplines: Sociology, Social Work or equivalent qualification from a recognized institution, computer proficiency and shown merit"
+          ],
+          "experience": "1 year in Medical Social Worker II (promotion route)",
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for professional degree holders; works under supervision of a senior officer",
+            "Facilitating Psychosocial support groups at facility and community levels",
+            "Disseminating treatment literacy information, education and communication"
+          ],
+          "progression_to": "Senior Medical Social Worker, Job Group 'L'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 13,
+            "snippet": "II. MEDICAL SOCIAL WORKER, JOB GROUP ‘K’"
+          }
+        },
+        {
+          "grade": "Senior Medical Social Worker",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Medical Social Worker I for a minimum period of three (3) years for those who entered at Job Group 'J' and one (1) year for those who entered at Job Group 'K'",
+            "Bachelors degree in Medical Social Work, Mental Health or Psychology from a recognized institution, OR Bachelors degree in Sociology or Social Work plus a Diploma in Medical Social Work, Mental Health or Psychology from a recognized institution",
+            "Computer proficiency",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Medical Social Worker I (if entered at 'J') or 1 year (if entered at 'K')",
+          "professional_body": null,
+          "duties": [
+            "Handling psycho-social issues related to patients' diagnosis, prognosis and interventions including gender-based violence survivors",
+            "Undertaking ward rounds and supervising psychosocial interventions of inpatients",
+            "Guiding pre-treatment social eligibility assessments of patients especially in cases for long term treatment; mentoring of staff and supervising interns and students"
+          ],
+          "progression_to": "Chief Medical Social Worker, Job Group 'M'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 14,
+            "snippet": "III. SENIOR MEDICAL SOCIAL WORKER, JOB GROUP ‘L’"
+          }
+        },
+        {
+          "grade": "Chief Medical Social Worker",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Senior Medical Social Worker for a minimum period of three (3) years",
+            "Bachelors degree in Medical Social Work, Mental Health or Psychology from a recognized institution, OR Bachelors degree in Sociology or Social Work plus a Diploma in Medical Social Work, Mental Health or Psychology from a recognized institution",
+            "Computer proficiency",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Medical Social Worker",
+          "professional_body": null,
+          "duties": [
+            "Providing psychosocial services in specialized clinics such as Tuberculosis, HIV AIDS and Psychiatric clinics",
+            "SGBV case work and management",
+            "Facilitating patient and family conferencing for treatment and care continuum"
+          ],
+          "progression_to": "Principal Medical Social Worker, Job Group 'N'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 15,
+            "snippet": "IV. CHIEF MEDICAL SOCIAL WORKER, JOB GROUP ‘M’"
+          }
+        },
+        {
+          "grade": "Principal Medical Social Worker",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Chief Medical Social Worker for a minimum period of three (3) years",
+            "Bachelors degree in Medical Social Work, Mental Health or Psychology from a recognized institution, OR Bachelors degree in Sociology or Social Work plus a Diploma in Medical Social Work, Mental Health or Psychology from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Computer proficiency",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Chief Medical Social Worker",
+          "professional_body": null,
+          "duties": [
+            "Offering medical social input in patient forensic case work; providing medical social consultancy support",
+            "Providing psychosocial support to adolescents, children and geriatrics faced with domestic violence",
+            "Rehabilitating and resettling mental health patients back to society in liaison with other relevant stakeholders"
+          ],
+          "progression_to": "Assistant Director, Medical Social Work, Job Group 'P'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 16,
+            "snippet": "V. PRINCIPAL MEDICAL SOCIAL WORKER, JOB GROUP ‘N’"
+          }
+        },
+        {
+          "grade": "Assistant Director, Medical Social Work",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Principal Medical Social Worker for a minimum period of three (3) years",
+            "Bachelors degree in Medical Social Work, Mental Health or Psychology from a recognized institution, OR Bachelors degree in Sociology or Social Work plus a Diploma in Medical Social Work, Mental Health or Psychology from a recognized institution",
+            "Masters degree in any of the following disciplines: Medical Sociology, Social Work, Sociology, Psychiatric Social Work or equivalent qualification from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Computer proficiency",
+            "be conversant with the Public Health Act, Mental Health Act, Social Assistance Act 2013 and other Health related Acts",
+            "Demonstrated professional competence and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Principal Medical Social Worker",
+          "professional_body": null,
+          "duties": [
+            "Developing and implementing Medical Social and rehabilitation strategies",
+            "Carrying out research and preparing reports on medical social issues and emerging trends",
+            "Preparing strategic/work plans; coaching and mentoring of staff"
+          ],
+          "progression_to": "Senior Assistant Director, Medical Social Work, Job Group 'Q'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 17,
+            "snippet": "VI. ASSISTANT DIRECTOR, MEDICAL SOCIAL WORK, JOB GROUP ‘P’"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director, Medical Social Work",
+          "job_group_or_csg": "Job Group 'Q'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director, Medical Social Work for a minimum period of three (3) years",
+            "Bachelors degree in Medical Social Work, Mental Health or Psychology from a recognized institution, OR Bachelors degree in Sociology or Social Work plus a Diploma in Medical Social Work, Mental Health or Psychology from a recognized institution",
+            "Masters degree in any of the following disciplines: Medical Sociology, Social Work, Sociology, Psychiatric Social Work or equivalent qualification from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Computer proficiency",
+            "be conversant with the Public Health Act, Mental Health Act, Social Assistance Act 2013 and other Health related Acts",
+            "Demonstrated professional competence and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Assistant Director, Medical Social Work",
+          "professional_body": null,
+          "duties": [
+            "Developing and implementing Medical Social and rehabilitation policies, strategies, guidelines, standards and procedures",
+            "Participating in forensic medical social case work",
+            "Setting performance targets; coaching and mentoring of staff"
+          ],
+          "progression_to": "Deputy Director, Medical Social Work, Job Group 'R'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 18,
+            "snippet": "VII. SENIOR ASSISTANT DIRECTOR, MEDICAL SOCIAL WORK, JOB"
+          }
+        },
+        {
+          "grade": "Deputy Director, Medical Social Work",
+          "job_group_or_csg": "Job Group 'R'",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of Senior Assistant Director, Medical Social Work for a minimum period of three (3) years",
+            "Bachelors degree in Medical Social Work, Mental Health or Psychology from a recognized institution, OR Bachelors degree in Sociology or Social Work plus a Diploma in Medical Social Work, Mental Health or Psychology from a recognized institution",
+            "Masters degree in any of the following disciplines: Medical Sociology, Social Work, Sociology, Psychiatric Social Work or equivalent qualification from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Computer proficiency",
+            "be conversant with the Public Health Act, Mental Health Act, Social Assistance Act 2013 and other Health related Acts",
+            "Demonstrated professional competence and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Senior Assistant Director, Medical Social Work",
+          "professional_body": null,
+          "duties": [
+            "Coordinating development, implementation and review of all medical social work and rehabilitation policies, strategies, guidelines, standards and procedures",
+            "Overseeing medical social work planning and budgeting",
+            "Monitoring and evaluating medical social work programmes"
+          ],
+          "progression_to": "Director, Medical Social Work, Job Group 'S'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 19,
+            "snippet": "VIII. DEPUTY DIRECTOR, MEDICAL SOCIAL WORK, JOB GROUP ‘R’"
+          }
+        },
+        {
+          "grade": "Director, Medical Social Work",
+          "job_group_or_csg": "Job Group 'S'",
+          "rank": 9,
+          "entry_requirements": [
+            "Served in the grade of Deputy Director, Medical Social Work for a minimum period of three (3) years",
+            "Bachelors degree in Medical Social Work, Mental Health or Psychology from a recognized institution, OR Bachelors degree in Sociology or Social Work plus a Diploma in Medical Social Work, Mental Health or Psychology from a recognized institution",
+            "Masters degree in Medical Sociology, Social Work, Sociology or equivalent qualification from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Computer proficiency",
+            "Been conversant with Public Health Act, Mental Health Act, Cap.248, Social Assistance Act 2013 and other Health related Acts",
+            "Demonstrated general administrative ability required for direction, control and implementation of Medical Social Work programs",
+            "Exhibited a thorough understanding of national goals, policies, objectives and ability to relate them to Medical Social Work function"
+          ],
+          "experience": "3 years in Deputy Director, Medical Social Work",
+          "professional_body": null,
+          "duties": [
+            "Heads the Medical Social Work Function, responsible for overall coordination and administration of all medical social work programmes and activities",
+            "Formulating, implementing, interpreting and reviewing medical Social and rehabilitation policies, procedures, standards, strategies, guidelines",
+            "Planning and budgeting for the Division and building capacity and managing performance of the Division"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 20,
+            "snippet": "XI. DIRECTOR, MEDICAL SOCIAL WORK, JOB GROUP ‘S’"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Approved January 2020; the implementation date is left blank ('operational with effect from .......'). The grading structure states six (6) grades of Assistant Medical Social Workers, but the job specifications and conversion table include a seventh grade, Senior Principal Assistant Medical Social Worker, Job Group 'P'. Requirements occasionally cite old designations (e.g. 'Assistant Chief Medical Social Worker', 'Medical Social Worker 1'). No professional registration requirement is stated. No salary scales are stated."
+}

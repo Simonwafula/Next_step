@@ -1,0 +1,1650 @@
+{
+  "doc_id": "engineering_technicians_career_2025",
+  "source_file": "/tmp/opencode/drive/by_content/2025_Engineering_Technicians_Career_Guideline_SCANNED.pdf",
+  "title": "Career Progression Guideline for Engineering Technicians",
+  "issuer": "Public Service Commission of Kenya / Ministry of Roads and Transport",
+  "year": 2025,
+  "category": "career_guideline",
+  "page_count": 110,
+  "summary": "Career Progression Guidelines for Engineering Technicians, approved by the Public Service Commission in February 2025 and issued through the Ministry of Roads and Transport. It establishes, in Section Two, eleven separate Engineering Technician cadres (Roads, Structural, Building, Materials-Laboratory, Water and Sewerage, Mechanical-Building Services, Automotive, Plant, Mechanical-Production, Electrical and Agricultural), each with a six-grade ladder from Engineering Technician III (CSG 12) to Senior Principal Engineering Technician (CSG 7), with job descriptions and appointment specifications. Direct appointment is normally made at Engineering Technician III, CSG 12, and recognized qualifications must be professionally approved by the Kenya Engineering Technology Registration Board (KETRB).",
+  "cadres": [
+    {
+      "name": "Engineering Technician (Roads)",
+      "sector": "Transport and Public Works (Roads)",
+      "grades": [
+        {
+          "grade": "Engineering Technician (Roads) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Civil Engineering, Highway Engineering or its equivalent qualification from a recognized institution",
+            "Proficiency in computer applications",
+            "Registered by the Kenya Engineering Technology Registration Board (KETRB) as a Candidate Engineering Technician"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Collecting and collating data relating to roads infrastructure assets and road works",
+            "Participating in inspections of road projects",
+            "Taking part in site investigations and locating suitable materials for road works",
+            "Taking part in materials testing and quality control",
+            "Preparing daily inspection reports"
+          ],
+          "progression_to": "Engineering Technician (Roads) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 8, "snippet": "1. ENGINEERINGTECHNICIAN(ROADS)III.CSG12 ... This will be the entry and training grade into this cadre."}
+        },
+        {
+          "grade": "Engineering Technician (Roads) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for at least three (3) years in the grade of Engineering Technician (Roads) III",
+            "Diploma in Civil Engineering, Highway Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technician (Roads) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Supervising maintenance and improvement of roads and works",
+            "Taking part in materials testing and quality control",
+            "Conducting inspection activities on highways projects to ensure compliance with design plans, specifications and safety standards",
+            "Collecting and collating data relating to highway infrastructure assets and road works"
+          ],
+          "progression_to": "Engineering Technician (Roads) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "II. ENGINEERINGTECHNICIAN(ROADS)II.CSG11 ... Served for at least (3) years in the grade of Engineering Technician (Roads) 1ll"}
+        },
+        {
+          "grade": "Engineering Technician (Roads) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technician (Roads) II",
+            "Diploma in Civil Engineering, Highway Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative relevant work experience, 3 in the grade of Engineering Technician (Roads) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Supervising maintenance and improvement of roads and works",
+            "Carrying out material testing and quality control",
+            "Selecting and locating suitable materials for maintenance of roads",
+            "Compiling data on highway infrastructure assets and inventory"
+          ],
+          "progression_to": "Senior Engineering Technician (Roads), CSG 9",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "Ill. ENGINEERINGTECHNICIAN(ROADS)I.CSG10 ... At least six （6)years cumulative relevant work experience,three(3)of which should have been in the grade of EngineeringTechnician (Roads）ll"}
+        },
+        {
+          "grade": "Senior Engineering Technician (Roads), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technician (Roads) I",
+            "Diploma in Civil Engineering, Highway Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative relevant work experience, 3 in the grade of Engineering Technician (Roads) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Supervising maintenance and improvement of roads and works",
+            "Implementing road works and maintenance schedules and plans",
+            "Evaluating condition of existing road infrastructure and developing pavement management plans",
+            "Taking part in preparing tender documents and preparing work schedules"
+          ],
+          "progression_to": "Principal Engineering Technician (Roads), CSG 8",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "IV. SENIORENGINEERINGTECHNICIAN(ROADS).CSG9 ... At least nine (9)years cumulative relevant work experience.three (3)of which should have been in the grade of EngineeringTechnician (Roads) l"}
+        },
+        {
+          "grade": "Principal Engineering Technician (Roads), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technician (Roads)",
+            "Diploma in Civil Engineering, Highway Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative relevant work experience, 3 in the grade of Senior Engineering Technician (Roads)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Conducting inspection activities on highways projects",
+            "Implementing road works and maintenance schedules and plans",
+            "Conducting lifecycle cost analyses for maintenance and rehabilitation",
+            "Preparing tender documents and work schedules and plans",
+            "Mentoring staff working under the officer"
+          ],
+          "progression_to": "Senior Principal Engineering Technician (Roads), CSG 7",
+          "salary": null,
+          "evidence": {"page": 11, "snippet": "V. PRINCIPALENGINEERING TECHNICIAN (ROADS).CSG8 ... Atleast twelve (12)years cumulative relevant workexperience.three (3）of which should have been in the grade of Senior Engineering Technician (Roads)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technician (Roads), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technician (Roads)",
+            "Diploma in Civil Engineering, Highway Engineering or its equivalent from a recognized institution",
+            "Higher National Diploma in any of the following options: Structures, Building and Civil Engineering, Highway Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and ability in work performance and results"
+          ],
+          "experience": "15 years cumulative relevant work experience, 3 in the grade of Principal Engineering Technician (Roads)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, strategies, guidelines and programmes pertaining to road works and maintenance",
+            "Supervising maintenance and improvement of roads and works",
+            "Assessing highway pavement conditions, identifying maintenance needs and prioritizing repair and rehabilitation projects",
+            "Overseeing the updating of the roads inventory",
+            "Coaching and mentoring staff working under the officer"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "VI. SENIORPRINCIPALENGINEERINGTECHNICIAN(ROADS).CSG7 ... At least fifteen(i5)years cumulativerelevant work experience,three（3) of which should have been in the grade ofPrincipal EngineeringTechnician (Roads)"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technician (Structural)",
+      "sector": "Transport and Public Works (Structural works)",
+      "grades": [
+        {
+          "grade": "Engineering Technician (Structural) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Civil Engineering or an equivalent qualification from a recognized institution OR Construction Technician Certificate Part III or its equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Taking part in rehabilitation and renovation of existing public infrastructure and facilities",
+            "Conducting inspection of construction infrastructure and facilities projects and of conditions of existing public infrastructure",
+            "Collecting material samples for testing",
+            "Supervising artisans carrying out repairs and alteration of existing infrastructure and facilities"
+          ],
+          "progression_to": "Engineering Technician (Structural) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 15, "snippet": "1. ENGINEERINGTECHNICIAN(STRUCTURAL)IIICSG12 ... Thiswill be the entry and training grade into this cadre."}
+        },
+        {
+          "grade": "Engineering Technician (Structural) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for at least three (3) years in the grade of Engineering Technician (Structural) III",
+            "Diploma in Civil Engineering OR Construction Technician Certificate Part III or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technician (Structural) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Selecting and locating suitable materials for infrastructure and facilities construction works",
+            "Conducting the rehabilitation and renovation of existing public infrastructure and facilities",
+            "Conducting inspection activities on infrastructure and facilities construction projects",
+            "Submitting material samples for testing and compiling site reports"
+          ],
+          "progression_to": "Engineering Technician (Structural) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 16, "snippet": "IL. ENGINEERINGTECHNICIAN(STRUCTURAL)II,CSG 11 ... Served for at least (3)year in the grade of Engineering Technician (Structural) Ill"}
+        },
+        {
+          "grade": "Engineering Technician (Structural) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technician (Structural) II",
+            "Diploma in Civil Engineering OR Construction Technician Certificate Part III or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technician (Structural) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Selecting and locating suitable materials for infrastructure and facilities construction works",
+            "Conducting rehabilitation and renovation of existing public infrastructure and facilities",
+            "Conducting inspection activities on construction projects and of conditions of existing public infrastructure",
+            "Submitting material samples for testing"
+          ],
+          "progression_to": "Senior Engineering Technician (Structural), CSG 9",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "III. ENGINEERINGTECHNICIAN(STRUCTURAL)I,CSG10 ... At least six（6)years cumulative relevant work experience.three(3)of which should have been in the grade of EngineeringTechnician(Structural) ll"}
+        },
+        {
+          "grade": "Senior Engineering Technician (Structural), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technician (Structural) I",
+            "Diploma in Civil Engineering OR Construction Technician Certificate Part III or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technician (Structural) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Conducting site supervision for infrastructure and facilities maintenance and construction works",
+            "Supervising the rehabilitation and renovation of existing public infrastructure and facilities",
+            "Preparing schedules of materials for infrastructure maintenance activities",
+            "Arranging for testing of materials and controlling usage of materials on site"
+          ],
+          "progression_to": "Principal Engineering Technician (Structural), CSG 8",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "IV. SENIORENGINEERING TECHNICIAN (STRUCTURAL).CSG9 ... At least nine(9）years cumulative relevant workexperience,three （3）of which should have been in the grade of Engineering Technician (Structural) l"}
+        },
+        {
+          "grade": "Principal Engineering Technician (Structural), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technician (Structural)",
+            "Diploma in Civil Engineering OR Construction Technician Certificate Part III or equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technician (Structural)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Preparing site supervision programmes for infrastructure and facilities maintenance and construction works",
+            "Supervising inspection activities on infrastructure construction projects",
+            "Checking progress reports on infrastructure construction works",
+            "Managing infrastructure construction workshops"
+          ],
+          "progression_to": "Senior Principal Engineering Technician (Structural), CSG 7",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "V. PRINCIPALENGINEERINGTECHNICIAN(STRUCTURAL).CSG8 ... Atleast twelve(12)years cumulative relevant work experience,three(3）of which should have been in the grade of Senior EngineeringTechnician (Structural)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technician (Structural), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technician (Structural)",
+            "Diploma in Civil Engineering OR Construction Technician Certificate Part III or equivalent from a recognized institution",
+            "Higher National Diploma in Construction (Structures, Building and Civil Engineering) or their equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technician (Structural)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, strategies, guidelines, procedures and programmes pertaining to infrastructure and facilities construction",
+            "Coordinating site supervision for infrastructure facilities maintenance and construction works",
+            "Checking schedules of materials and progress reports on construction works",
+            "Taking part in preparation of tender documents, project costing and budget schedules",
+            "Coaching and mentoring of staff working under their supervision"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "SENIORPRINCIPALENGINEERINGTECHNICIAN (STRUCTURAL).CSG 7 ... At least fifteen (15)years cumulative relevant work experience,three (3） of which should have been in the grade of Principal EngineeringTechnician (Structural)"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technician (Building)",
+      "sector": "Transport and Public Works (Building construction)",
+      "grades": [
+        {
+          "grade": "Engineering Technician (Building) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Building and Construction, and Building Technology or their equivalent from a recognized institution OR Construction Technician Certificate Part III or its equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Taking part in rehabilitation and renovation of existing public buildings",
+            "Conducting inspection of construction building projects and of conditions of existing public buildings",
+            "Collecting material samples for testing and collating data for site reports",
+            "Ensuring maintenance of building construction workshop"
+          ],
+          "progression_to": "Engineering Technician (Building) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 24, "snippet": "1. ENGINEERINGTECHNICIAN(BUILDING)III,CSG12 ... This will be the entry and training grade into this cadre."}
+        },
+        {
+          "grade": "Engineering Technician (Building) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served at least three (3) years in the grade of Engineering Technician (Building) III",
+            "Diploma in Building and Construction, and Building Technology OR Construction Technician Certificate Part III or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technician (Building) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Selecting and locating suitable materials for building construction works",
+            "Conducting the rehabilitation and renovation of existing public buildings",
+            "Conducting inspection activities on construction building projects",
+            "Compiling and submitting site reports"
+          ],
+          "progression_to": "Engineering Technician (Building) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 24, "snippet": "Il. ENGINEERINGTECHNICIAN(BUILDING)IICSG11 ... Served at least (3)years in the grade of EngineeringTechnician (Building）Ill"}
+        },
+        {
+          "grade": "Engineering Technician (Building) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technician (Building) II",
+            "Diploma in Building and Construction, and Building Technology OR Construction Technician Certificate Part III or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technician (Building) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Conducting inspection activities on construction building projects",
+            "Carrying out rehabilitation and renovation of existing public buildings",
+            "Preparing schedules of materials for building maintenance activities",
+            "Supervising artisans carrying out repairs and alteration of existing buildings"
+          ],
+          "progression_to": "Senior Engineering Technician (Building), CSG 9",
+          "salary": null,
+          "evidence": {"page": 25, "snippet": "ll. ENGINEERINGTECHNICIAN(BUILDING)L,CSG10 ... At least six (6)yearscumulative relevant work experience.three (3)of which should have been in the grade of Engineering Technician (Building） ll"}
+        },
+        {
+          "grade": "Senior Engineering Technician (Building), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative work experience, three (3) of which in the grade of Engineering Technician (Building) I",
+            "Construction Technician Certificate Part III OR Diploma in Building and Construction, and Building Technology or equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technician (Building) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Conducting site supervision for building maintenance and construction works",
+            "Supervising the rehabilitation and renovation of existing public buildings",
+            "Preparing progress reports on building construction works",
+            "Arranging for testing of materials and controlling usage of materials on site"
+          ],
+          "progression_to": "Principal Engineering Technician (Building), CSG 8",
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "IV. SENIORENGINEERINGTECHNICIAN(BUILDING).CSG9 ... At least nine(9)years cumulative work experience,three(3）of which should have been in the grade of EngineeringTechnician (Building)I"}
+        },
+        {
+          "grade": "Principal Engineering Technician (Building), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technician (Building)",
+            "Diploma in Civil Engineering, Building and Construction or equivalent OR Construction Technician Certificate Part III or equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technician (Building)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Preparing site supervision programmes for building maintenance and construction works",
+            "Supervising inspection activities on construction building projects",
+            "Checking progress reports on building construction works",
+            "Ensuring supervision of artisans carrying out repairs and alteration of existing buildings"
+          ],
+          "progression_to": "Senior Principal Engineering Technician (Building), CSG 7",
+          "salary": null,
+          "evidence": {"page": 27, "snippet": "V. PRINCIPALENGINEERINGTECHNICIAN(BUILDING).CSG8 ... At least twelve (12)years cumulative relevant work experience.three(3)of which should have been in the grade of Senior Engineering Technician (Building)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technician (Building), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technician (Building)",
+            "Diploma in Building and Construction, and Building Technology OR Construction Technician Certificate Part III or equivalent from a recognized institution",
+            "Higher National Diploma in Construction (Building and Construction, Building Technology) or their equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technician (Building)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, strategies, guidelines, procedures and programmes pertaining to building construction",
+            "Coordinating the rehabilitation and renovation of existing public buildings",
+            "Managing construction workshops and records of building construction works",
+            "Taking part in preparation of tender documents, project costing and budget schedules",
+            "Coaching and mentoring of staff working under their supervision"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 28, "snippet": "VI. SENIORPRINCIPALENGINEERINGTECHNICIAN(BUILDING),CSG7 ... At least fifteen (15)yearscumulative relevant work experience,three (3）of which should have been in the grade of Principal EngineeringTechnician (Building)"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technicians, Materials (Laboratory)",
+      "sector": "Transport and Public Works (Materials laboratory)",
+      "grades": [
+        {
+          "grade": "Engineering Technicians, Materials (Laboratory) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the following fields: Building, Civil Engineering, Building Technology or its equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Collecting and testing samples in road and building materials",
+            "Carrying out simple field investigations of pavement condition",
+            "Maintaining laboratory equipment and inventory",
+            "Collecting and compiling laboratory records, information and inventory"
+          ],
+          "progression_to": "Engineering Technicians, Materials (Laboratory) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 32, "snippet": "I. ENGINEERINGTECHNICIANS.MATERIALS(LABORATORY)III,CSG12 ... This is the entry and traininggrade into this cadre."}
+        },
+        {
+          "grade": "Engineering Technicians, Materials (Laboratory) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Engineering Technicians, Materials (Laboratory) III (duration line lost in OCR; parallel cadres require three (3) years)",
+            "Diploma in Building, Civil Engineering, Building Technology or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Service in the grade of Engineering Technicians, Materials (Laboratory) III (the exact period line is partially lost in OCR)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Collecting, registering and analyzing samples",
+            "Undertaking analytical and/or diagnostic work on geological, concrete, water, rock, drilled cores and bitumen samples",
+            "Carrying out materials control tests",
+            "Identifying and disposing laboratory wastes"
+          ],
+          "progression_to": "Engineering Technicians, Materials (Laboratory) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "II. ENGINEERINGTECHNICIANS,MATERIALS(LABORATORY)II.CSG11 ... (i) (Laboratory)Ill:"}
+        },
+        {
+          "grade": "Engineering Technicians, Materials (Laboratory) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians, Materials (Laboratory) II",
+            "Diploma in Building, Civil Engineering, Building Technology or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technicians, Materials (Laboratory) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Collecting, registering and analyzing samples",
+            "Testing samples including water, geological, industrial and civil engineering materials for classification, strength evaluation, safety and quality control",
+            "Carrying out materials control tests",
+            "Participating in assessment of pavement condition"
+          ],
+          "progression_to": "Senior Engineering Technicians, Materials (Laboratory), CSG 9",
+          "salary": null,
+          "evidence": {"page": 34, "snippet": "1ll. ENGINEERINGTECHNICIANS,MATERIALS(LABORATORY)I,CSG10 ... At least six （6)years cumulative relevant work experience,three [3） of which should have been in the grade of EngineeringTechnician,Materials (Laboratory)Il"}
+        },
+        {
+          "grade": "Senior Engineering Technicians, Materials (Laboratory), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technician, Materials (Laboratory) I",
+            "Diploma in Building, Civil Engineering, Building Technology or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technicians, Materials (Laboratory) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Testing of samples including water, geotechnical, industrial and civil engineering materials for classification, strength evaluation and quality control",
+            "Carrying out laboratory risk assessment and applying new analytical techniques",
+            "Undertaking evaluation of pavement condition",
+            "Mentoring staff working under the officer"
+          ],
+          "progression_to": "Principal Engineering Technicians, Materials (Laboratory), CSG 8",
+          "salary": null,
+          "evidence": {"page": 34, "snippet": "IV. SENIORENGINEERINGTECHNICIANS,MATERIALS(LABORATORY).CSG9 ... At least nine (9)years cumulative relevant work experience,three (3）of which should have been in the grade of Engineering Technician.Materials (Laboratory)l"}
+        },
+        {
+          "grade": "Principal Engineering Technicians, Materials (Laboratory), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technicians, Materials (Laboratory)",
+            "Diploma in Building, Civil Engineering, Building Technology or equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technicians, Materials (Laboratory)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, strategies, guidelines, procedures and programmes pertaining to materials testing",
+            "Supervising testing of samples and ensuring adherence to quality control procedures",
+            "Preparing specifications for procurement of testing materials, laboratory supplies and equipment",
+            "Mentoring staff working under the officer"
+          ],
+          "progression_to": "Senior Principal Engineering Technicians, Materials (Laboratory), CSG 7",
+          "salary": null,
+          "evidence": {"page": 36, "snippet": "V. PRINCIPALENGINEERINGTECHNICIANS,MATERIALS(LABORATORY),CSG8 ... At least twelve (12)years cumulative relevant work experience,three （3）of which should have been in the grade of Senior EngineeringTechnician, Materials(Laboratory)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technicians, Materials (Laboratory), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technicians, Materials (Laboratory)",
+            "Diploma in Building, Civil Engineering, Building Technology or equivalent from a recognized institution",
+            "Higher National Diploma in any of the following options: Structures, Building and Civil Engineering, Building Technology or equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technicians, Materials (Laboratory)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Supervising testing of samples and ensuring quality assurance service in the laboratory",
+            "Validating application of new analytical techniques and kits",
+            "Ensuring regular calibration and maintenance of laboratory equipment",
+            "Ensuring safe disposal of laboratory waste and containment of hazardous materials",
+            "Coaching and mentoring staff working under the officer"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 37, "snippet": "VI. SENIORPRINCIPALENGINEERINGTECHNICIANS.MATERIALS (LABORATORY).CSG7 ... At least fifteen(15)years cumulative relevant work experience,three(3） of which should have been in the grade of Principal EngineeringTechnician, Materials (Laboratory)"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technician (Water and Sewerage)",
+      "sector": "Transport and Public Works (Water and Sewerage)",
+      "grades": [
+        {
+          "grade": "Engineering Technician (Water and Sewerage) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the following fields: Water Supply Technology, Water Engineering or its equivalent from a recognized institution OR Technician Part III in any of the following: Water Supply Technology, Water Engineering or its equivalent",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Updating operation charts and monthly progress of works",
+            "Taking part in collecting samples for water quality tests",
+            "Collecting data on inventory pertaining to water supply and sewerage systems",
+            "Collecting operation and maintenance data"
+          ],
+          "progression_to": "Engineering Technician (Water and Sewerage) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 40, "snippet": "1. ENGINEERINGTECHNICIAN(WATERANDSEWERAGE)III,CSG12 ... This willbe the entry and training grade into this cadre."}
+        },
+        {
+          "grade": "Engineering Technician (Water and Sewerage) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for at least three (3) years in the grade of Engineering Technician (Water and Sewerage) III",
+            "Diploma in Water Supply Technology, Water Engineering or equivalent OR Technician Part III in Water Supply Technology/Water Engineering",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technician (Water and Sewerage) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Conducting inspection of water supply and sewerage infrastructure and systems",
+            "Carrying out water quality testing for pollution control",
+            "Taking part in calibrating and maintaining water supply and sewerage equipment",
+            "Compiling and collating records and inventories pertaining to water supply and sewerage systems"
+          ],
+          "progression_to": "Engineering Technician (Water and Sewerage) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 40, "snippet": "Il. ENGINEERINGTECHNICIAN(WATERANDSEWERAGE)II.CSG11 ... Served for at least (3)years at the grade of Engineering Technician (Water and Sewerage)Ill"}
+        },
+        {
+          "grade": "Engineering Technician (Water and Sewerage) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technician (Water and Sewerage) II",
+            "Diploma in Water Supply Technology, Water Engineering or equivalent OR Technician Part III in Water Supply Technology/Water Engineering",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technician (Water and Sewerage) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Carrying out water quality testing for pollution control",
+            "Conducting inspection of water supply and sewerage infrastructure and systems",
+            "Calibrating and maintaining water supply and sewerage equipment",
+            "Monitoring of water supply and sewerage infrastructure"
+          ],
+          "progression_to": "Senior Engineering Technician (Water and Sewerage), CSG 9",
+          "salary": null,
+          "evidence": {"page": 41, "snippet": "Il. ENGINEERINGTECHNICIAN(WATERANDSEWERAGE)I.CSG10 ... At least six（6)yearscumulativerelevant work experience.three (3)of which should have been in the grade of EngineeringTechnician (Water and Sewerage) Il"}
+        },
+        {
+          "grade": "Senior Engineering Technician (Water and Sewerage), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technician (Water and Sewerage) I",
+            "Diploma in Water Supply Technology, Water Engineering or equivalent OR Technician Part III in Water Supply Technology/Water Engineering",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technician (Water and Sewerage) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Conducting inspection of water supply and sewerage infrastructure and systems",
+            "Implementing innovation and adoption of best practices in wastewater management",
+            "Compiling and analyzing data for the preparation of operation charts",
+            "Supervising water works operators and artisans"
+          ],
+          "progression_to": "Principal Engineering Technician (Water and Sewerage), CSG 8",
+          "salary": null,
+          "evidence": {"page": 42, "snippet": "IV. SENIORENGINEERINGTECHNICIAN (WATERANDSEWERAGE).CSG9 ... At least nine(9)years cumulative relevant workexperience.three (3)of which should have been in thegrade of EngineeringTechnician (Water and Sewerage)I"}
+        },
+        {
+          "grade": "Principal Engineering Technician (Water and Sewerage), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative work experience, three (3) of which in the grade of Senior Engineering Technician (Water and Sewerage)",
+            "Diploma in Water Supply Technology, Water Engineering or equivalent OR Technician Part III in Water Supply Technology/Water Engineering",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technician (Water and Sewerage)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, strategies and guidelines for water works",
+            "Inspecting water supply and sewerage infrastructure and testing water quality for pollution control",
+            "Supervising water supply and sewerage infrastructure",
+            "Carrying out technical evaluation of tenders for water and sewerage inputs",
+            "Mentoring staff working under the officer"
+          ],
+          "progression_to": "Senior Principal Engineering Technician (Water and Sewerage), CSG 7",
+          "salary": null,
+          "evidence": {"page": 43, "snippet": "V. PRINCIPALENGINEERINGTECHNICIAN(WATERANDSEWERAGE).CSG8 ... At least twelve (12)years cumulative work experience.three (3)of which should have been in the grade of Senior Engineering Technician Cwater and Sewerage"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technician (Water and Sewerage), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative work experience, three (3) of which in the grade of Principal Engineering Technician (Water and Sewerage)",
+            "Diploma in Water Supply Technology, Water Engineering or equivalent OR Technician Part III in Water Supply Technology/Water Engineering",
+            "Higher National Diploma in Water Supply Technology, Water Engineering, Civil Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Certificate in Supervisory Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technician (Water and Sewerage)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Supervising inspection of water supply and sewerage infrastructure and systems",
+            "Coordinating water quality testing for pollution control",
+            "Supervising operation and maintenance of water storage, supply and sewerage systems",
+            "Coaching and mentoring staff working under the officer"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 44, "snippet": "VI. SENIORPRINCIPALENGINEERINGTECHNICIAN(WATERANDSEWERAGE). CSG7 ... At least fifteen（15)years cumulative work experience.three (3)of which should have been in thegrade ofPrincipal EngineeringTechnicianwater and Sewerage"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technicians, Mechanical (Building Services)",
+      "sector": "Transport and Public Works (Mechanical building services)",
+      "grades": [
+        {
+          "grade": "Engineering Technicians, Mechanical (BS) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Mechanical Engineering in any of the following options: Plant, Production, Welding and Fabrication, Material and Metallurgy or its equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Taking part in inspection, repairing and maintenance of mechanical installations and equipment including power generating engines and fire-fighting facilities",
+            "Implementing maintenance schedule for mechanical installations and equipment",
+            "Participating in technical site operations",
+            "Collecting information on records and inventory pertaining to mechanical building services"
+          ],
+          "progression_to": "Engineering Technicians, Mechanical (BS) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 48, "snippet": "1. ENGINEERINGTECHNICIAN.MECHANICAL(BS)I,CSG12 ... Thiswillbe theentry and traininggrade into this cadre."}
+        },
+        {
+          "grade": "Engineering Technicians, Mechanical (BS) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for at least three (3) years in the grade of Engineering Technicians, Mechanical (BS) III",
+            "Diploma in Mechanical Engineering (Plant, Production, Welding and Fabrication, Material and Metallurgy) or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technicians, Mechanical (BS) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Inspecting, testing and maintaining mechanical installations and equipment in buildings and public facilities",
+            "Implementing predictive, corrective and preventive maintenance schedule",
+            "Assembling, dismantling and maintaining mechanical works and equipment",
+            "Compiling specifications for mechanical maintenance materials, spares, accessories and test equipment"
+          ],
+          "progression_to": "Engineering Technicians, Mechanical (BS) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 48, "snippet": "Il. ENGINEERINGTECHNICIAN,MECHANICAL(BS)II,CSG11 ... Served for at least (3)years in the grade of Engineering Technician, Mechanical (Bs) Ill"}
+        },
+        {
+          "grade": "Engineering Technicians, Mechanical (BS) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians, Mechanical (BS) II",
+            "Diploma in Mechanical Engineering (Plant, Production, Welding and Fabrication, Material and Metallurgy) or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technicians, Mechanical (BS) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Testing mechanical installations before and after repairs",
+            "Carrying out technical site operations",
+            "Inspecting, testing and maintaining mechanical installations and equipment in buildings and public facilities",
+            "Adopting innovations and new technologies in the provision of mechanical building services"
+          ],
+          "progression_to": "Senior Engineering Technicians, Mechanical (BS), CSG 9",
+          "salary": null,
+          "evidence": {"page": 49, "snippet": "Ill. ENGINEERINGTECHNICIAN,MECHANICAL(BS)I,CSG10 ... Atleast six(6]years cumulative relevant work experience.three (3)of which should have been in the grade of Engineering Technician,Mechanical (BS）ll"}
+        },
+        {
+          "grade": "Senior Engineering Technicians, Mechanical (BS), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative work experience, three (3) of which in the grade of Engineering Technicians, Mechanical (BS) I",
+            "Diploma in Mechanical Engineering (Plant, Production, Welding and Fabrication, Material and Metallurgy) or equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technicians, Mechanical (BS) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Interpreting mechanical contracts and installation drawings and specifications",
+            "Assembling, dismantling, installing, testing and maintaining mechanical works and equipment in buildings and public facilities",
+            "Ensuring safe custody of mechanical maintenance materials, spares, accessories and test equipment",
+            "Compiling and analyzing data for preparation of technical reports"
+          ],
+          "progression_to": "Principal Engineering Technicians, Mechanical (BS), CSG 8",
+          "salary": null,
+          "evidence": {"page": 50, "snippet": "IV. SENIORENGINEERINGTECHNICIAN,MECHANICAL(BS).CSG9 ... At least nine (9)years cumulative work experience,three (3)of which should have been in the grade of Engineering Technician.Mechanical (BS)I"}
+        },
+        {
+          "grade": "Principal Engineering Technicians, Mechanical (BS), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technicians, Mechanical (BS)",
+            "Diploma in Mechanical Engineering (Plant, Production, Welding and Fabrication, Material and Metallurgy) or equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technicians, Mechanical (BS)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, guidelines and strategies in carrying out mechanical installation works",
+            "Supervising installation, testing, commissioning and maintenance of mechanical works and equipment",
+            "Controlling and accounting mechanical maintenance materials, spares, accessories and test equipment",
+            "Taking part in preparation of tender documents, project costing and budget schedules"
+          ],
+          "progression_to": "Senior Principal Engineering Technicians, Mechanical (BS), CSG 7",
+          "salary": null,
+          "evidence": {"page": 51, "snippet": "V. PRINCIPALENGINEERINGTECHNICIAN,MECHANICAL(BS).CSG8 ... At least twelve(12)years cumulative relevant work experience.three(3）of which should have been in the grade of Senior EngineeringTechnician, Mechanical (BS)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technicians, Mechanical (BS), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technicians, Mechanical (BS)",
+            "Diploma in Mechanical Engineering (Plant, Production, Welding and Fabrication, Material and Metallurgy) or equivalent OR Higher Diploma in Mechanical Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technicians, Mechanical (BS)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Supervising inspection, testing and maintenance of mechanical installations and equipment in buildings and public facilities",
+            "Coordinating installation, testing, commissioning and maintenance of mechanical works and equipment",
+            "Managing mechanical maintenance materials, spares, accessories and test equipment",
+            "Ensuring technical compliance, safety and quality control in provision of mechanical building services",
+            "Coaching and mentoring of staff working under their supervision"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 52, "snippet": "VI. SENIORPRINCIPALENGINEERING TECHNICIAN.MECHANICAL(BS).CSG7 ... At least fifteen(15) years cumulative relevant work experience,three(3）of which should have been in the grade of Principal Engineering Technician, Mechanical (BS)"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technicians (Automotive)",
+      "sector": "Transport and Public Works (Automotive engineering - mechanical and motor vehicle/plant electrical)",
+      "grades": [
+        {
+          "grade": "Engineering Technicians (Automotive) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Technician Part III in Automotive Engineering or its equivalent from a recognized institution OR Diploma in any of the following fields: Automotive Engineering, Mechatronic Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Valid Driving License",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Participating in inspection of motor vehicles for repairing or boarding",
+            "Repairing faults in automotive systems and components including engines, transmission, brakes and fuel systems",
+            "Carrying out preventive/scheduled and breakdown/corrective maintenance of motor vehicles",
+            "Servicing and carrying out minor repairs of electrical systems on motor vehicles, plant and equipment (electrical area)"
+          ],
+          "progression_to": "Engineering Technicians (Automotive) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 57, "snippet": "ENGINEERINGTECHNICIAN(AUTOMOTIVE)III,CSG12 ... This will be the entry and training gradeinto this cadre."}
+        },
+        {
+          "grade": "Engineering Technicians (Automotive) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for at least three (3) years in the grade of Engineering Technicians (Automotive) III",
+            "Diploma in Automotive Engineering, Mechatronic Engineering or equivalent OR Technician Part III in Automotive Engineering",
+            "Valid Driving License",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technicians (Automotive) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Diagnosing and repairing faults in automotive systems and components including engines, transmission, brakes and fuel systems",
+            "Testing motor vehicles before and after repair",
+            "Inspecting garages for approval and undertaking suitability tests for drivers",
+            "Carrying out valuation of motor vehicles and preparing reports"
+          ],
+          "progression_to": "Engineering Technicians (Automotive) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 58, "snippet": "IL. ENGINEERINGTECHNICIAN(AUTOMOTIVE)IICSG11 ... Served for at least (3) years in the grade of EngineeringTechnician (Automotive)Ill"}
+        },
+        {
+          "grade": "Engineering Technicians (Automotive) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians (Automotive) II",
+            "Technician Part III in Automotive Engineering OR Diploma in Automotive Engineering, Mechatronic Engineering or equivalent from a recognized institution",
+            "Valid Driving License",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technicians (Automotive) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Diagnosing and repairing faults in automotive systems and components",
+            "Performing preventive/scheduled and breakdown/corrective maintenance of motor vehicles",
+            "Inspecting garages for approval and undertaking suitability tests for drivers",
+            "Carrying out valuation of motor vehicles and inspection of vehicles involved in accidents"
+          ],
+          "progression_to": "Senior Engineering Technicians (Automotive), CSG 9",
+          "salary": null,
+          "evidence": {"page": 59, "snippet": "IIL. ENGINEERINGTECHNICIAN(AUTOMOTIVE)I,CSG10 ... At least six（6）years cumulative relevant work experience.three(3）of which should have been in the grade of Engineering Technician,(Automotive） Il"}
+        },
+        {
+          "grade": "Senior Engineering Technicians (Automotive), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative work experience, three (3) of which in the grade of Engineering Technicians (Automotive) I",
+            "Technician Part III in Automotive Engineering OR Diploma in Automotive Engineering, Mechatronic Engineering or equivalent from a recognized institution",
+            "Valid Driving License",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technicians (Automotive) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Diagnosing and analyzing motor vehicle mechanical parts, components and systems",
+            "Supervising mechanical maintenance of motor vehicles",
+            "Conducting pre/post repair inspection for costing and quality control",
+            "Supervising technical operations in the workshop"
+          ],
+          "progression_to": "Principal Engineering Technicians (Automotive), CSG 8",
+          "salary": null,
+          "evidence": {"page": 61, "snippet": "IV. SENIORENGINEERINGTECHNICIAN (AUTOMOTIVE).CSG9 ... At least nine(9)years cumulative work experience,three (3) of which should have been in the grade of Engineering Technician.(Automotive)1"}
+        },
+        {
+          "grade": "Principal Engineering Technicians (Automotive), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technicians (Automotive)",
+            "Technician Part III in Automotive Engineering OR Diploma in Automotive Engineering, Mechatronic Engineering or equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Valid Driving License",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technicians (Automotive)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, guidelines and strategies pertaining to mechanical maintenance of vehicles",
+            "Supervising maintenance and inspection of motor vehicles",
+            "Ensuring technical compliance, safety and quality control in provision of automotive mechanical engineering services",
+            "Preparing work plans and schedules and mentoring staff working under the officer"
+          ],
+          "progression_to": "Senior Principal Engineering Technicians (Automotive), CSG 7",
+          "salary": null,
+          "evidence": {"page": 64, "snippet": "PRINCIPALENGINEERINGTECHNICIAN (AUTOMOTIVE).CSG8 ... At least twelve(12)years cumulative relevant workexperience.three (3)of which should have been in the grade of Senior Engineering Technician, (Automotive)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technicians (Automotive), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technicians (Automotive)",
+            "Technician Part III in Automotive Engineering OR Diploma in Automotive Engineering, Mechatronic Engineering or equivalent from a recognized institution",
+            "Higher National Diploma in Mechanical Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory skill course lasting not less than two (2) weeks from a recognized institution",
+            "Valid Driving License",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technicians (Automotive)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Coordinating mechanical maintenance of motor vehicles",
+            "Overseeing inspection of garages for approval by the Chief Engineer and coordinating suitability tests for drivers",
+            "Managing fleet and logistics and ensuring prudent utilization of resources under the unit",
+            "Ensuring technical compliance, safety and quality control in provision of automotive mechanical/plant electrical services",
+            "Coaching and mentoring staff working under the officer"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 65, "snippet": "VI. SENIORPRINCIPALENGINEERINGTECHNICIAN(AUTOMOTIVE).CSG7 ... Atleast fifteen (15)years cumulative relevant work experience,three（3） of which should have been in the grade of Principal Engineering Technician, (Automotive)"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technicians (Plant)",
+      "sector": "Transport and Public Works (Plant and equipment)",
+      "grades": [
+        {
+          "grade": "Engineering Technicians (Plant) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Mechanical Engineering in any of the following fields: Plant and Construction Plant or its equivalent from a recognized institution OR Technician Certificate Part III in Mechanical Engineering or its equivalent",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Valid Driving License",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Repairing minor faults in mechanical parts, hydraulic systems and under carriage in plant and equipment",
+            "Carrying out preventive/scheduled maintenance of plant and equipment",
+            "Taking part in inspection of plant, equipment and other machinery and installations",
+            "Updating records and inventory pertaining to plant engineering services"
+          ],
+          "progression_to": "Engineering Technicians (Plant) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 70, "snippet": "L ENGINEERINGTECHNICIAN(PLANT)III,CSG12 ... This will be the entry and training grade into this cadre."}
+        },
+        {
+          "grade": "Engineering Technicians (Plant) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for at least three (3) years in the grade of Engineering Technicians (Plant) III",
+            "Diploma in Mechanical Engineering (Plant and Construction Plant) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Valid driving license",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technicians (Plant) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Diagnosing and analyzing plant and equipment, mechanical parts, hydraulic systems and under carriage",
+            "Performing preventive/scheduled and breakdown/corrective maintenance of plant and equipment",
+            "Inspecting and testing plant and equipment before and after repair",
+            "Undertaking suitability tests for plant operators and carrying out valuation of plant and equipment"
+          ],
+          "progression_to": "Engineering Technicians (Plant) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 70, "snippet": "11. ENGINEERINGTECHNICIAN (PLANT)II,CSG11 ... Served for at least 3)years in the grade of Engineering Technician (Plant) Ill"}
+        },
+        {
+          "grade": "Engineering Technicians (Plant) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians (Plant) II",
+            "Diploma in Mechanical Engineering (Plant and Construction Plant) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Valid driving license",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technicians (Plant) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Diagnosing and analyzing plant and equipment, mechanical parts, hydraulic systems and under carriage",
+            "Performing preventive/scheduled and breakdown/corrective maintenance of plant and equipment",
+            "Undertaking suitability tests for plant operators",
+            "Carrying out valuation of plant, equipment and other machinery and preparing reports"
+          ],
+          "progression_to": "Senior Engineering Technicians (Plant), CSG 9",
+          "salary": null,
+          "evidence": {"page": 71, "snippet": "Ill. ENGINEERINGTECHNICIAN(PLANT)I,CSG10 ... At least six (6)years cumulative relevant work experience.three (3） of which should have been in the grade of Engineering Technician (Plant） ll"}
+        },
+        {
+          "grade": "Senior Engineering Technicians (Plant), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians (Plant) I",
+            "Diploma in Mechanical Engineering (Plant and Construction Plant) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Valid Driving License",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technicians (Plant) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Diagnosing and analyzing plant and equipment, mechanical parts, hydraulic systems and under carriage",
+            "Supervising mechanical maintenance of plant and equipment",
+            "Conducting pre/post repair inspection of plant and equipment for costing and quality control",
+            "Supervising technical operations in the workshops"
+          ],
+          "progression_to": "Principal Engineering Technicians (Plant), CSG 8",
+          "salary": null,
+          "evidence": {"page": 72, "snippet": "'AI SENIORENGINEERINGTECHNICIAN(PLANT).CSG9 ... At least nine(9)years cumulative relevant work experience,three （3）of which should have been in the grade of EngineeringTechnician,(Plant） l"}
+        },
+        {
+          "grade": "Principal Engineering Technicians (Plant), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technicians (Plant)",
+            "Diploma in Mechanical Engineering (Plant and Construction Plant) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory skill course lasting not less than two (2) weeks from a recognized institution",
+            "Valid Driving License",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technicians (Plant)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, guidelines and strategies pertaining to plant and equipment",
+            "Supervising inspection of mechanical parts, hydraulic systems and under carriage",
+            "Taking part in installation, testing and commissioning of plant and equipment",
+            "Verifying plant and equipment spare parts and accessories",
+            "Mentoring staff working under the officer"
+          ],
+          "progression_to": "Senior Principal Engineering Technicians (Plant), CSG 7",
+          "salary": null,
+          "evidence": {"page": 73, "snippet": "V. PRINCIPALENGINEERINGTECHNICIAN (PLANT).CSG8 ... At least twelve (12)years cumulative relevant work experience,three (3) of which should have been in the grade of Senior EngineeringTechnician, (Plant)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technicians (Plant), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technicians (Plant)",
+            "Diploma in Mechanical Engineering (Plant and Construction Plant) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Higher National Diploma in Mechanical Engineering (Plant) or its equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory course lasting not less than two (2) weeks from a recognized institution",
+            "Valid Driving License",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technicians (Plant)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Overseeing diagnosis and analysis on plant and equipment, mechanical parts, hydraulic systems and under carriage",
+            "Coordinating suitability tests for plant operators and coordinating valuation of plant, equipment and other machinery",
+            "Ensuring technical compliance, safety and quality control in provision of plant engineering services",
+            "Preparing work plans, schedules and budgets and coaching and mentoring staff"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 74, "snippet": "VI. SENIORPRINCIPALENGINEERINGTECHNICIAN(PLANT),CSG7 ... At least fifteen (15)years cumulative relevant work experience.three(3）of which should have been in the grade of Principal Engineering Technician, (Plant)"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technicians, Mechanical (Production)",
+      "sector": "Transport and Public Works (Manufacturing and production)",
+      "grades": [
+        {
+          "grade": "Engineering Technicians, Mechanical (Production) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Mechanical Engineering in any of the following options: Production, Welding and Fabrication, Material and Metallurgy or its equivalent from a recognized institution OR Technician Certificate Part III in Mechanical Engineering or its equivalent",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Machining, welding, fabricating and heat-treatment to facilitate manufacturing",
+            "Taking part in interpreting drawings and mechanical blueprints",
+            "Operating production equipment",
+            "In-putting programs and parameters for production machinery and equipment"
+          ],
+          "progression_to": "Engineering Technicians, Mechanical (Production) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 79, "snippet": "1. ENGINEERINGTECHNICIAN.MECHANICAL(PRODUCTION)IIICSG12 ... This will be the entry and training grade into this cadre."}
+        },
+        {
+          "grade": "Engineering Technicians, Mechanical (Production) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for at least three (3) years in the grade of Engineering Technicians, Mechanical (Production) III",
+            "Diploma in Mechanical Engineering (Production, Welding and Fabrication, Material and Metallurgy) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technicians, Mechanical (Production) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Operating production equipment",
+            "Taking part in development of jigs & fixtures",
+            "Carrying out in-process quality inspection and undertaking product sub-assemblies",
+            "In-putting programs, parameters and machine codes for production machinery and equipment"
+          ],
+          "progression_to": "Engineering Technicians, Mechanical (Production) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 79, "snippet": "IL. ENGINEERINGTECHNICIAN.MECHANICAL(PRODUCTION)II.CSG11 ... Served for at least three (3)years in thegrade of Engineering Technician, Mechanical (Production)Il"}
+        },
+        {
+          "grade": "Engineering Technicians, Mechanical (Production) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative work experience, three (3) years in the grade of Engineering Technicians, Mechanical (Production) II",
+            "Diploma in Mechanical Engineering (Production, Welding and Fabrication, Material and Metallurgy) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technicians, Mechanical (Production) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Carrying out in-process quality inspection",
+            "Undertaking product sub-assemblies",
+            "Machining, welding, fabricating and heat-treatment to facilitate manufacturing",
+            "Referencing production machines"
+          ],
+          "progression_to": "Senior Engineering Technicians, Mechanical (Production), CSG 9",
+          "salary": null,
+          "evidence": {"page": 81, "snippet": "Ill. ENGINEERINGTECHNICIAN,MECHANICAL(PRODUCTION)I.CSG10 ... At least six (6)years cumulative workexperience.three(3)years in the grade of Engineering Technician.Mechanical (Production)Il"}
+        },
+        {
+          "grade": "Senior Engineering Technicians, Mechanical (Production), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians, Mechanical (Production) I",
+            "Diploma in Mechanical Engineering (Production, Welding and Fabrication, Material and Metallurgy) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technicians, Mechanical (Production) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Setting up and operating production equipment",
+            "Fabricating prototypes to validate design concepts",
+            "Drafting drawings, models and specifications under the guidance of engineers",
+            "Calibrating and referencing production machines"
+          ],
+          "progression_to": "Principal Engineering Technicians, Mechanical (Production), CSG 8",
+          "salary": null,
+          "evidence": {"page": 82, "snippet": "IV. SENIOR ENGINEERING TECHNICIAN,MECHANICAL(PRODUCTION),CSG9 ... At least nine (9)years cumulative relevant work experience,three (3）of which should have been in the grade of EngineeringTechnician.(Production)"}
+        },
+        {
+          "grade": "Principal Engineering Technicians, Mechanical (Production), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technicians, Mechanical (Production)",
+            "Diploma in Mechanical Engineering (Production, Welding and Fabrication, Material and Metallurgy) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory skill course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technicians, Mechanical (Production)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, guidelines and strategies pertaining to manufacturing and production",
+            "Supervising machining, welding, fabrication and heat-treatment to facilitate manufacturing",
+            "Supervising in-process and final products quality inspection",
+            "Adopting innovations and application of new technologies in production/manufacturing",
+            "Mentoring staff working under the officer"
+          ],
+          "progression_to": "Senior Principal Engineering Technicians, Mechanical (Production), CSG 7",
+          "salary": null,
+          "evidence": {"page": 83, "snippet": "V. PRINCIPALENGINEERINGTECHNICIAN(PRODUCTION).CSG8 ... At least twelve (12)years cumulative relevant work experience,three (3)of which should have been in the grade of Senior EngineeringTechnician, (Production)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technicians, Mechanical (Production), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technicians, Mechanical (Production)",
+            "Diploma in Mechanical Engineering (Production, Welding and Fabrication, Material and Metallurgy) or equivalent OR Technician Certificate Part III in Mechanical Engineering",
+            "Higher National Diploma in Mechanical Engineering or its equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Certificate in Supervisory skill course lasting not less than two (2) weeks from a recognized institution",
+            "Valid annual practicing license from KETRB",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technicians, Mechanical (Production)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Coordinating machining, welding, fabrication and heat treatment to facilitate manufacturing",
+            "Coordinating set-up and operation of production equipment",
+            "Ensuring in-process and final products quality inspection in production and manufacturing processes",
+            "Ensuring prudent utilization of materials, equipment and resources under the unit",
+            "Coaching and mentoring staff working under the officer"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 83, "snippet": "VL. SENIORPRINCIPALENGINEERINGTECHNICIAN,MECHANICAL (PRODUCTION).CSG7 ... At least fifteen（15)years cumulativerelevant work experience,three(3)of which should have been in the grade of Principal EngineeringTechnician, (Production)"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technicians (Electrical)",
+      "sector": "Transport and Public Works (Electrical, electronics and electrical power)",
+      "grades": [
+        {
+          "grade": "Engineering Technicians (Electrical) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Electrical Engineering, Electronics Engineering, Electrical and Electronics Engineering or any other relevant and equivalent qualification from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Taking part in repairing and maintaining electrical controls related to fire detection equipment, cookers, water heaters, lifts, boilers and power generating plants",
+            "Installing simple electrical equipment in compliance with specifications",
+            "Taking part in inspection and maintenance of electronic equipment, control systems, telephone and communication systems",
+            "Taking part in diagnosing and testing performance of power systems"
+          ],
+          "progression_to": "Engineering Technicians (Electrical) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 89, "snippet": "1. ENGINEERINGTECHNICIAN(ELECTRICAL)III,CSG12 ... This is the entry grade for this cadre."}
+        },
+        {
+          "grade": "Engineering Technicians (Electrical) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served at least three (3) years in the grade of Engineering Technicians (Electrical) III",
+            "Diploma in Electrical Engineering, Electronics Engineering, Electrical and Electronics Engineering or relevant equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technicians (Electrical) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Inspecting, repairing and maintaining electrical controls related to fire detection equipment, lifts, boilers and power generating plants",
+            "Interpreting electrical contracts and installation drawings and specifications",
+            "Installing, configuring and testing of electrical equipment",
+            "Resolving technical issues, faults and malfunctions in power systems"
+          ],
+          "progression_to": "Engineering Technicians (Electrical) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 92, "snippet": "ENGINEERINGTECHNICIAN (ELECTRICAL)II,CSG11 ... Served at least three (3)years in the grade of Engineering Technician, (Electrical)Il"}
+        },
+        {
+          "grade": "Engineering Technicians (Electrical) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians (Electrical) II",
+            "Diploma in Electrical Engineering, Electronics Engineering, Electrical and Electronics Engineering or relevant equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technicians (Electrical) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Inspecting, repairing and maintaining electrical controls and systems in public facilities",
+            "Installing, configuring and testing of electrical equipment",
+            "Diagnosing, testing and analyzing performance of power systems",
+            "Operating electrical testing and diagnostic equipment"
+          ],
+          "progression_to": "Senior Engineering Technicians (Electrical), CSG 9",
+          "salary": null,
+          "evidence": {"page": 94, "snippet": "Ill. ENGINEERING TECHNICIAN (ELECTRICAL) I.CSG10 ... Atleast six(6）years cumulative relevant work experience.three (3)of which should have been in the grade of Engineering Technician,(Electrical) ll"}
+        },
+        {
+          "grade": "Senior Engineering Technicians (Electrical), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians (Electrical) I",
+            "Diploma in Electrical Engineering, Electronics Engineering, Electrical and Electronics Engineering or relevant equivalent from a recognized institution",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Proficiency in computer applications",
+            "Demonstrated ability in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technicians (Electrical) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Installing and testing electrical equipment to ensure proper functionality and compliance",
+            "Taking part in preparation of design drawings and specifications",
+            "Taking part in integration of electrical power systems with other components of automation and process control",
+            "Analyzing and updating data, information, records and inventory"
+          ],
+          "progression_to": "Principal Engineering Technicians (Electrical), CSG 8",
+          "salary": null,
+          "evidence": {"page": 96, "snippet": "\"A SENIORENGINEERINGTECHNICIAN(ELECTRICAL).CSG9 ... At least nine (9)years cumulative relevant work experience,three (3) of which should have been in the grade of EngineeringTechnldan,(Electrical) l"}
+        },
+        {
+          "grade": "Principal Engineering Technicians (Electrical), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technicians (Electrical)",
+            "Diploma in Electrical Engineering, Electronics Engineering, Electrical and Electronics Engineering or relevant equivalent from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated ability in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technicians (Electrical)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, guidelines and strategies pertaining to electrical engineering services in public facilities",
+            "Supervising installation, maintenance, inspection and troubleshooting of electrical systems",
+            "Supervising testing, calibration and performance verification of electrical equipment",
+            "Preparing work plans and schedules and mentoring staff working under the officer"
+          ],
+          "progression_to": "Senior Principal Engineering Technicians (Electrical), CSG 7",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "PRINCIPALENGINEERINGTECHNICIAN(ELECTRICAL),CSG8 ... At least twelve (12)years cumulativerelevant work experience,three(3) of which should have been in the gradeof Senior EngineeringTechnician, (Electrical)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technicians (Electrical), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technicians (Electrical)",
+            "Diploma in Electrical Engineering, Electronics Engineering, Electrical and Electronics Engineering or relevant equivalent from a recognized institution",
+            "Higher National Diploma in Electrical Engineering, Electronics Engineering, Electrical and Electronics Engineering or any other relevant and equivalent qualification from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technicians (Electrical)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Coordinating inspection, repair and maintenance of electrical controls and systems in public facilities",
+            "Ensuring testing, calibration and performance verification of electrical equipment",
+            "Coordinating operation of electrical power equipment and machinery to support power generation, transmission and distribution",
+            "Ensuring technical compliance, safety and quality control in electrical engineering services",
+            "Coaching and mentoring staff working under the officer"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 101, "snippet": "VL. SENIORPRINCIPALENGINEERINGTECHNICIAN(ELECTRICAL),CSG7 ... Atleast fifteen (i5)years cumulative relevant work experience,three(3)of which should have been in the grade of Principal EngineeringTechnician, (Electrical)"}
+        }
+      ]
+    },
+    {
+      "name": "Engineering Technicians (Agricultural)",
+      "sector": "Transport and Public Works (Agricultural engineering)",
+      "grades": [
+        {
+          "grade": "Engineering Technicians (Agricultural) III, CSG 12",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Agricultural Engineering, Soil and Water Engineering, Farm Power and Machinery, Irrigation and Drainage Engineering, Processing and Structures, Bio Systems and Environmental Engineering or its equivalent from a recognized institution OR Technician Part III in Agricultural Engineering, Soil and Water Engineering, Farm Power and Machinery, Irrigation and Drainage Engineering, Processing and Structures or its equivalent",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer application"
+          ],
+          "experience": null,
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Carrying out routine services and maintenance of agricultural machinery and equipment",
+            "Taking part in minor installations and set-up of agricultural machinery and equipment",
+            "Repairing minor mechanical faults pertaining to agricultural machinery and equipment",
+            "Operating agricultural engineering workshop machinery and equipment"
+          ],
+          "progression_to": "Engineering Technicians (Agricultural) II, CSG 11",
+          "salary": null,
+          "evidence": {"page": 104, "snippet": "1. ENGINEERINGTECHNICIAN(AGRICULTURAL) IIICSG12 ... Thiswill be the entry and traininggrade into this cadre."}
+        },
+        {
+          "grade": "Engineering Technicians (Agricultural) II, CSG 11",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for at least three (3) years in the grade of Engineering Technicians (Agricultural) III",
+            "Diploma in Agricultural Engineering, Soil and Water Engineering, Farm Power and Machinery, Irrigation and Drainage Engineering, Processing and Structures, Bio Systems and Environmental Engineering or equivalent OR Technician Part III in the listed disciplines",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Engineering Technicians (Agricultural) III",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Interpreting engineering drawings for agricultural machinery, equipment and structures",
+            "Installing and setting-up agricultural machinery and equipment for optimal performance",
+            "Diagnosing mechanical faults pertaining to agricultural machinery and equipment",
+            "Carrying out field demonstrations and training farmers and workers"
+          ],
+          "progression_to": "Engineering Technicians (Agricultural) I, CSG 10",
+          "salary": null,
+          "evidence": {"page": 105, "snippet": "1l. ENGINEERINGTECHNICIAN(AGRICULTURAL) II,CSG11 ... Served for at least (3)yearsin the gradeof EngineeringTechnician (Agriculturall Ill"}
+        },
+        {
+          "grade": "Engineering Technicians (Agricultural) I, CSG 10",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "At least six (6) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians (Agricultural) II",
+            "Diploma in Agricultural Engineering, Soil and Water Engineering, Farm Power and Machinery, Irrigation and Drainage Engineering, Processing and Structures, Bio Systems and Environmental Engineering or equivalent OR Technician Part III in the listed disciplines",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years cumulative, 3 in the grade of Engineering Technicians (Agricultural) II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Diagnosing mechanical faults pertaining to agricultural machinery and equipment",
+            "Carrying out field demonstrations and training farmers and workers on proper use, maintenance and safe operations",
+            "Interpreting engineering drawings for agricultural machinery, equipment and structures",
+            "Carrying out routine maintenance and repairs of agricultural machinery and equipment"
+          ],
+          "progression_to": "Senior Engineering Technicians (Agricultural), CSG 9",
+          "salary": null,
+          "evidence": {"page": 106, "snippet": "I!L. ENGINEERING TECHNICIAN(AGRICULTURAL)I,CSG10 ... At least six(6)years cumulative relevant work experience,three(3)of which shouldhave been in thegrade of EngineeringTechnician (Agricultural) Il"}
+        },
+        {
+          "grade": "Senior Engineering Technicians (Agricultural), CSG 9",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "At least nine (9) years cumulative relevant work experience, three (3) of which in the grade of Engineering Technicians (Agricultural) I",
+            "Diploma in Agricultural Engineering, Soil and Water Engineering, Farm Power and Machinery, Irrigation and Drainage Engineering, Processing and Structures, Bio Systems and Environmental Engineering or equivalent OR Technician Part III in the listed disciplines",
+            "Registration by KETRB as a Candidate Engineering Technician",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years cumulative, 3 in the grade of Engineering Technicians (Agricultural) I",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Candidate Engineering Technician",
+          "duties": [
+            "Conducting assessment in diagnosis of mechanical faults pertaining to agricultural machinery and equipment",
+            "Working with agricultural engineers in conducting experiments for innovation of new agricultural technologies, systems and processes",
+            "Fabricating, maintaining and repairing of agricultural machinery and equipment",
+            "Carrying out field demonstrations and training farmers and workers"
+          ],
+          "progression_to": "Principal Engineering Technicians (Agricultural), CSG 8",
+          "salary": null,
+          "evidence": {"page": 107, "snippet": "IV.SENIORENGINEERING TECHNICIAN (AGRICULTURAL).CSG9 ... At least nine (9)years cumulative relevant workexperience,three (3) of"}
+        },
+        {
+          "grade": "Principal Engineering Technicians (Agricultural), CSG 8",
+          "job_group_or_csg": "CSG 8",
+          "rank": 5,
+          "entry_requirements": [
+            "At least twelve (12) years cumulative relevant work experience, three (3) of which in the grade of Senior Engineering Technicians (Agricultural)",
+            "Diploma in Agricultural Engineering, Soil and Water Engineering, Farm Power and Machinery, Irrigation and Drainage Engineering, Processing and Structures, Bio Systems and Environmental Engineering or equivalent OR Technician Part III in the listed disciplines",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "12 years cumulative, 3 in the grade of Senior Engineering Technicians (Agricultural)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, guidelines and strategies pertaining to agricultural engineering services",
+            "Supervising installation and set-up of agricultural machinery and equipment",
+            "Supervising field demonstrations and training farmers",
+            "Supervising fabrication, maintenance and repairing of agricultural machinery and equipment",
+            "Mentoring staff working under the officer"
+          ],
+          "progression_to": "Senior Principal Engineering Technicians (Agricultural), CSG 7",
+          "salary": null,
+          "evidence": {"page": 108, "snippet": "PRINCIPALENGINEERINGTECHNICIAN(AGRICULTURAL).CSG8 ... At least twelve(12)years cumulative relevant work experience,three 3) of which should have been In the grade of Senior EngineeringTechnician (Agricultural)"}
+        },
+        {
+          "grade": "Senior Principal Engineering Technicians (Agricultural), CSG 7",
+          "job_group_or_csg": "CSG 7",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years cumulative relevant work experience, three (3) of which in the grade of Principal Engineering Technicians (Agricultural)",
+            "Diploma in Agricultural Engineering, Soil and Water Engineering, Farm Power and Machinery, Irrigation and Drainage Engineering, Processing and Structures, Bio Systems and Environmental Engineering or equivalent OR Technician Part III in the listed disciplines",
+            "Higher National Diploma in Mechanical Engineering or any other relevant and equivalent qualification from a recognized institution",
+            "Registration by KETRB as a Certified Engineering Technician",
+            "Valid annual practicing license from KETRB",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Proficiency in computer applications",
+            "Demonstrated outstanding professional competence and administrative ability as reflected in work performance and results"
+          ],
+          "experience": "15 years cumulative, 3 in the grade of Principal Engineering Technicians (Agricultural)",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB) - Certified Engineering Technician",
+          "duties": [
+            "Implementing policies, regulations, standards, guidelines and strategies pertaining to agricultural engineering services",
+            "Coordinating installation and set-up of agricultural machinery and equipment",
+            "Spearheading assessment in diagnosis of mechanical faults pertaining to agricultural machinery and equipment",
+            "Ensuring technical compliance, safety and quality control of agricultural engineering services",
+            "Coaching and mentoring staff working under the officer"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 110, "snippet": "VI. SENIORPRINCIPALENGINEERINGTECHNICIAN (AGRICULTURAL).CSG7 ... At least fifteen(15)years cumulative relevant work experience,three(3)of which should have been in the grade ofPrincipal EngineeringTechnician (Agricultural)"}
+        }
+      ]
+    }
+  ],
+  "notes": "Scanned document, 110 OCR pages; heavy glued OCR and mis-scanned grade numerals (e.g. 'senIor', CSG '6' printed for 9 in several grading tables). Approved by the Public Service Commission, February 2025. Each cadre has six grades with an identical ladder: Engineering Technician III (CSG 12, entry and training grade) → II (CSG 11, 3 years) → I (CSG 10, 6 years cumulative, 3 in grade II) → Senior (CSG 9, 9 years cumulative, 3 in grade I) → Principal (CSG 8, 12 years cumulative, 3 in Senior) → Senior Principal (CSG 7, 15 years cumulative, 3 in Principal); grades III/II (CSG 12/11) form a common establishment in every cadre. Direct appointment is normally at Engineering Technician III, CSG 12. Section 1.8 states recognized qualifications must be professionally approved by the Kenya Engineering Technology Registration Board (KETRB), and the Principal Secretary for Roads is responsible for registration and licensing of all Engineering Technicians. Grade duties summarized from each cadre's job description/specification section (2.1.4-2.11.4); evidence snippets use each grade's specification heading as printed by OCR (some heading numerals corrupted, e.g. 'Il'/'Ill' for II/III and Mechanical (BS) III heading printed as 'MECHANICAL(BS)I'). Some specification lines were truncated in OCR (e.g. Senior Agricultural experience line ends mid-sentence; the three-year-in-grade-I requirement is completed from the parallel structure and is flagged in the entry_requirements of the Materials (Laboratory) II grade). No salary bands are stated anywhere in the document."
+}

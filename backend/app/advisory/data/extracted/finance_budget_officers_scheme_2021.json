@@ -1,0 +1,247 @@
+{
+  "doc_id": "finance_budget_officers_scheme_2021",
+  "source_file": "/tmp/opencode/drive/by_content/2021_Finance_Budget_Officers_Scheme_Revised.pdf",
+  "title": "Revised Scheme of Service for Finance/Budget Officers",
+  "issuer": "Permanent Secretary, Ministry of State for Public Service, Office of the Prime Minister (Scheme administered by Permanent Secretary, Ministry of Finance with the Public Service Commission)",
+  "year": 2009,
+  "category": "scheme_of_service",
+  "page_count": 25,
+  "summary": "Revised Scheme of Service for Finance/Budget Officers in the Kenyan Civil Service, issued April 2009 and operational from 1 April 2009 (the file slug labels it 2021, but the document text is dated April 2009). It establishes a ten-grade ladder from Finance Officer III (Job Group J) to Director of Budget (Job Group T), covering grading structure, conversion, entry, recognized qualifications, and job/appointment specifications for each grade. Approved (not draft); it applies to Finance Officers deployed in Ministries/Departments and Budget Officers deployed at Ministry of Finance Headquarters.",
+  "cadres": [
+    {
+      "name": "Finance/Budget Officer",
+      "sector": "Finance",
+      "grades": [
+        {
+          "grade": "Finance Officer III",
+          "job_group_or_csg": "Job Group J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce (Finance option), Economics, Business Administration, Business Management or Finance; OR",
+            "Any other Bachelor's degree with Certified Public Accountant Part II (CPA II) qualification"
+          ],
+          "experience": null,
+          "professional_body": "Certified Public Accountant (CPA) Part II (for holders of a degree outside the listed fields)",
+          "duties": [
+            "Compiling and formatting financial estimates",
+            "Taking initial action on budget monitoring",
+            "Preparing reports and briefs on budgetary policy issues"
+          ],
+          "progression_to": "Finance Officer II, Job Group K",
+          "salary": null,
+          "evidence": {"page": 8, "snippet": "For appointment to this grade, a candidate must be in possession of either:- (i) Bachelors degree in any of the following areas: Commerce (Finance option), Economics, Business Administration, Business Management or Finance OR (ii) Any other Bachelor's degree with Certified Public Accountant II (CPA II) qualification"}
+        },
+        {
+          "grade": "Finance Officer II",
+          "job_group_or_csg": "Job Group K",
+          "rank": 2,
+          "entry_requirements": [
+            "Direct appointment: Bachelor's Degree in Commerce (Finance option), Business Management or Finance, Economics, Business Administration plus Certified Public Accountant (CPA) K or Association of Chartered Certified Accountant (ACCA) or Chartered Financial Analyst (CFA)",
+            "Promotion: served in the grade of Finance Officer III or a comparable and relevant position in the Public Service for at least three (3) years",
+            "Shown merit and ability in work performance and results"
+          ],
+          "experience": "3 years (promotion route)",
+          "professional_body": "CPA (K) / ACCA / CFA (for direct appointment)",
+          "duties": [
+            "Gathering, compiling and analysing information on commitment and expenditure trends and initiating corrective action",
+            "Compiling information on budget monitoring and expenditure control including expenditures on salaries and allowances",
+            "Initial processing of reallocations within the budget"
+          ],
+          "progression_to": "Finance Officer I, Job Group L",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "For direct appointment to this grade, a candidate must be in possession of a Bachelors Degree in Commerce (Finance option), Business Management or Finance, Economics, Business Administration plus Certified Public Accountant (CPA) K or Association of Chartered Certified Accountant (ACCA) or Chartered Financial Analyst (CFA)"}
+        },
+        {
+          "grade": "Finance Officer I",
+          "job_group_or_csg": "Job Group L",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Finance Officer II or a comparable and relevant position in the Public Service for at least three (3) years",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Control of expenditure commitments in the Ministries/Departments",
+            "Initial evaluation and scrutiny of expenditure proposals and compilation of information required in the budgetary processes",
+            "Processing of Medium Term Expenditure Framework and revised estimates budget",
+            "Taking initial action for the budgeting of donor financed projects, reviewing financial implementation and monitoring commitments on expenditures"
+          ],
+          "progression_to": "Senior Finance Officer/Senior Budget Officer, Job Group M",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "(i) served in the grade of Finance Officer II or a comparable and relevant position in the Public Service for at least three (3) years; and (ii) shown merit and ability as reflected in work performance and results"}
+        },
+        {
+          "grade": "Senior Finance Officer/Senior Budget Officer",
+          "job_group_or_csg": "Job Group M",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Finance Officer I or comparable and relevant position in the Public Service for at least three (3) years",
+            "A certificate in Public Financial Management from a recognised institution lasting not less than four (4) weeks",
+            "Attended a Senior Management course lasting not less than four (4) weeks",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Preparing District Budgets for the recurrent and development votes",
+            "Preparing quarterly expenditure forecasts as a basis for discussions with the Treasury for release of funds",
+            "Initiating proposals seeking funds for additional expenditure and reallocation of voted funds",
+            "Monitoring expenditure and projects including programme implementation and ensuring timely disbursement of funds",
+            "In the Budgetary Supply Department: compiling budget estimates, fiscal returns, fiscal reports, expenditure proposals, and Budget outputs and outcomes"
+          ],
+          "progression_to": "Principal Finance Officer/Principal Budget Officer, Job Group N",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "For appointment to this grade, an officer must have; (i) served in the grade of Finance Officer I or comparable and relevant position in the Public Service for at least three (3) years; (ii) a certificate in Public Financial Management from a recognised institution lasting not less than four (4) weeks"}
+        },
+        {
+          "grade": "Principal Finance Officer/Principal Budget Officer",
+          "job_group_or_csg": "Job Group N",
+          "rank": 5,
+          "entry_requirements": [
+            "Served satisfactorily in the grade of Senior Finance Officer/Senior Budget Officer or in a comparable and relevant position in the Public Service for a minimum period of three (3) years",
+            "Attended and successfully completed a Senior Management course lasting not less than four (4) weeks",
+            "Attended and successfully completed a certificate course in Public Financial Management",
+            "Demonstrated professional competence in the field of Financial Management"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Co-ordinating and analysing the Medium Term Expenditure Framework (MTEF) Budget",
+            "Assisting Ministerial Departments in costing of Programmes",
+            "Incorporating the district's inputs into the budget process",
+            "Communicating approved annual estimates and ensuring timely adjustment of work plans",
+            "Determining performance indicators for programmes",
+            "Initial preparation of responses to budgetary matters including issues raised by Parliamentary Oversight Committees"
+          ],
+          "progression_to": "Senior Principal Finance Officer/Assistant Director of Budget, Job Group P",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "For appointment to this grade, an officer must have; (i) served satisfactorily in the grade of Senior Finance Officer/Senior Budget Officer or in a comparable and relevant position in the Public Service for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Principal Finance Officer/Assistant Director of Budget",
+          "job_group_or_csg": "Job Group P",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Principal Finance Officer/Principal Budget Officer or a comparable and relevant position in the Public Service for at least three (3) years",
+            "Master's Degree in Business Administration (MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university",
+            "Attended and successfully completed a strategic leadership course lasting not less than four (4) weeks from a recognised institution",
+            "Shown merit and ability in related work performance"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Consolidating district budgets for the recurrent and development votes",
+            "Preparing quarterly expenditure forecasts for discussions with the Treasury",
+            "Initiating proposals for additional expenditures and reallocation of voted funds",
+            "Co-ordinating activities of officers handling donor financed projects and the design and financial aspects of new donor projects",
+            "In the Budgetary Supply Department: coordinating budget preparation, analysing Budget Estimates and project proposals, developing budget systems, team leader in resource allocation, analysing programme performance targets"
+          ],
+          "progression_to": "Deputy Chief Finance Officer/Senior Assistant Director of Budget, Job Group Q",
+          "salary": null,
+          "evidence": {"page": 16, "snippet": "For appointment to this grade, an officer must have; (i) served in the grade of Principal Finance Officer /Principal Budget Officer or a comparable and relevant position in the Public Service for at least three (3) years; (v) Masters Degree in Business Administration(MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university"}
+        },
+        {
+          "grade": "Deputy Chief Finance Officer/Senior Assistant Director of Budget",
+          "job_group_or_csg": "Job Group Q",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Senior Principal Finance Officer/Assistant Director of Budget or an equivalent position in the Public Service for at least three (3) years",
+            "Master's Degree in Business Administration (MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university",
+            "Attended a Strategic Leadership Course lasting not less than four (4) weeks",
+            "Shown outstanding capability in Financial Management"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Control of budgetary commitments and ensuring adherence to budget ceilings",
+            "Financial evaluation and processing of major policy changes with substantial financial implications",
+            "Incorporation of State Corporations budgets and release and monitoring of their funds",
+            "Monitoring and servicing of guaranteed loans by State Corporations",
+            "Timely issuance of Authority-to-Incur Expenditure (AIE) consistent with quarterly ceilings",
+            "Undertaking risk management for the Ministry/Department"
+          ],
+          "progression_to": "Chief Finance Officer/Deputy Director of Budget, Job Group R",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "(i) have served in the grade of Senior Principal Finance Officer/Assistant Director of Budget or an equivalent position in the Public Service for at least three (3) years; (ii) Masters Degree in Business Administration (MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university"}
+        },
+        {
+          "grade": "Chief Finance Officer/Deputy Director of Budget",
+          "job_group_or_csg": "Job Group R",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of Deputy Chief Finance Officer/Senior Assistant Director of Budget or a comparable and relevant position in the Public Service for at least three years (3)",
+            "Master's Degree in Business Administration (MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university",
+            "Shown outstanding capability in Financial Management",
+            "Attended Strategic Leadership Development Programme course from a recognised institution"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Heading and coordinating activities of the Finance Department at a Ministry level",
+            "Systematic scheduling of expenditures consistent with work plans",
+            "Contract liability projections for identification and budgeting of contractual and legal financial obligations",
+            "Budget planning, preparation and implementation at the ministry level",
+            "Advising the Accounting Officer on financial management matters",
+            "Coordinating the preparation of the Ministerial Public Expenditure Reviews and sector reports"
+          ],
+          "progression_to": "Senior Chief Finance Officer/Senior Deputy Director of Budget, Job Group S",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "(i) served in the grade of Deputy Chief Finance Officer/Senior Assistant Director Budget or a comparable and relevant position in the Public Service for at least three years (3); (ii) Masters Degree in Business Administration (MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university"}
+        },
+        {
+          "grade": "Senior Chief Finance Officer/Senior Deputy Director of Budget",
+          "job_group_or_csg": "Job Group S",
+          "rank": 9,
+          "entry_requirements": [
+            "Served in the grade of Chief Finance Officer/Deputy Director of Budget for at least three (3) years",
+            "Master's Degree in Business Administration (MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university",
+            "Attended Strategic Leadership Development Programme lasting not less than four (4) weeks from a recognised institution",
+            "Shown exemplary leadership qualities",
+            "Shown outstanding capability in Financial Management"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Heading a Finance Department in a large Ministry/Department with large budget outlay",
+            "Providing leadership in Budget management",
+            "Budget planning, preparation and implementation at the ministry level",
+            "Coordinating preparation of annual work plans, procurement plans and cash management",
+            "Advising the Accounting Officer on financial management matters",
+            "As Deputy Director of Budget at the Treasury: deputising the Director of Budget, coordinating overall resource allocation and risk assessment on overall Budget policy"
+          ],
+          "progression_to": "Director of Budget, Job Group T",
+          "salary": null,
+          "evidence": {"page": 22, "snippet": "For appointment to this grade, an officer must have: (i) served in the grade of Chief Finance Officer/Deputy Director of Budget for at least three (3) years; (ii) Masters Degree in Business Administration (MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university"}
+        },
+        {
+          "grade": "Director of Budget",
+          "job_group_or_csg": "Job Group T",
+          "rank": 10,
+          "entry_requirements": [
+            "Served in the grade of Senior Chief Finance Officer/Senior Deputy Director of Budget for a minimum period of three (3) years",
+            "Master's Degree in Business Administration (MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university",
+            "Financial management and administrative skills",
+            "Attended Strategic Leadership Development Programme from a recognised institution",
+            "Shown exemplary leadership qualities",
+            "Demonstrated a clear understanding of National Development Policies, goals and objectives"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "In charge of the entire budget process of the Government, based at the Treasury",
+            "Co-ordinating the preparation of the National budget",
+            "Co-ordinating Accounting Units on preparation of annual estimates and Medium Term Expenditure Framework",
+            "Results based planning and performance measurement; risk management in the public finance sector",
+            "Development of reforms in the budget process and formulation of budget policies",
+            "Review of Budget implementation against overall policy and macro economic and fiscal framework"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 24, "snippet": "For appointment to this grade, an officer must have: (i) served in the grade of Senior Chief Finance Officer/Senior Deputy Director of Budget for a minimum period of three (3) years; (ii) Masters Degree in Business Administration (MBA), Economics, Finance, Commerce or in a financial related discipline from a recognized university"}
+        }
+      ]
+    }
+  ],
+  "notes": "The file slug says 2021 but the document text is unambiguously dated April 2009 (title page: 'April, 2009'; section 9: operational from 1st April, 2009), so year is recorded as 2009. All grades J through T are covered with appointment specifications; no salary bands are stated anywhere in the document (salary: null throughout). Entry is normally direct appointment at Finance Officer III (J) or Finance Officer II (K); direct appointment beyond these grades is at PSC discretion. Grades FO III/II form a common establishment for Bachelors-degree holders with CPA II, and FO II/I for degree holders plus CPA (K)/ACCA/CFA. The conversion table on page 5 maps legacy Deputy Director of Budget (S) to Senior Deputy Director of Budget (S). Personal qualities and core skills lists are omitted from per-grade requirement arrays as they are generic across grades."
+}

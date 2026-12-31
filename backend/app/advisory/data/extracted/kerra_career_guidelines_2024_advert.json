@@ -1,0 +1,1709 @@
+{
+  "doc_id": "kerra_career_guidelines_2024_advert",
+  "source_file": "/tmp/opencode/schemes/kerra_career_guidelines_2024_advert.pdf",
+  "title": "Indent on Job Advertisement - Kenya Rural Roads Authority (KeRRA), Short and Long Version",
+  "issuer": "Kenya Rural Roads Authority (KeRRA), a State Corporation under the Ministry of Roads & Transport (Board of Directors)",
+  "year": 2025,
+  "category": "job_descriptions",
+  "page_count": 102,
+  "summary": "A recruitment indent (job advertisement) with 61 full job specifications for KeRRA positions across Grades 1 to 12: 308 vacancies in total (18 senior contract posts at Grades 1-3 and 290 permanent posts at Grades 4-12). Each specification gives the grade, job purpose/duties and appointment requirements, from which grade ladders for functional cadres can be reconstructed. Applications closed on 13 January 2026; terms of service are three-year contracts for Grades 1-2 and permanent and pensionable from Grade 3 up. This is an advert, not an approved career progression scheme, and several grades shown in the vacancy tables (e.g. Assistant Director Internal Audit Grade 4, Principal Public Affairs & Communication Grade 5) have no published specification in the document.",
+  "cadres": [
+    {
+      "name": "Roads Engineering",
+      "sector": "Roads / Engineering",
+      "grades": [
+        {
+          "grade": "Engineer (Roads), KeRRA Grade 7",
+          "job_group_or_csg": "KeRRA Grade 7",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Civil Engineering or its equivalent from a recognized institution",
+            "Registered Graduate Engineer of the Engineers Board of Kenya (EBK)",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Engineers Board of Kenya (EBK) - Registered Graduate Engineer",
+          "duties": [
+            "Entry and training grade for degree holders; works under supervision of a designated officer",
+            "Prepares engineering design of road works and design reviews; carries out traffic surveys",
+            "Prepares records for road assets database and participates in road safety audits"
+          ],
+          "progression_to": "Senior Engineer (Roads), KeRRA Grade 6",
+          "salary": null,
+          "evidence": {
+            "page": 85,
+            "snippet": "For appointment to this grade, a candidate must have: - (i) Bachelor's Degree in Civil Engineering ... (ii) Registered Graduate Engineer of the Engineers Board of Kenya (EBK)"
+          }
+        },
+        {
+          "grade": "Senior Engineer (Roads), KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of six (6) years relevant work experience, three (3) of which should have been at the grade of Engineer (Roads) or in a comparable position",
+            "Bachelor's Degree in Civil Engineering or its equivalent from a recognized institution",
+            "Professional qualification and membership to Engineers Board of Kenya (EBK)",
+            "Valid Annual Practicing License from the Engineers Board of Kenya (EBK)",
+            "Proficiency in computer applications",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years relevant work experience, 3 at Engineer (Roads)",
+          "professional_body": "Engineers Board of Kenya (EBK)",
+          "duties": [
+            "Prepares preliminary and detailed engineering designs for roads and major structures including design reviews",
+            "Prepares tender documentation, procurement plans and standards and specifications for road works",
+            "Supervises roads and bridges works contracts; undertakes materials testing and road safety audits",
+            "Undertakes annual road inventory and condition surveys and prepares road maintenance work programmes"
+          ],
+          "progression_to": "Principal Engineer (Roads), KeRRA Grade 5",
+          "salary": null,
+          "evidence": {
+            "page": 70,
+            "snippet": "Cumulative service period of six (6) years relevant work experience three (3) of which should have been at the grade of Engineer (Roads) or in a comparable position"
+          }
+        },
+        {
+          "grade": "Principal Engineer (Roads), KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience with at least three (3) at the grade of Senior Engineer (Roads) or in a comparable position",
+            "Bachelor's Degree in Civil Engineering or its equivalent from a recognized institution",
+            "Professional qualification and membership to Engineers Board of Kenya (EBK)",
+            "Valid Annual Practicing License from the Engineers Board of Kenya (EBK)",
+            "Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "9 years relevant work experience, at least 3 at Senior Engineer (Roads)",
+          "professional_body": "Engineers Board of Kenya (EBK)",
+          "duties": [
+            "Prepares engineering design and design review of road works and structures",
+            "Develops and monitors road construction and bridge maintenance programmes; supervises road works contracts",
+            "Formulates and implements road asset management policies; liaises with Kenya Roads Board on RMLF",
+            "Undertakes technical audits for works and services and prepares quality assurance reports"
+          ],
+          "progression_to": "Assistant Director (Roads), KeRRA Grade 4",
+          "salary": null,
+          "evidence": {
+            "page": 52,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience with at least three (3) of which should have been at the grade of Senior Engineer (Roads)"
+          }
+        },
+        {
+          "grade": "Assistant Director (Roads), KeRRA Grade 4",
+          "job_group_or_csg": "KeRRA Grade 4",
+          "rank": 4,
+          "entry_requirements": [
+            "Cumulative service period of twelve (12) years relevant work experience, three (3) of which should have been at the grade of Principal Engineer (Roads) or in a comparable position",
+            "Bachelor's Degree in Civil Engineering or its equivalent from a recognized institution",
+            "Master's Degree in Civil Engineering, Project Management, Construction Management, Public Policy, Public Administration, Business Administration, Monitoring and Evaluation, Environmental Management, or equivalent",
+            "Professional qualification and membership to Engineers Board of Kenya (EBK)",
+            "Valid Annual Practicing License from EBK",
+            "Membership to the Institution of Engineers of Kenya (IEK)",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years relevant work experience, 3 at Principal Engineer (Roads)",
+          "professional_body": "Engineers Board of Kenya (EBK); Institution of Engineers of Kenya (IEK)",
+          "duties": [
+            "Coordinates road investment programmes, traffic surveys and management of traffic data",
+            "Coordinates preparation of engineering design and design review of road works and structures",
+            "Coordinates supervision of roads and structures works contracts and bridge construction programme",
+            "Coordinates preparation of risk assessment criteria, ERM reports and ISO Quality Management System implementation"
+          ],
+          "progression_to": "Deputy Director, Engineering (Roads), KeRRA Grade 3",
+          "salary": null,
+          "evidence": {
+            "page": 31,
+            "snippet": "Cumulative service period of twelve (12) years relevant work experience three (3) of which should have been at the grade of Principal Engineer (Roads) or in a comparable position"
+          }
+        },
+        {
+          "grade": "Deputy Director, Engineering (Roads), KeRRA Grade 3",
+          "job_group_or_csg": "KeRRA Grade 3",
+          "rank": 5,
+          "entry_requirements": [
+            "Cumulative service period of fifteen (15) years relevant work, three (3) of which should have been at the grade of Assistant Director or in a comparable position",
+            "Bachelor's Degree in Civil Engineering or its equivalent from a recognized institution",
+            "Master's Degree in Civil Engineering, Project Management, Construction Management, Public Policy, Public Administration, Business Administration, Monitoring and Evaluation, Environmental Management, or equivalent",
+            "Professional qualification and membership to Engineers Board of Kenya (EBK)",
+            "Valid Annual Practicing License from EBK",
+            "Membership to the Institution of Engineers of Kenya (IEK)",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "15 years relevant work, 3 at Assistant Director",
+          "professional_body": "Engineers Board of Kenya (EBK); Institution of Engineers of Kenya (IEK)",
+          "duties": [
+            "Oversees design, survey and environment, roads development and road asset management functions",
+            "Oversees preparation of engineering design, tender documentation and procurement plans for road works",
+            "Liaises with Kenya Roads Board, county governments and external financing agencies on road programmes",
+            "Oversees quality assurance plans, technical audits and Enterprise Risk Management policies for works"
+          ],
+          "progression_to": "Director General, KeRRA Grade 1",
+          "salary": null,
+          "evidence": {
+            "page": 15,
+            "snippet": "Cumulative service period of fifteen (15) years relevant work three (3) of which should have been at the grade of Assistant Director of in a comparable position"
+          }
+        },
+        {
+          "grade": "Director General, KeRRA Grade 1",
+          "job_group_or_csg": "KeRRA Grade 1",
+          "rank": 6,
+          "entry_requirements": [
+            "At least fifteen (15) years' experience with at least ten (10) years' post-registration experience in the field of highway and road engineering",
+            "At least ten (10) years' experience in a Managerial position within the Road Sector",
+            "Bachelor's degree in civil engineering or its equivalent from a recognized institution",
+            "Master's Degree from a recognized institution",
+            "Registered with the Engineers Board of Kenya (EBK) as a Professional Engineer",
+            "Valid Annual Practicing License from EBK",
+            "Membership of the Institution of Engineers of Kenya (IEK)",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Satisfies the requirements of Chapter Six (6) of the Constitution",
+            "Proficiency in computer applications",
+            "Thorough understanding of policies, national goals and the constitution and ability to relate them to roads development"
+          ],
+          "experience": "15 years' experience, 10 post-registration in highway/road engineering; 10 years managerial in the Road Sector",
+          "professional_body": "Engineers Board of Kenya (EBK); Institution of Engineers of Kenya (IEK)",
+          "duties": [
+            "Responsible to the Board of Directors for implementing the Authority's strategic goals and management of its resources",
+            "Coordinates the operations and administrative functions of the Authority and develops policies and programmes",
+            "Provides strategic leadership and oversees the formulation, implementation and review of the Strategic Plan",
+            "Enforces national values and principles of public service and leadership and integrity code of conduct"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 7,
+            "snippet": "At least fifteen (15) years' experience with at least ten (10) years' post-registration experience in the field of highway and road engineering"
+          }
+        },
+        {
+          "grade": "Engineering Technician I, KeRRA Grade 7",
+          "job_group_or_csg": "KeRRA Grade 7",
+          "rank": 7,
+          "entry_requirements": [
+            "Cumulative service period of six (6) years relevant work experience, three (3) of which should have been in the grade of Engineering Technician II or in a comparable position",
+            "Diploma in Civil Engineering or its equivalent from a recognized institution",
+            "Registered as a Professional member with the Kenya Engineering Technology Registration Board (KETRB)",
+            "Proficiency in computer applications",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "6 years relevant work experience, 3 at Engineering Technician II",
+          "professional_body": "Kenya Engineering Technology Registration Board (KETRB)",
+          "duties": [
+            "Supervises roads construction and maintenance works",
+            "Prepares and maintains site records and roadwork programmes",
+            "Selects and locates suitable materials for road works and mans axle load control monitoring systems",
+            "Supervises execution of annual traffic counts"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 94,
+            "snippet": "Cumulative service period of six (6) years relevant work experience three (3) of which should have been in the grade of Engineering Technician II"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Internal Audit",
+      "sector": "Finance / Audit",
+      "grades": [
+        {
+          "grade": "Internal Auditor II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Finance, Accounting, Commerce (Finance/Accounting option), Business Administration (Finance option/Accounting), Business Management (Finance/Accounting option) or any other relevant qualification from a recognized institution",
+            "Certified Public Accountants Part II or equivalent qualification from a recognized and accredited institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade into this cadre; works under the guidance of a designated officer",
+            "Assists in conducting risk-based, compliance and systems audits under supervision",
+            "Contributes to the preparation of audit reports and documentation of findings",
+            "Provides secretariat services to audit committees"
+          ],
+          "progression_to": "Senior Internal Auditor, KeRRA Grade 6",
+          "salary": null,
+          "evidence": {
+            "page": 80,
+            "snippet": "For appointment to this grade, a candidate must have: - (i) Bachelor's Degree in any of the following fields: - Finance, Accounting, Commerce (Finance/ Accounting option)"
+          }
+        },
+        {
+          "grade": "Senior Internal Auditor, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative period of six (6) years' relevant work experience, three (3) of which should have been in the grade Internal Auditor I or in a comparable position",
+            "Bachelor's Degree in Finance, Accounting, Commerce (Finance/Accounting Option), Business Administration (Finance Option/Accounting), Business Management (Finance/Accounting Option) or equivalent",
+            "Certified Public Accountants (CPA-K) or equivalent qualification",
+            "Certified Internal Auditor (CIA)",
+            "CISA or equivalent qualification where applicable",
+            "Member of Institute of Internal Auditors Kenya (IIA) or any other relevant professional body where applicable and in good standing",
+            "Proficiency in computer applications"
+          ],
+          "experience": "6 years relevant work experience, 3 at Internal Auditor I",
+          "professional_body": "Institute of Internal Auditors Kenya (IIA)",
+          "duties": [
+            "Carries out internal audits and implements internal audit mechanisms",
+            "Prepares reports on audit findings and makes recommendations to the internal audit committee",
+            "Manages risk-based, value-for-money and special audits across multiple departments",
+            "Coordinates compliance audits and reviews budgetary performance and financial management systems"
+          ],
+          "progression_to": "Principal Internal Auditor, KeRRA Grade 5",
+          "salary": null,
+          "evidence": {
+            "page": 64,
+            "snippet": "Cumulative period of six (6) years' relevant work experience three (3) of which should have been in the grade Internal Auditor I or in a comparable position"
+          }
+        },
+        {
+          "grade": "Principal Internal Auditor, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative period of nine (9) years' relevant work experience, three (3) of which should have been at Senior Internal Auditor or in a comparable position",
+            "Bachelor's Degree in Finance, Accounting, Commerce (Finance/Accounting option), Business Administration (Finance option/Accounting), Business Management (Finance/Accounting option) or equivalent",
+            "Certified Public Accountants (CPA-K) or equivalent qualification",
+            "Certified Internal Auditor (CIA) or equivalent qualification",
+            "CISA or equivalent qualification where applicable",
+            "Member of Institute of Internal Auditors Kenya (IIA) or any other relevant professional body where applicable and in good standing",
+            "Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior Internal Auditor",
+          "professional_body": "Institute of Internal Auditors Kenya (IIA)",
+          "duties": [
+            "Develops and reviews internal audit policies, strategies and advanced auditing procedures",
+            "Undertakes risk-based, compliance, systems and specialized investigations across the Authority",
+            "Presents audit reports and findings to internal audit committee and management",
+            "Leads Enterprise Risk Management (ERM) framework reviews and follows up corrective action"
+          ],
+          "progression_to": "Director, Internal Audit, KeRRA Grade 2",
+          "salary": null,
+          "evidence": {
+            "page": 66,
+            "snippet": "Cumulative period of nine (9) years' relevant work experience three (3) of which should have been at Senior Internal Auditor or in a comparable position"
+          }
+        },
+        {
+          "grade": "Director, Internal Audit, KeRRA Grade 2",
+          "job_group_or_csg": "KeRRA Grade 2",
+          "rank": 4,
+          "entry_requirements": [
+            "Cumulative period of fifteen (15) years relevant work experience, three (3) of which must have been in the grade of Deputy Director, Internal Audit or in an equivalent or comparable position",
+            "Bachelor's Degree in Finance, Accounting, Commerce (Finance/Accounting option), Business Administration (Finance option/Accounting), Business Management (Finance/Accounting option) or equivalent",
+            "Master's degree in Finance, Accounting, Business Administration (Finance and Accounts option), Business Management (Finance/Accounting option) or equivalent",
+            "Certified Internal Auditor (CIA) or equivalent qualification",
+            "CISA or equivalent qualification where applicable",
+            "Member of Institute of Internal Auditors Kenya (IIA) or any other relevant professional body where applicable and in good standing",
+            "Certificate in Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "15 years relevant work experience, 3 at Deputy Director, Internal Audit",
+          "professional_body": "Institute of Internal Auditors Kenya (IIA)",
+          "duties": [
+            "Spearheads formulation and implementation of internal audit policies, institutional strategies and frameworks",
+            "Oversees governance mechanism assessments and provides executive assurance on risk management processes",
+            "Manages strategic risk-based audit programs, value-for-money assessments and systems audits",
+            "Provides secretariat services to the audit management committee and mentors departmental staff"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 9,
+            "snippet": "Cumulative period of fifteen (15) years relevant work experience, three (3) of which must have been in the grade of Deputy Director, Internal Audit or in an equivalent or comparable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Legal Services",
+      "sector": "Legal",
+      "grades": [
+        {
+          "grade": "Legal Clerk III, KeRRA Grade 9",
+          "job_group_or_csg": "KeRRA Grade 9",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Paralegal studies from a recognised institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for Diploma holders; works under supervision of a designated officer",
+            "Filing of legal documents and service of court processes",
+            "Captures data files into the Case Management System and maintains the master diary for court cases",
+            "Organizes and maintains legal files in the legal registry"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 102,
+            "snippet": "For appointment to this grade a candidate must have: (i) Diploma in Paralegal studies from a recognised institution"
+          }
+        },
+        {
+          "grade": "Legal Officer II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor of Laws Degree from a university recognized in Kenya",
+            "Postgraduate Diploma in Legal Studies from the Council of Legal Education (CLE) or its equivalent",
+            "Admitted as an Advocate of the High Court of Kenya",
+            "Member of the Law Society of Kenya",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Law Society of Kenya (LSK)",
+          "duties": [
+            "Entry and training grade for Bachelor's Degree holders; works under supervision of a designated officer",
+            "Undertakes legal research and attends court",
+            "Prepares documents such as legal opinions and legal pleadings",
+            "Assists in drafting of contracts, leases and other documents and keys into the Case Management System"
+          ],
+          "progression_to": "Senior Legal Officer, KeRRA Grade 6",
+          "salary": null,
+          "evidence": {
+            "page": 77,
+            "snippet": "Bachelor of Laws Degree from a university recognized in Kenya; (ii) Postgraduate Diploma in Legal Studies from the Council of Legal Education(CLE)"
+          }
+        },
+        {
+          "grade": "Senior Legal Officer, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of six (6) years relevant work experience, three (3) of which should have been at the grade of Legal Officer I or in a comparable position",
+            "Bachelor of Laws Degree or its equivalent from a recognized institution",
+            "Postgraduate Diploma in Legal Studies from the Council of Legal Education (CLE) or its equivalent",
+            "Admitted as an Advocate of the High Court of Kenya",
+            "A valid Practicing Certificate from Law Society of Kenya",
+            "Member of the Law Society of Kenya",
+            "Proficiency in computer applications"
+          ],
+          "experience": "6 years relevant work experience, 3 at Legal Officer I",
+          "professional_body": "Law Society of Kenya (LSK)",
+          "duties": [
+            "Undertakes legal research and attends court",
+            "Prepares documents such as legal opinions and legal pleadings",
+            "Drafts contracts, leases and other conveyance documents",
+            "Assists in overseeing the Case Management System"
+          ],
+          "progression_to": "Principal Legal Officer, KeRRA Grade 5",
+          "salary": null,
+          "evidence": {
+            "page": 71,
+            "snippet": "Cumulative service period of six (6) years relevant work experience three (3) of which should have been at the grade of Legal Officer I or in a comparable position"
+          }
+        },
+        {
+          "grade": "Principal Legal Officer, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 4,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience, three (3) of which should have been at the grade of Senior Legal Officer or in a comparable position",
+            "Bachelor of Laws Degree or its equivalent qualification from a recognized institution",
+            "Postgraduate Diploma in Legal Studies from the Council of Legal Education (CLE) or its equivalent",
+            "Admitted as an Advocate of the High Court of Kenya",
+            "A valid Practicing Certificate from Law Society of Kenya",
+            "Member of the Law Society of Kenya",
+            "Management course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior Legal Officer",
+          "professional_body": "Law Society of Kenya (LSK)",
+          "duties": [
+            "Undertakes legal research and attends court",
+            "Prepares legal opinions and legal pleadings; drafts contracts, leases and other conveyance documents",
+            "Assists in ensuring legal and regulatory compliance",
+            "Ensures proper storage of key legal documents in line with the department's custodial function"
+          ],
+          "progression_to": "Assistant Director Legal Services, KeRRA Grade 4",
+          "salary": null,
+          "evidence": {
+            "page": 49,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience three (3) of which should have been at the grade of Senior Legal Officer or in a comparable position"
+          }
+        },
+        {
+          "grade": "Assistant Director Legal Services, KeRRA Grade 4",
+          "job_group_or_csg": "KeRRA Grade 4",
+          "rank": 5,
+          "entry_requirements": [
+            "Cumulative service period of twelve (12) years relevant work experience, three (3) of which should have been at the grade of Principal Legal Officer or in a comparable position",
+            "Bachelor of Laws Degree or its equivalent qualification from a recognized institution",
+            "Masters Degree in Law or equivalent qualification from a recognized institution",
+            "Postgraduate Diploma in Legal Studies from the Council of Legal Education (CLE) or its equivalent",
+            "Admitted as an Advocate of the High Court of Kenya",
+            "A valid Practicing Certificate from Law Society of Kenya",
+            "Member of the Law Society of Kenya",
+            "Leadership course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years relevant work experience, 3 at Principal Legal Officer",
+          "professional_body": "Law Society of Kenya (LSK)",
+          "duties": [
+            "Assists to coordinate the activities of the directorate and provides legal advice to the Authority",
+            "Supervises the Authority's litigation function and receipt of court processes",
+            "Reviews and makes recommendations on new legislation, subsidiary legislation, rules and regulations",
+            "Oversees the Case Management System and participates in contract management"
+          ],
+          "progression_to": "Deputy Director Legal Services, KeRRA Grade 3",
+          "salary": null,
+          "evidence": {
+            "page": 37,
+            "snippet": "Cumulative service period of twelve (12) years relevant work experience three (3) of which should have been at the grade of Principal Legal Officer or in a comparable position"
+          }
+        },
+        {
+          "grade": "Deputy Director Legal Services, KeRRA Grade 3",
+          "job_group_or_csg": "KeRRA Grade 3",
+          "rank": 6,
+          "entry_requirements": [
+            "Cumulative service period of fifteen (15) years relevant work experience, three (3) of which should have been at the grade of Assistant Director, Legal Services or in a comparable position",
+            "Bachelor of Laws Degree or its equivalent qualification from a recognized institution",
+            "Masters Degree in Law or equivalent qualification from a recognized institution",
+            "Postgraduate Diploma in Legal Studies from the Council of Legal Education or its equivalent",
+            "Admission as an Advocate of the High Court of Kenya",
+            "A valid Practicing Certificate from Law Society of Kenya",
+            "Membership to the Law Society of Kenya (LSK) and in good standing",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "15 years relevant work experience, 3 at Assistant Director, Legal Services",
+          "professional_body": "Law Society of Kenya (LSK)",
+          "duties": [
+            "Coordinates and oversees the activities of the directorate",
+            "Provides legal advice to the Authority and advises on statutory compliance",
+            "Manages the litigation function of the Authority and the Case Management System",
+            "Provides legal/legislative drafting and legal support in preparation of contracts and leases"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "Cumulative service period of fifteen (15) years relevant work experience three (3) of which should have been at the grade of Assistant Director, Legal Services"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Planning (Policy, Strategy & Economic Planning / M&E)",
+      "sector": "Planning / Economics",
+      "grades": [
+        {
+          "grade": "Planning Officer II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Finance, Accounting, Business Administration, Mathematics, Actuarial Science, Statistics, Economics, Project Management, Monitoring and Evaluation, or any other equivalent qualification from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for this cadre; works under supervision of a designated officer",
+            "Collects and collates statistical data on planned programmes and projects",
+            "Assists in analyzing traffic data required in designing roads for development",
+            "Participates in preparing annual work programmes and budgets for road planning and development"
+          ],
+          "progression_to": "Senior Planning Officer, KeRRA Grade 6",
+          "salary": null,
+          "evidence": {
+            "page": 79,
+            "snippet": "Bachelor's degree in any of the following fields: Finance, Accounting, Business Administration, Mathematics, Actuarial Science, Statistics, Economics, Project Management, Monitoring and Evaluation"
+          }
+        },
+        {
+          "grade": "Senior Planning Officer, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 2,
+          "entry_requirements": [
+            "A minimum of six (6) years relevant work experience, three (3) years of which should have been at Economist I/Statistician I or its equivalent",
+            "Bachelor's degree in Economics, Statistics, Project Management, Monitoring and Evaluation or its equivalent from a university recognized in Kenya",
+            "Member of a relevant professional body / institution",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and ability to work performance and results"
+          ],
+          "experience": "6 years relevant work experience, 3 at Economist I/Statistician I",
+          "professional_body": null,
+          "duties": [
+            "Conducts economic studies as part of the road design and tender documentation process",
+            "Undertakes economic analysis of investments, programmes and projects",
+            "Develops and reviews monitoring, inspection and evaluation procedures and impact indicators",
+            "Prepares reports quarterly, half-yearly and annually on project activities to the Board of Directors"
+          ],
+          "progression_to": "Assistant Director Policy Strategy and Economic Planning, KeRRA Grade 4",
+          "salary": null,
+          "evidence": {
+            "page": 63,
+            "snippet": "A minimum of six (6) years relevant work experience three (3) years of which should have been at Economist I/Statistician I or its equivalent."
+          }
+        },
+        {
+          "grade": "Assistant Director Policy Strategy and Economic Planning, KeRRA Grade 4",
+          "job_group_or_csg": "KeRRA Grade 4",
+          "rank": 3,
+          "entry_requirements": [
+            "A minimum of twelve (12) years relevant work experience, three (3) years of which should have been at Principal Officer or its equivalent",
+            "Bachelor's degree in Economics, Statistics, Project Management, Monitoring and Evaluation or its equivalent from a university recognized in Kenya",
+            "Master's Degree in Economics, Statistics, Project Management, Strategic Management, Monitoring and Evaluation or equivalent",
+            "Membership to a relevant professional body / institution",
+            "Certificate in Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years relevant work experience, 3 at Principal Officer",
+          "professional_body": null,
+          "duties": [
+            "Formulates, develops and coordinates annual plans, strategic plans and road investment plans",
+            "Coordinates economic analysis of investments, programmes and projects",
+            "Coordinates the Authority's monitoring and evaluation strategies, policies and framework",
+            "Coordinates the evaluation of road construction, rehabilitation and maintenance projects"
+          ],
+          "progression_to": "Deputy Director Policy Strategy and Economic Planning, KeRRA Grade 3",
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "A minimum of twelve (12) years relevant work experience three (3) years of which should have been at Principal Officer or its equivalent."
+          }
+        },
+        {
+          "grade": "Deputy Director Policy Strategy and Economic Planning, KeRRA Grade 3",
+          "job_group_or_csg": "KeRRA Grade 3",
+          "rank": 4,
+          "entry_requirements": [
+            "Cumulative service period of fifteen (15) years relevant work experience, three (3) years of which should have been at the grade of Assistant Director, Planning or in a comparable position",
+            "Bachelor's degree in Economics, Statistics, Project Management, Monitoring and Evaluation or its equivalent from a university recognized in Kenya",
+            "Master's Degree in Economics, Statistics, Project Management, Strategic Management, Monitoring and Evaluation or equivalent",
+            "Membership to a relevant professional body / institution",
+            "Certificate in Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "15 years relevant work experience, 3 at Assistant Director, Planning",
+          "professional_body": null,
+          "duties": [
+            "Reviews the Authority's Strategic Plan",
+            "Coordinates economic studies as part of the road design and tender documentation process",
+            "Formulates policies, strategies and systems for identifying alternative sources of revenue",
+            "Coordinates local and international resource mobilization strategies and income generation activities"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "Cumulative service period of fifteen (15) years relevant work experience three (3) years of which should have been at the grade of Assistant Director, Planning"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Enterprise Risk Management",
+      "sector": "Risk / Governance",
+      "grades": [
+        {
+          "grade": "Principal Officer, Enterprise Risk Management, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 1,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience, three (3) years of which should have been at the grade of Senior Planning Officer or in a comparable position",
+            "Bachelor's degree in Finance, Accounting, Business Administration, Mathematics, Actuarial Science, Statistics, Economics, Project Management, Monitoring and Evaluation, or any other equivalent qualification",
+            "CPA (K), ACCA, CRMA, CRA, CIA, CFE or CRISC or other relevant and equivalent professional qualification",
+            "Membership to a relevant professional body and in good standing where applicable",
+            "Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior Planning Officer",
+          "professional_body": null,
+          "duties": [
+            "Monitors Risk and Control Self Assessments to ensure functional units review and update risk registers annually",
+            "Prepares annual risk management plan and strategy for the Authority",
+            "Performs root cause analysis on identified risk events and recommends mitigation measures",
+            "Monitors implementation of action plans and evaluation of recording of risk incidences"
+          ],
+          "progression_to": "Deputy Director Enterprise Risk Management, KeRRA Grade 3",
+          "salary": null,
+          "evidence": {
+            "page": 61,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience three (3) years of which should have been at the grade of Senior Planning Officer or in a comparable position"
+          }
+        },
+        {
+          "grade": "Deputy Director Enterprise Risk Management, KeRRA Grade 3",
+          "job_group_or_csg": "KeRRA Grade 3",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of fifteen (15) years relevant work experience, three (3) years of which should have been at the grade of Assistant Director, Planning or in a comparable position",
+            "Bachelor's degree in Finance, Accounting, Business Administration, Mathematics, Actuarial Science, Statistics, Economics, Project Management, Monitoring and Evaluation, or any other equivalent qualification",
+            "Master's Degree in Finance, Accounting, Business Administration, Risk Management, Mathematics, Statistics, Economics, Actuarial Science, Project Management, Strategic Management, Monitoring and Evaluation, or equivalent",
+            "CPA (K), ACCA, CRMA, CRA, CIA, CFE or CRISC or other relevant and equivalent professional qualification",
+            "Membership to a relevant professional body and in good standing where applicable",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "15 years relevant work experience, 3 at Assistant Director, Planning",
+          "professional_body": null,
+          "duties": [
+            "Coordinates enterprise risk management (ERM) activities and monitors risk exposure",
+            "Develops the risk management strategy for Board approval",
+            "Develops, maintains and coordinates implementation of the Authority Risk Management Policy and Framework",
+            "Coordinates and develops disaster recovery and business continuity management strategies"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 19,
+            "snippet": "Cumulative service period of fifteen (15) years relevant work experience three (3) years of which should have been at the grade of Assistant Director, Planning or in a comparable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Finance and Accounts",
+      "sector": "Finance",
+      "grades": [
+        {
+          "grade": "Accountant II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce (Accounting or Finance option) or its equivalent from a university recognized in Kenya",
+            "Passed Part I of the Certified Public Accountants (CPA) Examination or any other equivalent professional qualification",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry level for graduate accountants; works under the guidance of a designated officer",
+            "Prepares payment documents in accordance with laid down rules and regulations",
+            "Captures data into the financial management system and prepares and updates creditors and debtors ledgers",
+            "Files and pays statutory and tax obligations and facilitates audits"
+          ],
+          "progression_to": "Senior Accountant, KeRRA Grade 6",
+          "salary": null,
+          "evidence": {
+            "page": 98,
+            "snippet": "Bachelor's degree in Commerce (Accounting or Finance option) or its equivalent from a university recognized in Kenya; (ii) Passed Part I of the Certified Public Accountants (CPA) Examination"
+          }
+        },
+        {
+          "grade": "Senior Accountant, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of six (6) years' relevant work experience, three (3) of which should have been at the grade of Accountant I or in a comparable position",
+            "Bachelor's degree in Commerce (Accounting or Finance option) or its equivalent from a university recognized in Kenya",
+            "Passed Part III of the Certified Public Accountants (CPA) Examination or any other equivalent professional qualification",
+            "Registered with ICPAK or any other equivalent professional body and in good standing",
+            "Proficiency in computer applications"
+          ],
+          "experience": "6 years relevant work experience, 3 at Accountant I",
+          "professional_body": "Institute of Certified Public Accountants of Kenya (ICPAK)",
+          "duties": [
+            "Ensures timely preparation of budgets and proper budgetary control and monitoring",
+            "Verifies vouchers and payment support documents in accordance with laid down rules",
+            "Prepares monthly, quarterly and annual financial reports and bank reconciliations",
+            "Manages tax compliance, reporting and filing; ensures compliance to IAS, IPSAS and KeRRA's financial policies"
+          ],
+          "progression_to": "Principal Accountant, KeRRA Grade 5",
+          "salary": null,
+          "evidence": {
+            "page": 42,
+            "snippet": "Cumulative service period of Six years (6) years' relevant work experience three (3) of which should have been at the grade of Accountant I or in a comparable position"
+          }
+        },
+        {
+          "grade": "Principal Accountant, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years' relevant work experience, three (3) of which should have been at the grade of Senior Accountant or in a comparable position",
+            "Bachelor's degree in Commerce (Accounting or Finance option) or its equivalent from a recognized university",
+            "Passed Part III of the Certified Public Accountants (CPA) Examination or any other equivalent professional qualification",
+            "Registered with the Institute of Certified Public Accountants of Kenya (ICPAK) or equivalent and in good standing",
+            "Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior Accountant",
+          "professional_body": "Institute of Certified Public Accountants of Kenya (ICPAK)",
+          "duties": [
+            "Ensures timely preparation of budgets and proper budgetary control and monitoring",
+            "Ensures provision of accurate, timely, reliable financial information and timely submission of financial reports",
+            "Manages tax compliance, working capital and liquidity management",
+            "Acts as a signatory to the Authority's bank accounts at the regional level and accounts for regional funds"
+          ],
+          "progression_to": "Assistant Director Finance and Accounts, KeRRA Grade 4",
+          "salary": null,
+          "evidence": {
+            "page": 41,
+            "snippet": "Cumulative service period of nine (9) year's relevant work experience three (3) of which should have been at the grade of Senior Accountant or in a comparable position"
+          }
+        },
+        {
+          "grade": "Assistant Director Finance and Accounts, KeRRA Grade 4",
+          "job_group_or_csg": "KeRRA Grade 4",
+          "rank": 4,
+          "entry_requirements": [
+            "Cumulative service period of twelve (12) years' relevant work experience, three (3) of which should have been at the grade of Principal Accountant or in a comparable position",
+            "Bachelor's degree in Commerce (Accounting or Finance option) or its equivalent from a university recognized in Kenya",
+            "Master's degree in Commerce, Accounting, Business Administration, Finance or equivalent",
+            "Certified Public Accountant (CPA-K) or equivalent qualification",
+            "Registered with the Institute of Certified Public Accountants of Kenya (ICPAK) or equivalent and in good standing",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years relevant work experience, 3 at Principal Accountant",
+          "professional_body": "Institute of Certified Public Accountants of Kenya (ICPAK)",
+          "duties": [
+            "Supports the Authority's strategic planning and budget process",
+            "Participates in the development of financial and treasury policies and systems",
+            "Analyzes and proposes investment options for funds not for immediate use in approved short-term Government securities",
+            "Coordinates preparation of budgets based on work plans and ensures timely financial statements"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 44,
+            "snippet": "Cumulative service period of twelve (12) year's relevant work experience three (3) of which should have been at the grade of Principal Accountant or in a comparable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Supply Chain Management",
+      "sector": "Procurement / Supply Chain",
+      "grades": [
+        {
+          "grade": "Senior Supply Chain Management Assistant, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 1,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience, three (3) of which should have been at the grade of Supply Chain Management Assistant I or its equivalent",
+            "Diploma in Procurement or Purchasing and Supply Chain Management or its equivalent qualification from a recognized institution",
+            "Member of Kenya Institute of Supplies Management or Chartered Institute of Purchasing and Supply",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Supply Chain Management Assistant I",
+          "professional_body": "Kenya Institute of Supplies Management (KISM) or CIPS",
+          "duties": [
+            "Procurement of goods and services under quotations thresholds",
+            "Prepares lists of assets, stores and equipment for disposal",
+            "Monitors inventory and movement of stores (stock control) and conducts periodic and annual stock taking",
+            "Opens and evaluates quotations and proposals for goods and services"
+          ],
+          "progression_to": "Principal Supply Chain Management Assistant, KeRRA Grade 5",
+          "salary": null,
+          "evidence": {
+            "page": 93,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience three (3) of which should have been at the grade of Supply Chain Management Assistant I or its equivalent"
+          }
+        },
+        {
+          "grade": "Principal Supply Chain Management Assistant, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of twelve (12) years relevant work experience, three (3) of which should have been at the grade of Senior Supply Chain Management Assistant or in a comparable position",
+            "Diploma in Procurement/Purchasing and Supplies Management or its equivalent qualification from a recognized institution",
+            "Member of Kenya Institute of Supplies Management or Chartered Institute of Purchasing and Supply",
+            "Supervisory course lasting not less than two (2) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years relevant work experience, 3 at Senior Supply Chain Management Assistant",
+          "professional_body": "Kenya Institute of Supplies Management (KISM) or CIPS",
+          "duties": [
+            "Procurement of goods and services under quotations thresholds",
+            "Prepares framework agreements documents for goods, works and services under the quotations threshold",
+            "Maintains periodic market surveys record and recommends requisition when stocks approach reorder levels",
+            "Assists with secretariat services for disposal and inspection and acceptance of goods and services committees"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 92,
+            "snippet": "Cumulative service period of twelve (12) years relevant work experience three (3) of which should have been at the grade of Senior Supply Chain Management Assistant"
+          }
+        },
+        {
+          "grade": "Principal Supply Chain Management Officer, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience, three (3) of which should have been in the grade of Senior Supply Chain Management Officer or equivalent",
+            "Bachelor's degree in Supply Chain Management and Logistics, Purchasing and Supplies Management, Procurement and Supplies Management, Procurement, Commerce (Supplies Management Option), Business Administration (Supplies Management option) or equivalent",
+            "Management Course lasting not less than four (4) weeks",
+            "Membership of Kenya Institute of Supply Management (KISM) and in good standing",
+            "Proficiency in computer application"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior Supply Chain Management Officer",
+          "professional_body": "Kenya Institute of Supply Management (KISM)",
+          "duties": [
+            "Monitors the implementation of supply chain management policies, guidelines and procedures",
+            "Carries out internal monitoring and evaluation of stores usage and assesses performance of suppliers and contractors",
+            "Prepares Board of Survey meetings for disposal of stores and coordinates disposal of stores and equipment",
+            "Opens, evaluates and recommends awarding of tenders; conducts procurement market research"
+          ],
+          "progression_to": "Deputy Director Supply Chain Management, KeRRA Grade 3",
+          "salary": null,
+          "evidence": {
+            "page": 58,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience three (3) of which should have been in the grade of Senior Supply Chain Management Officer or equivalent"
+          }
+        },
+        {
+          "grade": "Deputy Director Supply Chain Management, KeRRA Grade 3",
+          "job_group_or_csg": "KeRRA Grade 3",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of fifteen (15) years relevant work experience, three (3) of which should have been in the grade of Assistant Director, Supply Chain Management or in a comparable position",
+            "Bachelor's degree in Supply Chain Management and Logistics, Purchasing and Supplies Management, Procurement and Supplies Management, Procurement, Commerce (Supplies Management Option), Business Administration (Supplies Management option), or an equivalent qualification",
+            "Master's Degree in Procurement, Purchasing and Supplies Management, Business Administration, Commerce, Logistics or its equivalent",
+            "Member of Kenya Institute of Supplies Management or CIPS or CSCP and in good standing",
+            "A valid practicing license from Kenya Institute of Supply Management",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "15 years relevant work experience, 3 at Assistant Director, Supply Chain Management",
+          "professional_body": "Kenya Institute of Supply Management (KISM)",
+          "duties": [
+            "Oversees formulation and development of policies, plans and strategies in supply chain",
+            "Spearheads planning and coordinating of procurement and supply management activities in line with the Public Procurement and Asset Disposal Act 2015",
+            "Ensures procurement and disposal functions comply with statutory provisions",
+            "Advises the Director General/Accounting Officer on all matters relating to procurement of goods, works and services"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "Cumulative service period of fifteen (15) years relevant work experience three (3) of which should have been in the grade of Assistant Director, Supply Chain Management"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human Resource Management and Development",
+      "sector": "Human Resources",
+      "grades": [
+        {
+          "grade": "Human Resource Management and Development Officer II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Human Resource Management or equivalent qualification from a recognized institution",
+            "OR Bachelor's degree in Public Administration, Sociology, Business Administration or equivalent plus a Diploma in Human Resource Management from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for Bachelor's Degree holders; works under the guidance of a designated officer",
+            "Implements human resource management policies, laws, regulations, procedures and systems",
+            "Processing of salaries, allowances, benefits and final dues; verifies the payroll",
+            "Maintains complement control and updates human resource database"
+          ],
+          "progression_to": "Senior HRM&D Officer, KeRRA Grade 6",
+          "salary": null,
+          "evidence": {
+            "page": 83,
+            "snippet": "Bachelor's Degree in Human Resource Management or equivalent qualification from a recognized institution; OR Bachelor's degree in any of the following fields; Public Administration, Sociology, Business Administration"
+          }
+        },
+        {
+          "grade": "Senior Human Resource Management and Development Officer, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of six (6) years relevant work experience, three (3) of which should have been at the grade of Human Resource Management and Development Officer I or in a comparable position",
+            "Bachelor's Degree in Human Resource Management or equivalent, OR Bachelor's degree in Public Administration, Sociology, Business Administration or equivalent plus a Diploma in Human Resource Management",
+            "Certified Human Resource Professional (CHRP) Course from a recognized institution",
+            "Membership to the Institute of Human Resource Management (IHRM) and in good standing",
+            "Proficiency in computer applications"
+          ],
+          "experience": "6 years relevant work experience, 3 at HRM&D Officer I",
+          "professional_body": "Institute of Human Resource Management (IHRM)",
+          "duties": [
+            "Implements human resource strategies, policies, procedures and systems",
+            "Conducts recruitment and selection and induction and on-boarding programmes",
+            "Carries out mentoring, coaching and counselling programmes and identifies training and development programmes",
+            "Reconciles staff complement control and establishment and supervises processing of pension claims"
+          ],
+          "progression_to": "Principal HRM&D Officer, KeRRA Grade 5",
+          "salary": null,
+          "evidence": {
+            "page": 75,
+            "snippet": "Cumulative service period of Six (6) years relevant work experience three (3) of which should have been at the grade of Human Resource Management and Development Officer I"
+          }
+        },
+        {
+          "grade": "Principal Human Resource Management and Development Officer, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience, three (3) of which should have been at the grade of Senior Human Resource Management and Development Officer or in a comparable position",
+            "Bachelor's Degree in Human Resource Management or equivalent, OR Bachelor's degree in Public Administration, Sociology, Business Administration or equivalent plus a Diploma in Human Resource Management",
+            "Certified Human Resource Professional (CHRP) Course from a recognized institution",
+            "Membership to the Institute of Human Resource Management (IHRM) and in good standing",
+            "Management Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior HRM&D Officer",
+          "professional_body": "Institute of Human Resource Management (IHRM)",
+          "duties": [
+            "Implements the human resource strategies, policies, procedures and systems",
+            "Supervises HR and development activities in respective areas of jurisdiction; manages the payroll",
+            "Coordinates and ensures regular updates of the Human Resource Information System",
+            "Participates in the review of Career Guidelines and job evaluation exercises"
+          ],
+          "progression_to": "Assistant Director, HRM&D, KeRRA Grade 4",
+          "salary": null,
+          "evidence": {
+            "page": 56,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience three (3) of which should have been at the grade of Senior Human Resource Management and Development Officer"
+          }
+        },
+        {
+          "grade": "Assistant Director, Human Resource Management and Development, KeRRA Grade 4",
+          "job_group_or_csg": "KeRRA Grade 4",
+          "rank": 4,
+          "entry_requirements": [
+            "Cumulative service period of twelve (12) years relevant work experience, three (3) of which should have been in the grade of Principal Human Resource Management and Development Officer or in a comparable position",
+            "Bachelor's Degree in Human Resource Management or equivalent, OR Bachelor's degree in Public Administration, Sociology, Business Administration or equivalent plus a Diploma in Human Resource Management",
+            "Master's Degree in Human Resource Management, Business Administration (Human Resource) or equivalent",
+            "Certified Human Resource Professional (CHRP) Course from a recognized institution",
+            "Membership to the Institute of Human Resource Management (IHRM) and in good standing",
+            "Current and valid practicing certificate from the Institute of Human Resource Management",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years relevant work experience, 3 at Principal HRM&D Officer",
+          "professional_body": "Institute of Human Resource Management (IHRM)",
+          "duties": [
+            "Coordinates formulation and implementation of HR strategies, policies, rules, regulations and systems",
+            "Facilitates human resource planning, forecasting and development",
+            "Administers staff performance appraisal system and manages employee relations programmes",
+            "Coordinates the development and review of career guidelines including job descriptions and specifications"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 47,
+            "snippet": "Cumulative service period of twelve (12) years relevant work experience three (3) of which should have been in the grade of Principal Human Resource Management and Development Officer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Information and Communication Technology",
+      "sector": "ICT",
+      "grades": [
+        {
+          "grade": "ICT Assistant III, KeRRA Grade 9",
+          "job_group_or_csg": "KeRRA Grade 9",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Computer Science, Information Communication and Technology (ICT), Systems Administration, Business Information Technology, Electrical/Electronic Engineering or its equivalent qualification from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade; works under the direct supervision of a designated officer",
+            "Writes and tests simple computer programs according to instructions and specifications",
+            "Undertakes repairs and maintenance of ICT equipment and installation and configuration of computer systems",
+            "Provides user support for applications and systems"
+          ],
+          "progression_to": "ICT Officer II, KeRRA Grade 8",
+          "salary": null,
+          "evidence": {
+            "page": 90,
+            "snippet": "Diploma in any of the following fields: Computer Science, Information Communication and Technology (ICT), Systems Administration, Business Information Technology, Electrical/Electronic Engineering"
+          }
+        },
+        {
+          "grade": "ICT Officer II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in computer science/engineering, IT, Programming, Software Engineering, Business Information Technology, Statistics or its equivalent from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for Bachelor's Degree holders; works under the guidance of a designated officer",
+            "Writes and tests simple computer programs; provides first line support on systems including networks, ERP and websites",
+            "Maintains ICT equipment register and Local Area Network (LAN) components",
+            "Maintains the Authority's website and repairs and maintains ICT equipment and peripherals"
+          ],
+          "progression_to": "Principal ICT Officer, KeRRA Grade 5",
+          "salary": null,
+          "evidence": {
+            "page": 82,
+            "snippet": "Bachelor's Degree in computer science/engineering, IT, Programming, Software Engineering, Business Information Technology, Statistics or its equivalent from a recognized institution"
+          }
+        },
+        {
+          "grade": "Principal ICT Officer (Network & Infrastructure), KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience, three (3) of which should have been at the grade of Senior ICT Officer or in a comparable position",
+            "Bachelor's Degree in computer science/engineering, IT or its equivalent from a recognized institution",
+            "At least three professional qualifications in networking technologies (e.g. Cisco CCNA, CompTIA Network+, CompTIA Server+, CCNP, CEH, VMware VCP-NV, CISA Microsoft 365, VMware VCTA, VCAP or related certification)",
+            "Management course lasting not less than four (4) weeks"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior ICT Officer",
+          "professional_body": null,
+          "duties": [
+            "Recommends direction for network design based on traffic requirements and technological evolution",
+            "Establishes and deploys IT service management and incident reporting and logging systems",
+            "Deploys and manages MPLS and QoS network services and network connections at Head office and regional offices",
+            "Implements network, server and workstation security including firewalls and patch management"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 53,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience three (3) of which should have been at the grade of Senior ICT Officer or in a comparable position"
+          }
+        },
+        {
+          "grade": "Principal ICT Officer (Database & Applications), KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience, three (3) of which should have been at the grade of Senior ICT Officer or in a comparable position",
+            "Bachelor's Degree in computer science/engineering, IT, Business Information Technology or its equivalent from a recognized institution",
+            "At least three professional qualifications including CompTIA Data+, Azure Database Administrator, Azure Data Scientist, SQL, Oracle OCA, OCP, MySQL, Microsoft 365, Dynamics 365, VMware VCTA, VCAP or relevant certification",
+            "Professional association membership to recognized ICT related professional bodies e.g. ISACA, (ISC)2",
+            "Management course lasting not less than four (4) weeks"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior ICT Officer",
+          "professional_body": "ISACA, (ISC)2 or other recognized ICT professional bodies",
+          "duties": [
+            "Allocates system storage and plans future storage requirements for the database system",
+            "Maintains database security and ensures compliance with database vendor license agreements",
+            "Deploys and manages virtualized and cloud-based server requirements",
+            "Ensures timely backup and recovery of enterprise data and administers data centre activities"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 54,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience three (3) of which should have been at the grade of Senior ICT Officer or in a comparable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administration",
+      "sector": "Administration",
+      "grades": [
+        {
+          "grade": "Assistant Office Administrator II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 1,
+          "entry_requirements": [
+            "At least three (3) years relevant work experience at the grade of Assistant Office Administrator III or in a comparable position",
+            "Diploma in Secretarial Studies from the Kenya National Examinations Council (KNEC)",
+            "OR KNEC certificates in Typewriting II (minimum 50 w.p.m)/Computerized Document Processing III; Shorthand II (80wpm); Business English II/Communications I; Office Practice II; Secretarial Duties II; Commerce II; Office Management III/Office Administration and Management III or equivalent",
+            "Proficiency in computer applications"
+          ],
+          "experience": "At least 3 years at Assistant Office Administrator III",
+          "professional_body": null,
+          "duties": [
+            "Takes oral dictation and performs word and data processing",
+            "Manages e-office and operates office equipment",
+            "Maintains office diary and travel itineraries and up-to-date filing system",
+            "Ensures security of office records, equipment and documents including classified materials"
+          ],
+          "progression_to": "Senior Office Administrator, KeRRA Grade 6",
+          "salary": null,
+          "evidence": {
+            "page": 96,
+            "snippet": "At least three (3) years relevant work experience at the grade of Assistant Office Administrator III or in a comparable position; (ii) Diploma in Secretarial Studies from the Kenya National Examinations Council (KNEC)"
+          }
+        },
+        {
+          "grade": "Senior Office Administrator, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of six (6) years relevant work experience, three (3) years of which should have been at Office Administrator I or in a comparable position",
+            "Bachelor's Degree in Secretarial Studies or any other equivalent from a recognized institution",
+            "OR Bachelor's Degree in Business Management/Administration or Social Science plus a Diploma in Secretarial Studies from a recognized institution",
+            "Membership to a relevant professional body and in good standing where applicable",
+            "Proficiency in computer applications"
+          ],
+          "experience": "6 years relevant work experience, 3 at Office Administrator I",
+          "professional_body": null,
+          "duties": [
+            "Supports the conducting of board meetings and prepares invitations to committee members",
+            "Makes travel arrangements for the Board and Director General",
+            "Plans and organizes meetings, workshops/conferences and seminars",
+            "Handles telephone calls, enquiries and appointments and manages petty office cash"
+          ],
+          "progression_to": "Principal Administration Officer, KeRRA Grade 5",
+          "salary": null,
+          "evidence": {
+            "page": 95,
+            "snippet": "Cumulative service period of six (6) years relevant work experience three (3) years of which should have been at Office Administrator I or in a comparable position"
+          }
+        },
+        {
+          "grade": "Principal Administration Officer, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience, three (3) of which should have been at the grade of Senior Administration Officer or in a comparable position",
+            "Bachelor's degree in Public Administration, Business Administration, Social Sciences or equivalent qualification from a recognized institution",
+            "Management Course lasting not less than four (4) weeks",
+            "Membership to a relevant professional body and in good standing where applicable",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior Administration Officer",
+          "professional_body": null,
+          "duties": [
+            "Coordinates the maintenance of office equipment and furniture",
+            "Facilitates acquisition and allocation of furniture and equipment",
+            "Oversees allocation of office accommodation and space for staff",
+            "Maintains and updates furniture and office equipment inventory"
+          ],
+          "progression_to": "Assistant Director Administration, KeRRA Grade 4",
+          "salary": null,
+          "evidence": {
+            "page": 57,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience three (3) of which should have been at the grade of Senior Administration Officer or in a comparable position"
+          }
+        },
+        {
+          "grade": "Assistant Director Administration, KeRRA Grade 4",
+          "job_group_or_csg": "KeRRA Grade 4",
+          "rank": 4,
+          "entry_requirements": [
+            "Cumulative service period of twelve (12) years relevant work experience, three (3) of which should have been in the grade of Principal Administration Officer or in a comparable position",
+            "Bachelor's degree in Public/Business Administration, Transport and Logistics Management, Logistics & Supply Chain Management, Political Science, Sociology or its equivalent",
+            "Master's Degree in Public/Business Administration, Human Resource Management, Strategic Management or equivalent",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Membership to a relevant professional body and in good standing where applicable",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years relevant work experience, 3 at Principal Administration Officer",
+          "professional_body": null,
+          "duties": [
+            "Formulates and reviews administrative policies, strategies, procedures and systems",
+            "Manages service contracts and service level agreements for outsourced services",
+            "Coordinates renewal of general insurance covers for vehicles, buildings and equipment",
+            "Oversees provision of efficient records management and information services in the Authority"
+          ],
+          "progression_to": "Deputy Director, Administration, KeRRA Grade 3",
+          "salary": null,
+          "evidence": {
+            "page": 40,
+            "snippet": "Cumulative service period of twelve (12) years relevant work experience three (3) of which should have been in the grade of Principal Administration Officer or in a comparable position"
+          }
+        },
+        {
+          "grade": "Deputy Director, Administration, KeRRA Grade 3",
+          "job_group_or_csg": "KeRRA Grade 3",
+          "rank": 5,
+          "entry_requirements": [
+            "Cumulative service period of fifteen (15) years relevant work experience, three (3) of which should have been at the grade of Assistant Director, Administration or in a comparable position",
+            "Bachelor's degree in Public Administration, Business Administration, Social Sciences or equivalent qualification from a recognized institution",
+            "Master's degree in Public Administration, Business Administration, Social Sciences or equivalent qualification from a recognized institution",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Membership to a relevant professional body and in good standing where applicable",
+            "Proficiency in computer application"
+          ],
+          "experience": "15 years relevant work experience, 3 at Assistant Director, Administration",
+          "professional_body": null,
+          "duties": [
+            "Coordinates implementation of administrative policies and programmes",
+            "Manages service contracts and service level agreements for outsourced services",
+            "Oversees allocation of office accommodation and safe custody of the Authority's assets and records",
+            "Oversees preparation of administration plans, budgets and work plans"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 38,
+            "snippet": "Cumulative service period of fifteen (15) years relevant work experience three (3) of which should have been at the grade of Assistant Director, Administration or in a comparable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Public Affairs and Communication",
+      "sector": "Communication",
+      "grades": [
+        {
+          "grade": "Public Affairs & Communication Officer II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Communication, Public Relations, Journalism or its equivalent from a recognized university",
+            "Proficiency in computer applications including knowledge in desktop publishing"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for Bachelor's Degree holders; works under supervision of a designated officer",
+            "Reviews print, electronic and social media to prepare press briefs and appropriate responses",
+            "Records and edits photographic images and videos of the Authority's activities",
+            "Develops and updates web content and postings on social media and prepares IEC materials"
+          ],
+          "progression_to": "Assistant Director, Public Affairs & Communication, KeRRA Grade 4",
+          "salary": null,
+          "evidence": {
+            "page": 86,
+            "snippet": "Bachelor's degree in Communication, Public Relations, Journalism or its equivalent from a recognized university; and (ii) Proficiency in computer applications including knowledge in desktop publishing"
+          }
+        },
+        {
+          "grade": "Assistant Director, Public Affairs & Communication, KeRRA Grade 4",
+          "job_group_or_csg": "KeRRA Grade 4",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of twelve (12) years relevant work experience, three (3) of which should have been at the grade of Principal Corporate Communication Officer or in a comparable position",
+            "Bachelor's degree in Public Relations, Journalism, Communication or its equivalent from a recognized institution",
+            "Master's Degree in Communication, Public Relations, Journalism or equivalent qualification",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Membership to a relevant professional body in good standing where applicable",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years relevant work experience, 3 at Principal Corporate Communication Officer",
+          "professional_body": null,
+          "duties": [
+            "Plans and executes the Authority's participation in strategic corporate events",
+            "Develops and reviews communication, branding and messaging for strategic and mass dissemination",
+            "Reviews the Corporate Brand Identity Manual and oversees its strategic implementation",
+            "Identifies reputation risks and develops crisis management responses"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 46,
+            "snippet": "Cumulative service period of twelve (12) years relevant work experience three (3) of which should have been at the grade of Principal Corporate Communication Officer"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Social Safeguards / Sociology",
+      "sector": "Social Sciences",
+      "grades": [
+        {
+          "grade": "Sociologist II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Sociology, Anthropology, Social Work, Development Studies, Community Development or its equivalent qualification from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for graduates into this cadre; works under direct supervision of a designated officer",
+            "Collects and collates data and information on social issues and disseminates to stakeholders",
+            "Conducts social surveys, reviews and audits of the Authority's road projects",
+            "Prepares Social Impact Assessments (SIAs) and Resettlement Action Plans (RAPs) where necessary"
+          ],
+          "progression_to": "Principal Sociologist, KeRRA Grade 5",
+          "salary": null,
+          "evidence": {
+            "page": 88,
+            "snippet": "Bachelor's Degree in any of the following disciplines: Sociology, Anthropology, S Work, Development Studies, Community Development or its equivalent qualification"
+          }
+        },
+        {
+          "grade": "Principal Sociologist, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years relevant work experience, three (3) of which should have been at the grade of Senior Sociologist or in a comparable position",
+            "Bachelor's Degree in Sociology, Anthropology, Social Work, Development Studies, Community Development or its equivalent qualification",
+            "Management Course lasting not less than four (4) weeks",
+            "Membership with the Kenya Institute of Social Work or any other relevant professional body/institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Senior Sociologist",
+          "professional_body": "Kenya Institute of Social Work or relevant professional body",
+          "duties": [
+            "Oversees implementation of all social issues including resettlement, gender and vulnerable and marginalized groups",
+            "Coordinates stakeholder engagement activities in line with the Constitution and Development Partners safeguard policies",
+            "Coordinates establishment and implementation of project-related Grievance Redress Mechanism (GRM)",
+            "Reviews safeguards instruments (SIA, ESIA, ESMP, RAP, VMGP)"
+          ],
+          "progression_to": "Assistant Director, Social Safeguards, KeRRA Grade 4",
+          "salary": null,
+          "evidence": {
+            "page": 59,
+            "snippet": "Cumulative service period of nine (9) years relevant work experience three (3) of which should have been at the grade of Senior Sociologist or in a comprable position"
+          }
+        },
+        {
+          "grade": "Assistant Director, Social Safeguards, KeRRA Grade 4",
+          "job_group_or_csg": "KeRRA Grade 4",
+          "rank": 3,
+          "entry_requirements": [
+            "Cumulative service period of twelve (12) years relevant work experience, three (3) of which should have been at the grade of Principal Sociologist or in a comparable position",
+            "Bachelor's Degree in Sociology, Anthropology, Social Work, Development Studies, Community Development or its equivalent qualification",
+            "Master's Degree in Sociology, Anthropology, Social Work, Development Studies, Community Development or its equivalent",
+            "Membership with the Kenya Institute of Social Work or any other relevant professional body/institution",
+            "Leadership course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "12 years relevant work experience, 3 at Principal Sociologist",
+          "professional_body": "Kenya Institute of Social Work or relevant professional body",
+          "duties": [
+            "Coordinates all social issues including resettlement, gender and vulnerable and marginalized groups",
+            "Oversees stakeholder engagement activities and project-related Grievance Redress Mechanisms",
+            "Oversees compliance by all contractors with good social practices adopted by the Project",
+            "Coordinates review of safeguards instruments (SIA, ESIA, ESMP, RAP, VMGP)"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 35,
+            "snippet": "Cumulative service period of twelve (12) years relevant work experience three (3) of which should have been at the grade of Principal Sociologist or in a comprable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Environment",
+      "sector": "Environment",
+      "grades": [
+        {
+          "grade": "Environmentalist II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Environmental Studies, Environmental Science, Environmental Planning & Management, Environmental Health, Environmental & Biosystems Engineering, Environmental Conservation & Natural Resources Management, or equivalent qualification from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade; works under the supervision of a designated officer",
+            "Provides support to project development initiatives and ensures environmental development issues are addressed",
+            "Assists in development of tools and checklists for preparing ESIA Studies",
+            "Assists in monitoring progress on environmental performance systems"
+          ],
+          "progression_to": "Senior Environmentalist, KeRRA Grade 6",
+          "salary": null,
+          "evidence": {
+            "page": 87,
+            "snippet": "Bachelor's Degree in any of the following disciplines: Environmental Studies, Environmental Science, Environmental Planning & Management, Environmental Health"
+          }
+        },
+        {
+          "grade": "Senior Environmentalist, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of six (6) years relevant work experience, three (3) years of which should have been at the grade of Environmentalist I or in a comparable position",
+            "Bachelor's Degree in Environmental Studies, Environmental Science, Environmental Planning & Management, Environmental Health, Environmental & Biosystems Engineering, Environmental Conservation & Natural Resources Management, or equivalent",
+            "Registration with NEMA as a Lead Expert",
+            "Valid Annual Practicing License from NEMA",
+            "Proficiency in computer applications"
+          ],
+          "experience": "6 years relevant work experience, 3 at Environmentalist I",
+          "professional_body": "National Environment Management Authority (NEMA) - Lead Expert registration",
+          "duties": [
+            "Undertakes environmental monitoring and evaluation of project activities against environmental regulations and standards",
+            "Assists in implementation of environmental and social strategies and action plans",
+            "Assists in coordinating Environmental and Social Impact Assessment Studies for new projects",
+            "Coordinates planning, collection and analysis of environmental research data and disclosure of findings"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 76,
+            "snippet": "Cumulative service period of six (6) years relevant work experience three (3) years of which should have been at the grade of Environmentalist I or in a comparable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Land Survey",
+      "sector": "Survey / Geospatial",
+      "grades": [
+        {
+          "grade": "Land Surveyor II, KeRRA Grade 8",
+          "job_group_or_csg": "KeRRA Grade 8",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Land Surveying, Geospatial Engineering, Geomatic Engineering, Geomatic Engineering and Geospatial Information Systems, Technology in Survey or equivalent qualification from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for Bachelor's Degree holders; works under guidance and supervision of a senior officer",
+            "Carries out cadastral, geodetic and mapping surveys and topographical surveys",
+            "Undertakes computations and adjustments of triangulation and traversing methods",
+            "Prepares land acquisition drawings and schedules"
+          ],
+          "progression_to": "Deputy Director Land Survey, KeRRA Grade 3",
+          "salary": null,
+          "evidence": {
+            "page": 89,
+            "snippet": "Bachelor's degree in any of the following disciplines: - Land Surveying, Geospatial Engineering; Geomatic Engineering; Geomatic Engineering and Geospatial Information Systems"
+          }
+        },
+        {
+          "grade": "Deputy Director Land Survey, KeRRA Grade 3",
+          "job_group_or_csg": "KeRRA Grade 3",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of fifteen (15) years' relevant work experience, three (3) of which should have been at the grade of Assistant Director, Land Survey or in a comparable position",
+            "Bachelor's degree in Land Surveying, Geospatial Engineering, Geomatic Engineering, Geomatic Engineering and Geospatial Information Systems, Technology in Survey, or a Bachelor's Degree in Surveying and Photogrammetry or equivalent",
+            "Master's Degree in a relevant field from a university recognized in Kenya",
+            "Full membership of the Institution of Surveyors of Kenya (ISK), Geospatial Discipline",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "15 years relevant work experience, 3 at Assistant Director, Land Survey",
+          "professional_body": "Institution of Surveyors of Kenya (ISK) - Geospatial Discipline",
+          "duties": [
+            "Coordinates development and review of policies, plans and strategies on surveying, GIS and mapping",
+            "Oversees surveying and maintenance of road reserve boundaries",
+            "Coordinates final survey for acquired road reserves and land acquisition of new road corridors",
+            "Overseeing monitoring and evaluating the survey and mapping activities"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "Cumulative service period of fifteen (15) years' relevant work experience three (3) of which should have been at the grade of Assistant Director, Land Survey or in a comparable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Research and Innovation",
+      "sector": "Research",
+      "grades": [
+        {
+          "grade": "Deputy Director Research and Innovation, KeRRA Grade 3",
+          "job_group_or_csg": "KeRRA Grade 3",
+          "rank": 1,
+          "entry_requirements": [
+            "Cumulative service period of fifteen (15) years relevant work, three (3) of which should have been at the grade of Assistant Director or in a comparable position",
+            "Bachelor's Degree in Civil Engineering or its equivalent from a recognized institution",
+            "Master's Degree in Civil Engineering, Project Management, Construction Management, Public Policy, Public Administration, Business Administration, Monitoring and Evaluation, Environmental Management, or its equivalent",
+            "Professional qualification and membership to Engineers Board of Kenya (EBK)",
+            "Valid Annual Practicing License from EBK",
+            "Membership to the Institution of Engineers of Kenya (IEK)",
+            "Leadership Course lasting not less than four (4) weeks",
+            "Proficiency in computer applications"
+          ],
+          "experience": "15 years relevant work, 3 at Assistant Director",
+          "professional_body": "Engineers Board of Kenya (EBK); Institution of Engineers of Kenya (IEK)",
+          "duties": [
+            "Develops and implements KeRRA's Research and Innovation Strategy",
+            "Plans, coordinates and supervises applied research studies, pilot projects and innovation initiatives",
+            "Facilitates integration of research findings into road design manuals, guidelines and specifications",
+            "Establishes and manages research databases, repositories and knowledge management systems"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 18,
+            "snippet": "Cumulative service period of fifteen (15) years relevant work three (3) of which should have been at the grade of Assistant Director of in a comparable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Knowledge Management",
+      "sector": "Information / Knowledge Management",
+      "grades": [
+        {
+          "grade": "Senior Knowledge Management Officer, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 1,
+          "entry_requirements": [
+            "Cumulative service period of six (6) years relevant work experience, three (3) years of which should have been as Knowledge Management Officer I or in a comparable position",
+            "Bachelor's Degree in Information Science, Archives and Information Studies, Civil Engineering and Social Sciences or related field from a recognized institution",
+            "Certificate in knowledge management related course from a recognized institution where applicable",
+            "Membership to a relevant professional body and in good standing where applicable",
+            "Proficiency in computer application skills"
+          ],
+          "experience": "6 years relevant work experience, 3 as Knowledge Management Officer I",
+          "professional_body": null,
+          "duties": [
+            "Deployed in knowledge codification, knowledge transfer and sharing, and knowledge synthesis and translation",
+            "Implements Knowledge Management strategies, standards, guidelines and procedures",
+            "Coordinates and manages uploading of content for the KERRA knowledge management webpage and intranet",
+            "Supports evidence synthesis through policy impact analysis, meta-analysis, systematic, scoping and rapid reviews"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 73,
+            "snippet": "Cumulative service period of six (6) years relevant work experience, three (3) years of which should have been as Knowledge Management Officer I or in a comparable position."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Library",
+      "sector": "Library / Information Services",
+      "grades": [
+        {
+          "grade": "Principal Library Assistant, KeRRA Grade 5",
+          "job_group_or_csg": "KeRRA Grade 5",
+          "rank": 1,
+          "entry_requirements": [
+            "At least twelve (12) years relevant work experience, three (3) years of which should have been as Senior Library Assistant or in a comparable position",
+            "Diploma in Library, Information Studies or relevant equivalent qualifications from a recognized institution",
+            "Proficiency in computer application skills",
+            "Supervisory course lasting not less than two (2) weeks",
+            "Demonstrated professional competency and ability in work performance and results"
+          ],
+          "experience": "At least 12 years relevant work experience, 3 as Senior Library Assistant",
+          "professional_body": null,
+          "duties": [
+            "Provides advice to staff and students on library facilities",
+            "Coordinates circulation services and registers library users",
+            "Digitizing information resources and coordinating cataloging and classification",
+            "Provides indexing and abstracting of information resources"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 74,
+            "snippet": "At least twelve (12) years relevant work experience, three (3) years of which should have been as Senior Library Assistant or in a comparable position"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Records and Information Management",
+      "sector": "Records Management",
+      "grades": [
+        {
+          "grade": "Assistant Records and Information Management Officer III, KeRRA Grade 9",
+          "job_group_or_csg": "KeRRA Grade 9",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Records and Information Management, Library and Information Sciences, Business Information Technology, Information Studies, or equivalent qualifications from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for Diploma holders; works under the supervision of a designated officer",
+            "Receives, opens, sorts and dispatches mails",
+            "Maintains registers for incoming and outgoing mails and ensures security of files and documents",
+            "Responsible for archival and safe keeping of all documents"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 91,
+            "snippet": "Diploma in any of the following fields: Records and Information Management, Library and Information Sciences, Business Information Technology, Information Studies"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Customer Care",
+      "sector": "Customer Service",
+      "grades": [
+        {
+          "grade": "Customer Care Assistant I, KeRRA Grade 7",
+          "job_group_or_csg": "KeRRA Grade 7",
+          "rank": 1,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years' relevant work experience, three (3) years of which should have been in the grade of Customer Care Assistant II or in a comparable position",
+            "Diploma in Communication, Public Relations, Customer Care, Hospitality Management, Business Administration, Business Management, Secretarial Management or its equivalent from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Customer Care Assistant II",
+          "professional_body": null,
+          "duties": [
+            "Guides and ushers clients and visitors; registers, issues and maintains visitors passes",
+            "Provides general feedback to customer inquiries and follows through on enquiries",
+            "Receives and directs telephone calls and coordinates reception activities",
+            "Forwards customer care feedback to the Senior or Principal Customer Care Assistant"
+          ],
+          "progression_to": "Senior Customer Care Assistant, KeRRA Grade 6",
+          "salary": null,
+          "evidence": {
+            "page": 101,
+            "snippet": "Cumulative service period of nine (9) years' relevant work experience, three (3) years of which should have been in the grade of Customer Care Assistant II or in a comparable position"
+          }
+        },
+        {
+          "grade": "Senior Customer Care Assistant, KeRRA Grade 6",
+          "job_group_or_csg": "KeRRA Grade 6",
+          "rank": 2,
+          "entry_requirements": [
+            "Cumulative service period of nine (9) years' relevant work experience, three (3) of which should have been in the grade of Customer Care Assistant I or equivalent",
+            "Diploma in Communication, Public Relations, Customer Care, Hospitality Management, Business Administration, Business Management, Secretarial Management or its equivalent from an institution recognized in Kenya",
+            "Membership to a relevant professional body and in good standing where applicable",
+            "Proficiency in computer applications"
+          ],
+          "experience": "9 years relevant work experience, 3 at Customer Care Assistant I",
+          "professional_body": null,
+          "duties": [
+            "Guides and ushers clients and visitors; maintains customer records and data",
+            "Resolves matters arising from the Authority's stakeholders within the customer care unit",
+            "Maintains functional office telephone lines and coordinates reception activities",
+            "Prepares annual training needs for the Customer Care Unit and evaluates visitors' data"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 100,
+            "snippet": "Cumulative service period of nine (9) years' relevant work experience, three (3) of which should have been in the grade of Customer Care Assistant I or equivalent"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Driver",
+      "sector": "Transport",
+      "grades": [
+        {
+          "grade": "Driver III, KeRRA Grade 11",
+          "job_group_or_csg": "KeRRA Grade 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenya Certificate of Secondary Education mean grade D (plain) or its equivalent qualification",
+            "A valid driving license free from any current endorsement(s) for class(es) of vehicle(s) required to drive",
+            "First-Aid Certificate Course lasting not less than one (1) week at St. John Ambulance or Kenya Institute of Highway and Building Technology (KIHBT) or other recognized institution",
+            "Certificate of Occupational Trade Test III for Drivers",
+            "Defensive Driving certificate from a recognized institution",
+            "At least two (2) years driving experience",
+            "Proficiency in computer applications"
+          ],
+          "experience": "At least 2 years driving experience",
+          "professional_body": null,
+          "duties": [
+            "Entry grade into this cadre; works under the guidance of a designated officer",
+            "Drives a motor vehicle as authorized and carries out routine checks on vehicle systems",
+            "Maintains work tickets for vehicles assigned and ensures security and safety of the vehicle",
+            "Reports accidents promptly and keeps up-to-date insurance documents"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 97,
+            "snippet": "Kenya Certificate of Secondary Education mean grade D (plain) or its equivalent qualification ... (vii) At least two (2) years driving experience"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "This document is a recruitment advert (indent), not an approved scheme of service or career progression guideline; positions were advertised with references KeRRA/xx/2025 and applications closed on 13 January 2026 (the '2024' in the file name does not match the content). Positions at Grades 1-2 are three-year contracts; Grade 3 and above are permanent and pensionable. The vacancy tables list 18 posts at Grades 1-3 (293 vacancies total with the Grades 4-12 table of 290). Several grades advertised in the short-version tables have no published job specification in the long version, including Assistant Director - Internal Audit (Grade 4), Principal Public Affairs and Communication (Grade 5), Planning Officer II/I (ERM) Grade 8/7, HRM&D Officer Grade 8/7 intermediate grades (I), Engineer intermediate grades, ICT Officer intermediate grades, Legal Officer I, Accountant I, Office Administrator intermediate grades, Engineering Technician II, and Supply Chain Management Assistant I - intermediate grades are inferred from progression requirements that name them (e.g. 'three years at the grade of Accountant I'). Grade ladders above are reconstructed by grouping the 61 numbered job specifications by function; within one grade two specializations (e.g. Principal ICT Officer) are parallel, not sequential. The numbered specification list contains a duplicate: item 41 and item 58 are both 'Internal Auditor II, KeRRA Grade 8' with identical content. OCR/typographic artifacts include 'OFFCIER', 'Pproviding', 'rreceipt', 'comprable', 's Diploma' (missing 'a'), and numbering restarts inside requirement lists. Chapter Six clearance documents required before offer: Tax Compliance Certificate (KRA), HELB clearance, DCI Certificate of Good Conduct, EACC Self-Declaration, and CRB clearance certificate."
+}

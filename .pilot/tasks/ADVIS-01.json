@@ -1,0 +1,14 @@
+{
+  "id": "ADVIS-01",
+  "title": "Advisory resource base",
+  "branch": "feat/ADVIS-01-advisory-resource-base",
+  "status": "in_progress",
+  "register": "PLAN.md",
+  "evidence": "docs/advisory-resources.md",
+  "remaining": [
+    "Wire advisory data into APIs, search or models.",
+    "Confirm reuse terms in writing with KEMI and KLMIS.",
+    "Get owner decision on BrighterMonday rows and MyJobMag bulk reuse.",
+    "Fetch Research Scientists CPG and Public Works 2017 PDFs; extract Medical Officers 2016 JSON."
+  ]
+}

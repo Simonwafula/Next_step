@@ -1,0 +1,591 @@
+{
+  "doc_id": "nursing_career_guidelines_2025",
+  "source_file": "/tmp/opencode/schemes/nursing_personnel_career_guidelines_2025.pdf",
+  "title": "Career Guidelines for Nursing Personnel",
+  "issuer": "Ministry of Health, State Department for Medical Services; approved by the Public Service Commission, March 2025",
+  "year": 2025,
+  "category": "career_guideline",
+  "page_count": 39,
+  "summary": "Career Guidelines for Nursing Personnel approved by the Public Service Commission in March 2025 for the National Government. It establishes five cadres with Civil Service Grade (CSG) numbering: four grades of Enrolled Nurses, five grades of Registered Nurses, five grades of Nursing Officers, four grades of Registered Nurse Specialists and three grades of Nursing Specialists, with job specifications and advancement requirements per grade.",
+  "cadres": [
+    {
+      "name": "Enrolled Nurse",
+      "sector": "Health (National Government)",
+      "grades": [
+        {
+          "grade": "Enrolled Nurse II",
+          "job_group_or_csg": "CSG 12",
+          "rank": 1,
+          "entry_requirements": [
+            "Certificate in any of the listed disciplines (Kenya Enrolled Nursing, Kenya Enrolled Community Health Nursing, Kenya Enrolled Midwifery, Kenya Enrolled Psychiatric Nursing, Enrolled Nursing/Midwifery) or its equivalent from a recognized institution",
+            "Enrolment Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Entry and training grade; works under guidance and supervision of a senior officer",
+            "Assessing, diagnosing, planning, implementing and evaluating nursing, midwifery and clinical interventions",
+            "Treating minor ailments; processing patients for admission"
+          ],
+          "progression_to": "Enrolled Nurse I, CSG 11",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 14,
+            "snippet": "I. ENROLLED NURSE II, CSG 12"
+          }
+        },
+        {
+          "grade": "Enrolled Nurse I",
+          "job_group_or_csg": "CSG 11",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for a minimum period of three (3) years in the grade of Enrolled Nurse II or comparable position",
+            "Certificate in any of the listed disciplines (Kenya Enrolled Nursing, Kenya Enrolled Community Health Nursing, Kenya Enrolled Midwifery, Kenya Enrolled Psychiatric Nursing, Enrolled Nursing/Midwifery) or its equivalent from a recognized institution",
+            "Enrolment Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Enrolled Nurse II",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Facilitating patients' admission; carrying out minor surgical procedures",
+            "Preparing appropriate discharge plan for patients"
+          ],
+          "progression_to": "Senior Enrolled Nurse II, CSG 10",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 15,
+            "snippet": "II.   ENROLLED NURSE I, CSG 11"
+          }
+        },
+        {
+          "grade": "Senior Enrolled Nurse II",
+          "job_group_or_csg": "CSG 10",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of six (6) years, three (3) of which in the grade of Enrolled Nurse I or comparable position",
+            "Certificate in any of the listed disciplines (Kenya Enrolled Nursing, Kenya Enrolled Community Health Nursing, Kenya Enrolled Midwifery, Kenya Enrolled Psychiatric Nursing, Enrolled Nursing/Midwifery) or its equivalent from a recognized institution",
+            "Enrolment Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 6 years, 3 of which in Enrolled Nurse I",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Establishing measures on safe custody of patients'/clients' records",
+            "Reviewing patients discharge plans"
+          ],
+          "progression_to": "Senior Enrolled Nurse I, CSG 9",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 15,
+            "snippet": "III.   SENIOR ENROLLED NURSE II, CSG 10"
+          }
+        },
+        {
+          "grade": "Senior Enrolled Nurse I",
+          "job_group_or_csg": "CSG 9",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for a cumulative period of nine (9) years, three (3) of which in the grade of Senior Enrolled Nurse II or comparable position",
+            "Certificate in any of the listed disciplines (Kenya Enrolled Nursing, Kenya Enrolled Community Health Nursing, Kenya Enrolled Midwifery, Kenya Enrolled Psychiatric Nursing, Enrolled Nursing/Midwifery) or its equivalent from a recognized institution",
+            "Certificate of registration by the Nursing Council of Kenya",
+            "Enrolment Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 9 years, 3 of which in Senior Enrolled Nurse II",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Building capacity and mentorship of nursing and midwifery students",
+            "Preparing patients discharge reports based on the plans"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 17,
+            "snippet": "IV.  SENIOR ENROLLED NURSE I, CSG 9"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registered Nurse",
+      "sector": "Health (National Government)",
+      "grades": [
+        {
+          "grade": "Registered Nurse II",
+          "job_group_or_csg": "CSG 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing and Midwifery, Kenya Registered Nursing, Mental Health and Psychiatry) or its equivalent from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Entry and training grade; works under guidance of a senior officer",
+            "Diagnosing common health conditions, prescribing and administering treatment",
+            "Collaborating with relevant stakeholders in the implementation of the Primary Healthcare Networks (PCN)"
+          ],
+          "progression_to": "Registered Nurse I, CSG 10",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 18,
+            "snippet": "I. REGISTERED NURSE II, CSG 11"
+          }
+        },
+        {
+          "grade": "Registered Nurse I",
+          "job_group_or_csg": "CSG 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for a minimum period of three (3) years in the grade of Registered Nurse II or comparable position",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing and Midwifery, Kenya Registered Nursing, Mental Health and Psychiatry) or its equivalent from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Registered Nurse II",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Conducting individual and community health assessment and providing various interventions",
+            "Implementing recommendations from research findings for improvement of care"
+          ],
+          "progression_to": "Senior Registered Nurse, CSG 9",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 19,
+            "snippet": "II. REGISTERED NURSE I, CSG 10"
+          }
+        },
+        {
+          "grade": "Senior Registered Nurse",
+          "job_group_or_csg": "CSG 9",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of six (6) years, three (3) of which in the grade of Registered Nurse I or comparable position",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing and Midwifery, Kenya Registered Nursing, Mental Health and Psychiatry) or its equivalent from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 6 years, 3 of which in Registered Nurse I",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Analyzing and reviewing data from different service delivery points",
+            "Facilitating patients' transfers and referrals"
+          ],
+          "progression_to": "Principal Registered Nurse, CSG 8",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 20,
+            "snippet": "III. SENIOR REGISTERED NURSE, CSG 9"
+          }
+        },
+        {
+          "grade": "Principal Registered Nurse",
+          "job_group_or_csg": "CSG 8",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for a cumulative period of nine (9) years, three (3) of which in the grade of Senior Registered Nurse or comparable position",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing and Midwifery, Kenya Registered Nursing, Mental Health and Psychiatry) or its equivalent from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 9 years, 3 of which in Senior Registered Nurse",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Implementing policies, strategies, standards, guidelines, protocols and programs",
+            "Undertaking research and innovation to support evidence-based practice",
+            "Designing health education and counseling interventions"
+          ],
+          "progression_to": "Senior Principal Registered Nurse, CSG 7",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 21,
+            "snippet": "IV. PRINCIPAL REGISTERED NURSE, CSG 8"
+          }
+        },
+        {
+          "grade": "Senior Principal Registered Nurse",
+          "job_group_or_csg": "CSG 7",
+          "rank": 5,
+          "entry_requirements": [
+            "Served for a cumulative period of twelve (12) years, three (3) of which in the grade of Principal Registered Nurse or comparable position",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing and Midwifery, Kenya Registered Nursing, Mental Health and Psychiatry) or its equivalent from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 12 years, 3 of which in Principal Registered Nurse",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Managing health service delivery facilities",
+            "Planning and coordinating acquisition of medical supplies and equipment",
+            "Coordinating preparation of reports on nursing and midwifery healthcare services"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 22,
+            "snippet": "V. SENIOR PRINCIPAL REGISTERED NURSE, CSG 7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nursing Officer",
+      "sector": "Health (National Government)",
+      "grades": [
+        {
+          "grade": "Nursing Officer",
+          "job_group_or_csg": "CSG 9",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in Nursing from a recognized institution, OR Bachelor's Degree in Midwifery or its equivalent qualification with Diploma in Nursing from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Entry and training grade; works under guidance of a senior officer",
+            "Implementing and evaluating nursing and midwifery care models/pathways for individual clients, families and communities",
+            "Performing point of care tests and investigations; managing health service delivery facilities"
+          ],
+          "progression_to": "Principal Nursing Officer, CSG 8",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 24,
+            "snippet": "I. NURSING OFFICER, CSG 9"
+          }
+        },
+        {
+          "grade": "Principal Nursing Officer",
+          "job_group_or_csg": "CSG 8",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for a minimum period of three (3) years at the grade of Nursing Officer or comparable position",
+            "Bachelor's Degree in Nursing from a recognized institution, OR Bachelor's Degree in Midwifery or its equivalent qualification with Diploma in Nursing from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Demonstrated merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in Nursing Officer",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Coordinating the implementation of health risk assessment and providing evidence-based interventions",
+            "Training and mentoring students and practicing nurses and midwives",
+            "Managing health facilities"
+          ],
+          "progression_to": "Assistant Director, Nursing Services, CSG 7",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 25,
+            "snippet": "II. PRINCIPAL NURSING OFFICER, CSG 8"
+          }
+        },
+        {
+          "grade": "Assistant Director, Nursing Services",
+          "job_group_or_csg": "CSG 7",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of nine (9) years, three (3) of which at the grade of Principal Nursing Officer or comparable position",
+            "Bachelor's Degree in Nursing from a recognized institution, OR Bachelor's Degree in Midwifery or its equivalent qualification with Diploma in Nursing from a recognized institution",
+            "Master's Degree in any of the listed disciplines (Nursing, Midwifery, Medical Surgical Nursing, Pediatric Nursing, Critical Care Nursing, Oncology and Palliative Care Nursing, Forensic Nursing, Community/Public Health Nursing, Nursing Education, Nursing Management and Leadership, Mental Health, Geriatric Nursing) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Certificate in Management Course lasting for not less than four (4) weeks from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 9 years, 3 of which in Principal Nursing Officer",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Developing, implementing and reviewing policies, standards, guidelines and protocols in the provision of nursing and midwifery services",
+            "Advising the Health/Hospital Management Team (HMT) on matters relating to Nursing and midwifery Services",
+            "Preparing strategic/annual work plans in a health facility"
+          ],
+          "progression_to": "Deputy Director, Nursing Services, CSG 6",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 26,
+            "snippet": "III. ASSISTANT DIRECTOR, NURSING SERVICES, CSG 7"
+          }
+        },
+        {
+          "grade": "Deputy Director, Nursing Services",
+          "job_group_or_csg": "CSG 6",
+          "rank": 4,
+          "entry_requirements": [
+            "Served for a cumulative period of fifteen (15) years, three (3) of which at the grade of Assistant Director, Nursing Services or comparable position",
+            "Bachelor's Degree in Nursing from a recognized institution, OR Bachelor's Degree in Midwifery or its equivalent qualification with Diploma in Nursing from a recognized institution",
+            "Master's Degree in any of the listed disciplines (Nursing, Midwifery, Medical Surgical Nursing, Pediatric Nursing, Critical Care Nursing, Oncology and Palliative Care Nursing, Forensic Nursing, Community/Public Health Nursing, Nursing Education, Nursing Management and Leadership, Mental Health, Geriatric Nursing) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Certificate in Leadership Course lasting not less than four (4) weeks from a recognized institution",
+            "Demonstrated managerial, administrative and professional competencies in work performance and results"
+          ],
+          "experience": "Cumulative 15 years, 3 of which in Assistant Director, Nursing Services",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Overseeing the implementation and review of policies, strategies, legislations, guidelines, frameworks, norms, tools, regulations, plans and standards on nursing and midwifery",
+            "Coordinating the undertaking of health surveys, research and innovation on nursing and midwifery",
+            "Coordinating quality of care assessment for nursing and midwifery services"
+          ],
+          "progression_to": "Director, Nursing Services, CSG 5",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 27,
+            "snippet": "IV. DEPUTY DIRECTOR, NURSING SERVICES, CSG"
+          }
+        },
+        {
+          "grade": "Director, Nursing Services",
+          "job_group_or_csg": "CSG 5",
+          "rank": 5,
+          "entry_requirements": [
+            "Served for a minimum period of fifteen (15) years, three (3) of which at the grade of Deputy Director, Nursing Services or comparable position",
+            "Bachelor's Degree in Nursing from a recognized institution, OR Bachelor's Degree in Midwifery or its equivalent qualification with Diploma in Nursing from a recognized institution",
+            "Master's Degree in any of the listed disciplines (Nursing, Midwifery, Medical Surgical Nursing, Pediatric Nursing, Critical Care Nursing, Oncology and Palliative Care Nursing, Forensic Nursing, Community/Public Health Nursing, Nursing Education, Nursing Management and Leadership, Mental Health, Geriatric Nursing) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Certificate in Leadership Course lasting not less than four (4) weeks from a recognized institution",
+            "Fulfilled the requirements of Chapter Six of the Constitution",
+            "Demonstrated managerial, administrative and professional competencies in work performance and results",
+            "Exhibited a thorough understanding of national goals, policies, objectives and ability to relate them to proper management of nursing and midwifery services"
+          ],
+          "experience": "15 years, 3 of which in Deputy Director, Nursing Services",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Overseeing the development, implementation and review of policies, strategies, legislations, standards and guidelines on nursing and midwifery",
+            "Spearheading the undertaking of health surveys, research and innovation on nursing and midwifery",
+            "Overseeing training, mentorship, deployment and management of nursing and midwifery personnel"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 29,
+            "snippet": "V. DIRECTOR, NURSING SERVICES, CSG 5"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registered Nurse Specialist",
+      "sector": "Health (National Government)",
+      "grades": [
+        {
+          "grade": "Registered Nurse Specialist (entry grade, titled 'Registered Nurse Specialist I, CSG 10' in section 3.4 and 'Registered Nurse Specialist II, CSG 10' in the grading structure)",
+          "job_group_or_csg": "CSG 10",
+          "rank": 1,
+          "entry_requirements": [
+            "Served for a minimum period of three (3) years in the grade of Registered Nurse II or comparable position",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing and Midwifery, Kenya Registered Nursing, Mental Health and Psychiatry) or its equivalent from a recognized institution",
+            "Higher Diploma in any of the listed Nursing disciplines (Critical Care, Nephrology, Oncology, Psychiatry, Accident & Emergency, Perioperative, Paediatric Critical Care Nursing, Anaesthesia, Reproductive Health, Neonatal, Ophthalmic, Family Health, Geriatric, Pediatrics, Palliative) or its equivalent from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications"
+          ],
+          "experience": "3 years in Registered Nurse II",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Providing specialized promotive, preventive, diagnostic, curative and rehabilitative nursing and midwifery services",
+            "Prescribing and performing selected medical surgical procedures as per area of specialization",
+            "Performing and interpreting selected laboratory and diagnostic findings for clinical decision"
+          ],
+          "progression_to": "Senior Registered Nurse Specialist, CSG 9",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 31,
+            "snippet": "I. REGISTERED NURSE SPECIALIST I, CSG 10 (NATIONAL GOVERNMENT)"
+          }
+        },
+        {
+          "grade": "Senior Registered Nurse Specialist",
+          "job_group_or_csg": "CSG 9",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for a minimum period of three (3) years in the grade of Registered Nurse Specialist I or comparable position",
+            "Diploma in any of the listed disciplines (Kenya Registered Community Health Nursing, Kenya Registered Nursing, Kenya Registered Midwifery, Kenya Registered Nursing and Midwifery, Kenya Registered Nursing, Mental Health and Psychiatry) or its equivalent from a recognized institution",
+            "Higher Diploma in any of the listed Nursing disciplines (Critical Care, Nephrology, Oncology, Psychiatry, Accident & Emergency, Perioperative, Paediatric Critical Care Nursing, Anaesthesia, Reproductive Health, Neonatal, Ophthalmic, Family Health, Geriatric, Pediatrics, Palliative) or its equivalent from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications"
+          ],
+          "experience": "3 years in Registered Nurse Specialist I",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Carrying out and interpreting selected laboratory and diagnostic findings for clinical decision",
+            "Carrying out monitoring and evaluation of specialized nursing and midwifery care processes and procedures"
+          ],
+          "progression_to": "Principal Registered Nurse Specialist, CSG 8 (grade listed in the structure; no job specification found in the document)",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 32,
+            "snippet": "II. SENIOR REGISTERED NURSE SPECIALIST, CSG 9"
+          }
+        },
+        {
+          "grade": "Senior Principal Registered Nurse Specialist",
+          "job_group_or_csg": "CSG 7",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of twelve (12) years, three (3) of which in the grade of Principal Registered Nurse Specialist or comparable position",
+            "Higher Diploma in any of the listed Nursing disciplines (Critical Care, Nephrology, Oncology, Psychiatry, Accident & Emergency, Perioperative, Paediatric Critical Care Nursing, Anaesthesia, Reproductive Health, Neonatal, Ophthalmic, Family Health, Geriatric, Pediatrics, Palliative) or its equivalent from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 12 years, 3 of which in Principal Registered Nurse Specialist",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Coordinating emergency services to patients who require specialized care",
+            "Validating data and preparing reports to inform ethical decision making",
+            "Generating reports on best practices in area of specialization"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 33,
+            "snippet": "VI. SENIOR PRINCIPAL REGISTERED NURSE SPECIALIST, CSG 7"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Nursing Specialist",
+      "sector": "Health (National Government)",
+      "grades": [
+        {
+          "grade": "Nursing Specialist",
+          "job_group_or_csg": "CSG 7",
+          "rank": 1,
+          "entry_requirements": [
+            "Served for a cumulative period of six (6) years in the public or private sector",
+            "Bachelor's Degree in Nursing from a recognized institution, OR Bachelor's Degree in Midwifery or its equivalent qualification with Diploma in Nursing from a recognized institution",
+            "Master's Degree in any of the listed disciplines (Medical Surgical Nursing, Pediatric Nursing, Critical Care Nursing, Oncology and Palliative Care Nursing, Forensic Nursing, Community/Public Health Nursing, Nursing Education, Nursing Management and Leadership, Mental Health, Geriatric Nursing, Reproductive Health, Neonatal or any other health related specialty) from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 6 years",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Performing advanced clinical procedures and interventions",
+            "Conducting specialist clinics; reviewing morbidity and mortality cases",
+            "Providing specialized care during emergency and disaster"
+          ],
+          "progression_to": "Senior Nursing Specialist, CSG 6",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 34,
+            "snippet": "I. NURSING SPECIALIST, CSG 7"
+          }
+        },
+        {
+          "grade": "Senior Nursing Specialist",
+          "job_group_or_csg": "CSG 6",
+          "rank": 2,
+          "entry_requirements": [
+            "Served for a cumulative period of twelve (12) years, three (3) of which at the grade of Nursing Specialist or comparable position",
+            "Bachelor's Degree in Nursing from a recognized institution, OR Bachelor's Degree in Midwifery or its equivalent qualification with Diploma in Nursing from a recognized institution",
+            "Master's Degree in any of the listed health-related specialty disciplines from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Certificate in Leadership Course lasting not less than four (4) weeks from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 12 years, 3 of which in Nursing Specialist",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Coordinating admission, management, discharge and follow-up of patients",
+            "Facilitating review of morbidity and mortality cases",
+            "Coordinating provision of specialized care during emergency and disaster"
+          ],
+          "progression_to": "Principal Nursing Specialist, CSG 5",
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 36,
+            "snippet": "II. SENIOR NURSING SPECIALIST, CSG"
+          }
+        },
+        {
+          "grade": "Principal Nursing Specialist",
+          "job_group_or_csg": "CSG 5",
+          "rank": 3,
+          "entry_requirements": [
+            "Served for a cumulative period of fifteen (15) years, three (3) of which at the grade of Senior Nursing Specialist or comparable position",
+            "Bachelor's Degree in Nursing from a recognized institution, OR Bachelor's Degree in Midwifery or its equivalent qualification with Diploma in Nursing from a recognized institution",
+            "Master's Degree in any of the listed health-related specialty disciplines from a recognized institution",
+            "Registration Certificate issued by the Nursing Council of Kenya",
+            "Valid practicing license from the Nursing Council of Kenya",
+            "Proficiency in computer applications",
+            "Certificate in Leadership Course lasting not less than four (4) weeks from a recognized institution",
+            "Fulfilled the requirements of Chapter Six of the Constitution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative 15 years, 3 of which in Senior Nursing Specialist",
+          "professional_body": "Nursing Council of Kenya",
+          "duties": [
+            "Coordinating development, implementation and review of policies, strategies, standards, guidelines and protocols on nursing services",
+            "Providing lead in the review and audit of morbidity and mortality cases",
+            "Spearheading provision of specialized care during emergency and disaster"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "sector": "Health (National Government)",
+          "evidence": {
+            "page": 37,
+            "snippet": "IV.  PRINCIPAL NURSING SPECIALIST, CSG"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Approved March 2025. The grading structure (section 2.2) lists Registered Nurse Specialists as RNS II CSG 10, RNS I CSG 9, Senior RNS CSG 8 and Principal RNS CSG 7, while the conversion table lists RNS I CSG 10, Senior RNS CSG 9, Principal RNS CSG 8 and Senior Principal RNS CSG 7; section 3.4 provides specifications only for 'Registered Nurse Specialist I, CSG 10', 'Senior Registered Nurse Specialist, CSG 9' and 'Senior Principal Registered Nurse Specialist, CSG 7' (no specification was found for Principal Registered Nurse Specialist CSG 8). Section numbering within 3.4/3.5 is irregular (a 'VI.' appears between II and IV; Nursing Specialist ladder is numbered I, II, IV). No salary scales are stated. Appendix letters in the document are inconsistent (Enrolled Nurses Appendix A, Registered Nurses Appendix B/C, Nursing Officers Appendix C/E, RNS Appendix D/G, NS Appendix E/I)."
+}

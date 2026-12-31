@@ -1,0 +1,259 @@
+{
+  "doc_id": "ecde_teachers_scheme_2022",
+  "source_file": "/tmp/opencode/drive/by_content/2022_ECDE_Teachers_Scheme_County.pdf",
+  "title": "Scheme of Service for Early Childhood Development and Education (ECDE) Teachers for County Governments",
+  "issuer": "Council of Governors (with County Public Service Boards; technical working group incl. Ministry of Education, TSC, SRC, UNICEF Kenya)",
+  "year": 2021,
+  "category": "scheme_of_service",
+  "page_count": 25,
+  "summary": "Council of Governors scheme (copyright December 2021, adopted/distributed 2022) setting the career structure, job descriptions, entry requirements and promotion rules for ECDE teachers employed by county governments. It establishes three cadres: Assistant ECDE Teachers (Certificate level, 6 grades), ECDE Teachers (Diploma level, 6 grades) and Graduate ECDE Teachers (7 grades), with job groups F to R. Direct appointment is allowed at Assistant ECDE Teacher III/II, ECDE Teacher III and Graduate ECDE Teacher III. Deployment options at senior grades include S/COCECE Programme Officer and County Director of ECDE.",
+  "cadres": [
+    {
+      "name": "Assistant ECDE Teacher (Certificate Level)",
+      "sector": "Education (Early Childhood)",
+      "grades": [
+        {
+          "grade": "Assistant ECDE Teacher III",
+          "job_group_or_csg": "Job Group F",
+          "rank": 1,
+          "entry_requirements": ["KCSE minimum grade D+ (Plus) or KCE division IV at 'O' Level", "Certificate in Early Childhood Development Education offered by KNEC/Ministry of Education or its approved equivalent", "Registered by the Teachers Service Commission", "A Certificate in Computer Applications", "Certificate of Good Conduct from the National Police Service", "Valid medical report from a registered government health facility"],
+          "experience": null,
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Role modelling, guidance and counselling, mentoring and motivation of the learners", "Preparing reports", "Ensuring the safety and security of the learners", "Assist in organizing and facilitating play/learning activities for the learners", "Managing ECDE classes and keeping professional and administrative records", "Preparing and developing play/learning materials"],
+          "progression_to": "Assistant ECDE Teacher II",
+          "salary": null,
+          "evidence": {"page": 8, "snippet": "For Direct Appointment to this grade, the candidate must be in possession of:- i. Kenya Certificate of Secondary Education (KCSE) minimum grade D+ (Plus)... Certificate in Early Childhood Development Education offered by KNEC/Ministry of Education"}
+        },
+        {
+          "grade": "Assistant ECDE Teacher II",
+          "job_group_or_csg": "Job Group G",
+          "rank": 2,
+          "entry_requirements": ["Served in the grade of Assistant ECDE Teacher III, Job Group 'F' for at least three (3) years (for promotion)", "Certificate in Early Childhood Development and Education offered by KNEC/Ministry of Education or its approved equivalent", "Registered by the Teachers Service Commission", "A Certificate in Computer Applications", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Role modelling, guidance and counselling, mentoring and motivation of the learner", "Preparing reports", "Ensuring the safety and security of the learners", "Assist in designing, organizing and facilitating play/learning activities for learners", "Managing ECDE classes and keeping professional and administrative records"],
+          "progression_to": "Assistant ECDE Teacher I",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "b) Promotion For promotion to this grade, a teacher must:- i. Have served in the grade of Assistant ECDE Teacher III, Job Group 'F' for at least three (3) years"}
+        },
+        {
+          "grade": "Assistant ECDE Teacher I",
+          "job_group_or_csg": "Job Group H",
+          "rank": 3,
+          "entry_requirements": ["Served in the grade of Assistant ECDE Teacher II Job Group 'G' or a comparable or relevant position for at least three (3) years", "Certificate in Early Childhood Development and Education offered by KNEC/Ministry of Education or its approved equivalent", "A Certificate in Computer Applications", "Registered by the Teachers Service Commission", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Assist in designing, organizing and facilitating play/learning activities for learners", "Preparing and developing play/learning materials, schemes of work, lesson plans", "Enhancement of communication, pre-writing, pre-reading and number skills"],
+          "progression_to": "Senior Assistant ECDE Teacher III",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "i. Served in the grade of Assistant ECDE Teacher II Job Group 'G' or a comparable or relevant position for at least three (3) years"}
+        },
+        {
+          "grade": "Senior Assistant ECDE Teacher III",
+          "job_group_or_csg": "Job Group J",
+          "rank": 4,
+          "entry_requirements": ["Served in the grade of Assistant ECDE Teacher I Job Group 'H' or a comparable and relevant position for at least 3 years", "A Certificate in Early Childhood Development and Education", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Valid medical report", "Certificate of Good Conduct"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Initiating, coordinating and designing, organizing and facilitating play/learning activities for learners", "Organising community mobilization meeting to create awareness on ECDE programme", "Management of ECDE centres, maintenance of professional records", "Guiding on the nutritional requirements of the learners"],
+          "progression_to": "Senior Assistant ECDE Teacher II",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "For appointment to this grade, a candidate must have:- i. Served in the grade of Assistant ECDE Teacher I Job Group 'H' or a comparable and relevant position for at least3years"}
+        },
+        {
+          "grade": "Senior Assistant ECDE Teacher II",
+          "job_group_or_csg": "Job Group K",
+          "rank": 5,
+          "entry_requirements": ["Serve in the grade of Senior Assistant ECDE Teacher III Job Group 'J' or a comparable and relevant position for at least 3 years", "A Certificate in Early Childhood Development and Education offered by KNEC/Ministry of Education or its approved equivalent", "Registered by the Teachers Service Commission", "Must prove proficiency in Computer application"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Identifying, initiating, developing and facilitating play/learning activities and materials for both regular and learners with special needs", "Participating in curricula development panels, preparing schemes of work, lesson plans", "In charge of the centre as the administrator with a minimum of 50 children"],
+          "progression_to": "Senior Assistant ECDE Teacher I",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "i. Serve in the grade of Senior Assistant ECDE teacher III Job Group 'J' or a comparable and relevant position for at least3 years"}
+        },
+        {
+          "grade": "Senior Assistant ECDE Teacher I",
+          "job_group_or_csg": "Job Group L",
+          "rank": 6,
+          "entry_requirements": ["Serve in the grade of Senior Assistant ECDE Teacher II Job Group 'K' or a comparable and relevant position for at least 3 years", "A Certificate in Early Childhood Development and Education offered by KNEC/Ministry of Education or its approved equivalent", "Completed a supervisory course from a recognized government training institution", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Identifying, initiating, developing and facilitating play/learning activities and materials for all learners", "Assisting the school administration in liaising with the community in identification of learners with special needs", "Participating in curricula development panels", "In charge of the centre as the administrator with a minimum of 50 learners"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 11, "snippet": "i. Serve in the grade of Senior Assistant ECDE Teacher II Job Group 'K' or a comparable and relevant position for at least3 years; ... Completed a supervisory course from a recognized government training institution"}
+        }
+      ]
+    },
+    {
+      "name": "ECDE Teacher (Diploma Level)",
+      "sector": "Education (Early Childhood)",
+      "grades": [
+        {
+          "grade": "ECDE Teacher III",
+          "job_group_or_csg": "Job Group H",
+          "rank": 1,
+          "entry_requirements": ["KCSE minimum grade C (Plain), or its approved equivalent; OR", "KCSE minimum grade D+ (Plus) plus Certificate in ECDE offered by KNEC or Ministry of Education or its approved equivalent", "Diploma in Early Childhood Development and Education offered by KNEC or its approved equivalent", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": null,
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Role modelling, guidance and counselling, mentoring and motivation of the learners", "Preparing reports", "Designing, organizing and facilitating play/learning activities for learners", "Preparing and developing schemes of work, lesson plans and daily programmes of activities", "Participate in the mentorship of ECDE Teacher trainees on internship at the centre"],
+          "progression_to": "ECDE Teacher II",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "This is the entry grade for teachers with Diploma in Early Childhood Development and Education. ... iii. Diploma in Early Childhood Development and Education offered by KNEC or its approved equivalent"}
+        },
+        {
+          "grade": "ECDE Teacher II",
+          "job_group_or_csg": "Job Group J",
+          "rank": 2,
+          "entry_requirements": ["Served in the grade of ECDE Teacher III Job Group 'H' or a comparable and relevant position for at least 3 years", "Diploma in Early Childhood Development and Education offered by KNEC or its approved equivalent", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Facilitate learning", "Preparing reports", "Ensuring the safety and security of the learners"],
+          "progression_to": "ECDE Teacher I",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "i. Served in the grade of ECDE Teacher III Job Group 'H' or a comparable and relevant position for at least 3years"}
+        },
+        {
+          "grade": "ECDE Teacher I",
+          "job_group_or_csg": "Job Group K",
+          "rank": 3,
+          "entry_requirements": ["Served in the grade of ECDE Teacher II Job Group 'J' or a comparable and relevant position for at least 3 years", "Diploma in Early Childhood Development and Education offered by KNEC or its approved equivalent", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Facilitate learning", "Identifying learners with special needs and recommending necessary interventions", "Participating in curricula development panels", "Liaising with community, education fraternity, other government departments on ECDE related matters"],
+          "progression_to": "Senior ECDE Teacher III",
+          "salary": null,
+          "evidence": {"page": 13, "snippet": "i. Served in the grade of ECDE Teacher II Job Group \"J\"or a comparable and relevant position for atleast3 years"}
+        },
+        {
+          "grade": "Senior ECDE Teacher III",
+          "job_group_or_csg": "Job Group L",
+          "rank": 4,
+          "entry_requirements": ["Served in the grade of ECDE Teacher I Job Group 'K' or a comparable and relevant position for at least 3 years", "Diploma in Early Childhood Development and Education offered by KNEC or its approved equivalent", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Facilitate learning", "In charge of the centre as the administrator", "Professional mentoring and guidance to newly recruited ECDE Teachers"],
+          "progression_to": "Senior ECDE Teacher II",
+          "salary": null,
+          "evidence": {"page": 13, "snippet": "i. Served in the grade of ECDE Teacher I Job Group \"K\"or a comparable and relevant position for atleast3 years"}
+        },
+        {
+          "grade": "Senior ECDE Teacher II",
+          "job_group_or_csg": "Job Group M",
+          "rank": 5,
+          "entry_requirements": ["Served in the grade of Senior ECDE Teacher III Job Group 'L' or a comparable and relevant position for at least 3 years", "Diploma in Early Childhood Development and Education offered by KNEC or its approved equivalent", "A Certificate in supervisory management Course from a recognized government training institution", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Preparing materials for the induction of new ECDE Teachers", "May be deployed as Programme Officer in a Sub-County Centre for Early Childhood Education (S/COCECE): capacity-building of ECDE Teachers, procurement, welfare and discipline, resource centre care, ECDE data collection"],
+          "progression_to": "Senior ECDE Teacher I",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "i. Served in the grade of Senior ECDE Teacher III Job Group \"L\"or a comparable and relevant position for at least3 years; ... A Certificate in supervisory management Course from a recognized government training institution"}
+        },
+        {
+          "grade": "Senior ECDE Teacher I",
+          "job_group_or_csg": "Job Group N",
+          "rank": 6,
+          "entry_requirements": ["Served in the grade of Senior ECDE Teacher II Job Group 'M' or a comparable and relevant position for at least 3 years", "Diploma in Early Childhood Development and Education offered by KNEC or its approved equivalent", "A Certificate in supervisory management Course from a recognized government training institution", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Undertake action research on ECDE", "Develop standard data collection tools", "Supervise/compile data collection", "Inducting newly recruited ECDE Teachers at the ward/sub-county", "May be deployed as Programme Officer in a S/COCECE"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 15, "snippet": "i. Served in the grade of Senior ECDE Teacher II Job Group \"M\"or a comparable and relevant position for at least3 years; ... Undertake action research on ECDE"}
+        }
+      ]
+    },
+    {
+      "name": "Graduate ECDE Teacher",
+      "sector": "Education (Early Childhood)",
+      "grades": [
+        {
+          "grade": "Graduate ECDE Teacher III",
+          "job_group_or_csg": "Job Group K",
+          "rank": 1,
+          "entry_requirements": ["KCSE minimum grade C+ (Plus), or its approved equivalent; OR", "KCSE minimum grade C (Plain) plus Diploma in ECDE offered by KNEC or its approved equivalent; OR", "KCSE minimum grade D+ (plus) plus Certificate in ECDE plus Diploma in ECDE (both KNEC/approved)", "Degree in Early Childhood Development and Education offered by a recognized institution of higher learning", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report"],
+          "experience": null,
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Facilitate learning", "Developing and facilitating play/learning activities", "Assisting in planning the ECDE Centre programmes", "Conducting research on ECDE", "Mobilizing and sensitizing communities on the need for ECDE", "Assisting in the implementation of the ECDE policy"],
+          "progression_to": "Graduate ECDE Teacher II",
+          "salary": null,
+          "evidence": {"page": 16, "snippet": "This is the entry grade for graduate teachers in Early Childhood Development and Education. ... Degree in Early Childhood Development and Education offered by a recognized institution of higher learning"}
+        },
+        {
+          "grade": "Graduate ECDE Teacher II",
+          "job_group_or_csg": "Job Group L",
+          "rank": 2,
+          "entry_requirements": ["Served in the grade of Graduate ECDE Teacher III Job Group 'K' or a comparable and relevant position for at least 3 years", "Degree in Early Childhood Development and Education offered by a recognized institution of higher learning", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report", "Meet the requirements of Chapter Six of the Constitution of Kenya, 2010"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Class teaching", "Facilitate learning", "Participating in the training of ECDE trainees at the Ward/Sub-County", "Community mobilization, health & nutrition duties", "ECDE quality assurance duties"],
+          "progression_to": "Graduate ECDE Teacher I",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "i. Served in the grade of Graduate ECDE Teacher III Job Group \"K\"or a comparable and relevant position for at least3 years; ii. Degree in Early Childhood Development and Education offered by a recognized institution of higher learning"}
+        },
+        {
+          "grade": "Graduate ECDE Teacher I",
+          "job_group_or_csg": "Job Group M",
+          "rank": 3,
+          "entry_requirements": ["Served in the grade of Graduate ECDE Teacher II Job Group 'L' or a comparable and relevant position for at least 3 years (implied from the promotion ladder; the grade text continues duties without a visible promotion clause)"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Assisting in planning the ECDE Centre programmes", "Conducting research on ECDE", "ECDE Quality Assurance: standard assessments, ECDE teachers' appraisals, standard data collection tools, monitoring regulatory compliance", "Community mobilization, health & nutrition duties"],
+          "progression_to": "Principal Graduate ECDE Teacher II",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "iv) ECDE Quality Assurance In the area of ECDE Quality Assurance, a Graduate ECDE Teacher I is expected to perform the following duties: - i. Carry out standard assessments"}
+        },
+        {
+          "grade": "Principal Graduate ECDE Teacher II",
+          "job_group_or_csg": "Job Group N",
+          "rank": 4,
+          "entry_requirements": ["Served in the grade of Graduate ECDE Teacher II Job Group 'L' or a comparable and relevant position for at least 3 years (promotion clause printed under the preceding grade block)", "Degree in Early Childhood Development and Education offered by a recognized institution of higher learning", "A Certificate in Senior Management Course from a recognized government training institution", "Registered by the Teachers Service Commission", "A Certificate in Computer applications", "Certificate of Good Conduct", "Valid medical report", "Meet the requirements of Chapter Six of the Constitution of Kenya, 2010"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Planning and coordinating standard assessments in ECDE centres", "Organizing ECDE Teachers' bi-annual appraisals in the Ward/Sub-County", "Design, develop and implement standard tools for ECDE data collection", "Monitor and evaluate ECDE programmes", "May be deployed at S/COCECE in ECDE Programmes, Curriculum Implementation, Community Mobilization, Health & Nutrition, Quality Assurance"],
+          "progression_to": "Principal Graduate ECDE Teacher I/Assistant Director",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "4. Principal Graduate ECDE Teacher II Job Group 'N' a) Duties and Responsibilities i. Class teaching; ii. Facilitate learning;"}
+        },
+        {
+          "grade": "Principal Graduate ECDE Teacher I/Assistant Director",
+          "job_group_or_csg": "Job Group P",
+          "rank": 5,
+          "entry_requirements": ["Served in the grade of Graduate ECDE Teacher I Job Group 'M' or a comparable and relevant position for at least 3 years (promotion clause printed under the preceding grade block)", "Degree in Early Childhood Development and Education offered by a recognized institution of higher learning", "A Certificate in Senior Management Course from a recognized government training institution", "Registered by the Teachers Service Commission", "Meet the requirements of Chapter Six of the Constitution of Kenya, 2010"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Coordinate Planning and implementation of ECDE Centre programmes", "Mentorship and counselling supervisory role over ECDE Teachers in the County", "Preparation and costing of annual work plans", "Effective management of the Sub-County Resource Centre for ECDE programmes", "May be deployed at County Headquarters as overall in charge of ECDE Programmes (including COCECE), Curriculum Implementation, Community Mobilization/Health & Nutrition, Quality Assurance"],
+          "progression_to": "Senior Principal Graduate ECDE Teacher/Deputy Director",
+          "salary": null,
+          "evidence": {"page": 21, "snippet": "5. Principal Graduate ECDE Teacher I/Assistant Director Job Group 'P' a) Duties and Responsibilities i. Class teaching; ii. Facilitate learning; iii. Coordinate Planning and implementation of ECDE Centre programmes"}
+        },
+        {
+          "grade": "Senior Principal Graduate ECDE Teacher/Deputy Director",
+          "job_group_or_csg": "Job Group Q",
+          "rank": 6,
+          "entry_requirements": ["Served in the grade of Principal Graduate ECDE Teacher I Job Group 'N' or a comparable and relevant position for at least 3 years", "Degree in Early Childhood Development Education offered by a recognized institution of higher learning", "A Masters of Education Degree in ECDE or any other relevant Masters in Education as an added advantage", "A Certificate in Senior Management Course lasting no less than four (4) weeks from a recognized government training institution", "Registered by the Teachers Service Commission", "Meet the requirements of Chapter Six of the Constitution of Kenya, 2010"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Preparation and costing of annual Work plans", "Coordinating monthly, quarterly and annual monitoring and evaluation reports on the ECDE sector for the County", "Effective management of the County Resource Centre for ECDE programmes", "May be deployed as Senior Program officer in a COCECE or as Deputy Director"],
+          "progression_to": "Chief Principal Graduate ECDE Teacher/Director",
+          "salary": null,
+          "evidence": {"page": 22, "snippet": "6. SENIOR GRADUATE PRINCIPAL ECDE Teacher/DEPUTY DIRECTOR Job Group 'Q' ... A Certificate in Senior Management Course lasting no less than four (4) weeks from a recognized government training institution"}
+        },
+        {
+          "grade": "Chief Principal Graduate ECDE Teacher/Director",
+          "job_group_or_csg": "Job Group R",
+          "rank": 7,
+          "entry_requirements": ["Served in the grade of Principal Graduate ECDE Teacher I Job Group 'P' or a comparable and relevant position for at least 3 years (promotion clause printed under the preceding grade block)", "Degree in Early Childhood Development Education offered by a recognized institution of higher learning", "Masters of Education Degree in ECDE or any other relevant Masters in Education will be an added advantage", "Attended a Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized government training institution", "Registered by the Teachers Service Commission", "Meet the requirements of Chapter Six of the Constitution of Kenya, 2010"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Preparing policy papers on ECDE in the County", "Coordinating the harmonization and implementation of ECDE policies in the County", "Programme-based budgeting of ECDE programmes in the County", "Preparing responses on ECDE matters for the Chief Officer in respect of County Assembly enquiries", "May be deployed as Chief Principal Program officer in a fully-fledged COCECE offering ECDE Diploma course or as a County Director in charge of ECDE"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "7. Chief Principal Graduate ECDE Teacher/DIRECTOR Job Group 'R' ... This is the highest grade in this cadre."}
+        }
+      ]
+    }
+  ],
+  "notes": "The PDF is copyright December 2021 by the Council of Governors but was distributed/adopted in 2022 (file dated 2022); year recorded as 2021. Page text in the PDF is duplicated in running headers, and several grade blocks interleave (promotion clauses for one grade appear under the previous grade's heading), so promotion requirements were matched to the correct grade where the text made it unambiguous, with ambiguity noted in the entry text. Serving teachers with KCSE D- plus ECDE certificate and 3 years' service may be appointed at the entry grade under a transition clause (page 8). Common establishment note: Assistant ECDE Teacher III(F)/II(G) for D+ holders, II(G)/I(H) for C holders, ECDE Teacher III(H)/II(J) and Graduate ECDE Teacher III(K)/II(L) form common establishments (page 7). No salary scales are stated."
+}

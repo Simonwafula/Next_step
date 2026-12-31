@@ -1,0 +1,205 @@
+{
+  "doc_id": "health_systems_managers_scheme_2014_draft",
+  "source_file": "/tmp/opencode/drive/by_content/2014_Draft_Health_Systems_Managers_Scheme.pdf",
+  "title": "Draft Scheme of Service for Health Systems Managers (Revised Draft - March, 2014)",
+  "issuer": "Principal Secretary responsible for Health in conjunction with the Public Service Commission of Kenya and County Public Service Boards (draft)",
+  "year": 2014,
+  "category": "scheme_of_service",
+  "page_count": 15,
+  "summary": "Revised draft (March 2014) Scheme of Service for Health Systems Managers, establishing seven grades from Health Systems Manager (Job Group 'L', in charge of a primary health facility/health centre) up to Senior Deputy Director, Health Systems Management (Job Group 'S', CEO/Medical Superintendent of a Level 5 Hospital or head of a national directorate). The scheme is open to professionals with a health background and/or training in health systems management; implementation date is left blank and all positions were to be advertised competitively.",
+  "cadres": [
+    {
+      "name": "Health Systems Manager",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Health Systems Manager",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 1,
+          "entry_requirements": [
+            "Minimum Diploma in health related fields from a recognized institution",
+            "OR minimum three (3) years training at a Medical Training Centre or any other recognized training institution culminating in the award of the Kenya Registered Nurse or Kenya Registered Community Health Nurse",
+            "Diploma in Health Systems Management",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and result"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "In charge of a Primary Health facility/Health Centre or its equivalent",
+            "Providing or supervising provision of Health Centre services such as outpatient services, maternal and child health, minor surgery, emergency inpatient services, oral health, maternity, laboratory and public health",
+            "Providing guidance and exercising financial management responsibility in preparation of the overall facility budget",
+            "Facilitating governance and management meetings and acting as secretary of the facility health management team"
+          ],
+          "progression_to": "Senior Health Systems Manager, Job Group 'M'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 7,
+            "snippet": "HEALTH SYSTEMS MANAGER \nJOB GROUP ‘L’"
+          }
+        },
+        {
+          "grade": "Senior Health Systems Manager",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelors Degree in health related fields",
+            "Minimum Diploma in Health Systems Management or an equivalent recognized qualification",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and result"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Member of sub-county health management team or of a county hospital management team",
+            "Coordination of training services for health workers, referral for curative and specialized care services",
+            "Mobilizing resources for health"
+          ],
+          "progression_to": "Principal Health Systems Manager, Job Group 'N'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 9,
+            "snippet": "SENIOR HEALTH SYSTEMS MANAGER, JOB GROUP"
+          }
+        },
+        {
+          "grade": "Principal Health Systems Manager",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Senior Health Systems Manager or its equivalent for a minimum period of three (3) years",
+            "Masters degree in health-related discipline or its equivalent degree from a university or institution recognized in Kenya",
+            "Diploma in Health Systems Management or its equivalent from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and result"
+          ],
+          "experience": "3 years in Senior Health Systems Manager",
+          "professional_body": null,
+          "duties": [
+            "In charge of a county referral facility, or head of a sub-county health management team",
+            "Managing institutional performance through effective negotiation, signing and implementation of a realistic performance contract",
+            "Ensure proper functioning of hospital management and governance structure and coordination with sub-county administration"
+          ],
+          "progression_to": "Assistant Director, Health Systems Management, Job Group 'P'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 10,
+            "snippet": "PRINCIPAL HEALTH SYSTEMS MANAGER"
+          }
+        },
+        {
+          "grade": "Assistant Director, Health Systems Management",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Principal Health Systems Manager for a minimum period of three (3) years",
+            "Masters degree in health-related discipline or its equivalent degree from a university or institution recognized in Kenya",
+            "Minimum Diploma in Health Systems Management or its equivalent from a recognized institution",
+            "Certificate in Strategic Management, leadership, governance or related course lasting not less than six (6) weeks from a recognized institution",
+            "Demonstrated high professional competence and managerial capability for effective planning, direction control and coordination of Health Systems Management Services",
+            "Thorough understanding of health related national goals, policies and objectives and ability to relate them to Health Systems Management Services"
+          ],
+          "experience": "3 years in Principal Health Systems Manager",
+          "professional_body": null,
+          "duties": [
+            "Deployed at County Health Management Team level OR program officers at the National level",
+            "Coordination of provision of county health services/national programs",
+            "Promoting partnerships and resource mobilization"
+          ],
+          "progression_to": "Senior Assistant Director, Job Group 'Q'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 11,
+            "snippet": "ASSISTANT DIRECTOR, HEALTH SYSTEMS MANAGEMENT"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director, Health Systems Management",
+          "job_group_or_csg": "Job Group 'Q'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director for a minimum period of three (3) years",
+            "Bachelors degree in health-related discipline or its equivalent degree from a university or institution recognized in Kenya",
+            "Masters Degree in Health Systems Management or its equivalent from a recognized institution",
+            "Certificate in Strategic Management, leadership, governance or related course lasting not less than six (6) weeks from a recognized institution",
+            "Demonstrated high professional competence and managerial capability for effective planning, direction control and coordination of Health Systems Management Services",
+            "Thorough understanding of health related national goals, policies and objectives and ability to relate them to Health Systems Management Services"
+          ],
+          "experience": "3 years in Assistant Director",
+          "professional_body": null,
+          "duties": [
+            "Deployed as members of Level 5 Hospital (or its equivalent) Management Team or sub-unit heads in the National Ministry of Health",
+            "Providing guidance, leadership and facilitating strategic planning for Level 5 facility services delivery or sub-units at the national Ministry",
+            "Overseeing target setting and performance contracting for health facilities and institutions"
+          ],
+          "progression_to": "Deputy Director, Health Systems Management, Job Group 'R'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 12,
+            "snippet": "SENIOR ASSISTANT DIRECTOR"
+          }
+        },
+        {
+          "grade": "Deputy Director, Health Systems Management",
+          "job_group_or_csg": "Job Group 'R'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Senior Assistant Director, Health Systems Management for a minimum period of three (3) years",
+            "Bachelors degree in health-related discipline or its equivalent degree from a university or institution recognized in Kenya",
+            "Masters Degree in Health Systems Management or its equivalent from a recognized institution",
+            "Certificate in Strategic Management, leadership, governance or related course lasting not less than six (6) weeks from a recognized institution",
+            "Demonstrated high professional competence and managerial capability for effective planning, direction control and coordination of Health Systems Management Services",
+            "Thorough understanding of health related national goals, policies and objectives and ability to relate them to Health Systems Management Services"
+          ],
+          "experience": "3 years in Senior Assistant Director, Health Systems Management",
+          "professional_body": null,
+          "duties": [
+            "Technical head of the Health Systems function in the county (such as County Health Director) or head of division/unit at the National Ministry of Health",
+            "Formulating, implementing, interpreting and reviewing health systems management policies, strategies, programmes and guidelines",
+            "Planning, budgeting and ensuring compliance with set budgetary guidelines"
+          ],
+          "progression_to": "Senior Deputy Director, Health Systems Management, Job Group 'S'",
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 14,
+            "snippet": "DEPUTY DIRECTOR HEALTH SYSTEMS MANAGEMENT"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director, Health Systems Management",
+          "job_group_or_csg": "Job Group 'S'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Deputy Director, Health Systems Management for a minimum period of three (3) years",
+            "Bachelors degree in health-related discipline or its equivalent degree from a university or institution recognized in Kenya",
+            "Masters Degree in Health Management or its equivalent from a recognized institution",
+            "Certificate in Strategic Management, leadership, governance or related course lasting not less than six (6) weeks from a recognized institution",
+            "Demonstrated high professional competence and managerial capability for effective planning, direction control and coordination of Health Systems Management Services",
+            "Thorough understanding of health related national goals, policies and objectives and ability to relate them to Health Systems Management Services"
+          ],
+          "experience": "3 years in Deputy Director, Health Systems Management",
+          "professional_body": null,
+          "duties": [
+            "Chief Executive Officer/Medical Superintendent of a Level 5 Hospital OR Head of Department/Directorate at the National Ministry of Health",
+            "Formulating and reviewing national research agenda for health systems management",
+            "Instituting operational accountability, discipline, capacity building and performance management in the Level 5 Hospital/MOH Directorate/Department"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "sector": "Health",
+          "evidence": {
+            "page": 15,
+            "snippet": "SENIOR DEPUTY DIRECTOR-HEALTH SYSTEMS MANAGEMENT"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Draft status (Revised Draft - March 2014); implementation date left blank and positions were to be advertised competitively. No service period is stated for the Senior Health Systems Manager grade (entry requirements only). Recognized qualification list numbering skips from (iii) to (vii). The scheme is described as open to professionals with a health background and/or training in health systems management; no professional registration body is named. No salary scales are stated."
+}

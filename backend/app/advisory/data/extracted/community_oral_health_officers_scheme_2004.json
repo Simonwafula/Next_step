@@ -1,0 +1,140 @@
+{
+  "doc_id": "community_oral_health_officers_scheme_2004",
+  "source_file": "/tmp/opencode/drive/by_content/2004_Community_Oral_Health_Officers_Scheme.pdf",
+  "title": "Scheme of Service for Community Oral Health Officers",
+  "issuer": "Permanent Secretary/Director of Personnel Management, Office of the President (with Ministry of Health)",
+  "year": 2004,
+  "category": "scheme_of_service",
+  "page_count": 8,
+  "summary": "A scheme of service establishing six grades of Community Oral Health Officers in the Civil Service, issued in March 2004 and operational with effect from 1 September 2003. It covers aims, administration and training scope, conversion to the new grading structure, recognized qualifications, and job/appointment specifications for the grades.",
+  "cadres": [
+    {
+      "name": "Community Oral Health Officer",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Community Oral Health Officer III, Job Group 'H'",
+          "job_group_or_csg": "Job Group 'H'",
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE mean grade C (Plain) with grade C (Plain) in English/Kiswahili and Biology/Biological Sciences and grade C- (Minus) in either Chemistry, Physics/Physical Sciences, Mathematics or General Sciences",
+            "Diploma in Community Oral Health from Kenya Medical Training College or its equivalent from a recognised institution",
+            "This is the entry and training grade for the cadre"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Participating in oral health demonstrations, exhibitions and giving lectures to communities and schools",
+            "Collecting data for fluoride testing in water samples, analysing and interpreting results and advising the relevant authorities accordingly",
+            "Diagnosis and treatment of common dental conditions, temporary and permanent dental restorations, reducing simple fractures of jaws, extractions (text cut off)"
+          ],
+          "progression_to": "Community Oral Health Officer II",
+          "salary": null,
+          "evidence": {
+            "page": 6,
+            "snippet": "I. COMMUNITY ORAL HEALTH OFFICER III, JOB GROUP 'H' (a) Duties and Responsibilities This will be the entry and training grade for this Cadre."
+          }
+        },
+        {
+          "grade": "Community Oral Health Officer II",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Community Oral Health Officer I",
+          "salary": null,
+          "evidence": {
+            "page": 5,
+            "snippet": "Community Oral Health Officer II ... Community Oral Health Officer I"
+          }
+        },
+        {
+          "grade": "Community Oral Health Officer I, Job Group 'K'",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 3,
+          "entry_requirements": [
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served in the grade of Community Oral Health Officer II",
+          "professional_body": null,
+          "duties": [
+            "Deployed at a district/provincial hospital or at a medical training institution",
+            "Managing oral health clinics by organizing and scheduling clinic days, patient flows and referrals",
+            "Teaching and supervising students/interns on practicals",
+            "Supervising Community Oral Health Officers at health centres, sub-district and district hospitals",
+            "Ordering dental materials, equipment and instruments for use in hospitals/clinics",
+            "Participating in curriculum development, implementation and evaluation; admission and orientation of new students"
+          ],
+          "progression_to": "Senior Community Oral Health Officer",
+          "salary": null,
+          "evidence": {
+            "page": 7,
+            "snippet": "III. COMMUNITY ORAL HEALTH OFFICER I, JOB GROUP 'K' ... (i) served in the grade of Community Oral Health Officer II for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Senior Community Oral Health Officer",
+          "job_group_or_csg": null,
+          "rank": 4,
+          "entry_requirements": [
+            "Considerable working knowledge and experience in the provision and management of Community Oral Health Services"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "In-charge of a provincial hospital or section of a department in a medical training institution dealing with community oral health",
+            "Managing community oral health services in hospital, co-ordinating provision of oral health supplies, allocating duties and deployment of staff in provincial/district/sub-district hospitals and health centres",
+            "In a medical training institution, involved in development of curriculum, teaching, training and counselling of students taking oral health studies"
+          ],
+          "progression_to": "Deputy Chief Community Oral Health Officer",
+          "salary": null,
+          "evidence": {
+            "page": 7,
+            "snippet": "IV. SENIOR COMMUNITY ORAL HEALTH OFFICER ... An officer at this level will be in-charge of a provincial hospital or section of a department in a medical training institution dealing with community oral health."
+          }
+        },
+        {
+          "grade": "Deputy Chief Community Oral Health Officer",
+          "job_group_or_csg": null,
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Chief Community Oral Health Officer",
+          "salary": null,
+          "evidence": {
+            "page": 5,
+            "snippet": "Deputy Chief Community Oral Health Officer ... Chief Community Oral Health Officer"
+          }
+        },
+        {
+          "grade": "Chief Community Oral Health Officer, Job Group 'N'",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 6,
+          "entry_requirements": [
+            "Considerable working knowledge and experience in the management and provision of community oral health services",
+            "Demonstrated outstanding professional competence and administrative ability in overall community oral health services",
+            "Shown merit and ability"
+          ],
+          "experience": "3 years served as Deputy Chief Community Oral Health Officer",
+          "professional_body": null,
+          "duties": [
+            "Heads the Community Oral Health Division and is responsible to the Director of Medical Services for the efficient operation and management of community oral health services in the Country",
+            "Initiating, developing and implementing appropriate policies and methods to improve community oral health standards",
+            "Representing the division in inter-divisional meetings at the ministerial level and other relevant fora"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "VI. CHIEF COMMUNITY ORAL HEALTH OFFICER, JOB GROUP 'N' ... (i) served as Deputy Chief Community Oral Health Officer for a minimum period of three (3) years"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Text layer appears to be OCR with gaps: section II (Community Oral Health Officer II) and section V (Deputy Chief Community Oral Health Officer) job descriptions are missing from the extracted text; page 6 ends mid-sentence in COHO III duties and page 7 starts at section III. The conversion table on page 5 has misaligned/garbled job groups (e.g. COHO II likely Job Group J, Senior COHO group shown as 'V or U); only clearly legible job groups are recorded. Common establishment note for grades III/II appears garbled. Training/qualification list also mentions post-basic certificates and a management course of not less than 4 weeks."
+}

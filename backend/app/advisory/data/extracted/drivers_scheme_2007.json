@@ -1,0 +1,172 @@
+{
+  "doc_id": "drivers_scheme_2007",
+  "source_file": "/tmp/opencode/drive/by_content/2007_Drivers_Scheme_SCANNED.pdf",
+  "title": "Revised Scheme of Service for Drivers",
+  "issuer": "Ministry of State for Public Service, Office of the President",
+  "year": 2007,
+  "category": "scheme_of_service",
+  "page_count": 14,
+  "summary": "Revised Scheme of Service for Drivers dated January 2007 (covering letter Ref. DPM 2/7A Vol.V/(79), 11th January 2007), issued by the Permanent Secretary, Ministry of State for Public Service, to all Permanent Secretaries/Accounting Officers. It establishes six grades of Drivers from Driver III (Job Group D) to Principal Driver (Job Group J), with job descriptions, appointment specifications, and recognized qualifications including driving licence, trade tests and first-aid certificates. Operational with effect from 1st December 2006.",
+  "cadres": [
+    {
+      "name": "Driver",
+      "sector": "Public Service (all Ministries/Departments)",
+      "grades": [
+        {
+          "grade": "Driver III, Job Group 'D'",
+          "job_group_or_csg": "D",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenya Certificate of Secondary Education mean grade D plain or its equivalent qualification from a recognized Institution",
+            "Valid driving licence free from any current endorsement(s) for class(es) of vehicle(s) an officer is required to drive",
+            "First-Aid Certificate Course lasting not less than one (1) week at St. John Ambulance or Kenya Institute of Highway and Building Technology (KIHBT) or any other recognized Institution",
+            "Passed Suitability Test for Driver Grade III (conducted by the Ministry of Roads and Public Works)",
+            "Passed Practical Test for Drivers conducted by the respective Ministry/Department",
+            "Valid Certificate of Good Conduct from the Kenya Police",
+            "At least two (2) years driving experience"
+          ],
+          "experience": "At least two (2) years driving experience",
+          "professional_body": null,
+          "duties": [
+            "Driving a motor vehicle as authorized",
+            "Carrying out routine checks on the vehicle's cooling, oil, electrical and brake systems, tyre pressure",
+            "Detecting and reporting malfunctioning of vehicle systems",
+            "Maintenance of work tickets for vehicles assigned",
+            "Ensuring security and safety of the vehicle, passengers and/or goods, and maintaining cleanliness of the vehicle"
+          ],
+          "progression_to": "Driver II, Job Group 'E'",
+          "salary": null,
+          "evidence": {"page": 8, "snippet": "1. DRIVER III, JOB GROUP 'D' ... This is the entry grade into the Driver's cadre."}
+        },
+        {
+          "grade": "Driver II, Job Group 'E'",
+          "job_group_or_csg": "E",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Driver III for a minimum period of three (3) years",
+            "Valid driving licence free from any current endorsement(s) for class(es) of vehicle(s) an officer is required to drive",
+            "Passed Occupational Trade Test III for Drivers",
+            "Defensive Driving Certificate from the Automobile Association (AA) of Kenya or its equivalent from a recognized Institution",
+            "First-Aid Certificate Course lasting not less than one (1) week (St. John Ambulance/KIHBT)",
+            "Refresher Course for drivers lasting not less than one (1) week within every three (3) years (KIHBT)",
+            "Valid Certificate of Good Conduct from the Kenya Police",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Driver III",
+          "professional_body": null,
+          "duties": [
+            "Driving a motor vehicle as authorized",
+            "Carrying out routine checks on the vehicle's cooling, oil, electrical and brake systems, tyre pressure",
+            "Maintenance of work tickets for vehicles assigned",
+            "Ensuring security and safety of the vehicle, passengers and/or goods"
+          ],
+          "progression_to": "Driver I, Job Group 'F'",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "I1. DrIvEr Il, JOb GROUP 'E' ... served in the grade of Driver Ill for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Driver I, Job Group 'F'",
+          "job_group_or_csg": "F",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Driver II for a minimum period of three (3) years",
+            "Valid driving licence free from any current endorsement(s) for the class(es) of vehicle(s) the officer is required to drive",
+            "Passed Occupational Trade Test II for Drivers",
+            "Defensive Driving Certificate from the Automobile Association (AA) of Kenya or its equivalent from a recognized Institution",
+            "Refresher Course for drivers lasting not less than one (1) week within every three (3) years (KIHBT)",
+            "Valid Certificate of Good Conduct from the Kenya Police",
+            "First-Aid Certificate Course lasting not less than one (1) week (St. John Ambulance/KIHBT)",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Driver II",
+          "professional_body": null,
+          "duties": [
+            "Driving a vehicle as authorized",
+            "Overseeing safety of the passengers and/or goods therein",
+            "Maintenance of work tickets for vehicle(s) assigned",
+            "Maintaining cleanliness of the vehicle"
+          ],
+          "progression_to": "Senior Driver, Job Group 'G'",
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "I!l. : DRIVER I, JOB GROUP 'f' ... served in the grade of Driver Il for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Driver, Job Group 'G'",
+          "job_group_or_csg": "G",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Driver I for a minimum period of three (3) years",
+            "Passed Occupational Trade Test I for Drivers",
+            "Valid driving licence free from any current endorsement(s) for the class(es) of vehicle(s) the officer is required to drive (line partially lost in OCR)",
+            "Defensive Driving Certificate from the Automobile Association (AA) of Kenya or its equivalent from a recognized Institution",
+            "Refresher Course for drivers lasting not less than one (1) week within every three (3) years (KIHBT)",
+            "Valid Certificate of Good Conduct from the Kenya Police",
+            "First-Aid Certificate Course lasting not less than one (1) week (St. John Ambulance/KIHBT)",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Driver I",
+          "professional_body": null,
+          "duties": [
+            "Driving a vehicle as authorized and carrying out routine vehicle checks",
+            "Guiding and advising junior drivers",
+            "Maintenance of work ticket(s) for vehicle(s) assigned"
+          ],
+          "progression_to": "Chief Driver, Job Group 'H'",
+          "salary": null,
+          "evidence": {"page": 11, "snippet": "IV. senIor DrIVer, job GrouP 'g' ... served in the grade of Driver I for a minimum period of three (3) years ... passed Occupational Trade Test I for Drivers"}
+        },
+        {
+          "grade": "Chief Driver, Job Group 'H'",
+          "job_group_or_csg": "H",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Senior Driver for a minimum period of three (3) years",
+            "Passed Occupational Trade Test I for Drivers",
+            "Valid driving licence free from any current endorsement(s) for class(es) of vehicle(s) the officer is required to drive",
+            "Defensive Driving Certificate from the Automobile Association (AA) of Kenya or its equivalent from a recognized Institution",
+            "Refresher Course for drivers lasting not less than one (1) week within every three (3) years (KIHBT)",
+            "Valid Certificate of Good Conduct from the Kenya Police",
+            "First-Aid Certificate Course lasting not less than one (1) week (St. John Ambulance/KIHBT)",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years in the grade of Senior Driver",
+          "professional_body": null,
+          "duties": [
+            "Driving the assigned vehicle and carrying out routine checks",
+            "May be required to supervise and guide staff in a small transport unit",
+            "Maintenance of work ticket(s) for vehicle(s) assigned"
+          ],
+          "progression_to": "Principal Driver, Job Group 'J'",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "V. ChIEf DrIVEr, Job GrOup 'H' ... served in the grade of Senior Driver for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Principal Driver, Job Group 'J'",
+          "job_group_or_csg": "J",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Chief Driver for a minimum period of three (3) years",
+            "Passed Occupational Trade Test I for Drivers",
+            "Valid driving licence free from any current endorsement(s) for class(es) of vehicle(s) the officer is required to drive",
+            "Defensive Driving Certificate from the Automobile Association (AA) of Kenya or its equivalent from a recognized Institution",
+            "Refresher Course for drivers lasting not less than one (1) week within every three (3) years (KIHBT)",
+            "Valid Certificate of Good Conduct from the Kenya Police",
+            "First-Aid Certificate Course lasting not less than one (1) week (St. John Ambulance/KIHBT)",
+            "Demonstrated outstanding professional competence in work performance and results"
+          ],
+          "experience": "3 years in the grade of Chief Driver",
+          "professional_body": null,
+          "duties": [
+            "Highest grade in this cadre; driving the assigned vehicle and routine checks",
+            "May be required to supervise and guide staff working under him/her in a small transport unit",
+            "Overseeing safety of the passengers and/or goods therein"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 13, "snippet": "VI. PrInCIPaL DrIVEr , JOb GrOUP 'j' ... This is the highest grade in this cadre."}
+        }
+      ]
+    }
+  ],
+  "notes": "Scanned document with mixed-case OCR artifacts in grade headings (e.g. 'senIor DrIVer, job GrouP 'g'''), so snippets are lightly normalized. Operational from 1st December 2006. Grades Driver III/II/I/Senior/Chief (Job Groups D/E/F/G/H) form a common establishment. A Practical Test for Drivers is conducted by the respective Ministry/Department before re-designation or recruitment. Officers without the minimum academic qualifications serve one extra year in addition to the minimum service period for promotion. On page 5 the conversion table maps former Senior Driver II (G) and Senior Driver I (H) to Senior Driver and Chief Driver, and Principal Driver is Job Group 'J'. One OCR line for the Senior Driver driving-licence requirement is garbled ('i e a e'); the requirement is reconstructed from the parallel specifications in adjacent grades and noted as partially lost. No salary bands stated."
+}

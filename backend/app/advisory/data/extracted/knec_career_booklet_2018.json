@@ -1,0 +1,500 @@
+{
+  "doc_id": "knec_career_booklet_2018",
+  "source_file": "/tmp/opencode/drive/by_content/2018_KNEC_Career_Booklet.pdf",
+  "title": "Kenya National Examinations Council Career Booklet (2018) - Third Edition, July 2018",
+  "issuer": "Kenya National Examinations Council (KNEC)",
+  "year": 2018,
+  "category": "career_guide",
+  "page_count": 28,
+  "summary": "The third edition of KNEC's career guidance handbook (after 2014 and 2015), revised to align with Vision 2030, mapping KNEC-examined business, technical and teacher education courses to careers, minimum entry requirements, durations and progression paths (Artisan/NVCET to Craft to Diploma to Higher National Diploma to degree). It is a course catalogue for school leavers, not a scheme of service: no employers' grades, job groups or salaries. Selected course-to-career pathways are captured as cadres whose 'grades' are course levels with entry requirements and career outcomes.",
+  "cadres": [
+    {
+      "name": "Secretarial Studies",
+      "sector": "Business",
+      "grades": [
+        {
+          "grade": "Craft Certificate in Secretarial Studies",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE D (Plain)",
+            "OR pass in Artisan level where applicable",
+            "OR any other equivalent qualification as approved by KNEC"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Office Assistant; Shorthand Secretary (career outcomes); 2 years in two modules including compulsory industrial attachment"],
+          "progression_to": "Diploma in Secretarial Studies",
+          "salary": null,
+          "evidence": {
+            "page": 6,
+            "snippet": "Craft Certificate in Secretarial Studies Office Assistant; Shorthand Secretary; Diploma in Secretarial Studies"
+          }
+        },
+        {
+          "grade": "Diploma in Secretarial Studies",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE C (Minus)",
+            "OR pass Craft Certificate level where applicable",
+            "OR any other equivalent qualification as approved by KNEC"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Shorthand Secretary; Personal Secretary; Assistant Office Manager (career outcomes); 3 years in three modules including industrial attachment"],
+          "progression_to": "Higher National Diploma in Secretarial Management",
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "Diploma in Secretarial Studies Shorthand Secretary Personal Secretary Assistant Office Manager Higher National Diploma, degree in related area"
+          }
+        },
+        {
+          "grade": "Higher National Diploma in Secretarial Management",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Pass in Diploma level where applicable",
+            "OR degree from a recognized university",
+            "OR any other equivalent qualification as approved by KNEC"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Office Manager; Executive Secretary (career outcomes); 2 years including compulsory industrial attachment"],
+          "progression_to": "Masters degree in selected universities",
+          "salary": null,
+          "evidence": {
+            "page": 9,
+            "snippet": "Higher National Diploma in Secretarial Management Office Manager; Executive Secretary Masters degree in selected universities"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Business Management",
+      "sector": "Business",
+      "grades": [
+        {
+          "grade": "Craft Certificate in Business Management",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE D (Plain)",
+            "OR pass in Artisan level where applicable",
+            "OR any other equivalent qualification as approved by KNEC"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Administrative Assistants (career outcome); 2 years in two modules with industrial attachment"],
+          "progression_to": "Diploma in Business Management",
+          "salary": null,
+          "evidence": {
+            "page": 6,
+            "snippet": "Craft Certificate in Business Management Administrative Assistants Diploma in Business Management"
+          }
+        },
+        {
+          "grade": "Diploma in Business Management",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE C (Minus)",
+            "OR pass Craft Certificate level where applicable"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Office Supervisor (career outcome); 3 years in three modules including industrial attachment"],
+          "progression_to": "Higher National Diploma in Business Management",
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "Diploma in Business Management Office Supervisor Higher National Diploma, degree in related area"
+          }
+        },
+        {
+          "grade": "Higher National Diploma in Business Management",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Pass in Diploma level where applicable",
+            "OR degree from a recognized university"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Manager; Assistant Manager (career outcomes); 2 years including compulsory industrial attachment"],
+          "progression_to": "Masters degree in selected universities",
+          "salary": null,
+          "evidence": {
+            "page": 9,
+            "snippet": "Higher National Diploma in Business Management Manager; Assistant Manager Masters degree in selected universities"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Supply Chain Management",
+      "sector": "Business",
+      "grades": [
+        {
+          "grade": "Craft Certificate in Supply Chain Management",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE D (Plain)",
+            "OR pass in Artisan level where applicable"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Storekeeper; Stores/Procurement/Supply Chain Assistant (career outcomes)"],
+          "progression_to": "Diploma in Supply Chain Management",
+          "salary": null,
+          "evidence": {
+            "page": 6,
+            "snippet": "Craft Certificate in Supply Chain Management Storekeeper; Stores/Procurement/Supply Chain Assistant Diploma in Supply Chain Management"
+          }
+        },
+        {
+          "grade": "Diploma in Supply Chain Management",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE C (Minus)",
+            "OR pass Craft Certificate level where applicable"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Supply Chain Officer/Manager; Procurement Officer/Manager (career outcomes)"],
+          "progression_to": "Degree in related area",
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "Diploma in Supply Chain Management Supply Chain Officer/Manager; Procurement Officer/Manager degree in related area"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human Resource Management",
+      "sector": "Business",
+      "grades": [
+        {
+          "grade": "Craft Certificate in Human Resource Management",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE D (Plain)",
+            "OR pass in Artisan level where applicable"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Human Resource Assistant (career outcome)"],
+          "progression_to": "Diploma in Human Resource Management",
+          "salary": null,
+          "evidence": {
+            "page": 6,
+            "snippet": "Craft Certificate in Human Resource Management Human Resource Assistant Diploma in Human Resource Management"
+          }
+        },
+        {
+          "grade": "Diploma in Human Resource Management",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE C (Minus)",
+            "OR pass Craft Certificate level where applicable"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Assistant Human Resource Officer; Human Resource Officer (career outcomes)"],
+          "progression_to": "Higher National Diploma in Human Resource Management",
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "Diploma in Human Resource Management Assistant Human Resource Officer; Human Resource Officer Higher National Diploma, degree in related area"
+          }
+        },
+        {
+          "grade": "Higher National Diploma in Human Resource Management",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Pass in Diploma level where applicable",
+            "OR degree from a recognized university"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Assistant Human Resource Manager; Human Resource Officer/Manager (career outcomes)"],
+          "progression_to": "Masters degree in selected universities",
+          "salary": null,
+          "evidence": {
+            "page": 9,
+            "snippet": "Higher National Diploma in Human Resource Management Assistant Human Resource Manager; Human Resource Officer/Manager"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Information and Communication Technology",
+      "sector": "Business / Technical",
+      "grades": [
+        {
+          "grade": "Craft Certificate in Information Technology",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE D (Plain)",
+            "OR pass in Artisan level where applicable"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["ICT Assistant; Data Entry Clerk (career outcomes)"],
+          "progression_to": "Diploma in ICT",
+          "salary": null,
+          "evidence": {
+            "page": 6,
+            "snippet": "Craft Certificate in Information Technology ICT Assistant; Data Entry Clerk Diploma in ICT"
+          }
+        },
+        {
+          "grade": "Diploma in Information and Communication Technology",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE C (Minus)",
+            "OR pass Craft Certificate level where applicable"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Information and Communication Technology Officer (career outcome)"],
+          "progression_to": "Degree in related area",
+          "salary": null,
+          "evidence": {
+            "page": 8,
+            "snippet": "Diploma in Information and Communication Technology Information and Communication Technology Officer Degree in related area"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Building and Civil Engineering",
+      "sector": "Technical",
+      "grades": [
+        {
+          "grade": "Artisan Certificate / NVCET (Building Technology, Appropriate Carpentry and Joinery)",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCPE Certificate",
+            "OR any other equivalent qualification as approved by KNEC"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Carpenter (furniture, roofing, interior fittings); Mason, plumber (career outcomes); NVCET 4 years (Level one 2 years, Level two 2 years); TEP Artisan 2 years including compulsory industrial attachment"],
+          "progression_to": "Craft Certificate in Building Technology / Craft Certificate in Plumbing / Craft Certificate in Masonry",
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "Appropriate Carpentry and Joinery Carpenter(Furniture, roofing, interior fittings) Craft Certificate Building Technology"
+          }
+        },
+        {
+          "grade": "Craft Certificate (Masonry, Plumbing, Road Construction, Land Surveying, Water Technology)",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade D (Plain)",
+            "OR pass in a relevant Artisan course",
+            "OR equivalent qualification approved by KNEC"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Mason in the Building Industry; installation and repair plumber; Road Construction Technician; Physical Planning Technician/clerk; Water Technician (career outcomes); 2 years with compulsory industrial attachment"],
+          "progression_to": "Diploma in Building Technology / Water Technology / Civil Engineering / Land Surveying",
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "Craft Certificate in Masonry Mason in the Building Industry, Instructor in Vocational Training Centres Diploma in Building Technology"
+          }
+        },
+        {
+          "grade": "Diploma (Building, Civil Engineering, Water Technology, Quantity Surveying, Highway Engineering)",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Pass in relevant Craft Course",
+            "OR KCSE Mean Grade C- (Minus)",
+            "OR equivalent qualification approved by KNEC"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Water Technician/Supervisor; Technical Assistant to the Architect, Clerk of Works, Assistant Quantity Surveyor; Technician/Supervisor in road construction; technicians/supervisors in construction companies, local authorities, rail and utility companies (career outcomes); 3 years including compulsory industrial attachment"],
+          "progression_to": "HND or Relevant Degree",
+          "salary": null,
+          "evidence": {
+            "page": 20,
+            "snippet": "Diploma in Civil Engineering Technical assistants/Supervisors in: Construction companies ... Local authorities and government departments ... Rail companies ... Utility companies"
+          }
+        },
+        {
+          "grade": "TEP Higher National Diploma in Construction (Building Economics / Structures / Building and Civil Engineering / Highway Engineering / Water Engineering)",
+          "job_group_or_csg": null,
+          "rank": 4,
+          "entry_requirements": [
+            "Diploma in the relevant area of specialization or equivalent qualification"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Middle level managers, senior supervisors and technologists in building/construction industry (career outcomes); 2 years full time or sandwich (part-time)"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "Higher Diploma in Construction (Building and Civil Engineering) Middle level managers, senior supervisors and technologists in building/construction industry"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Teacher Education (ECDE, PTE, TCAE, SNE, DTE)",
+      "sector": "Education",
+      "grades": [
+        {
+          "grade": "ECDE Proficiency Certificate (examination, not an institution-based course)",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "KCPE Certificate",
+            "OR KCSE Mean Grade D (Plain) and below"
+          ],
+          "experience": null,
+          "professional_body": "KNEC (registration done at the Sub-county Education Office)",
+          "duties": ["Examination for those who have not met minimum entry requirements for direct admission to the Certificate in ECDE course"],
+          "progression_to": "Certificate in ECDE",
+          "salary": null,
+          "evidence": {
+            "page": 24,
+            "snippet": "ECDE Proficiency Certificate This is not an institution based course but an examination for those who have not met minimum entry requirements for direct admission to Certificate in ECDE course."
+          }
+        },
+        {
+          "grade": "Certificate in ECDE",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "KCSE Mean Grade D+ (Plus)",
+            "OR KCE Division IV",
+            "OR P2 teacher training certificate",
+            "OR KCPE Certificate with a pass in ECDE Proficiency Certificate"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Employment to teach in early childhood education institutions under the County Governments or Private employers (career outcome); four terms pre-service or six terms in-service training"],
+          "progression_to": "Diploma in ECDE",
+          "salary": null,
+          "evidence": {
+            "page": 24,
+            "snippet": "Certificate in ECDE a) The Minimum Entry Requirements are: - KCSE Mean Grade D+ (Plus), or; KCE Division IV, or; P2 teacher training certificate"
+          }
+        },
+        {
+          "grade": "Diploma in ECDE",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "KCSE Mean Grade C (Plain)",
+            "OR KCE Division II",
+            "OR Primary Teacher Education (PTE) teacher training certificate",
+            "OR at least D+ (Plus) in KCSE or KCE Division III plus a KNEC ECDE Certificate or Ministry of Education DICECE Certificate",
+            "OR KCE Division III and KACE (A Level) Certificate with a minimum of one principal"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Employment to teach and/or manage early childhood education institutions under County Governments or Private employers (career outcome); four terms pre-service or six terms in-service; can be completed in two years"],
+          "progression_to": "Degree in ECDE",
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "Diploma in ECDE Employment to teach and/or manage early childhood education institutions under the County Governments or Private employers Degree in ECDE"
+          }
+        },
+        {
+          "grade": "Primary Teacher Education (PTE)",
+          "job_group_or_csg": null,
+          "rank": 4,
+          "entry_requirements": [
+            "KCSE Mean Grade C- (Minus) for visually impaired (VI-blind), hearing impaired (HI) and physically disabled candidates (the entry requirement for sighted candidates is not recoverable from the extracted text of this page)"
+          ],
+          "experience": null,
+          "professional_body": "Teachers Service Commission (employer on graduation)",
+          "duties": ["Employment by the Teachers Service Commission as a Primary School Teacher; private schools; NGOs involved in Basic Education; SAGAs; education consultancy; foreign countries (career outcomes); 2 years"],
+          "progression_to": "Diploma in ECDE; Diploma in Special Needs Education",
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "PRIMARY TEACHER EDUCATION (PTE); a) The Minimum Entry Requirements or ; KCSE Mean Grade C- (Minus) for visually impaired (VI-blind), hearing impaired (HI) and physically disabled candidates."
+          }
+        },
+        {
+          "grade": "Teacher Certificate in Adult Education (TCAE)",
+          "job_group_or_csg": null,
+          "rank": 5,
+          "entry_requirements": [
+            "KCSE Mean Grade D+ (Plus) for Teacher 1",
+            "OR KCSE Mean Grade D (Plain) for Teacher 2"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Employment by the Directorate of Adult and Continuing Education as an Adult Education Teacher/Trainer; community based organizations; NGOs involved in Adult Education and literacy programmes (career outcomes); 2 years, coordinated by the sub-county adult and continuing education office"],
+          "progression_to": "Diploma Courses in Adult Education",
+          "salary": null,
+          "evidence": {
+            "page": 26,
+            "snippet": "TEACHER CERTIFICATE IN ADULT EDUCATION (a) The Minimum Entry Requirements are: KCSE Mean Grade D+ (Plus) for Teacher 1, or; KCSE Mean Grade D Plain for Teacher 2."
+          }
+        },
+        {
+          "grade": "Diploma in Special Needs Education (SNE)",
+          "job_group_or_csg": null,
+          "rank": 6,
+          "entry_requirements": [
+            "Primary Teacher Education (PTE) Certificate",
+            "OR P1 Teacher certificate by training",
+            "OR P1 Teacher promoted by the Ministry of Education through the teacher proficiency courses",
+            "OR KCSE Mean Grade C- (Minus) or with a KNEC Certificate in ECDE or Ministry of Education DICECE Certificate",
+            "OR KCE Division 3 with a KNEC Certificate in ECDE or Ministry of Education DICECE Certificate"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Employment by the Teachers Service Commission to teach in schools that admit Special Needs learners; CBOs and NGOs; translations using sign language and Braille; consultancy (career outcomes); 2 years"],
+          "progression_to": "Degree Course in Special Needs Education",
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "Diploma in Special Needs Education (SNE) Employment by: o Teachers Service Commission (TSC) to teach in schools that admit Special Needs learners"
+          }
+        },
+        {
+          "grade": "Diploma in Teacher Education (DTE)",
+          "job_group_or_csg": null,
+          "rank": 7,
+          "entry_requirements": [
+            "KCSE Mean Grade C+ (Plus)",
+            "C+ (Plus) in the two teaching subjects and a C (Plain) in English",
+            "Candidates pursuing science courses should have at least C (Plain) in Mathematics while those pursuing humanities and languages should have at least D+ (Plus) in Mathematics"
+          ],
+          "experience": null,
+          "professional_body": "Teachers Service Commission (employer on graduation)",
+          "duties": ["Employment by the Teachers Service Commission as a secondary school teacher; community based organizations; NGOs; engagements in professional areas of specialization (research, communication, design); foreign countries (career outcomes); 3 years"],
+          "progression_to": "Degree Courses in relevant areas",
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "DIPLOMA IN TEACHER EDUCATION (DTE) a) The Minimum Entry Requirements are: KCSE Mean Grade C+ (Plus); In addition the trainee must have a grade of C+ (Plus) in the two teaching subjects"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Third edition (July 2018) of the KNEC career guidance handbook; aligned to Vision 2030. The booklet explicitly states that diploma courses open admission into university for degree programmes, that KNEC certificates are internationally recognized, and that graduates have three career options: employment in public/private sectors, entrepreneurship, or training with further teaching skills. Families not captured as cadres above (to keep the file bounded) include Co-operative Management, Road Transport Management, Tour Guiding and Tourism Management, Maritime Transport Logistics and International Freight Management, Investment Management, Disaster Management, Project Management, Petroleum Management, clerical and BES&GC single-and-group stages, plus the full technical families (fashion and garment, textile, catering, baking, food processing, marine/nautical seafarers, mechanical/electrical engineering options, medical laboratory, pharmaceutical technology, nutrition and dietetics, counselling, child care and protection, water technology, printing, art and design, analytical chemistry, applied biology, petroleum geosciences, aeronautical engineering). Standard entry pattern: NVCET/Artisan = KCPE; Craft = KCSE D (Plain) or pass Artisan; Diploma = KCSE C- (Minus) or pass Craft; HND = relevant Diploma; durations 2 years (craft/artisan/HND) and 3 years (diploma), with compulsory industrial attachment. The PTE entry requirement table on page 25 appears truncated in extraction (only the disability-clause requirement survives); the 2015 handbook gives C (Plain) with D (Plain) Mathematics and C- (Minus) English for sighted candidates. No salaries or employer-specific grades appear anywhere in the booklet."
+}

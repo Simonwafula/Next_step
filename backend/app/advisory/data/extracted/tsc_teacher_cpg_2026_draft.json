@@ -1,0 +1,556 @@
+{
+  "doc_id": "tsc_teacher_cpg_2026_draft",
+  "source_file": "/tmp/opencode/schemes/tsc_career_progression_proposed_2026.pdf",
+  "title": "Highlights of the Proposed Revised Career Progression Guidelines (CPG) for Teachers and Curriculum Support Officers",
+  "issuer": "Teachers Service Commission (TSC)",
+  "year": 2026,
+  "category": "career_guideline",
+  "page_count": 22,
+  "summary": "Slide deck from the Teachers Service Commission presenting highlights of the proposed revised Career Progression Guidelines (CPG) for teachers and Curriculum Support Officers, dated 9th June 2026. It gives the justification for reviewing CPG 2018 (CBE implementation, grading-structure challenges, precursor for job evaluation), maps the current 2018 job evaluation grades (D5 to B5 / T-Scales), and proposes collapsed grade ladders with new designations Teacher 1-9 and CSO 1-3: primary regular 8 to 6 levels, junior and senior school 9 to 7, TTC 10 to 7, KISE and KIB 7 to 6, CSOs 4 to 3 (56 to 43 levels overall). Status: proposed draft presented for public participation under Article 10 and as a requirement of the 2025-2029 CBA; approval, submission to SRC for job evaluation, and publication of results are listed as the way forward.",
+  "cadres": [
+    {
+      "name": "Primary Teacher (Regular)",
+      "sector": "Education (Teachers Service Commission)",
+      "grades": [
+        {
+          "grade": "Teacher 9 (TSC Grade PT 9)",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "Entry grade for PTE Certificate holders",
+            "Maps the current Primary Teacher 2 (J.E. grade B5) to proposed Teacher 9 (PTEC) (p.16)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Primary teacher 9"
+          ],
+          "progression_to": "Teacher 8 (PT 8)",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Teacher 9 PT 9 Entry grade for PTE Certificate holders"}
+        },
+        {
+          "grade": "Teacher 8 (TSC Grade PT 8)",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "Entry grade for Diploma holders",
+            "Entry for Diploma; common cadre for PTE",
+            "Maps the current Primary Teacher 1 (J.E. grade C1) to proposed Teacher 8 (Diploma) (p.16)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Primary teacher 8"
+          ],
+          "progression_to": "Teacher 7 (PT 7)",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Teacher 8 PT 8 Entry grade Diploma holders Primary teacher 8 Entry for Diploma / common cadre for PTE"}
+        },
+        {
+          "grade": "Teacher 7 (TSC Grade PT 7)",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Common cadre for Diploma",
+            "Maps the current Senior Teacher 1 (J.E. grade C3) to proposed Teacher 7 (p.16)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Senior Teacher -Primary",
+            "Classroom growth designation: Primary teacher 7"
+          ],
+          "progression_to": "Teacher 6 (PT 6)",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Teacher 7 PT 7 Senior Teacher -Primary Primary teacher 7 Common cadre for Diploma"}
+        },
+        {
+          "grade": "Teacher 6 (TSC Grade PT 6)",
+          "job_group_or_csg": null,
+          "rank": 4,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Deputy Principal",
+            "Classroom growth designation: Primary teacher 6"
+          ],
+          "progression_to": "Teacher 5 (PT 5)",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Teacher 6 PT 6 Deputy Principal Primary teacher 6 Competitive"}
+        },
+        {
+          "grade": "Teacher 5 (TSC Grade PT 5)",
+          "job_group_or_csg": null,
+          "rank": 5,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Principal 2- Primary",
+            "Classroom growth designation: Primary teacher 5"
+          ],
+          "progression_to": "Teacher 4 (PT 4)",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Teacher 5 PT 5 Principal 2- Primary Primary teacher 5 Competitive"}
+        },
+        {
+          "grade": "Teacher 4 (TSC Grade PT 4)",
+          "job_group_or_csg": null,
+          "rank": 6,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Principal 1- Primary",
+            "Classroom growth designation: Primary teacher 4"
+          ],
+          "progression_to": "Teacher 3 (PT 3)",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Teacher 4 PT 4 Principal 1- Primary Primary teacher 4 Competitive"}
+        },
+        {
+          "grade": "Teacher 3 (TSC Grade PT 3)",
+          "job_group_or_csg": null,
+          "rank": 7,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Principal",
+            "Classroom growth designation: Primary teacher 3"
+          ],
+          "progression_to": "Teacher 2 (PT 2)",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Teacher 3 PT 3 Principal Primary teacher 3 Competitive"}
+        },
+        {
+          "grade": "Teacher 2 (TSC Grade PT 2)",
+          "job_group_or_csg": null,
+          "rank": 8,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Senior Principal",
+            "Classroom growth designation: Primary teacher 2"
+          ],
+          "progression_to": "Teacher 1 (PT 1)",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Teacher 2 PT 2 Senior Principal Primary teacher 2 Competitive"}
+        },
+        {
+          "grade": "Teacher 1 (TSC Grade PT 1)",
+          "job_group_or_csg": null,
+          "rank": 9,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Chief Principal",
+            "Classroom growth designation: Primary teacher 1"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Teacher 1 PT 1 Chief Principal Primary teacher 1 Competitive"}
+        }
+      ]
+    },
+    {
+      "name": "Secondary Teacher (Regular; covers the Junior and Senior School category)",
+      "sector": "Education (Teachers Service Commission)",
+      "grades": [
+        {
+          "grade": "Teacher 8 Secondary (TSC Grade ST 8)",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "Entry grade for Diploma in Education",
+            "Maps the current Secondary Teacher 3 (J.E. grade C1) to proposed Teacher 8 (Diploma) (p.16)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Teacher 8"
+          ],
+          "progression_to": "Teacher 7 Secondary (ST 7)",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "Teacher 8 Secondary 3 ST 8 Entry grade for Diploma in Education"}
+        },
+        {
+          "grade": "Teacher 7 Secondary (TSC Grade ST 7)",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "Entry for Bachelor's Degree",
+            "Common Cadre for Diploma in Education",
+            "Maps the current Secondary Teacher 2 (J.E. grade C2) to proposed Teacher 7 (Degree) (p.16)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Teacher 7"
+          ],
+          "progression_to": "Teacher 6 Secondary (ST 6)",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "Teacher 7 Secondary 2 ST 7 Entry for Bachelor’s Degree Teacher 7 Common Cadre for Diploma in Education"}
+        },
+        {
+          "grade": "Teacher 6 Secondary (TSC Grade ST 6)",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Common cadre for Bachelor's Degree",
+            "Maps the current Secondary Teacher 1 (J.E. grade C3) to proposed Teacher 6 (p.16)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Teacher 6"
+          ],
+          "progression_to": "Teacher 5 Secondary (ST 5)",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "Teacher 6 Secondary 1 ST 6 Common cadre for Bachelor’s Degree"}
+        },
+        {
+          "grade": "Teacher 5 Secondary (TSC Grade ST 5)",
+          "job_group_or_csg": null,
+          "rank": 4,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Senior Teacher- Secondary",
+            "Classroom growth designation: Teacher 5"
+          ],
+          "progression_to": "Teacher 4 Secondary (ST 4)",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "Teacher 5 Secondary ST 5 Senior Teacher- Secondary Teacher 5 Competitive"}
+        },
+        {
+          "grade": "Teacher 4 Secondary (TSC Grade ST 4)",
+          "job_group_or_csg": null,
+          "rank": 5,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Deputy Principal -Secondary",
+            "Classroom growth designation: Teacher 4"
+          ],
+          "progression_to": "Teacher 3 Secondary (ST 3)",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "Teacher 4 Secondary ST 4 Deputy Principal -Secondary Teacher 4 Competitive"}
+        },
+        {
+          "grade": "Teacher 3 Secondary (TSC Grade ST 3)",
+          "job_group_or_csg": null,
+          "rank": 6,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Principal -Secondary",
+            "Classroom growth designation: Teacher 3"
+          ],
+          "progression_to": "Teacher 2 Secondary (ST 2)",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "Teacher 3 Secondary ST 3 Principal -Secondary Teacher 3 Competitive"}
+        },
+        {
+          "grade": "Teacher 2 Secondary (TSC Grade ST 2)",
+          "job_group_or_csg": null,
+          "rank": 7,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Senior Principal -Secondary",
+            "Classroom growth designation: Teacher 2"
+          ],
+          "progression_to": "Teacher 1 Secondary (ST 1)",
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "Teacher 2 Secondary ST 2 Senior Principal -Secondary Teacher 2 Competitive"}
+        },
+        {
+          "grade": "Teacher 1 Secondary (TSC Grade ST 1; source prints 'Teacher I')",
+          "job_group_or_csg": null,
+          "rank": 8,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Chief Principal -Secondary",
+            "Classroom growth designation: Teacher 1"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 18, "snippet": "Teacher I Secondary ST 1 Chief Principal -Secondary Teacher 1 Competitive"}
+        }
+      ]
+    },
+    {
+      "name": "Teacher Educator - Teacher Training Colleges (TTC)",
+      "sector": "Education (Teachers Service Commission)",
+      "grades": [
+        {
+          "grade": "Teacher 7 TTC (TSC Grade TTC 7)",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "Entry grade (degree new CBE specialized areas)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Teacher 7"
+          ],
+          "progression_to": "Teacher 6 TTC (TTC 6)",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "Teacher 7 TTC TTC 7 Entry grade (degree new CBE specialized areas)"}
+        },
+        {
+          "grade": "Teacher 6 TTC (TSC Grade TTC 6)",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "Common Cadre for Degree holders"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Teacher 6"
+          ],
+          "progression_to": "Teacher 5 TTC (TTC 5)",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "Teacher 6 TTC TTC 6 Common Cadre for Degree holders"}
+        },
+        {
+          "grade": "Teacher 5 TTC (TSC Grade TTC 5)",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Entry grade for Teacher 5 Secondary",
+            "Equivalence for Secondary teacher 5"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Teacher 5"
+          ],
+          "progression_to": "Teacher 4 TTC (TTC 4)",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "Teacher 5 TTC TTC 5 Entry grade for Teacher 5 Secondary Teacher 5 Equivalence for Secondary teacher 5"}
+        },
+        {
+          "grade": "Teacher 4 TTC (TSC Grade TTC 4)",
+          "job_group_or_csg": null,
+          "rank": 4,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Senior Teacher TTC",
+            "Classroom growth designation: Teacher 4"
+          ],
+          "progression_to": "Teacher 3 TTC (TTC 3)",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "Teacher 4 TTC TTC 4 Senior Teacher TTC Teacher 4 Competitive"}
+        },
+        {
+          "grade": "Teacher 3 TTC (TSC Grade TTC 3)",
+          "job_group_or_csg": null,
+          "rank": 5,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Principal Teacher TTC",
+            "Classroom growth designation: Teacher 3"
+          ],
+          "progression_to": "Teacher 2 TTC (TTC 2)",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "Teacher 3 TTC TTC 3 Principal Teacher TTC Teacher 3 Competitive"}
+        },
+        {
+          "grade": "Teacher 2 TTC (TSC Grade TTC 2)",
+          "job_group_or_csg": null,
+          "rank": 6,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Deputy Principal TTC",
+            "Classroom growth designation: Teacher 2"
+          ],
+          "progression_to": "Teacher 1 TTC (TTC 1)",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "Teacher 2 TTC TTC 2 Deputy Principal TTC Teacher 2 Competitive"}
+        },
+        {
+          "grade": "Teacher 1 TTC (TSC Grade TTC 1)",
+          "job_group_or_csg": null,
+          "rank": 7,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Chief Principal TTC",
+            "Classroom growth designation: Teacher 1"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "Teacher 1 TTC TTC 1 Chief Principal TTC Teacher 1 Competitive"}
+        }
+      ]
+    },
+    {
+      "name": "Teacher - KISE",
+      "sector": "Education (Teachers Service Commission)",
+      "grades": [
+        {
+          "grade": "Teacher 6 KISE (TSC Grade KISE 6)",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "Entry grade for graduate (source prints 'Enty' for Entry)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Teacher 6"
+          ],
+          "progression_to": "Teacher 5 KISE (KISE 5)",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "Teacher 6 KISE KISE 6 Entry grade for graduate Teacher 6 Enty"}
+        },
+        {
+          "grade": "Teacher 5 KISE (TSC Grade KISE 5)",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "Common cadre promotional grade for KISE 6"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Classroom growth designation: Teacher 5"
+          ],
+          "progression_to": "Teacher 4 KISE (KISE 4)",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "Teacher 5 KISE KISE 5 Common cadre promotional grade for KISE 6"}
+        },
+        {
+          "grade": "Teacher 4 KISE (TSC Grade KISE 4)",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Senior Teacher - KISE",
+            "Classroom growth designation: Teacher 4"
+          ],
+          "progression_to": "Teacher 3 KISE (KISE 3)",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "Teacher 4 KISE KISE 4 Senior Teacher – KISE Teacher 4 Competitive"}
+        },
+        {
+          "grade": "Teacher 3 KISE (TSC Grade KISE 3)",
+          "job_group_or_csg": null,
+          "rank": 4,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Principal Teacher- KISE",
+            "Classroom growth designation: Teacher 3"
+          ],
+          "progression_to": "Teacher 2 KISE (KISE 2)",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "Teacher 3 KISE KISE 3 Principal Teacher- KISE Teacher 3 Competitive"}
+        },
+        {
+          "grade": "Teacher 2 KISE (TSC Grade KISE 2)",
+          "job_group_or_csg": null,
+          "rank": 5,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Deputy Director",
+            "Classroom growth designation: Teacher 2"
+          ],
+          "progression_to": "Teacher 1 KISE (KISE 1)",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "Teacher 2 KISE KISE 2 Deputy Director Teacher 2 Competitive"}
+        },
+        {
+          "grade": "Teacher 1 KISE (TSC Grade KISE 1)",
+          "job_group_or_csg": null,
+          "rank": 6,
+          "entry_requirements": ["Competitive"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Administrative position: Director",
+            "Classroom growth designation: Teacher 1"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "Teacher 1 KISE KISE 1 Director Teacher 1 Competitive"}
+        }
+      ]
+    },
+    {
+      "name": "Curriculum Support Officer (CSO) - Regular",
+      "sector": "Education (Teachers Service Commission)",
+      "grades": [
+        {
+          "grade": "CSO 3",
+          "job_group_or_csg": null,
+          "rank": 1,
+          "entry_requirements": [
+            "Garbled table row reads 'CSO I D1 CSO 3': read as the current CSO I designation at J.E. grade D1 mapping to proposed CSO 3 (see notes)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "CSO 2",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "CSO I D1 CSO 3"}
+        },
+        {
+          "grade": "CSO 2",
+          "job_group_or_csg": null,
+          "rank": 2,
+          "entry_requirements": [
+            "Garbled table row reads 'SCSO D2 CSO 2': read as the current SCSO designation at J.E. grade D2 mapping to proposed CSO 2 (see notes)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "CSO 1",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "SCSO D2 CSO 2"}
+        },
+        {
+          "grade": "CSO 1",
+          "job_group_or_csg": null,
+          "rank": 3,
+          "entry_requirements": [
+            "Garbled table row reads 'CCSO D3 CSO 1': read as the current CCSO designation at J.E. grade D3 mapping to proposed CSO 1 (see notes)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "CCSO D3 CSO 1"}
+        }
+      ]
+    }
+  ],
+  "notes": "Status: a highlights deck of PROPOSED revised guidelines dated 9th June 2026, presented for public participation (Article 10) and as a statutory requirement under the 2025-2029 CBA; not yet approved (p.21 lists post-approval steps: submission with job descriptions to SRC for job evaluation, JE clinic, communication of results and financial implications, publication). Page 22 is blank. The deck is a summary, so it states no salary scales, no experience-year requirements, and no per-grade duty lists; TSC grades shown (PT/ST/TTC/KISE n) are proposed designations pending Job Evaluation, with no job-group mapping. SNE (Special Needs Education) ladders are not detailed - p.13 gives only level counts (Primary-SNE 5 to 5, Secondary-SNE 9 to 6, CSO-SNE 4 to 3) and KIB appears only in the count 'KISE And KIB 7 to 6'. Count inconsistencies within the source: p.13 says Primary-Regular 8 to 6 levels while p.17 lists nine designations (Teacher 9 and Teacher 8 are parallel entry grades for PTE Certificate and Diploma holders), and 'Junior and Senior School 9 to 7' while p.18 lists eight secondary designations (ST 8 and ST 7 are parallel entry grades for Diploma and Bachelor's Degree). The CSO block on p.14 is garbled by extraction; the rows 'CCSO D3 CSO 1', 'SCSO D2 CSO 2', 'CSO I D1 CSO 3' were read as current designation + current J.E. grade mapping to proposed CSO 1/2/3, matching the column order of the teacher blocks and p.13's 4-to-3 reduction; an alternative reading (CCSO/SCSO as proposed administrative titles with proposed grades D3/D2) cannot be excluded, and no proposed grade codes or requirements for CSOs are given elsewhere. Background pp.9-11 map CPG 2018: Chief Principal D5/T-Scale 15, Senior Principal D4/14, Principal & Deputy Principal I D3/13, Deputy Principal II/Senior Master I/Senior Lecturer I D2/12, Deputy Principal III/Senior Head teacher/Senior Lecturer II/CSO I D1/11, Senior Master III/Senior Lecturer III/Head teacher/Deputy Head teacher I/CSO II C5/10, Senior Master IV/Senior Lecturer IV/Deputy Head teacher II C4/9, Secondary Teacher I/Lecturer I/Senior Teacher I C3/8, Secondary Teacher II/Lecturer II/Senior Teacher II C2/7, Secondary Teacher III/Lecturer III/Primary Teacher I C1/6, Primary Teacher II B5/5. Extraction notes: text layer was read (no OCR); wrapped table lines were joined with single spaces; source typos preserved in snippets ('Enty' p.20, 'Teacher I' p.18, stray '3' after 'Secondary' p.18, split words such as 'Principa l' p.14)."
+}

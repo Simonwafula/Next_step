@@ -1,0 +1,516 @@
+{
+  "doc_id": "community_health_services_scheme_2013",
+  "source_file": "/tmp/opencode/drive/by_content/2013_Community_Health_Services_Personnel_Scheme.pdf",
+  "title": "Scheme of Service for Community Health Services Personnel",
+  "issuer": "Public Service Commission (approved) and Directorate of Public Service Management, Ministry of Devolution and Planning",
+  "year": 2013,
+  "category": "scheme_of_service",
+  "page_count": 23,
+  "summary": "Approved scheme of service for Community Health Services Personnel, dated November 2013 and operational with effect from 28 November 2013. It establishes four grades of Community Health Assistants, six grades of Assistant Community Health Officers, and eight grades of Community Health Officers, with duties and appointment requirements for each grade. A circular dated 15 January 2014 transmits the scheme to the Ministry of Health.",
+  "cadres": [
+    {
+      "name": "Community Health Assistant",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Community Health Assistant III, Job Group 'G'",
+          "job_group_or_csg": "Job Group 'G'",
+          "rank": 1,
+          "entry_requirements": [
+            "Certificate in any of the following disciplines: Community Health, Psychology, Counseling, Social Work or Community Development from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Visiting homes to determine health situations and dialogue with household members",
+            "Identifying and sensitizing communities on health interventions",
+            "Identifying common ailments and minor injuries at community level",
+            "Collecting health data at household level for analysis",
+            "Distribution of Information Education Communication materials, mosquito nets and other commodities to households",
+            "Identifying defaulters of health interventions and referring them to health facilities",
+            "Maintaining and updating health data using health registers"
+          ],
+          "progression_to": "Community Health Assistant II",
+          "salary": null,
+          "evidence": {
+            "page": 9,
+            "snippet": "I. COMMUNITY HEALTH ASSISTANT III, JOB GROUP 'G' ... This will be the entry and training grade for this cadre."
+          }
+        },
+        {
+          "grade": "Community Health Assistant II, Job Group 'H'",
+          "job_group_or_csg": "Job Group 'H'",
+          "rank": 2,
+          "entry_requirements": [
+            "Certificate in any of the following disciplines: Community Health, Psychology, Counseling, Social Work or Community Development from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Community Health Assistant III",
+          "professional_body": null,
+          "duties": [
+            "Collecting health related data at household level for analysis",
+            "Maintaining and updating community health unit registers and keeping records",
+            "Identifying common ailments and minor injuries at community level for appropriate action",
+            "Identifying and referring health cases to appropriate health facilities",
+            "Visiting homes to determine health situations and dialogue with household members",
+            "Monitoring growth of children under the age of five years",
+            "Convening and coordinating monthly community meetings and action days"
+          ],
+          "progression_to": "Community Health Assistant I",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "II. COMMUNITY HEALTH ASSISTANT II, JOB GROUP 'H' ... (i) served in the grade of Community Health Assistant III for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Community Health Assistant I, Job Group 'J'",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 3,
+          "entry_requirements": [
+            "Certificate in any of the following disciplines: Community Health, Psychology, Counseling, Social Work or Community Development from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Community Health Assistant II",
+          "professional_body": null,
+          "duties": [
+            "Identifying common ailments and minor injuries at community level",
+            "Identifying and referring health cases to the appropriate health facilities",
+            "Coordinating community health activities",
+            "Collating health data from households for analysis",
+            "Managing community health resource centres",
+            "Requisitioning refills for the community health workers kits"
+          ],
+          "progression_to": "Senior Community Health Assistant",
+          "salary": null,
+          "evidence": {
+            "page": 10,
+            "snippet": "HI. COMMUNITY HEALTH ASSISTANT I, JOB GROUP J' ... (i) served in the grade of Community Health Assistant II for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Senior Community Health Assistant, Job Group 'K'",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 4,
+          "entry_requirements": [
+            "Certificate in any of the following disciplines: Community Health, Psychology, Counseling, Social Work or Community Development from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Community Health Assistant I",
+          "professional_body": null,
+          "duties": [
+            "Coordinating community health activities",
+            "Collating health data from households for analysis and transmitting data to the Health Management Information Systems",
+            "Sensitizing community members on health issues",
+            "Planning and coordinating community health meetings in collaboration with other stakeholders",
+            "Collecting data during community diagnosis",
+            "Training Community Health Committees on community health issues"
+          ],
+          "progression_to": "Assistant Community Health Officer III",
+          "salary": null,
+          "evidence": {
+            "page": 11,
+            "snippet": "IV. SENIOR COMMUNITY HEALTH ASSISTANT, JOB GROUP 'K' ... served in the grade of Community Health Assistant I for a minimum period of three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Assistant Community Health Officer",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Assistant Community Health Officer III, Job Group 'H'",
+          "job_group_or_csg": "Job Group 'H'",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Community Health Nursing, Community Health, Community Oral Health, Psychology, Nutrition, Environmental Health, Counseling, Social Work, Community Development or Health Promotion and Education from a recognized institution",
+            "Certificate in Computer Applications Skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Collecting health related data at household level for analysis",
+            "Maintaining and updating community health unit registers and keeping records",
+            "Identifying common ailments and minor injuries at community level",
+            "Identifying and referring health cases to appropriate health facilities",
+            "Monitoring growth of children under the age of five years",
+            "Managing community health resource centres",
+            "Convening and coordinating monthly community meetings and action days"
+          ],
+          "progression_to": "Assistant Community Health Officer II",
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "I. ASSISTANT COMMUNITY HEALTH OFFICER III, JOB GROUP 'H' ... This will be the entry and training grade for this cadre."
+          }
+        },
+        {
+          "grade": "Assistant Community Health Officer II, Job Group 'J'",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 2,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Community Health Nursing, Community Health, Community Oral Health, Psychology, Nutrition, Environmental Health, Counseling, Social Work, Community Development or Health Promotion and Education from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Assistant Community Health Officer III",
+          "professional_body": null,
+          "duties": [
+            "Identifying common ailments and minor injuries at community level for appropriate action",
+            "Identifying and referring health cases to the appropriate health facilities",
+            "Coordinating community health activities",
+            "Collating health data from household level for analysis",
+            "Sensitizing and disseminating health information to the community",
+            "Managing community health resource centres",
+            "Requisitioning refills for the Community Health Workers kits"
+          ],
+          "progression_to": "Assistant Community Health Officer I",
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "II. ASSISTANT COMMUNITY HEALTH OFFICER II, JOB GROUP `J' ... (i) served in the grade of Assistant Community Health Officer III for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Assistant Community Health Officer I, Job Group 'K'",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 3,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Community Health Nursing, Community Health, Community Oral Health, Psychology, Nutrition, Environmental Health, Counseling, Social Work, Community Development or Health Promotion and Education from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Assistant Community Health Officer II",
+          "professional_body": null,
+          "duties": [
+            "Coordinating community health activities",
+            "Collating health data from households for analysis",
+            "Sensitizing community members on health issues",
+            "Planning and coordinating community health meetings in liaison with other stakeholders",
+            "Collecting data during community diagnosis",
+            "Conducting community psychosocial counseling",
+            "Training Community Health Workers and Community Health Committees on community health issues"
+          ],
+          "progression_to": "Senior Assistant Community Health Officer",
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "III. ASSISTANT COMMUNITY HEALTH OFFICER I, JOB GROUP 'IC ... served in the grade of Assistant Community Health Officer II for a minimum period of three (3). years"
+          }
+        },
+        {
+          "grade": "Senior Assistant Community Health Officer, Job Group 'L'",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 4,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Community Health Nursing, Community Health, Community Oral Health, Psychology, Nutrition, Environmental Health, Counseling, Social Work, Community Development or Health Promotion and Education from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Assistant Community Health Officer I",
+          "professional_body": null,
+          "duties": [
+            "Sensitizing communities on available health services and emerging issues",
+            "Analyzing and interpreting health data from community units",
+            "Issuing and maintaining inventory of Community Health Workers' kits",
+            "Maintaining health intervention defaulter register for follow-up",
+            "Monitoring and documenting completion of health referral cases",
+            "Compiling community health reports and monitoring and evaluating community health activities"
+          ],
+          "progression_to": "Chief Assistant Community Health Officer",
+          "salary": null,
+          "evidence": {
+            "page": 14,
+            "snippet": "IV. SENIOR ASSISTANT COMMUNITY HEALTH OFFICER, JOB GROUP 'V ... (i) served in the grade of Assistant Community Health Officer I for a minimum period of three, (3) years"
+          }
+        },
+        {
+          "grade": "Chief Assistant Community Health Officer, Job Group 'M'",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 5,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Community Health Nursing, Community Health, Community Oral Health, Psychology, Nutrition, Environmental Health, Counseling, Social Work, Community Development or Health Promotion and Education from a recognized institution",
+            "Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution",
+            "Certificate in Computer Applications Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Senior Assistant Community Health Officer",
+          "professional_body": null,
+          "duties": [
+            "Analyzing and interpreting health data from community units",
+            "Validating community health services data in Sub-County (District) Health Information Systems",
+            "Conducting community health diagnosis and research",
+            "Conducting functionality assessment of community units using standard tools",
+            "Carrying out advocacy and resource mobilization activities",
+            "Designing and developing Information Education Communication materials",
+            "Coaching and mentoring staff"
+          ],
+          "progression_to": "Principal Assistant Community Health Officer",
+          "salary": null,
+          "evidence": {
+            "page": 15,
+            "snippet": "V. CHIEF ASSISTANT COMMUNITY HEALTH OFFICER, JOB GROUP `M' ... (i) served in the grade of Senior Assistant Community Health Officer for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Principal Assistant Community Health Officer, Job Group 'N'",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 6,
+          "entry_requirements": [
+            "Diploma in any of the following disciplines: Community Health Nursing, Community Health, Community Oral Health, Psychology, Nutrition, Environmental Health, Counseling, Social Work, Community Development or Health Promotion and Education from a recognized institution",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in Computer Applications Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Chief Assistant Community Health Officer",
+          "professional_body": null,
+          "duties": [
+            "Analyzing and interpreting health data from community units and generating community health reports",
+            "Validating health services data in Sub County (District) Health Information Systems",
+            "Conducting community health diagnosis and research",
+            "Developing community health annual work plans",
+            "Planning and budgeting for supplies to support management of common ailments and minor injuries",
+            "Designing and developing Information Education Communication materials",
+            "Coaching and mentoring of staff"
+          ],
+          "progression_to": "Community Health Officer II",
+          "salary": null,
+          "evidence": {
+            "page": 16,
+            "snippet": "VI. PRINCIPAL ASSISTANT COMMUNITY HEALTH OFFICER, JOB GROUP 'N' ... (i) served in the grade of Chief Assistant Community Health Officer for a minimum period of three (3) years"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Community Health Officer",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Community Health Officer II, Job Group 'J'",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Community Health, Public Health, Environmental Health, Epidemiology, Sociology, Psychology, Anthropology, Counseling, Social Work, Community Development, Nutrition, Health Systems Management, Health Education/Promotion or Population and Health from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Identifying common ailments and minor injuries at community level for appropriate action",
+            "Identifying and referring health cases to appropriate health facilities",
+            "Coordinating community health activities",
+            "Collating health data from household level for analysis",
+            "Sensitizing and disseminating health information to the community",
+            "Convening meetings for dialogue and action days in collaboration with other stakeholders",
+            "Requisitioning refills for the community health workers kits"
+          ],
+          "progression_to": "Community Health Officer I",
+          "salary": null,
+          "evidence": {
+            "page": 17,
+            "snippet": "I. COMMUNITY HEALTH OFFICER II, JOB GROUP `X ... This will be the entry and training grade for this cadre."
+          }
+        },
+        {
+          "grade": "Community Health Officer I, Job Group 'K'",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Community Health, Public Health, Environmental Health, Epidemiology, Sociology, Psychology, Anthropology, Counseling, Social Work, Community Development, Nutrition, Health Systems Management, Health Education/Promotion or Population and Health from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Community Health Officer II",
+          "professional_body": null,
+          "duties": [
+            "Coordinating community health activities",
+            "Collating health data collected from households",
+            "Recommending appropriate action for identified defaulters of health interventions",
+            "Planning and coordinating meetings in collaboration with other stakeholders",
+            "Collecting data during community diagnosis",
+            "Training Community Health Committees on community health issues"
+          ],
+          "progression_to": "Senior Community Health Officer",
+          "salary": null,
+          "evidence": {
+            "page": 18,
+            "snippet": "For appointment to this grade, an officer must have:- (i) served in the grade of Community Health Officer II for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Senior Community Health Officer, Job Group 'L'",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Community Health, Public Health, Environmental Health, Epidemiology, Sociology, Psychology, Anthropology, Counseling, Social Work, Community Development, Nutrition, Health Systems Management, Health Education/Promotion or Population and Health from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Community Health Officer I",
+          "professional_body": null,
+          "duties": [
+            "Sensitizing committees on available health services and emerging issues",
+            "Analyzing and interpreting health data from community units",
+            "Issuing and maintaining inventory of Community Health Workers kits",
+            "Maintaining a health intervention defaulter register for follow-up",
+            "Monitoring and documenting completion of health referral cases",
+            "Compiling community health reports"
+          ],
+          "progression_to": "Chief Community Health Officer",
+          "salary": null,
+          "evidence": {
+            "page": 18,
+            "snippet": "III. SENIOR COMMUNITY HEALTH OFFICER, JOB GROUP 'L' ... (i) served in the grade of Community Health Officer I for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Chief Community Health Officer, Job Group 'M'",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 4,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Community Health, Public Health, Environmental Health, Epidemiology, Sociology, Psychology, Anthropology, Counseling, Social Work, Community Development, Nutrition, Health Systems Management, Health Education/Promotion or Population and Health from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Senior Community Health Officer",
+          "professional_body": null,
+          "duties": [
+            "Analyzing and interpreting health data from community units",
+            "Validating community health services data in Sub County (District) Health Information Systems",
+            "Conducting community health diagnosis and research",
+            "Carrying out advocacy and resource mobilization activities",
+            "Designing and developing Information Education Communication materials",
+            "Coaching and mentoring staff"
+          ],
+          "progression_to": "Principal Community Health Officer",
+          "salary": null,
+          "evidence": {
+            "page": 19,
+            "snippet": "VI. CHIEF COMMUNITY HEALTH OFFICER, JOB GROUP 'M' ... (i) served in the grade of Senior Community Health Officer for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Principal Community Health Officer, Job Group 'N'",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 5,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Community Health, Public Health, Environmental Health, Epidemiology, Sociology, Psychology, Anthropology, Counseling, Social Work, Community Development, Nutrition, Health Systems Management, Health Education/Promotion or Population and Health from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Chief Community Health Officer",
+          "professional_body": null,
+          "duties": [
+            "Analyzing and interpreting health data from community units and generating community health reports",
+            "Validating community health services data in Sub County (District) Health Information Systems",
+            "Conducting community health diagnosis and research",
+            "Developing community health annual work plans",
+            "Planning and budgeting for supplies",
+            "Designing and developing Information Education Communication materials",
+            "Coaching and mentoring staff"
+          ],
+          "progression_to": "Assistant Director, Community Health",
+          "salary": null,
+          "evidence": {
+            "page": 20,
+            "snippet": "V. PRINCIPAL COMMUNITY HEALTH OFFICER, JOB GROUP 'N' ... (i) served in the grade of Chief Community Health Officer for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Assistant Director, Community Health, Job Group 'P'",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 6,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Community Health, Public Health, Environmental Health, Epidemiology, Sociology, Psychology, Anthropology, Counseling, Social Work, Community Development, Nutrition, Health Systems Management, Health Education/Promotion or Population and Health from a recognized institution",
+            "Masters degree in any of the following disciplines: Community Health, Health Systems Management, Health Promotion and Education, Nutrition, Public Health or Epidemiology from a recognized institution",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Demonstrated professional competence and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Principal Community Health Officer",
+          "professional_body": null,
+          "duties": [
+            "Overseeing implementation of community health activities",
+            "Initiating formulation of community health policies, strategies, guidelines and linkages",
+            "Preparing proposals for resource mobilization and mapping potential partners",
+            "Coordinating target setting and work planning for community health activities",
+            "Planning and budgeting for supplies",
+            "Coordinating capacity building"
+          ],
+          "progression_to": "Senior Assistant Director, Community Health",
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "VI. ASSISTANT DIRECTOR, COMMUNITY HEALTH, JOB GROUP 'P' ... (i) served in the grade of Principal Community Health Officer for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director, Community Health, Job Group 'Q'",
+          "job_group_or_csg": "Job Group 'Q'",
+          "rank": 7,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Community Health, Public Health, Environmental Health, Epidemiology, Sociology, Psychology, Anthropology, Counseling, Social Work, Community Development, Nutrition, Health Systems Management, Health Education/Promotion or Population and Health from a recognized institution",
+            "Masters degree in any of the following disciplines: Community Health, Health Systems Management, Health Promotion and Education, Nutrition, Public Health or Epidemiology from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Demonstrated professional competence and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years served as Assistant Director, Community Health",
+          "professional_body": null,
+          "duties": [
+            "Facilitating implementation of community health activities",
+            "Initiating the formulation and review of community health policies, strategies and guidelines",
+            "Monitoring and evaluating implementation of community health policies and programmes",
+            "Developing strategies for resource mobilization and mapping partners",
+            "Overseeing target setting and performance contracting",
+            "Developing quality assurance strategies and standards",
+            "Developing and reviewing the community health monitoring and evaluation framework"
+          ],
+          "progression_to": "Deputy Director, Community Health",
+          "salary": null,
+          "evidence": {
+            "page": 22,
+            "snippet": "VII. SENIOR ASSISTANT DIRECTOR, COMMUNITY HEALTH, JOB GROUP 'Q' ... (i) served in the grade of Assistant Director. Community Health for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Deputy Director, Community Health, Job Group 'R'",
+          "job_group_or_csg": "Job Group 'R'",
+          "rank": 8,
+          "entry_requirements": [
+            "Bachelors degree in any of the following disciplines: Community Health, Public Health, Environmental Health, Epidemiology, Sociology, Psychology, Anthropology, Counseling, Social Work, Community Development, Nutrition, Health Systems Management, Health Education/Promotion or Population and Health from a recognized institution",
+            "Masters degree in any of the following disciplines: Community Health, Health Systems Management, Health Promotion and Education, Nutrition, Public Health or Epidemiology from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in Computer Application Skills from a recognized institution",
+            "Demonstrated high professional competence and managerial capability",
+            "Thorough understanding of national goals, policies and objectives and ability to relate them to the Community Health Extension Services"
+          ],
+          "experience": "3 years served as Senior Assistant Director, Community Health",
+          "professional_body": null,
+          "duties": [
+            "Heads the Community Health Function and is responsible to the Principal Secretary for overall coordination of all community health activities",
+            "Formulating, implementing, interpreting and reviewing community health policies, strategies, programmes and guidelines",
+            "Promoting collaboration and linkages with partners and stakeholders",
+            "Formulating and reviewing national research agenda for community health",
+            "Mobilizing resources for implementation of community health services and ensuring compliance with budgetary guidelines",
+            "Instituting operational accountability, discipline, capacity building and performance management"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "VIII. DEPUTY DIRECTOR, COMMUNITY HEALTH, JOB GROUP 'R' ... served in the grade of Senior Assistant Director, Community Health for a minimum period of three (3) years"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "OCR errors are present in headings: Community Health Officer II job group shows as `X on page 17 but the grading table on page 6 and the text indicate Job Group J; Senior Assistant Community Health Officer heading shows 'V but the grading table lists Job Group L. Direct appointment is normally made at Community Health Assistant III, Assistant Community Health Officer III and Community Health Officer II grades. No salary bands stated in document."
+}

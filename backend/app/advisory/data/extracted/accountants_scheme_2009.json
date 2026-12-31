@@ -1,0 +1,233 @@
+{
+  "doc_id": "accountants_scheme_2009",
+  "source_file": "/tmp/opencode/drive/by_content/2009_Accountants_Scheme_Revised.pdf",
+  "title": "Revised Scheme of Service for Accountants",
+  "issuer": "Ministry of State for Public Service, Office of the Prime Minister (Republic of Kenya)",
+  "year": 2009,
+  "category": "scheme_of_service",
+  "page_count": 30,
+  "summary": "Revised Scheme of Service for Accountants issued April 2009, operational from 1 April 2009. It establishes ten grades of Accountants from Accountant II (Job Group J) to Accountant General (Job Group T), with duties, appointment and promotion requirements including CPA, ICPAK/RAB registration and management courses.",
+  "cadres": [
+    {
+      "name": "Accountant",
+      "sector": "Finance",
+      "grades": [
+        {
+          "grade": "Accountant II, Job Group 'J'",
+          "job_group_or_csg": "Job Group J",
+          "rank": 1,
+          "entry_requirements": [
+            "A pass in Part II of the Certified Public Accountants (CPA) Examination or its recognized equivalent qualifications",
+            "OR Bachelor's degree in Commerce (Accounting or Finance option), Business Administration (Accounting option) from a recognized institution or any other relevant equivalent qualification"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for non-professionals; accounting work of limited scope under guidance of a senior officer",
+            "Preparation and verification of vouchers in accordance with laid down rules and regulations",
+            "Routine accounting work such as balancing of cashbooks, imprest and advances ledgers; safe custody of records and assets"
+          ],
+          "progression_to": "Accountant I, Job Group 'K'",
+          "salary": null,
+          "evidence": {"page": 9, "snippet": "I.  ACCOUNTANT II, JOB GROUP ‘J’ ... A pass in part II of the Certified Public Accountants (CPA) Examination or it’s recognized equivalent qualifications. OR Bachelor’s degree in Commerce"}
+        },
+        {
+          "grade": "Accountant I, Job Group 'K'",
+          "job_group_or_csg": "Job Group K",
+          "rank": 2,
+          "entry_requirements": [
+            "Direct appointment: Bachelor's degree in Commerce (Accounting or Finance option) and passed Part II of the CPA Examination OR passed Part III of the CPA (K) Examination or its approved equivalent qualification",
+            "Promotion: served as Accountant II, Job Group 'J' for a minimum period of three (3) years; passed Part II of CPA Examination or a Bachelor's degree in Commerce (Accounting or Finance option), Business Administration (Accounting option); Certificate in Computer Applications; shown merit and ability"
+          ],
+          "experience": "3 years (for promotion)",
+          "professional_body": "Certified Public Accountants (CPA) examination qualification",
+          "duties": [
+            "Entry grade for professional Accountants; deal with accounting operations in an Accounting Unit or District Treasury",
+            "Verification of vouchers and committal documents; data capture and maintenance of primary records such as cashbooks, ledgers, vote books and registers",
+            "May be deployed as cashier; preparation of expenditure and AIE funding returns; receipting of all money due to government"
+          ],
+          "progression_to": "Senior Accountant, Job Group 'L'",
+          "salary": null,
+          "evidence": {"page": 11, "snippet": "II.  ACCOUNTANT I, JOB GROUP ‘K’ ... served as Accountant II, Job Group ‘J’ for a minimum period of three (3) years; passed Part II of the Certified Public Accountants (CPA) Examination"}
+        },
+        {
+          "grade": "Senior Accountant, Job Group 'L'",
+          "job_group_or_csg": "Job Group L",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Accountant I, Job Group 'K' or in a comparable and relevant position in the Public Service for a minimum period of three (3) years",
+            "Passed Part III of the CPA Examination or its recognized equivalent qualification OR Bachelor's Degree in Commerce (Accounting or Finance option), Business Administration (Accounting option) and passed Part II of CPA Examination",
+            "Certificate in Computer Applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "Certified Public Accountants (CPA) examination qualification",
+          "duties": [
+            "Timely and accurate preparation of quality management reports for the section(s)",
+            "Planning, directing, coordinating and supervising areas of control; training and development of staff; setting targets",
+            "May authorize payments and sign cheques subject to limit set; certify and verify returns, documents and vouchers; monitor revenue collection"
+          ],
+          "progression_to": "Chief Accountant, Job Group 'M'",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "III.  SENIOR ACCOUNTANT, JOB GROUP ‘L’ ... served in the grade of Accountant I, Job Group ‘K’ ... for a minimum period of three (3) years; and passed Part III of the Certified Public Accountants (CPA) Examination"}
+        },
+        {
+          "grade": "Chief Accountant, Job Group 'M'",
+          "job_group_or_csg": "Job Group M",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Senior Accountant, Job Group 'L' or comparable position for a minimum period of three (3) years",
+            "A Bachelors degree in Commerce (Accounting or Finance option) and passed Part II of the CPA Examination OR passed Part III of CPA Examination or its recognized equivalent",
+            "Attended a management course lasting not less than four (4) weeks from the Kenya Institute of Administration or any other recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "Certified Public Accountants (CPA) examination qualification",
+          "duties": [
+            "Head one or more divisions of an Accounting Unit/District Treasury",
+            "Planning, directing, coordinating and supervising areas of control; training and development of staff; setting targets for the division",
+            "Assist in preparation of final accounts; authorize payments and sign cheques subject to set limits; prepare management reports"
+          ],
+          "progression_to": "Principal Accountant, Job Group 'N'",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "IV.  CHIEF ACCOUNTANT, JOB GROUP ‘M’ ... Served in the grade of Senior Accountant, Job Group ‘L’ ... for a minimum period of three (3) years ... Attended a management course lasting not less than four (4) weeks"}
+        },
+        {
+          "grade": "Principal Accountant, Job Group 'N'",
+          "job_group_or_csg": "Job Group N",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Chief Accountant, Job Group 'M' or comparable position for a minimum period of three (3) years",
+            "A Bachelors degree in Commerce (Accounting or Finance option) and passed Part II of the CPA Examination OR passed Part III of CPA Examination or its recognized equivalent",
+            "Registered with the Institute of Certified Public Accountants of Kenya (ICPAK) and Registration of Accountants Board (RAB)",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "ICPAK and Registration of Accountants Board (RAB)",
+          "duties": [
+            "Head a small/medium sized District Treasury, deputize in a large District Treasury or head a Division in an Accounting Unit",
+            "Provide advisory services to District Departmental heads and stakeholders on financial matters; interpret and implement financial regulations",
+            "Prepare management financial reports, safeguard Government assets and records, supervise and train Accounts staff"
+          ],
+          "progression_to": "Assistant Accountant General, Job Group 'P'",
+          "salary": null,
+          "evidence": {"page": 16, "snippet": "V.  PRINCIPAL ACCOUNTANT, JOB GROUP ‘N’ ... Served in the grade of Chief Accountant, Job Group ‘M’ ... for a minimum period of three (3) years ... Registered with the Institute of Certified Public Accountants of Kenya (ICPAK) and Registration of Accountants Board (RAB)"}
+        },
+        {
+          "grade": "Assistant Accountant General, Job Group 'P'",
+          "job_group_or_csg": "Job Group P",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Principal Accountant, Job Group 'N' or comparable position for a minimum period of three (3) years",
+            "Passed Part III of CPA Examination or its recognized equivalent",
+            "Masters degree in Commerce, Accounting, Business Administration, Finance, or equivalent qualification from a recognized institution",
+            "Registered with ICPAK and Registration of Accountants Board (RAB)",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "ICPAK and Registration of Accountants Board (RAB)",
+          "duties": [
+            "Head a District Treasury with large allocations or be deputy head in an Accounting Unit or deployed in Accountant General's Office",
+            "Monitor implementation of accounting standards and IFMIS operations; follow up audit matters and PAC recommendations",
+            "Prepare management and statutory reports, authorize payments and sign cheques subject to set limits, supervise and train accounts staff"
+          ],
+          "progression_to": "Senior Assistant Accountant General, Job Group 'Q'",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "VI.  ASSISTANT ACCOUNTANT GENERAL, JOB GROUP ‘P’ ... Served in the grade of Principal Accountant, Job Group ‘N’ ... for a minimum period of three (3) years ... Registered with the Institute of Certified Public Accountants of Kenya (ICPAK)"}
+        },
+        {
+          "grade": "Senior Assistant Accountant General, Job Group 'Q'",
+          "job_group_or_csg": "Job Group Q",
+          "rank": 7,
+          "entry_requirements": [
+            "Relevant working experience of seventeen (17) years in the Accounting, Audit or Financial field; OR served in the grade of Assistant Accountant General, Job Group 'P' or comparable position for a minimum period of three (3) years",
+            "Passed Part III of CPA Examination or its recognized equivalent",
+            "Masters degree in Commerce, Accounting, Business Administration, Finance, or equivalent qualification from a recognized institution",
+            "Registered with ICPAK and Registration of Accountants Board (RAB)",
+            "Attended a Strategic Leadership Development Course lasting not less than four (4) weeks from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "17 years relevant experience OR 3 years in Job Group P",
+          "professional_body": "ICPAK and Registration of Accountants Board (RAB)",
+          "duties": [
+            "Deployed at the Accountant General's office, an Accounting Unit or Provincial/District Treasury",
+            "Advise Accounting Officer and stakeholders on financial matters; interpret and implement financial regulations and Treasury circulars",
+            "Prepare management and statutory reports, authorize payments, sign cheques, set limits and supervise accounts staff; attend PAC hearings"
+          ],
+          "progression_to": "Deputy Accountant General, Job Group 'R'",
+          "salary": null,
+          "evidence": {"page": 22, "snippet": "VII.  SENIOR ASSISTANT ACCOUNTANT GENERAL, JOB GROUP ‘Q’ ... Relevant working experience of seventeen (17) years in the Accounting, Audit or Financial field; or Served in the grade of Assistant Accountant General, Job Group ‘P’"}
+        },
+        {
+          "grade": "Deputy Accountant General, Job Group 'R'",
+          "job_group_or_csg": "Job Group R",
+          "rank": 8,
+          "entry_requirements": [
+            "Relevant working experience of twenty (20) years in the Accounting, Audit or Financial field; OR served in the grade of Senior Assistant Accountant General, Job Group 'Q' or comparable position for a minimum period of three (3) years",
+            "Passed Part III of CPA Examination or its recognized equivalent",
+            "Masters degree in Accounting, Finance, Business Administration, Commerce or relevant equivalent qualification from an approved institution",
+            "Registered with ICPAK and Registration of Accountants Board (RAB)",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "20 years relevant experience OR 3 years in Job Group Q",
+          "professional_body": "ICPAK and Registration of Accountants Board (RAB)",
+          "duties": [
+            "Deployed at the Accountant General's office or a large Accounting Unit",
+            "Head a division; review accounting standards and systems including IFMIS; oversee cash management and exchequer operations",
+            "Monitor banking arrangements, review losses/write-offs, ensure production of management and statutory reports; supervise and train accounts staff"
+          ],
+          "progression_to": "Senior Deputy Accountant General, Job Group 'S'",
+          "salary": null,
+          "evidence": {"page": 24, "snippet": "VIII.  DEPUTY ACCOUNTANT GENERAL, JOB GROUP ‘R’ ... Relevant working experience of twenty (20) years in the Accounting, Audit or Financial field"}
+        },
+        {
+          "grade": "Senior Deputy Accountant General, Job Group 'S'",
+          "job_group_or_csg": "Job Group S",
+          "rank": 9,
+          "entry_requirements": [
+            "Relevant working experience of twenty two (22) years in the Accounting, Audit or Financial field; OR served in the grade of Deputy Accountant General, Job Group 'R' or comparable position for a minimum period of three (3) years",
+            "Passed Part III of CPA Examination or its recognized equivalent",
+            "Masters Degree in Accounting, Finance, Business Administration, Commerce or approved equivalent qualification from a recognized Institution",
+            "Registered with ICPAK and Registration of Accountants Board (RAB)",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "22 years relevant experience OR 3 years in Job Group R",
+          "professional_body": "ICPAK and Registration of Accountants Board (RAB)",
+          "duties": [
+            "Oversee the management of all Divisions in the Accountant General's Office",
+            "Assist in administration of the department; chair the technical accounting standards committee",
+            "Coordinate activities of all divisions; ensure periodic reviews of accounting standards; compile final Treasury memorandum"
+          ],
+          "progression_to": "Accountant General, Job Group 'T'",
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "IX.  SENIOR DEPUTY ACCOUNTANT GENERAL, JOB GROUP ‘S’ ... Relevant working experience of twenty two (22) years in the Accounting, Audit or Financial field"}
+        },
+        {
+          "grade": "Accountant General, Job Group 'T'",
+          "job_group_or_csg": "Job Group T",
+          "rank": 10,
+          "entry_requirements": [
+            "Served in the grade of Senior Deputy Accountant General, Job Group 'S' or comparable position for a minimum period of three (3) years",
+            "Passed Part III of CPA Examination or its recognized equivalent",
+            "Registered with ICPAK and Registration of Accountants Board (RAB)",
+            "Masters degree in Accounting, Finance, Business Administration, Commerce or relevant equivalent qualification from an approved institution",
+            "Demonstrated a thorough understanding of national goals, policies and development objectives and ability to transform them into accounting standards, policies and programmes",
+            "Broad experience and knowledge of the Country's Public Sector Financial Management, policies and goals",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": "ICPAK and Registration of Accountants Board (RAB)",
+          "duties": [
+            "Responsible to the Treasury for policy development and oversight management of public sector accounting services and systems",
+            "Advise Government on public sector accounting matters; design and develop accounting standards, policies and systems",
+            "Direct and control operations of the Exchequer account; chair accounting standards committee; participate in PAC hearings as advisor"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 29, "snippet": "X.  ACCOUNTANT GENERAL, JOB GROUP ‘T’ ... Served in the grade of Senior Deputy Accountant General, Job Group ‘S’ ... for a minimum period of three (3) years"}
+        }
+      ]
+    }
+  ],
+  "notes": "No salary bands stated. Pages 2-3 blank. Grade group spellings vary (CPA, ICPAK, RAB). Scheme notes no future recruitment in obsolete Accounts Assistant II/I grades G/H (converted to Accountant II J)."
+}

@@ -1,0 +1,932 @@
+{
+  "doc_id": "dpm_personnel_scheme_2005",
+  "source_file": "/tmp/opencode/schemes/dpm_personnel_scheme_2005.pdf",
+  "title": "Revised Schemes of Service for Personnel in the Directorate of Personnel Management",
+  "issuer": "Republic of Kenya, Office of the President - Directorate of Personnel Management (administered with the Public Service Commission)",
+  "year": 2005,
+  "category": "scheme_of_service",
+  "page_count": 40,
+  "summary": "Approved revised schemes of service, operational from 1 April 2005, for personnel in the Directorate of Personnel Management across four career groups: Human Resource Management Assistants and Officers, Management Consultants (Organization and Information Management streams), and Human Resource Development Officers. It defines grading structures (job groups H to S), conversion tables for serving personnel, entry grades, recognized qualifications, and job and appointment specifications for each grade. Direct entry is at Human Resource Management Assistant III ('H') / Officer II ('J'), Management Analyst II ('J'), and Human Resource Development Officer II ('J').",
+  "cadres": [
+    {
+      "name": "Human Resource Management Assistant",
+      "sector": "Public Service / Human Resource Management",
+      "grades": [
+        {
+          "grade": "Human Resource Management Assistant III",
+          "job_group_or_csg": "Job Group 'H'",
+          "rank": 1,
+          "entry_requirements": [
+            "Direct appointment: at least C- in KCSE and a Diploma in Human Resource Management, Records Management or equivalent from a recognized institution",
+            "Promotion: served as Senior Clerical Officer for at least 3 years; Part I of CPS(K) or a certificate course in HRM/records/complement control/pensions/salaries, or a Diploma in HRM or records management; merit and ability as reflected in work performance"
+          ],
+          "experience": "Promotion route: 3 years as Senior Clerical Officer",
+          "professional_body": null,
+          "duties": [
+            "Entry grade for the cadre; handles simple tasks of analytical nature in a Human Resource Management unit",
+            "Implements decisions within existing rules, regulations and procedures",
+            "Supervises clerical officers and other supporting staff"
+          ],
+          "progression_to": "Human Resource Management Assistant II",
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "(I) HUMAN RESOURCE MANAGEMENT ASSISTANT III, JOB GROUP 'H' ... This is the entry grade for this cadre."
+          }
+        },
+        {
+          "grade": "Human Resource Management Assistant II",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as Human Resource Management Assistant III for at least 3 years",
+            "Part I of the Certified Public Secretaries (K) Examination or accepted equivalent",
+            "Certificate course in management, records management, pensions, salaries or complement control OR Diploma in Human Resources Management or Records Management",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Human Resource Management Assistant III",
+          "professional_body": null,
+          "duties": [
+            "Deployed in specialized areas like salaries, pensions and complement control",
+            "Handles complex clerical tasks of an analytical nature",
+            "Supervises Human Resource Management Assistants, Clerical Officers and other staff"
+          ],
+          "progression_to": "Human Resource Management Assistant I",
+          "salary": null,
+          "evidence": {
+            "page": 14,
+            "snippet": "For appointment to this grade, an officer must have: (i) served in the grade of Human Resource Management Assistant III, for at least three (3) years"
+          }
+        },
+        {
+          "grade": "Human Resource Management Assistant I",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served as Human Resource Management Assistant II for at least 3 years",
+            "Diploma in Human Resources Management OR Part II of Certified Public Secretaries (K) Examination or accepted equivalent",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Human Resource Management Assistant II",
+          "professional_body": null,
+          "duties": [
+            "Management of complement control, salary administration, pension administration",
+            "Verifies information relating to recruitment, appointment, transfer, HRM information systems"
+          ],
+          "progression_to": "Senior Human Resource Management Assistant",
+          "salary": null,
+          "evidence": {
+            "page": 15,
+            "snippet": "(III) HUMAN RESOURCE MANAGEMENT ASSISTANT I, JOB GROUP 'K'"
+          }
+        },
+        {
+          "grade": "Senior Human Resource Management Assistant",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served as Human Resource Management Assistant I for at least 3 years",
+            "Diploma in Human Resources Management OR Part II of the Certified Public Secretaries (K) Examination or accepted equivalent",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Human Resource Management Assistant I",
+          "professional_body": null,
+          "duties": [
+            "Provides guidance and advice on application of HRM matters",
+            "Coordination and supervision of clerical work in the section",
+            "Coordinates HRM activities in appointments, promotions, complement control, staff development"
+          ],
+          "progression_to": "Chief Human Resource Management Assistant",
+          "salary": null,
+          "evidence": {
+            "page": 15,
+            "snippet": "(IV) SENIOR HUMAN RESOURCE MANAGEMENT ASSISTANT, JOB GROUP 'L'"
+          }
+        },
+        {
+          "grade": "Chief Human Resource Management Assistant",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served as Senior Human Resource Management Assistant for at least 3 years",
+            "Higher Diploma in Human Resource Management or equivalent OR Certified Public Secretaries (K) Examination Part III",
+            "Management course lasting not less than one (1) month",
+            "Administrative capability and outstanding performance"
+          ],
+          "experience": "3 years as Senior Human Resource Management Assistant",
+          "professional_body": null,
+          "duties": [
+            "Highest grade in the cadre",
+            "Ensures proper application and interpretation of HRM policies, regulations, procedures and systems",
+            "Oversees and coordinates HR services in recruitment, promotion, discipline, training, placement and staff welfare"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 16,
+            "snippet": "(V) CHIEF HUMAN RESOURCE MANAGEMENT ASSISTANT, JOB GROUP \"M\" ... This will be the highest grade in this cadre."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human Resource Management Officer",
+      "sector": "Public Service / Human Resource Management",
+      "grades": [
+        {
+          "grade": "Human Resource Management Officer II",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 1,
+          "entry_requirements": [
+            "Degree in Social Sciences such as Government, Sociology, Economics, Public/Business Administration, Human Resource/Personnel Management or any other relevant qualification from a recognized university/institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for the HRM officers cadre",
+            "Verification of information relating to recruitment, appointment, transfers, HRM records and complement control",
+            "Processing cases for the Ministerial Human Resource Management Advisory Committee",
+            "Supervising and guiding clerical staff in the Division/Section"
+          ],
+          "progression_to": "Human Resource Management Officer I",
+          "salary": null,
+          "evidence": {
+            "page": 16,
+            "snippet": "I. HUMAN RESOURCE MANAGEMENT OFFICER II, JOB GROUP 'J' ... This is the entry and training grade for the Human Resource Management officers' cadre."
+          }
+        },
+        {
+          "grade": "Human Resource Management Officer I",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as Human Resource Management Officer II for a minimum of 3 years",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Human Resource Management Officer II",
+          "professional_body": null,
+          "duties": [
+            "Work similar to HRM Officer II but of wider complexity, under minimal supervision",
+            "May oversee the HRM function in a district or unit within the HRM Division"
+          ],
+          "progression_to": "Senior Human Resource Management Officer",
+          "salary": null,
+          "evidence": {
+            "page": 17,
+            "snippet": "II. HUMAN RESOURCE MANAGEMENT OFFICER I, JOB GROUP 'K'"
+          }
+        },
+        {
+          "grade": "Senior Human Resource Management Officer",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served as Human Resource Management Officer I for a minimum of 3 years",
+            "Bachelor's degree in Social Sciences and Part I of CPS or Diploma in Human Resource Management or Industrial Relations from a recognized university/institution",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Human Resource Management Officer I",
+          "professional_body": null,
+          "duties": [
+            "In charge of a large section within the Human Resource Division or a district HR unit",
+            "Handles all human resource management matters within established policies, rules and regulations",
+            "Supervision and guidance of staff"
+          ],
+          "progression_to": "Chief Human Resource Management Officer II",
+          "salary": null,
+          "evidence": {
+            "page": 17,
+            "snippet": "III. SENIOR HUMAN RESOURCE MANAGEMENT OFFICER, JOB GROUP 'L'"
+          }
+        },
+        {
+          "grade": "Chief Human Resource Management Officer II",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served as Senior Human Resource Management Officer for a minimum of 3 years",
+            "Bachelor's degree in Social Sciences and Part II of CPS or Diploma in Personnel Management/Human Resource Management or Industrial Relations",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Senior Human Resource Management Officer",
+          "professional_body": null,
+          "duties": [
+            "At DPM: collects, collates and analyses HRM data from Ministries/Departments and makes recommendations",
+            "In Ministries: in charge of two or three sections within the Human Resource Division",
+            "Plans, controls and coordinates recruitment, appointment, employee relations, discipline, remuneration and staff welfare"
+          ],
+          "progression_to": "Chief Human Resource Management Officer I",
+          "salary": null,
+          "evidence": {
+            "page": 18,
+            "snippet": "IV. CHIEF HUMAN RESOURCE MANAGEMENT OFFICER II, JOB GROUP 'M'"
+          }
+        },
+        {
+          "grade": "Chief Human Resource Management Officer I",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served as Chief Human Resource Management Officer II for a minimum of 3 years",
+            "Attended a management course lasting not less than four (4) weeks",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Chief Human Resource Management Officer II",
+          "professional_body": null,
+          "duties": [
+            "At DPM: in charge of a schedule of duties covering Ministries/Departments and state corporations",
+            "In Ministries: responsible for planning, coordination, organization and direction of HRM Services",
+            "Analyses staffing levels, succession planning, staff progression and career development"
+          ],
+          "progression_to": "Assistant Director of Human Resource Management",
+          "salary": null,
+          "evidence": {
+            "page": 19,
+            "snippet": "V. CHIEF HUMAN RESOURCE MANAGEMENT OFFICER I, JOB GROUP 'N'"
+          }
+        },
+        {
+          "grade": "Assistant Director of Human Resource Management",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served as Chief Human Resource Management Officer I for a minimum of 3 years",
+            "Master's degree in Human Resource Management, Industrial Relations, Public/Business Administration, Government or any other relevant qualification from a recognized institution",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Chief Human Resource Management Officer I",
+          "professional_body": null,
+          "duties": [
+            "Planning, organizing, administration and control of activities in Human Resource Units",
+            "Initiates formulation of HRM policies for issue to the Service",
+            "Initiates preparation of the Division's strategic/action plans"
+          ],
+          "progression_to": "Senior Assistant Director of Human Resource Management",
+          "salary": null,
+          "evidence": {
+            "page": 20,
+            "snippet": "VI. ASSISTANT DIRECTOR OF HUMAN RESOURCE MANANAGEMENT, JOB GROUP 'P'"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director of Human Resource Management",
+          "job_group_or_csg": "Job Group 'Q'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served as Assistant Director of Human Resource Management for a minimum of 3 years",
+            "Master's degree in Human Resource Management, Industrial Relations, Public/Business Administration, Government or any other relevant qualification",
+            "High degree of professional competence, administrative capabilities and initiative",
+            "Familiar with Government policies and regulations relating to human resources management",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Assistant Director of Human Resource Management",
+          "professional_body": null,
+          "duties": [
+            "Analyses HRM structures and systems and proposes methods/strategies",
+            "Develops HRM policies and performance improvement strategies",
+            "Maintains HR database for officers; coordinates strategic/action plans"
+          ],
+          "progression_to": "Deputy Director of Human Resource Management",
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "VII. SENIOR ASSISTANT DIRECTOR OF HUMAN RESOURCE MANAGEMENT, JOB GROUP 'Q'"
+          }
+        },
+        {
+          "grade": "Deputy Director of Human Resource Management",
+          "job_group_or_csg": "Job Group 'R'",
+          "rank": 8,
+          "entry_requirements": [
+            "Served as Senior Assistant Director of Human Resource Management for a minimum of 3 years",
+            "Master's degree in Human Resource Management, Industrial Relations, Public/Business Administration, Government or any other relevant qualification",
+            "High degree of professional competence, administrative capabilities and initiative"
+          ],
+          "experience": "3 years as Senior Assistant Director of Human Resource Management",
+          "professional_body": null,
+          "duties": [
+            "Innovation and design of HR strategies and translating them into policies",
+            "Develops terms and conditions of Service for Public Service and Semi Autonomous Government Agencies",
+            "In Ministries: highest grade; plans, organizes, coordinates and administers all human resource activities"
+          ],
+          "progression_to": "Senior Deputy Director of Human Resource Management",
+          "salary": null,
+          "evidence": {
+            "page": 22,
+            "snippet": "VIII. DEPUTY DIRECTOR OF HUMAN RESOURCE MANAGEMENT, JOB GROUP 'R'"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director of Human Resource Management",
+          "job_group_or_csg": "Job Group 'S'",
+          "rank": 9,
+          "entry_requirements": [
+            "Served as Deputy Director of Human Resource Management for a minimum of 3 years",
+            "Master's degree in Human Resource Management, Industrial Relations, Public/Business Administration, Government or any other relevant qualification",
+            "High degree of professional competence and thorough understanding of HR issues and emerging practices",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Deputy Director of Human Resource Management",
+          "professional_body": null,
+          "duties": [
+            "Restricted to the head of Human Resource Management Division in the Directorate of Personnel Management",
+            "Advises the Permanent Secretary/Director on all HRM matters in the Public Service",
+            "Issues administrative guidelines on labour laws and HR statutes; coordinates policy monitoring and evaluation"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 24,
+            "snippet": "IX. SENIOR DEPUTY DIRECTOR OF HUMAN RESOURCE MANAGEMENT, JOB GROUP 'S'"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Management Analyst (Organization)",
+      "sector": "Public Service / Management Consultancy Services",
+      "grades": [
+        {
+          "grade": "Management Analyst II (Organization)",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Social Sciences or Business/Public Administration or Human Resource Management"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade; exposed to Management Consultancy techniques and strategies",
+            "Assists in reconciliation of establishment and collection of data for organizational studies/surveys",
+            "Initial drafting of schemes of service/career progression guidelines, general letters and initial vetting indents"
+          ],
+          "progression_to": "Management Analyst I (Organization)",
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "I. MANAGEMENT ANALYST II (ORGANIZATION), JOB GROUP 'J' ... This will be the entry and training grade for Management Analysts (Organization)."
+          }
+        },
+        {
+          "grade": "Management Analyst I (Organization)",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as Management Analyst II (Organization) for a minimum of 3 years",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Management Analyst II (Organization)",
+          "professional_body": null,
+          "duties": [
+            "Works as a member in a study team headed by a Chief Management Analyst or an Assistant Director",
+            "Assists in organizational studies/surveys, work study and job evaluation",
+            "Assists in Organizational and Methods (O & M) exercises and reconciling establishment"
+          ],
+          "progression_to": "Senior Management Analyst (Organization)",
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "II. MANAGEMENT ANALYST I (ORGANIZATION), JOB GROUP 'K'"
+          }
+        },
+        {
+          "grade": "Senior Management Analyst (Organization)",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served as Management Analyst I (Organization) for a minimum of 3 years",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Management Analyst I (Organization)",
+          "professional_body": null,
+          "duties": [
+            "Collection of data on organizational studies/surveys, work study and job evaluation",
+            "Assists in O & M exercises in the Public Sector and reconciliation of establishment",
+            "Processes draft schemes of service, draft letters, vets indents and supervises officers"
+          ],
+          "progression_to": "Chief Management Analyst II (Organization)",
+          "salary": null,
+          "evidence": {
+            "page": 26,
+            "snippet": "III. SENIOR MANAGEMENT ANALYST (ORGANIZATION), JOB GROUP 'L'"
+          }
+        },
+        {
+          "grade": "Chief Management Analyst II (Organization)",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served as Senior Management Analyst (Organization) for a minimum of 3 years",
+            "Postgraduate qualifications in Business/Public Administration, management or any other field relevant to management consultancy work",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Senior Management Analyst (Organization)",
+          "professional_body": null,
+          "duties": [
+            "Provision of Management Consultancy Services to Ministries/Departments, State Corporations and Local Authorities",
+            "Analysis of operational problems; designing work improvement methods, procedures and systems",
+            "Development of Schemes of Service/Career Progression Guidelines and vetting indents"
+          ],
+          "progression_to": "Chief Management Analyst I (Organization)",
+          "salary": null,
+          "evidence": {
+            "page": 26,
+            "snippet": "IV. CHIEF MANAGEMENT ANALYST II (ORGANIZATION), JOB GROUP 'M'"
+          }
+        },
+        {
+          "grade": "Chief Management Analyst I (Organization)",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served as Chief Management Analyst II (Organization) for a minimum of 3 years",
+            "Attended a Management course lasting not less than four (4) weeks",
+            "Merit and ability in work performance and results"
+          ],
+          "experience": "3 years as Chief Management Analyst II (Organization)",
+          "professional_body": null,
+          "duties": [
+            "Member of complex consultancy assignments or leads teams in less complex assignments",
+            "Assessment of establishment proposals, staff deployment and utilization",
+            "Development and finalization of Schemes of Service/Career Progression Guidelines"
+          ],
+          "progression_to": "Assistant Director (Organization), Management Consultancy Services",
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "V. CHIEF MANAGEMENT ANALYST I (ORGANIZATION), JOB GROUP 'N'"
+          }
+        },
+        {
+          "grade": "Assistant Director (Organization), Management Consultancy Services",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served as Chief Management Analyst I (Organization) for a minimum of 3 years",
+            "Master's degree in a relevant field from a recognized university/institution",
+            "Demonstrated administrative and professional competence in Management of Consultancy work"
+          ],
+          "experience": "3 years as Chief Management Analyst I (Organization)",
+          "professional_body": null,
+          "duties": [
+            "May be deputy head of a Section; heads consultancy teams on complex assignments",
+            "Organizational and operational analysis and restructuring",
+            "Finalization and follow-up on implementation of schemes of service/career progression guidelines"
+          ],
+          "progression_to": "Senior Assistant Director (Organization), Management Consultancy Services",
+          "salary": null,
+          "evidence": {
+            "page": 28,
+            "snippet": "VI. ASSISTANT DIRECTOR (ORGANIZATION), MANAGEMENT CONSULTANCY SERVICES, JOB GROUP 'P'"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director (Organization), Management Consultancy Services",
+          "job_group_or_csg": "Job Group 'Q'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served as Assistant Director (Organization) for a minimum of 3 years",
+            "Master's degree in a relevant field from a recognized university/institution",
+            "Demonstrated professional competence, administrative and managerial capability in management consultancy work"
+          ],
+          "experience": "3 years as Assistant Director (Organization)",
+          "professional_body": null,
+          "duties": [
+            "Heads a Section in the Management Consultancy Services Division",
+            "Heads consultancy teams undertaking highly complex assignments",
+            "Analysis and design of management information systems; analysis of deployment and staffing structures"
+          ],
+          "progression_to": "Deputy Director, Management Consultancy Services",
+          "salary": null,
+          "evidence": {
+            "page": 28,
+            "snippet": "VII. SENIOR ASSISTANT DIRECTOR (ORGANIZATION), MANAGEMENT CONSULTANCY SERVICES, JOB GROUP 'Q'"
+          }
+        },
+        {
+          "grade": "Deputy Director, Management Consultancy Services",
+          "job_group_or_csg": "Job Group 'R'",
+          "rank": 8,
+          "entry_requirements": [
+            "Served as Senior Assistant Director (Organization) for a minimum of 3 years",
+            "Master's degree in a relevant field from a recognized university/institution",
+            "Demonstrated professional competence, administrative and managerial capability in management consultancy work"
+          ],
+          "experience": "3 years as Senior Assistant Director (Organization)",
+          "professional_body": null,
+          "duties": [
+            "Heads a sub-Division of the Management Consultancy Services Division",
+            "Ensures effective and efficient provision of Management Consultancy Services",
+            "Responsible for ensuring optimum utilization of staff in the Public Service"
+          ],
+          "progression_to": "Senior Deputy Director, Management Consultancy Services",
+          "salary": null,
+          "evidence": {
+            "page": 29,
+            "snippet": "VIII. DEPUTY DIRECTOR, MANAGEMENT CONSULTANCY SERVICES, JOB GROUP 'R"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director, Management Consultancy Services",
+          "job_group_or_csg": "Job Group 'S'",
+          "rank": 9,
+          "entry_requirements": [
+            "Served as Deputy Director, Management Consultancy Services for a minimum of 3 years",
+            "Master's degree in a relevant field from a recognized university/institution",
+            "Outstanding professional competence and understanding of national goals, policies and objectives"
+          ],
+          "experience": "3 years as Deputy Director, Management Consultancy Services",
+          "professional_body": null,
+          "duties": [
+            "Head of the Management Consultancy Services Division",
+            "Assists in the control of establishment in the Civil Service and proper deployment of human resource",
+            "Development of schemes of service/career progression guidelines for issue to the Service"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 29,
+            "snippet": "IX. SENIOR DEPUTY DIRECTOR, MANAGEMENT CONSULTANCY SERVICES, JOB GROUP 'S' ... will be the head of the Management Consultancy Services Division"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Management Analyst (Information Management)",
+      "sector": "Public Service / Management Consultancy Services",
+      "grades": [
+        {
+          "grade": "Management Analyst II (Information Management)",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Management Science, Computer Science, Information Science or any other relevant degree from a recognized university",
+            "OR a Bachelor of Arts in Social Sciences or Bachelor of Science plus an advanced certificate or Post Graduate Diploma in Computer/Information Science or equivalent",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for Management Analysts (Information Management)",
+            "Collection and processing of Management Information Data (staff deployment, emoluments, training statistics, skills inventory)",
+            "Assists public sector organizations in designing management information systems"
+          ],
+          "progression_to": "Management Analyst I (Information Management)",
+          "salary": null,
+          "evidence": {
+            "page": 30,
+            "snippet": "(I) MANAGEMENT ANALYST II (INFORMATION MANAGEMENT), JOB GROUP 'J' ... This will be the entry and training grade for Management Analysts (Information Management)."
+          }
+        },
+        {
+          "grade": "Management Analyst I (Information Management)",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as Management Analyst II (Information Management) or comparable position for a minimum of 3 years",
+            "Bachelor of Arts in Social Sciences or Bachelor of Science plus an Advanced Certificate or Post Graduate Diploma in Computer/Information Science or equivalent",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Management Analyst II (Information Management)",
+          "professional_body": null,
+          "duties": [
+            "Collection and processing of management information data for decision-making",
+            "Dispatch of computer returns, maintenance of job control cards",
+            "Submission of jobs to the Government Computer Centre and correction of errors"
+          ],
+          "progression_to": "Senior Management Analyst (Information Management)",
+          "salary": null,
+          "evidence": {
+            "page": 31,
+            "snippet": "II. MANAGEMENT ANALYST I (INFORMATION MANAGEMENT), JOB GROUP 'K'"
+          }
+        },
+        {
+          "grade": "Senior Management Analyst (Information Management)",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served as Management Analyst I (Information Management) for a minimum of 3 years",
+            "Merit and ability in work performance and results"
+          ],
+          "experience": "3 years as Management Analyst I (Information Management)",
+          "professional_body": null,
+          "duties": [
+            "Coordinates collection, processing, management and storage of Management Information data",
+            "Data on staff deployment and utilization, personal emoluments, training appraisal reports, skills inventory, complement control",
+            "Designs management information systems"
+          ],
+          "progression_to": "Chief Management Analyst II (Information Management)",
+          "salary": null,
+          "evidence": {
+            "page": 32,
+            "snippet": "III. SENIOR MANAGEMENT ANALYST (INFORMATION MANAGEMENT), JOB GROUP 'L'"
+          }
+        },
+        {
+          "grade": "Chief Management Analyst II (Information Management)",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served as Senior Management Analyst (Information Management) for a minimum of 3 years",
+            "Postgraduate qualification in Management Science or General/Advanced Computer Based Management Information Systems, Analysis and Design",
+            "Demonstrated professional competence in computer based management information systems, analysis and design"
+          ],
+          "experience": "3 years as Senior Management Analyst (Information Management)",
+          "professional_body": null,
+          "duties": [
+            "Coordinates activities in the Management Information Section (collection, processing, storage)",
+            "Supervision of data entry, error correction, application of earnings/deduction codes",
+            "Processing, storage, retrieval and dissemination of information to Divisions in DPM"
+          ],
+          "progression_to": "Chief Management Analyst I (Information Management)",
+          "salary": null,
+          "evidence": {
+            "page": 32,
+            "snippet": "IV. CHIEF MANAGEMENT ANALYST II (INFORMATION MANAGEMENT), JOB GROUP 'M'"
+          }
+        },
+        {
+          "grade": "Chief Management Analyst I (Information Management)",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served as Chief Management Analyst (Information Management) for a minimum of 3 years",
+            "Attended a Management course lasting not less than four (4) weeks",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Chief Management Analyst (Information Management)",
+          "professional_body": null,
+          "duties": [
+            "Duties similar to Chief Management Analyst II but more complex",
+            "Coordinates collection, collation, storage, analysis and dissemination of management information data",
+            "Supervises, guides and develops staff at lower levels"
+          ],
+          "progression_to": "Assistant Director (Information Management)",
+          "salary": null,
+          "evidence": {
+            "page": 33,
+            "snippet": "V. CHIEF MANAGEMENT ANALYST I (INFORMATION MANAGEMENT), JOB GROUP 'N'"
+          }
+        },
+        {
+          "grade": "Assistant Director (Information Management)",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served as Chief Management Analyst I (Information Management) for a minimum of 3 years",
+            "Master's degree in the relevant field from a recognized university/institution",
+            "Shown professional competence in Management Information work"
+          ],
+          "experience": "3 years as Chief Management Analyst I (Information Management)",
+          "professional_body": null,
+          "duties": [
+            "Deputizes the head of the Information Management Section",
+            "Coordination of section activities and preparation of schedule of duties",
+            "Assists in design and development of management information systems, policy and data bank creation"
+          ],
+          "progression_to": "Senior Assistant Director (Information Management)",
+          "salary": null,
+          "evidence": {
+            "page": 33,
+            "snippet": "VI. ASSISTANT DIRECTOR (INFORMATION MANAGEMENT), JOB GROUP 'P'"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director (Information Management)",
+          "job_group_or_csg": "Job Group 'Q'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served as Assistant Director (Information Management) for a minimum of 3 years",
+            "Master's degree in the relevant field from a recognized university/institution",
+            "Demonstrated professional competence in management of information/data",
+            "Fully conversant with ICT systems and computer applications"
+          ],
+          "experience": "3 years as Assistant Director (Information Management)",
+          "professional_body": null,
+          "duties": [
+            "Highest grade in this cadre; head of Management Information Section",
+            "Design and development of management information systems on logistics, systems analysis policy",
+            "Creation of a data bank and information dissemination systems for DPM"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "VII. SENIOR ASSISTANT DIRECTOR (INFORMATION MANAGEMENT), JOB GROUP 'Q' ... This is the highest grade in this cadre."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Human Resource Development Officer",
+      "sector": "Public Service / Human Resource Development",
+      "grades": [
+        {
+          "grade": "Human Resource Development Officer II",
+          "job_group_or_csg": "Job Group 'J'",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Social Sciences"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for the HRD Officers cadre",
+            "Assists Ministries in assessment of training needs; preparation of training projections",
+            "Identifies and designs courses, seminars, workshops; develops training materials; services Ministerial Training Committees"
+          ],
+          "progression_to": "Human Resource Development Officer I",
+          "salary": null,
+          "evidence": {
+            "page": 34,
+            "snippet": "I. HUMAN RESOURCE DEVELOPMENT OFFICER II, JOB GROUP 'J' ... This will be the entry and training grade for the Human Resource Development Officers cadre."
+          }
+        },
+        {
+          "grade": "Human Resource Development Officer I",
+          "job_group_or_csg": "Job Group 'K'",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as Human Resource Development Officer II or equivalent for a minimum of 3 years",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Human Resource Development Officer II",
+          "professional_body": null,
+          "duties": [
+            "Duties similar to HRD Officer II but with higher responsibilities",
+            "Assessment of training needs; training projections; designing courses and staff development programmes",
+            "Servicing Ministerial Training Committees; coordinating and evaluating training programmes"
+          ],
+          "progression_to": "Senior Human Resource Development Officer",
+          "salary": null,
+          "evidence": {
+            "page": 35,
+            "snippet": "II. HUMAN RESOURCE DEVELOPMENT OFFICER I, JOB GROUP 'K'"
+          }
+        },
+        {
+          "grade": "Senior Human Resource Development Officer",
+          "job_group_or_csg": "Job Group 'L'",
+          "rank": 3,
+          "entry_requirements": [
+            "Served as Human Resource Development Officer I or equivalent for a minimum of 3 years",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Human Resource Development Officer I",
+          "professional_body": null,
+          "duties": [
+            "Duties similar to HRD Officer I but more complex",
+            "Assessment of training needs; preparation of training projections; development of training materials",
+            "Vetting nominations of scholars for approval; guidance and supervision of staff"
+          ],
+          "progression_to": "Chief Human Resource Development Officer II",
+          "salary": null,
+          "evidence": {
+            "page": 35,
+            "snippet": "III. SENIOR HUMAN RESOURCE DEVLEOPMENT OFFICER, JOB GROUP 'L'"
+          }
+        },
+        {
+          "grade": "Chief Human Resource Development Officer II",
+          "job_group_or_csg": "Job Group 'M'",
+          "rank": 4,
+          "entry_requirements": [
+            "Served as Senior Human Resource Development Officer or equivalent for a minimum of 3 years",
+            "Postgraduate qualifications in Human Resource Management/Development, Education or Public Administration or other equivalent qualifications",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Senior Human Resource Development Officer",
+          "professional_body": null,
+          "duties": [
+            "In charge of a schedule consisting of a number of Ministries and State Corporations",
+            "Prepares forecasts of HRD requirements; develops suitable training programmes",
+            "Implements technical assistance training programmes; coordinates scholarships and bursaries"
+          ],
+          "progression_to": "Chief Human Resource Development Officer I",
+          "salary": null,
+          "evidence": {
+            "page": 36,
+            "snippet": "IV. CHIEF HUMAN RESOURCE DEVELOPMENT OFFICER II, JOB GROUP 'M'"
+          }
+        },
+        {
+          "grade": "Chief Human Resource Development Officer I",
+          "job_group_or_csg": "Job Group 'N'",
+          "rank": 5,
+          "entry_requirements": [
+            "Served as Chief Human Resource Development Officer II or equivalent for a minimum of 3 years",
+            "Attended a Management Course lasting not less than four (4) weeks",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Chief Human Resource Development Officer II",
+          "professional_body": null,
+          "duties": [
+            "Initiates and formulates HRD training policies in the public service",
+            "Coordinates pre-service selection and training; coordinates technical assistance training programmes",
+            "Represents the Directorate on training committees; prepares training budgets"
+          ],
+          "progression_to": "Assistant Director of Human Resource Development",
+          "salary": null,
+          "evidence": {
+            "page": 37,
+            "snippet": "V. CHIEF HUMAN RESOURCE DEVELOPMENT OFFICER I, JOB GROUP 'N'"
+          }
+        },
+        {
+          "grade": "Assistant Director of Human Resource Development",
+          "job_group_or_csg": "Job Group 'P'",
+          "rank": 6,
+          "entry_requirements": [
+            "Served as Chief Human Resource Development Officer I for a minimum of 3 years",
+            "Master's degree in the relevant field from a recognized university",
+            "Merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Chief Human Resource Development Officer I",
+          "professional_body": null,
+          "duties": [
+            "Heads the HRD Unit in a Ministry or a sub-section in the Division at DPM headquarters",
+            "Coordinates in-service development training and technical assistance training programmes",
+            "Prepares training budgets; reviews HRD policies; maintains up-to-date HRD statistics"
+          ],
+          "progression_to": "Senior Assistant Director of Human Resource Development",
+          "salary": null,
+          "evidence": {
+            "page": 37,
+            "snippet": "VI. ASSISTANT DIRECTOR OF HUMAN RESOURCE DEVELOPMENT, JOB GROUP 'P'"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director of Human Resource Development",
+          "job_group_or_csg": "Job Group 'Q'",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Chief Human Resource Development Officer / Principal Human Resource Development Officer for a minimum of 3 years",
+            "Master's degree in the relevant field from a recognized university",
+            "High degree of administrative, managerial and leadership capabilities"
+          ],
+          "experience": "3 years as Chief/Principal Human Resource Development Officer",
+          "professional_body": null,
+          "duties": [
+            "Coordinates pre-service and in-service training in the public service",
+            "Prepares forecasts of skills requirements and five-year HRD plans in accordance with National Development Plans",
+            "Reviews human resource policies; maintains up-to-date HRD statistics"
+          ],
+          "progression_to": "Deputy Director of Human Resource Development",
+          "salary": null,
+          "evidence": {
+            "page": 38,
+            "snippet": "VII. SENIOR ASSISTANT DIRECTOR OF HUMAN RESOURCE DEVELOPMENT, JOB GROUP 'Q'"
+          }
+        },
+        {
+          "grade": "Deputy Director of Human Resource Development",
+          "job_group_or_csg": "Job Group 'R'",
+          "rank": 8,
+          "entry_requirements": [
+            "Served as Senior Assistant Director of Human Resource Development for a minimum of 3 years",
+            "Master's degree in the relevant field from a recognized university",
+            "High degree of professional competence, administrative capabilities and initiative in HRD"
+          ],
+          "experience": "3 years as Senior Assistant Director of Human Resource Development",
+          "professional_body": null,
+          "duties": [
+            "Deputizes the Senior Deputy Director; in charge of a sub-section of the Division",
+            "Designs human resource development policies and strategies",
+            "Plans and implements training programmes based on public service needs"
+          ],
+          "progression_to": "Senior Deputy Director of Human Resource Development",
+          "salary": null,
+          "evidence": {
+            "page": 39,
+            "snippet": "VIII. DEPUTY DIRECTOR OF HUMAN RESOURCE DEVELOPMENT JOB GROUP, 'R'"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director of Human Resource Development",
+          "job_group_or_csg": "Job Group 'S'",
+          "rank": 9,
+          "entry_requirements": [
+            "Served as Deputy Director of Human Resource or any other comparable relevant position for a minimum of 3 years",
+            "Master's degree in the relevant field from a recognized university",
+            "Thorough understanding of national goals, policies and development objectives"
+          ],
+          "experience": "3 years as Deputy Director of Human Resource Development",
+          "professional_body": null,
+          "duties": [
+            "Head of Human Resource Development Division in the Directorate of Personnel Management",
+            "Prepares effective human resource plans, objectives and strategies and formulates training policies",
+            "Represents DPM on relevant Boards and Councils; negotiates with donor agencies"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 40,
+            "snippet": "IX. SENIOR DEPUTY DIRECTOR OF HUMAN RESOURCE DEVELOPMENT, JOB GROUP 'S'"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Scheme became operational on 1 April 2005; all serving officers automatically became members. Cover page dated April 2005. Five career ladders are covered under three appendices (A: HRM Assistants and HRM Officers; B: Management Analysts (Organization) and (Information Management); C: HRD Officers). Direct entry grades: HRM Assistant III ('H') and HRM Officer II ('J'), Management Analyst II (Organization/Information Management) ('J'), HRD Officer II ('J'); incremental credits are awarded at one increment per completed year of approved experience. Conversion tables for former Personnel Assistant/Personnel Officer designations are on pages 6-9. Grades HRM Assistant III/II ('H/J'), HRM Officer II/I ('J/K'), Management Analyst II/I ('J/K') and HRD Officer II/I ('J/K') form a common establishment. Text extraction shows minor OCR/typographic artifacts (e.g. 'MANANAGEMENT', 'DEVLEOPMENT', 'COUNSULTANCY', 'propgrammes') and occasional missing quote marks in job group labels; no salary bands are stated anywhere in the scheme."
+}

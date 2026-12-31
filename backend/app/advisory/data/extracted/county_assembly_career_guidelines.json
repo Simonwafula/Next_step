@@ -1,0 +1,2928 @@
+{
+  "doc_id": "county_assembly_career_guidelines",
+  "source_file": "/tmp/opencode/drive/by_content/County_Assembly_Service_Career_Guidelines.pdf",
+  "title": "Career Progression Guidelines for County Assembly Service (Second Edition)",
+  "issuer": "Society of Clerks at the Table (SOCATT-K), Republic of Kenya; administered by the Clerk to the County Assembly with the County Assembly Service Board (CASB)",
+  "year": 2020,
+  "category": "career_guideline",
+  "page_count": 112,
+  "summary": "Second Edition of the County Assemblies Career Progression Guidelines, sponsored for review and adopted by the Society of Clerks at The Table (SOCATT-K) at its Annual General Meeting on 12 November 2020. It defines a common 18-grade County Assembly Service Board (CASB) grading structure mapped to Civil Service Job Groups A-T, an entry-grade matrix by qualification level, and career ladders for over twenty cadres across the Directorate of Legislative, Procedural and Committee Services, Directorate of Information Services, Directorate of Finance and Accounting Services, Directorate of Human Resource and Administration, and Independent Departments. Each cadre section provides the grading table, entry point, recognized qualifications, and job descriptions/appointment specifications. Approved (adopted) rather than draft.",
+  "cadres": [
+    {
+      "name": "Clerk's Chamber (Legislative, Procedural and Committee Services)",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Second Clerk Assistant",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in any of the following Social Sciences: Economics, Public Administration, Human Resource Management, Law, Communication, Business Administration, Education, Commerce or its equivalent qualification from a recognized institution",
+            "Certificate in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Taking charge of Committees and arranging their business; taking minutes and writing reports of Assembly Committees",
+            "Assisting in drafting of bills, statements and motions",
+            "Production of timely and accurate records of Assembly proceedings (votes and proceedings)",
+            "Preparing and updating House business trackers"
+          ],
+          "progression_to": "First Clerk Assistant, CASB 9",
+          "salary": null,
+          "evidence": {"page": 11, "snippet": "SECOND CLERK ASSISTANT, JOB GRADE \"J\"/CASB 10 This is the entry and training grade for this cadre. ... For appointment to this grade, a candidate must have: Bachelor's degree in any of the following Social Sciences: Economics, Public Administration, Human Resource Management, Law, Communication, Business Administration, Education, Commerce"}
+        },
+        {
+          "grade": "First Clerk Assistant",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Second Clerk Assistant or in a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in the listed Social Sciences (Economics, Public Administration, HRM, Law, Communication, Business Administration, Education, Commerce) or equivalent",
+            "Certificate in computer application skills; shown merit and ability"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Conducting specific legislative research and studies for committees and Members",
+            "Advising the Speaker and Members on the rules, practices and precedents of the Assembly",
+            "Preparing draft procedural rulings and drafting the order paper"
+          ],
+          "progression_to": "Senior Clerk Assistant, CASB 8",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "FIRST CLERK ASSISTANT, JOB GRADE \"K\"/ CASB 9 ... For appointment to this grade, an officer must have: 1. Served in the grade of Second Clerk Assistant or in comparable position for minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Clerk Assistant",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of First Clerk Assistant or in a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in the listed Social Sciences or equivalent",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks",
+            "Certificate in computer application skills; shown merit and ability"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Facilitating Committees in considering Bills, Reports of the Auditor General, statutory instruments, sessional papers and budget estimates",
+            "Serving as Clerk-at-the-Table; keeping custody of committee minutes, papers laid, files and records"
+          ],
+          "progression_to": "Chief Clerk Assistant, CASB 7",
+          "salary": null,
+          "evidence": {"page": 12, "snippet": "SENIOR CLERK ASSISTANT, JOB GRADE \"L\"/CASB 8 ... For appointment to this grade, a candidate must have: 1. Served in the grade of First Clerk Assistant or in a comparable position for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Chief Clerk Assistant",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Senior Clerk Assistant or in a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in the listed Social Sciences or equivalent",
+            "Certificate in Senior Management Course (min 4 weeks); certificate in computer application skills",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Reviewing committees work plans; preparing budgets and logistics for committees",
+            "Advising the Chairperson and Members on parliamentary procedure, practice, conventions, tradition and etiquette",
+            "Supervision of staff under purview"
+          ],
+          "progression_to": "Principal Clerk Assistant, CASB 6",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "CHIEF CLERK ASSISTANT, JOB GRADE \"M\"/ CASB 7 ... For appointment to this grade, a candidate must have: 1. Served in the grade of Senior Clerk Assistant or in a comparable position for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Principal Clerk Assistant",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Chief Clerk Assistant or in a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in the listed Social Sciences or equivalent",
+            "Certificate in Senior Management Course (min 4 weeks); certificate in computer application skills"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Serving as the lead Clerk-at-the-Table; coordinating operations of the table office in the Chambers",
+            "Preparing Communications from the Chair on topical legal and procedural issues and Vellums on Bills passed",
+            "Training, mentoring and coaching of staff in the department"
+          ],
+          "progression_to": "Assistant Director - Legislative, Procedural & Committee Services, CASB 5",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "PRINCIPAL CLERK ASSISTANT, JOB GRADE \"N\"/CASB 6 ... 1. Served in the grade of Chief Clerk Assistant or in a comparable position for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Assistant Director - Legislative, Procedural & Committee Services",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Principal Clerk Assistant or in a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in the listed Social Sciences or equivalent",
+            "Master degree in any Social Science, Law or its equivalent from a recognized institution",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Membership to a professional body recognized in Kenya and of good standing",
+            "Meets the requirements of Chapter six of the Constitution"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body recognized in Kenya",
+          "duties": [
+            "Planning and coordinating functions and operations of the Table Office, Committee Office, Procedural Research, Protocol and Conferences Office, Journals Office",
+            "Serving as lead Clerk-at-the-Table during plenary sittings"
+          ],
+          "progression_to": "Deputy Director - Legislative, Procedural & Committee Services, CASB 4",
+          "salary": null,
+          "evidence": {"page": 16, "snippet": "For appointment to this grade an officer must have: 1. Served in the grade of Principal Clerk Assistant or in a comparable position for a minimum period of three (3) years; ... 3. Master degree in any Social Science, Law or its equivalent from a recognized institution"}
+        },
+        {
+          "grade": "Deputy Director - Legislative, Procedural & Committee Services",
+          "job_group_or_csg": "CASB 4 / Job Grade Q",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director - Legislative, Procedural and Committee Services or in a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in the listed Social Sciences or equivalent",
+            "Master degree in any Social Science, Law or its equivalent qualification",
+            "Certificate in Strategic Leadership Development Programme (min 6 weeks)",
+            "Membership to a professional body recognized in Kenya and of good standing"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant professional body recognized in Kenya",
+          "duties": [
+            "Coordinating and managing operations of Legislative, Procedural and Committee Services",
+            "Rendering expert, non-partisan and impartial advice to the Speaker, Members and Committees on the legislative process and parliamentary procedures"
+          ],
+          "progression_to": "Director - Legislative, Procedural and Committee Services, CASB 3",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "For appointment to this grade an officer must have: 1. Served in the grade of Assistant Director - Legislative, Procedural and Committee Services, or in a comparable position for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Director - Legislative, Procedural and Committee Services",
+          "job_group_or_csg": "CASB 3 / Job Grade R",
+          "rank": 8,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Responsible to the Clerk for coordination and management of the Legislative, Procedural and Committee Services function",
+            "Rendering expert, non-partisan and impartial advice on the legislative process and parliamentary procedures",
+            "Responsible for effective management of Committees of the County Assembly"
+          ],
+          "progression_to": "Deputy Clerk, CASB 2",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "DIRECTOR - LEGISLATIVE, PROCEDURAL AND COMMITTEE SERVICES, JOB GRADE \"R\"/CASB 3 The Director will be responsible to the Clerk for coordination and management of Legislative, Procedural and Committee Services function."}
+        },
+        {
+          "grade": "Deputy Clerk",
+          "job_group_or_csg": "CASB 2 / Job Grade S",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Clerk of the County Assembly, CASB 1",
+          "salary": null,
+          "evidence": {"page": 107, "snippet": "Legislative, Procedural & Committee Services | Clerk's Chamber | Deputy Clerk | 2 | S"}
+        },
+        {
+          "grade": "Clerk of the County Assembly",
+          "job_group_or_csg": "CASB 1 / Job Grade T",
+          "rank": 10,
+          "entry_requirements": [
+            "Fifteen (15) years relevant work experience, five (5) years of which must have been served as a Deputy Clerk or a Director in a comparable position in public/private service",
+            "Bachelor's degree in Economics, Public Administration, Human Resource Management, Law, Communication, Business Administration, Education, Commerce or equivalent",
+            "Master degree in any Social Science is an added advantage",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks",
+            "Certificate in computer application; meets Chapter Six of the Constitution (Leadership and Integrity)"
+          ],
+          "experience": "15 years relevant work experience, 5 as Deputy Clerk or Director",
+          "professional_body": null,
+          "duties": [
+            "Chief Executive Officer, administrative and technical head of the Assembly Service; Secretary and accounting officer of the County Assembly Service Board",
+            "Principal advisor on parliamentary procedures, practices, conventions and traditions to the Speaker, presiding officers and Members",
+            "Responsible for drafting legislative proposals and Bills, certifying Bills passed, and administering oaths of office",
+            "Accounting/Authorized Officer for County Assembly finances (AIE holder); administrator of the Mortgage and Car Loan schemes"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "Requirements for Appointment For appointment to this grade an officer must have: 1. Fifteen (15) years relevant work experience five (5) years of which must have served as a Deputy Clerk or a Director in comparable position in public/private service"}
+        }
+      ]
+    },
+    {
+      "name": "Security Warden / Commissionaire (Serjeant-at-Arms Department)",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Security Warden III",
+          "job_group_or_csg": "CASB 15 / Job Grade D",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenya Certificate of Secondary Education grade D Plain or its equivalent",
+            "A First Aid certificate",
+            "A valid certificate of good conduct"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Allocating mail to MCA's pigeon holes; manning the security desk",
+            "Booking visitors/guests at the entrances; issuing entry badges; screening members and visitors",
+            "Controlling vehicular traffic/parking; patrolling offices, car parks and lounges"
+          ],
+          "progression_to": "Security Warden II, CASB 14",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "SECURITY WARDEN III, JOB GRADE \"D\"/CASB 15 This is the entry grade for cadre of Security Wardens. ... 1. Be in possession of Kenya Certificate of Secondary Education grade D Plain or its equivalent; 2. Be in possession of a First Aid certificate; and 3. Have a valid certificate of good conduct"}
+        },
+        {
+          "grade": "Security Warden II",
+          "job_group_or_csg": "CASB 14 / Job Grade E",
+          "rank": 2,
+          "entry_requirements": [
+            "Served satisfactorily in the grade of Security Warden III for not less than three (3) years",
+            "KCSE mean grade D Plain or equivalent; First Aid certificate and exemplary service certificate",
+            "Valid Certificate of Good Conduct"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Booking of visitors/guests; issuance of entry badges; screening of visitors; storage of visitors' luggage"
+          ],
+          "progression_to": "Security Warden I, CASB 13",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "SECURITY WARDEN II, JOB GRADE \"E\"/CASB 14 ... 1. Served satisfactorily in the grade of Security Warden III for a period of not less than three (3) years"}
+        },
+        {
+          "grade": "Security Warden I",
+          "job_group_or_csg": "CASB 13 / Job Grade F",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Security Warden II or in a comparable position for a minimum period of three (3) years",
+            "KCSE mean grade D Plain or equivalent; First Aid certificate and exemplary service certificate; valid Certificate of Good Conduct"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Undertaking all the Chambers and ceremonial duties",
+            "Coordinating security matters within the County Assembly; supervising the performance of other wardens"
+          ],
+          "progression_to": "Commissionaire III, CASB 12",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "SECURITY WARDEN I, JOB GRADE \"F\"/ CASB 13 ... 1. Have served in the grade of Security Warden II or in a comparable position for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Commissionaire III",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Security Warden I or a comparable position for a minimum period of three (3) years; OR",
+            "Paramilitary/Military Training qualifications; KCSE mean grade D Plus or equivalent; Certificate in Security Management; not less than five (5) years satisfactory service in a uniformed service; First Aid and/or fire-fighting/disaster management certificate; exemplary service certificate; valid Certificate of Good Conduct"
+          ],
+          "experience": "3 years (from Security Warden I) or 5 years in uniformed service (direct)",
+          "professional_body": null,
+          "duties": [
+            "Preventing interruption while the County Assembly meeting is in progress; ensuring security at the public gallery",
+            "Controlling dress code in the public gallery; distributing order paper in plenary; ringing the quorum bell"
+          ],
+          "progression_to": "Commissionaire II, CASB 11",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "COMMISSIONAIRE III, JOB GRADE \"G\"/CASB 12 This the entry grade for this Cadre of Commissionaires. ... 1. Served in the grade of Security Warden I or in a comparable position for a minimum period of three (3) years; OR ... 2. Have Kenya Certificate of Secondary Education mean grade D Plus or its equivalent"}
+        },
+        {
+          "grade": "Commissionaire II",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Commissionaire III or comparable position for a minimum period of three (3) years",
+            "Paramilitary/Military Training qualifications; Diploma in Security Management/Investigations and Forensic studies",
+            "Not less than five (5) years satisfactory uniformed service; First Aid and/or fire-fighting certificate; exemplary service certificate; valid Certificate of Good Conduct"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Ensuring security in the public gallery; serving members in the chamber; controlling the press and dress code in the public gallery"
+          ],
+          "progression_to": "Commissionaire I, CASB 10",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "COMMISSIONAIRE II, JOB GRADE \"H\"/CASB 11 ... 1. Served in the grade of Commissionaire III or in a comparable position for a minimum period of three (3) years; 2. Be in possession of a Paramilitary/Military Training qualifications"}
+        },
+        {
+          "grade": "Commissionaire I",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Commissionaire II or comparable position for a minimum period of three (3) years",
+            "Paramilitary/Military Training qualifications; Diploma in Security Management/Investigations and Forensic studies",
+            "Not less than five (5) years satisfactory uniformed service; First Aid and/or fire-fighting certificate; Certificate in Supervisory Skills Course (min 2 weeks)"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Duties as for Commissionaire II plus supervision of the staff within the section"
+          ],
+          "progression_to": "Serjeant-at-Arms II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 21, "snippet": "COMMISSIONAIRE I, JOB GRADE \"J\"/CASB 10 ... 1. Served in the grade of Commissionaire II or in a comparable position for a minimum period of three (3) years; ... 6. Certificate in Supervisory Skills Course lasting not less than two (2) weeks from a recognized institution"}
+        }
+      ]
+    },
+    {
+      "name": "Serjeant-at-Arms",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Serjeant-at-Arms II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 1,
+          "entry_requirements": [
+            "Served in the disciplined forces at the rank of Sergeant for not less than five (5) years OR as a Commissionaire II for at least three (3) years",
+            "Bachelor's Degree in Security Management/Investigations, Criminology and Forensic studies or equivalent and relevant qualification",
+            "Certificate in Supervisory Skills Course (min 2 weeks); certificate in fire-fighting and first aid",
+            "Valid certificate of good conduct; exemplary service certificate"
+          ],
+          "experience": "5 years disciplined forces (Sergeant) or 3 years as Commissionaire II",
+          "professional_body": null,
+          "duties": [
+            "Ensuring safe custody of the mace; performing chamber and ceremonial duties",
+            "Undertaking security surveys; coordinating security matters; ensuring fire prevention and safety measures"
+          ],
+          "progression_to": "Serjeant-at-Arms I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 21, "snippet": "SERJEANT-AT-ARMS II, JOB GRADE \"J\"/ CASB 10 This is the entry grade for Serjeant-at-Arms. ... 1. Served in the disciplined forces on a rank of Sergeant for a period of not less than five (5) years or as a Commissionaire II for at least three (3) years"}
+        },
+        {
+          "grade": "Serjeant-at-Arms I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Serjeant-at-Arms II for at least three (3) years OR in the disciplined forces at a rank not less than Inspector for not less than five (5) years (direct appointment)",
+            "Bachelor's Degree in Security Management/Investigations, Criminology and Forensic studies or equivalent",
+            "Certificate in Supervisory Skills Course (min 2 weeks); fire-fighting and first aid certificates; Paramilitary/Military Training qualifications"
+          ],
+          "experience": "3 years in grade or 5 years disciplined forces (Inspector)",
+          "professional_body": null,
+          "duties": [
+            "Implementing plans for organised security drills; performing crowd control and access control duties",
+            "Ensuring CCTV cameras are functional and well manned; preparing and maintaining members attendance registers"
+          ],
+          "progression_to": "Serjeant-at-Arms, CASB 8",
+          "salary": null,
+          "evidence": {"page": 21, "snippet": "SERJEANT-AT-ARMS I, JOB GRADE \"K\"/CASB 9 ... 1. served in the grade of Sergeant-At-Arms II for at least three (3) years OR in the disciplined forces in a rank not less than Inspector for a period of not less than five (5) years for direct appointment"}
+        },
+        {
+          "grade": "Serjeant-at-Arms",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Serjeant-at-Arms I for at least three (3) years OR in the disciplined forces at a rank of not less than Chief Inspector for not less than six (6) years (direct appointment)",
+            "Bachelor's Degree in Security Management/Investigations, Criminology and Forensic studies",
+            "Certificate in Management Course (min 4 weeks); fire-fighting and first aid certificates; Paramilitary/Military Training qualifications"
+          ],
+          "experience": "3 years in grade or 6 years disciplined forces (Chief Inspector)",
+          "professional_body": null,
+          "duties": [
+            "Ensuring safe custody of the mace; ensuring safety and security of the assembly premises, firearms and members",
+            "Routine inspection of fire equipment; implementing plans for organised security drills"
+          ],
+          "progression_to": "Senior Serjeant-at-Arms, CASB 7",
+          "salary": null,
+          "evidence": {"page": 22, "snippet": "SERJEANT-AT-ARMS , JOB GRADE \"L\"/CASB 8 ... 1. Served in the grade of Sergeant-At-Arms I for at least three (3) years OR in the disciplined forces in a rank of not less than Chief Inspector for a period of not less than six (6) years for direct appointment"}
+        },
+        {
+          "grade": "Senior Serjeant-at-Arms",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Senior Serjeant-at-Arms for at least three (3) years OR in the disciplined forces for not less than five (5) years in a commensurate position",
+            "Bachelor's Degree in Security Management/Investigations, Criminology and Forensic studies",
+            "Certificate in Management Course (min 4 weeks); fire-fighting and first aid certificates; Paramilitary/Military Training qualifications"
+          ],
+          "experience": "3 years in grade or 5 years in a commensurate disciplined-forces position",
+          "professional_body": null,
+          "duties": [
+            "Ensuring safe custody of the mace; ensuring safety and security of the assembly premises, firearms and members",
+            "Implementing departmental plans and budget"
+          ],
+          "progression_to": "Principal Serjeant-at-Arms, CASB 6",
+          "salary": null,
+          "evidence": {"page": 22, "snippet": "SENIOR SERJEANT- AT-ARMS, JOB GRADE \"M\"/CASB 7 ... 1. served in the grade of Senior Sergeant At Arms for at least three (3) years OR in the disciplined forces for a period of not less than five (5) years in a commensurate position"}
+        },
+        {
+          "grade": "Principal Serjeant-at-Arms",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Chief Serjeant-at-Arms for at least three (3) years or in the disciplined forces for not less than five (5) years in a commensurate position (stated as for direct appointment)",
+            "Bachelor's Degree in Security Management/Investigations, Criminology and Forensic studies",
+            "Certificate in Management Course (min 4 weeks); fire-fighting and first aid certificates; Paramilitary/Military Training qualifications"
+          ],
+          "experience": "3 years in grade or 5 years in a commensurate position",
+          "professional_body": null,
+          "duties": [
+            "Assisting in implementation of the County Assembly's Security policy",
+            "Executing security related investigations in collaboration with security agencies"
+          ],
+          "progression_to": "Deputy Chief Serjeant-at-Arms, CASB 5",
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "For direct appointment to this grade, a candidate must have: 1. Served in the grade of Chief Sergeant At Arms for at least three (3) years or in the disciplined forces for a period of not less than five (5) years in a commensurate position"}
+        },
+        {
+          "grade": "Deputy Chief Serjeant-at-Arms",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Principal Serjeant-at-Arms for a minimum period of three (3) years",
+            "Bachelor's degree in Security Management/Investigations, Criminology, Forensic studies or equivalent",
+            "Master degree in Security Management/Investigations, Criminology, Forensic studies or equivalent",
+            "Certificate in Leadership Course lasting not less than six (6) weeks"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "General supervision and coordination of the Serjeant-at-Arms department",
+            "Overseeing implementation of the County Assembly's Security policy; leading security related investigations"
+          ],
+          "progression_to": "Chief Serjeant-at-Arms, CASB 4",
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "DEPUTY CHIEF SERJEANT-AT-ARMS, JOB GRADE \"P\"/ CASB 5 ... 1. Served in the grade of Principal Serjeant-At- Arms for a minimum period of three (3) years; ... 4. Certificate in Leadership Course lasting not less than six weeks from a recognized institution"}
+        },
+        {
+          "grade": "Chief Serjeant-at-Arms",
+          "job_group_or_csg": "CASB 4 / Job Grade Q",
+          "rank": 7,
+          "entry_requirements": [
+            "Ten (10) years relevant working experience, at least three (3) of which must have been as a Senior Principal Serjeant-at-Arms or in an equivalent position",
+            "Bachelor's degree in Security Management/Investigations, Criminology, Forensic studies or equivalent",
+            "Master degree in Security Management/Investigations, Criminology, Forensic studies or equivalent",
+            "Certificate in Leadership Course lasting not less than six (6) weeks"
+          ],
+          "experience": "10 years relevant working experience, at least 3 as Senior Principal Serjeant-at-Arms",
+          "professional_body": null,
+          "duties": [
+            "General supervision and coordination of the Serjeant-at-Arms Department",
+            "Formulation and implementation of the County Assembly's Security policy; identifying security threats and providing counter intelligence measures",
+            "Advising the Clerk and the Speaker on safety and security within the County Assembly"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 24, "snippet": "For appointment to this grade, an officer must have: 1. Ten (10) years relevant working experience, at least three (3) of which must have been as an Senior Principal Serjeant-at-Arms or in an equivalent position"}
+        }
+      ]
+    },
+    {
+      "name": "Hansard Reporter / Sign Language Interpreter / Audio Technician",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Sign Language Interpreter III",
+          "job_group_or_csg": "CASB 13 / Job Grade F",
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE mean grade C- or its equivalent qualification",
+            "Certificate in sign language/special needs from a recognized institution",
+            "Proficiency in computer application"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Helping hearing impaired individuals understand proceedings of plenaries and committees",
+            "Providing a full range of interpreting/transliterating services for deaf/hard-of-hearing employees"
+          ],
+          "progression_to": "Sign Language Interpreter II, CASB 12",
+          "salary": null,
+          "evidence": {"page": 27, "snippet": "SIGN LANGUAGE INTERPRETER III, JOB GRADE \"F\"/CASB 13 This is the entry grade for sign language interpreters. ... Kenya Certificate of Secondary Education (KCSE) mean grade C- or its equivalent qualification; Certificate in sign language/special needs from a recognized institution"}
+        },
+        {
+          "grade": "Sign Language Interpreter II",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as Sign Language Interpreter III for a minimum period of three (3) years",
+            "KCSE mean grade C- or equivalent; Certificate in sign language/special needs",
+            "Proficiency in computer application"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Facilitating communication with the deaf through sign language; serving as liaison between the Assembly and the deaf community"
+          ],
+          "progression_to": "Sign Language Interpreter I, CASB 11",
+          "salary": null,
+          "evidence": {"page": 27, "snippet": "SIGN LANGUAGE INTERPRETER II, JOB GRADE \"G\"/CASB 12 ... 1. Served as a sign language interpreter III for a minimum period of three years"}
+        },
+        {
+          "grade": "Sign Language Interpreter I",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 3,
+          "entry_requirements": [
+            "Served as Sign Language Interpreter II for a minimum period of three (3) years OR a Diploma in sign language/special needs",
+            "KCSE mean grade C- or equivalent; proficiency in computer application"
+          ],
+          "experience": "3 years (or direct entry with Diploma)",
+          "professional_body": null,
+          "duties": [
+            "Coordinating the services of sign language interpretation within the County Assembly"
+          ],
+          "progression_to": "Sign Language Interpreter, CASB 10",
+          "salary": null,
+          "evidence": {"page": 28, "snippet": "SIGN LANGUAGE INTERPRETER I, JOB GRADE \"H\"/CASB 11 ... 1. Served as a sign language interpreter II for a minimum period of three years; OR 2. Diploma in sign language/special needs from a recognized institution"}
+        },
+        {
+          "grade": "Sign Language Interpreter",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 4,
+          "entry_requirements": [
+            "Served as Sign Language Interpreter I for a minimum period of three (3) years",
+            "KCSE mean grade C- or equivalent; Diploma in sign language/special needs",
+            "Proficiency in computer application"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Supervising the performance of sign language interpreters; coordinating interpretation services"
+          ],
+          "progression_to": "Hansard Reporter II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 28, "snippet": "SIGN LANGUAGE INTERPRETER, JOB GRADE \"J\"/CASB 10 ... 1. Served as a sign language interpreter I for a minimum period of three years; 2. Kenya Certificate of Secondary Education (KCSE) mean grade C- ... 3. Diploma in sign language/special needs from a recognized institution"}
+        },
+        {
+          "grade": "Audio Technician II",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Operation, maintenance and testing of the Digital Recording System",
+            "Digital recording of proceedings; audio segmentation and archival; video production; transcribing"
+          ],
+          "progression_to": "Audio Technician I, CASB 11",
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "Audio Technician II 12 G Audio Technician I 11 H Hansard Reporter II 10 J"}
+        },
+        {
+          "grade": "Audio Technician I",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Hansard Reporter II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "Audio Technician II 12 G Audio Technician I 11 H Hansard Reporter II 10 J"}
+        },
+        {
+          "grade": "Hansard Reporter II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 7,
+          "entry_requirements": [
+            "Bachelor's Degree in Journalism/Mass Communication/Linguistics majoring in English and Kiswahili from a recognized institution",
+            "Typing II (30 w.p.m.) and/or Audio Typing I and II",
+            "Proficiency in computer applications skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Undertaking independent verbatim reporting of County Assembly proceedings and committees",
+            "Operating the digital recording systems; checking transcriptions to correct errors; collating transcripts for editing"
+          ],
+          "progression_to": "Hansard Reporter I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 30, "snippet": "For appointment to this grade an officer must have: 1. Bachelor's Degree in Journalism/Mass Communication/Linguistics majoring in English and Kiswahili from a recognized institution; 2. Be in possession of Typing II (30 w.p.m.) and/or Audio Typing I and II"}
+        },
+        {
+          "grade": "Hansard Reporter I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 8,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Hansard Reporter, CASB 8",
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "Hansard Reporter II 10 J Hansard Reporter I 9 K Senior Hansard Reporter 8 L Chief Hansard Reporter 7 M"}
+        },
+        {
+          "grade": "Senior Hansard Reporter",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Chief Hansard Reporter, CASB 7",
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "Senior Hansard Reporter 8 L Chief Hansard Reporter 7 M Principal Hansard Reporter/Editor 6 N"}
+        },
+        {
+          "grade": "Chief Hansard Reporter",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 10,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Hansard Reporter/Editor, CASB 6",
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "Senior Hansard Reporter 8 L Chief Hansard Reporter 7 M Principal Hansard Reporter/Editor 6 N"}
+        },
+        {
+          "grade": "Principal Hansard Reporter/Editor",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 11,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Director - Hansard Services, CASB 5",
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "Principal Hansard Reporter/Editor 6 N Assistant Director - Hansard Services 5 P"}
+        },
+        {
+          "grade": "Assistant Director - Hansard Services",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 12,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 26, "snippet": "Principal Hansard Reporter/Editor 6 N Assistant Director - Hansard Services 5 P"}
+        }
+      ]
+    },
+    {
+      "name": "Information Communication Technology (ICT) Officer / Assistant",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "ICT Assistant III",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 1,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for diploma holders in ICT",
+            "Assisting in coding, testing and implementing computer programs; user support and maintenance of ICT equipment"
+          ],
+          "progression_to": "ICT Assistant II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "ICT Assistant III 11 H ICT Assistant II 10 J ICT Assistant I 9 K Senior ICT Assistant 8 L ICT Officer II 10 J"}
+        },
+        {
+          "grade": "ICT Assistant II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "ICT Assistant I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "ICT Assistant II 10 J ICT Assistant I 9 K Senior ICT Assistant 8 L"}
+        },
+        {
+          "grade": "ICT Assistant I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior ICT Assistant, CASB 8",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "ICT Assistant I 9 K Senior ICT Assistant 8 L ICT Officer II 10 J"}
+        },
+        {
+          "grade": "Senior ICT Assistant",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of ICT Assistant I for at least three years",
+            "Diploma in Computer Science, Information Technology, Business Information Technology or equivalent",
+            "Senior management course lasting at least four weeks"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "ICT Officer II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 35, "snippet": "For appointment to this grade, a candidate must have: Served in the grade of ICT Assistant I for at least three years; Diploma in any of the following disciplines: Computer Science, Information Technology, Business Information Technology"}
+        },
+        {
+          "grade": "ICT Officer II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 5,
+          "entry_requirements": [
+            "Bachelor's degree in Computer Science, Information Technology, Business Information Technology or equivalent from a recognized institution",
+            "Registration with the relevant professional body",
+            "Membership of good professional standing"
+          ],
+          "experience": null,
+          "professional_body": "Relevant ICT professional body",
+          "duties": [
+            "Installation and configuring of computer hardware, software, networks, printers and scanners",
+            "Scheduling for preventive and corrective maintenance"
+          ],
+          "progression_to": "ICT Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 35, "snippet": "For appointment to this grade, a candidate must have: 1. Bachelor's degree in any of the following disciplines: - Computer Science, Information Technology, Business Information Technology ... 2. Registration with the relevant professional body; and 3. Membership of good professional standing"}
+        },
+        {
+          "grade": "ICT Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of ICT Officer II for a minimum period of three (3) years",
+            "Bachelor's degree in Computer Science, Information Technology, Business Information Technology or equivalent"
+          ],
+          "experience": "3 years",
+          "professional_body": "Relevant ICT professional body",
+          "duties": [],
+          "progression_to": "Senior ICT Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 35, "snippet": "For appointment to this grade, an officer must have: 1. Served in the grade of Information Communication Technology Officer II for a minimum period of three (3) years 2. Bachelor's degree in any of the following disciplines: - Computer Science, Information Technology, Business Information Technology"}
+        },
+        {
+          "grade": "Senior ICT Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Relevant ICT professional body",
+          "duties": [],
+          "progression_to": "Chief ICT Officer, CASB 7",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "Senior ICT Officer 8 L Chief ICT Officer 7 M Principal ICT Officer 6 N Assistant Director - ICT Services 5 P"}
+        },
+        {
+          "grade": "Chief ICT Officer",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 8,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Relevant ICT professional body",
+          "duties": [],
+          "progression_to": "Principal ICT Officer, CASB 6",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "Chief ICT Officer 7 M Principal ICT Officer 6 N Assistant Director - ICT Services 5 P"}
+        },
+        {
+          "grade": "Principal ICT Officer",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Relevant ICT professional body",
+          "duties": [],
+          "progression_to": "Assistant Director - ICT Services, CASB 5",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "Principal ICT Officer 6 N Assistant Director - ICT Services 5 P"}
+        },
+        {
+          "grade": "Assistant Director - ICT Services",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 10,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Relevant ICT professional body",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "Principal ICT Officer 6 N Assistant Director - ICT Services 5 P"}
+        }
+      ]
+    },
+    {
+      "name": "Public Communications and Media Relations Officer",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Public Communications and Media Relations Officer II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 1,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a relevant professional body (recognized qualification)",
+          "duties": [
+            "Entry and training grade; work under guidance and supervision of a senior officer",
+            "Keeping calendars (editorial, press conferences, events) and media lists; drafting and distributing newsletters and releases"
+          ],
+          "progression_to": "Public Communications and Media Relations Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 39, "snippet": "PUBLIC COMMUNICATIONS/MEDIA RELATIONS OFFICER II, JOB GRADE \"J\"/ CASB 10 This is the entry and training grade for this cadre."}
+        },
+        {
+          "grade": "Public Communications and Media Relations Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a relevant professional body",
+          "duties": [],
+          "progression_to": "Senior Public Communications and Media Relations Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 38, "snippet": "Public Communications and Media Relations Officer II 10 J Public Communications and Media Relations Officer I 9 K Senior Public Communications and Media Relations Officer 8 L"}
+        },
+        {
+          "grade": "Senior Public Communications and Media Relations Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a relevant professional body",
+          "duties": [],
+          "progression_to": "Chief Public Communications and Media Relations Officer, CASB 7",
+          "salary": null,
+          "evidence": {"page": 38, "snippet": "Senior Public Communications and Media Relations Officer 8 L Chief Public Communications and Media Relations Officer 7 M"}
+        },
+        {
+          "grade": "Chief Public Communications and Media Relations Officer",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a relevant professional body",
+          "duties": [],
+          "progression_to": "Principal Public Communications and Media Relations Officer, CASB 6",
+          "salary": null,
+          "evidence": {"page": 38, "snippet": "Chief Public Communications and Media Relations Officer 7 M Principal Public Communications and Media Relations Officer 6 N"}
+        },
+        {
+          "grade": "Principal Public Communications and Media Relations Officer",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a relevant professional body",
+          "duties": [],
+          "progression_to": "Assistant Director, Public Communications and Media Relations, CASB 5",
+          "salary": null,
+          "evidence": {"page": 38, "snippet": "Principal Public Communications and Media Relations Officer 6 N Assistant Director, Public Communications and Media Relations 5 P"}
+        },
+        {
+          "grade": "Assistant Director, Public Communications and Media Relations",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a relevant professional body",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 38, "snippet": "Principal Public Communications and Media Relations Officer 6 N Assistant Director, Public Communications and Media Relations 5 P"}
+        }
+      ]
+    },
+    {
+      "name": "Research Officer",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Research Officer II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Statistics, Economics, Social Sciences, Political Science, Commerce or relevant equivalent qualification from a recognized institution",
+            "Proficiency in computer application"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Providing non-partisan professional research assistance and analysis to Members, Committees and staff",
+            "Building a credible data bank for reference and timely response to the Assembly's information needs"
+          ],
+          "progression_to": "Research Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 43, "snippet": "RESEARCH OFFICER II, JOB GRADE ''J''/CASB 10 This is the entry and training grade for this cadre. ... For appointment to this grade an officer must have: 1. Bachelor's degree in Statistics, Economics, Social Sciences, political, science, commerce or relevant equivalent qualification"}
+        },
+        {
+          "grade": "Research Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as Research Officer II or in a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in Statistics, Economics, Social Sciences, Political Science, Commerce or relevant equivalent"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Research Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 43, "snippet": "For appointment to this grade an officer must have: 1. Served as a Research Officer II or in a comparable position for a minimum period of three (3) years; 2. Bachelor's degree in Statistics, Economics, Social Sciences, political science, commerce"}
+        },
+        {
+          "grade": "Senior Research Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Research Officer I or in a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in Statistics, Economics, Social Sciences, Political Science, Commerce or relevant equivalent",
+            "Understanding of the parliamentary process and sensitivity to the research and policy analysis needs of the County Assembly",
+            "Certificate in Senior Management Course (min 4 weeks)"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Chief Research Officer, CASB 7",
+          "salary": null,
+          "evidence": {"page": 43, "snippet": "SENIOR RESEARCH OFFICER, JOB GRADE \"L\" / CASB 8 ... 1. served in the grade of Research Officer I or in a comparable position for a minimum period of three (3) years; ... 5. Certificate in Senior Management Course lasting not less than four (4) weeks"}
+        },
+        {
+          "grade": "Chief Research Officer",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Research Officer, CASB 6",
+          "salary": null,
+          "evidence": {"page": 42, "snippet": "Research Officer II 10 J Research Officer I 9 K Senior Research Officer 8 L Chief Research Officer 7 M Principal Research Officer 6 N Assistant Director - Research 5 P"}
+        },
+        {
+          "grade": "Principal Research Officer",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Director - Research, CASB 5",
+          "salary": null,
+          "evidence": {"page": 42, "snippet": "Principal Research Officer 6 N Assistant Director - Research 5 P"}
+        },
+        {
+          "grade": "Assistant Director - Research",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 42, "snippet": "Principal Research Officer 6 N Assistant Director - Research 5 P"}
+        }
+      ]
+    },
+    {
+      "name": "Librarian / Library Assistant",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Library Assistant III",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Library Science, Information Science or equivalent from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for the Assistants sub-cadre",
+            "Preparing indexes/card indexes; updating catalogues; shelving new and returned books; data entry for library materials"
+          ],
+          "progression_to": "Library Assistant II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 47, "snippet": "LIBRARY ASSISTANT III, JOB GRADE \"H\"/CASB 11 This is the entry and training grade for the Assistants sub-cadre. ... Diploma in any of following disciplines: Library Science, Information Science or any other equivalent qualification from a recognized institution; and Proficiency in computer applications"}
+        },
+        {
+          "grade": "Library Assistant II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Library Assistant I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "Library Assistant III 11 H Library Assistant II 10 J Library Assistant I 9 K Senior Library Assistant 8 L Librarian II 10 J"}
+        },
+        {
+          "grade": "Library Assistant I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Library Assistant, CASB 8",
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "Library Assistant I 9 K Senior Library Assistant 8 L Librarian II 10 J"}
+        },
+        {
+          "grade": "Senior Library Assistant",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Librarian II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "Library Assistant I 9 K Senior Library Assistant 8 L Librarian II 10 J"}
+        },
+        {
+          "grade": "Librarian II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 5,
+          "entry_requirements": [
+            "Bachelor's degree in Library Studies, Information Sciences or equivalent; OR Bachelor's degree in Social Sciences with a Post Graduate Diploma in Library Studies, Library Science, Information Science or equivalent",
+            "Proficiency in computer application"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry grade for degree holders in the Librarian cadre"
+          ],
+          "progression_to": "Librarian I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 48, "snippet": "For appointment to this grade, a candidate must have: Bachelor's degree in any of the following disciplines: Library Studies, Information Sciences or any other equivalent qualification from a recognized Institution; OR Bachelor's degree in Social Sciences with a Post Graduate Diploma"}
+        },
+        {
+          "grade": "Librarian I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Librarian, CASB 8",
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "Librarian II 10 J Librarian I 9 K Senior Librarian 8 L Chief Librarian 7 M Principal Librarian 6 N"}
+        },
+        {
+          "grade": "Senior Librarian",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Chief Librarian, CASB 7",
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "Senior Librarian 8 L Chief Librarian 7 M Principal Librarian 6 N"}
+        },
+        {
+          "grade": "Chief Librarian",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 8,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Librarian, CASB 6",
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "Chief Librarian 7 M Principal Librarian 6 N"}
+        },
+        {
+          "grade": "Principal Librarian",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "Chief Librarian 7 M Principal Librarian 6 N"}
+        }
+      ]
+    },
+    {
+      "name": "Finance Officer",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Finance Officer II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce (Finance option), Economics, Business Administration (Finance option), Business Management (Finance option), Finance or equivalent from a recognized institution",
+            "Proficiency in computer application"
+          ],
+          "experience": null,
+          "professional_body": "ICPAK registration is a recognized qualification for the cadre",
+          "duties": [
+            "Compiling, analyzing and formatting financial estimates",
+            "Taking initial action on budget monitoring; preparing reports and briefs on budgetary policy issues"
+          ],
+          "progression_to": "Finance Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 51, "snippet": "FINANCE OFFICER II, JOB GRADE \"J\"/CASB 10 This is the entry and training grade for this cadre. ... For appointment to this grade, a candidate must have: 1. Bachelor's degree in any of the following disciplines: - Commerce (Finance option), Economics, Business Administration (Finance option), Business Management (Finance option), Finance"}
+        },
+        {
+          "grade": "Finance Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Finance Officer II for a minimum period of three (3) years",
+            "Bachelor's degree in Commerce (Finance option), Economics, Business Administration (Finance option), Business Management (Finance option), Finance or equivalent"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Finance Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 51, "snippet": "FINANCE OFFICER I, JOB GRADE \"K\"/CASB 9 ... For appointment to this grade, a candidate must have: Served in the grade of Finance Officer II for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Finance Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Finance Officer I for a minimum period of three (3) years",
+            "Bachelor's degree in Commerce (Finance Option), Finance, Economics, Business Administration/Management (Finance Option) or equivalent",
+            "Part II of the Certified Public Accountants (CPA) Examination",
+            "Certificate in management course (min 4 weeks)"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Processing of budgetary supply matters; controlling expenditure commitments",
+            "Monitoring commitments, expenditures and reimbursements"
+          ],
+          "progression_to": "Chief Finance Officer, CASB 7",
+          "salary": null,
+          "evidence": {"page": 52, "snippet": "For appointment to this grade, an officer must have: 1. Served in the grade of Finance Officer I for a minimum period of three (3) years; ... 3. Part II of the Certified Public Accountants (CPA) Examination"}
+        },
+        {
+          "grade": "Chief Finance Officer",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Senior Finance Officer for a minimum period of three (3) years with proven experience",
+            "Bachelor's degree in Commerce (Finance option), Economics, Business Administration (Finance option), Business Management (Finance option) or Finance or equivalent",
+            "Part III of the Certified Public Accountants (CPA) Examination",
+            "Certificate in Management Course (min 4 weeks)",
+            "Registered with ICPAK (Kenya) and of good professional standing"
+          ],
+          "experience": "3 years",
+          "professional_body": "Institute of Certified Public Accountants of Kenya (ICPAK)",
+          "duties": [
+            "Preparation of Budgets for the Recurrent and Development votes",
+            "Coordinating and analyzing the medium term expenditure framework",
+            "Implementing financial policies and procedures"
+          ],
+          "progression_to": "Principal Finance Officer, CASB 6",
+          "salary": null,
+          "evidence": {"page": 52, "snippet": "For appointment to this grade, an officer must have: Served in the grade of Senior Finance Officer for a minimum period of three (3) years with proven experience; ... 2. Part III of the Certified Public Accountants (CPA) Examination"}
+        },
+        {
+          "grade": "Principal Finance Officer",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK",
+          "duties": [],
+          "progression_to": "Assistant Director - Finance, CASB 5",
+          "salary": null,
+          "evidence": {"page": 50, "snippet": "Principal Finance Officer 6 N Assistant Director - Finance 5 P Deputy Director - Finance & Accounting Services 4 Q Director - Finance & Accounting Services 3 R"}
+        },
+        {
+          "grade": "Assistant Director - Finance",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK",
+          "duties": [],
+          "progression_to": "Deputy Director - Finance & Accounting Services, CASB 4",
+          "salary": null,
+          "evidence": {"page": 50, "snippet": "Assistant Director - Finance 5 P Deputy Director - Finance & Accounting Services 4 Q Director - Finance & Accounting Services 3 R"}
+        },
+        {
+          "grade": "Deputy Director - Finance & Accounting Services",
+          "job_group_or_csg": "CASB 4 / Job Grade Q",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK",
+          "duties": [],
+          "progression_to": "Director - Finance & Accounting Services, CASB 3",
+          "salary": null,
+          "evidence": {"page": 50, "snippet": "Deputy Director - Finance & Accounting Services 4 Q Director - Finance & Accounting Services 3 R"}
+        },
+        {
+          "grade": "Director - Finance & Accounting Services",
+          "job_group_or_csg": "CASB 3 / Job Grade R",
+          "rank": 8,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 50, "snippet": "Deputy Director - Finance & Accounting Services 4 Q Director - Finance & Accounting Services 3 R"}
+        }
+      ]
+    },
+    {
+      "name": "Accountant",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Accountant II",
+          "job_group_or_csg": "CASB 10 / Job Group J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce (Accounting or Finance option), Business Administration (Accounting option) or any other relevant equivalent qualification; OR",
+            "A pass in Part II of the Certified Public Accountants (CPA) Examination or its recognized equivalent"
+          ],
+          "experience": null,
+          "professional_body": "ICPAK and Accountants Board registration (recognized qualifications for the cadre)",
+          "duties": [
+            "Preparation and verification of vouchers; balancing cashbooks, imprest and advances ledgers",
+            "Safe custody of records and assets"
+          ],
+          "progression_to": "Accountant I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 55, "snippet": "ACCOUNTANT II, JOB GROUP \"J\"/CASB 10 This is an entry and training grade for non-professional degree holder. ... Bachelor's degree in Commerce (Accounting or Finance option), Business Administration (Accounting option) from a recognized institution ... OR A pass in part II of the Certified Public Accountants (CPA) Examination"}
+        },
+        {
+          "grade": "Accountant I",
+          "job_group_or_csg": "CASB 9 / Job Group K",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce (Accounting or Finance option) and passed Part II of the CPA Examination; OR passed Part III of CPA (K) or approved equivalent",
+            "Served as Accountant II or equivalent position for a minimum period of three (3) years",
+            "Certificate in Computer Applications; shown merit and ability"
+          ],
+          "experience": "3 years",
+          "professional_body": "ICPAK / Accountants Board",
+          "duties": [
+            "Verification of vouchers and committal documents; writing cheques and posting payments and receipt vouchers",
+            "Preparation of expenditure and Authority to Incur Expenditure (AIE)"
+          ],
+          "progression_to": "Senior Accountant, CASB 8",
+          "salary": null,
+          "evidence": {"page": 55, "snippet": "ACCOUNTANT I, JOB GROUP \"K\"/CASB 9 This is an entry and training grade for professional accountant. ... 2. served as Accountant II or equivalent position for a minimum period of three (3) years; 3. passed Part II of the Certified Public Accountants (CPA) Examination"}
+        },
+        {
+          "grade": "Senior Accountant",
+          "job_group_or_csg": "CASB 8 / Job Group L",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Accountant I or in a comparable and relevant position in the Public Service for a minimum period of three (3) years; and",
+            "Passed Part III of the Certified Public Accountants (CPA) Examination or its recognized equivalent qualification"
+          ],
+          "experience": "3 years",
+          "professional_body": "ICPAK / Accountants Board",
+          "duties": [
+            "Supervising Accountant I & II; mentoring Clerical officers and interns",
+            "Monitoring collection of revenue; reconciling cash book and bank statements"
+          ],
+          "progression_to": "Chief Accountant, CASB 7",
+          "salary": null,
+          "evidence": {"page": 56, "snippet": "SENIOR ACCOUNTANT, JOB GROUP \"L\"/CASB 8 ... For appointment to this grade, an officer must have: served in the grade of Accountant I or in a comparable and relevant position in the Public Service for a minimum period of three (3) years; and passed Part III of the Certified Public Accountants (CPA) Examination"}
+        },
+        {
+          "grade": "Chief Accountant",
+          "job_group_or_csg": "CASB 7 / Job Group M",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK / Accountants Board",
+          "duties": [],
+          "progression_to": "Principal Accountant, CASB 6",
+          "salary": null,
+          "evidence": {"page": 54, "snippet": "Accountant II 10 J Accountant I 9 K Senior Accountant 8 L Chief Accountant 7 M Principal Accountant 6 N Assistant Director - Accounts 5 P"}
+        },
+        {
+          "grade": "Principal Accountant",
+          "job_group_or_csg": "CASB 6 / Job Group N",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK / Accountants Board",
+          "duties": [],
+          "progression_to": "Assistant Director - Accounts, CASB 5",
+          "salary": null,
+          "evidence": {"page": 54, "snippet": "Principal Accountant 6 N Assistant Director - Accounts 5 P"}
+        },
+        {
+          "grade": "Assistant Director - Accounts",
+          "job_group_or_csg": "CASB 5 / Job Group P",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK / Accountants Board",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 54, "snippet": "Principal Accountant 6 N Assistant Director - Accounts 5 P"}
+        }
+      ]
+    },
+    {
+      "name": "Human Resource Management Officer / Human Resources Assistant",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Human Resources Assistant III",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 1,
+          "entry_requirements": [
+            "Diploma in Human Resource Management, Industrial Relations, Business Administration from a recognized Institution",
+            "Certificate in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": "IHRM-K membership required from Assistant II upwards",
+          "duties": [
+            "Entry grade for Diploma holders",
+            "Monthly payroll cleansing; staff loan documentation; maintaining employee records; leave computation"
+          ],
+          "progression_to": "Human Resources Assistant II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 59, "snippet": "HUMAN RESOURCES ASSISTANT III, JOB GRADE \"H\"/ CASB 11 This is the entry grade for this Cadre for Diploma holders. ... Diploma in Human Resource Management, Industrial Relations, Business Administration from a recognized Institution"}
+        },
+        {
+          "grade": "Human Resources Assistant II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Human Resource Assistant III for at least three years",
+            "Diploma in Human Resource Management, Industrial Relations, Business Administration",
+            "Certificate in computer application skills",
+            "Membership to the Institute of Human Resource Management of Kenya (IHRM-K)"
+          ],
+          "experience": "3 years",
+          "professional_body": "IHRM-K",
+          "duties": [],
+          "progression_to": "Human Resources Assistant I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 59, "snippet": "HUMAN RESOURCES ASSISTANT II, JOB GRADE \"J\"/ CASB 10 ... For appointment to this grade, a candidate must have: Served in the grade of Human Resource Assistant III for at least three years ... Membership to the Institute of Human Resource Management of Kenya (IHRM -K)"}
+        },
+        {
+          "grade": "Human Resource Management Officer II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelor's degree in Human Resource Management, Business Administration or equivalent from a recognized institution",
+            "Certificate in computer application",
+            "Membership to the Institute of Human Resource Management of Kenya"
+          ],
+          "experience": null,
+          "professional_body": "IHRM-K",
+          "duties": [
+            "Entry grade for degree holders in the HR Management Officer cadre"
+          ],
+          "progression_to": "Human Resource Management Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 60, "snippet": "HUMAN RESOURCE MANAGEMENT OFFICER II, JOB GRADE \"J\"/ CASB 10 ... For appointment to this grade, a candidate must have: 1. Bachelor's degree in any of the following disciplines: Human Resource Management, Business Administration ... 3. Membership to the Institute of Human Resource Management of Kenya"}
+        },
+        {
+          "grade": "Human Resource Management Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Human Resource Management Officer II for a minimum period of three (3) years",
+            "Bachelor's degree in Human Resource Management, Business Administration or equivalent",
+            "Membership to IHRM-K and in good standing"
+          ],
+          "experience": "3 years",
+          "professional_body": "IHRM-K",
+          "duties": [],
+          "progression_to": "Senior Human Resource Management Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 60, "snippet": "For appointment to this grade, an officer must have: 1. Served in the grade of Human Resource Management Officer II for a minimum period of three (3) years; ... 4. Membership to the Institute of Human Resource Management of Kenya and membership of good standing"}
+        },
+        {
+          "grade": "Senior Human Resource Management Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "IHRM-K",
+          "duties": [],
+          "progression_to": "Chief Human Resource Management Officer, CASB 7",
+          "salary": null,
+          "evidence": {"page": 58, "snippet": "Senior Human Resource Management Officer 8 L Chief Human Resource Management Officer 7 M Principal Human Resource Management Officer 6 N"}
+        },
+        {
+          "grade": "Chief Human Resource Management Officer",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "IHRM-K",
+          "duties": [],
+          "progression_to": "Principal Human Resource Management Officer, CASB 6",
+          "salary": null,
+          "evidence": {"page": 58, "snippet": "Chief Human Resource Management Officer 7 M Principal Human Resource Management Officer 6 N"}
+        },
+        {
+          "grade": "Principal Human Resource Management Officer",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "IHRM-K (CHRP(K) certification is a recognized qualification)",
+          "duties": [],
+          "progression_to": "Assistant Director, Human Resource Management, CASB 5",
+          "salary": null,
+          "evidence": {"page": 58, "snippet": "Principal Human Resource Management Officer 6 N Assistant Director, Human Resource Management 5 P"}
+        },
+        {
+          "grade": "Assistant Director, Human Resource Management",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 8,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "IHRM-K / CHRP(K)",
+          "duties": [],
+          "progression_to": "Deputy Director - Human Resources and Administration, CASB 4",
+          "salary": null,
+          "evidence": {"page": 58, "snippet": "Assistant Director, Human Resource Management 5 P Deputy Director - Human Resources and Administration 4 Q Director - Human Resources and Administration 3 R"}
+        },
+        {
+          "grade": "Deputy Director - Human Resources and Administration",
+          "job_group_or_csg": "CASB 4 / Job Grade Q",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "IHRM-K / CHRP(K)",
+          "duties": [],
+          "progression_to": "Director - Human Resources and Administration, CASB 3",
+          "salary": null,
+          "evidence": {"page": 58, "snippet": "Deputy Director - Human Resources and Administration 4 Q Director - Human Resources and Administration 3 R"}
+        },
+        {
+          "grade": "Director - Human Resources and Administration",
+          "job_group_or_csg": "CASB 3 / Job Grade R",
+          "rank": 10,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "IHRM-K / CHRP(K)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 58, "snippet": "Deputy Director - Human Resources and Administration 4 Q Director - Human Resources and Administration 3 R"}
+        }
+      ]
+    },
+    {
+      "name": "Administration Officer",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Administration Officer II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE mean grade C+ (plus) or its equivalent",
+            "Bachelor's Degree in Social Sciences, Business Administration, Public Administration or equivalent",
+            "Proficiency in computer application"
+          ],
+          "experience": null,
+          "professional_body": "Registration with a professional body (recognized qualification)",
+          "duties": [
+            "Entry and training grade",
+            "Keeping/maintaining records of all County Assembly vehicles and office inventory",
+            "Ensuring safety and security of assembly assets and equipment"
+          ],
+          "progression_to": "Administration Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 64, "snippet": "ADMINISTRATION OFFICER II, JOB GRADE \"J\"/CASB 10 This is the entry and training grade for this cadre. ... 1. Kenya Certificate of Secondary Education (KCSE) mean grade C+ (plus) or its equivalent qualification ... 2. Bachelor's Degree in any of the following disciplines: Social Sciences, Business Administration, Public Administration"}
+        },
+        {
+          "grade": "Administration Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a professional body",
+          "duties": [],
+          "progression_to": "Senior Administration Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 63, "snippet": "Administration Officer II 10 J Administration Officer I 9 K Senior Administration Officer 8 L Chief Administration Officer 7 M"}
+        },
+        {
+          "grade": "Senior Administration Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a professional body",
+          "duties": [],
+          "progression_to": "Chief Administration Officer, CASB 7",
+          "salary": null,
+          "evidence": {"page": 63, "snippet": "Senior Administration Officer 8 L Chief Administration Officer 7 M Principal Administration Officer 6 N"}
+        },
+        {
+          "grade": "Chief Administration Officer",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a professional body",
+          "duties": [],
+          "progression_to": "Principal Administration Officer, CASB 6",
+          "salary": null,
+          "evidence": {"page": 63, "snippet": "Chief Administration Officer 7 M Principal Administration Officer 6 N"}
+        },
+        {
+          "grade": "Principal Administration Officer",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a professional body",
+          "duties": [],
+          "progression_to": "Assistant Director - Administration, CASB 5",
+          "salary": null,
+          "evidence": {"page": 63, "snippet": "Principal Administration Officer 6 N Assistant Director - Administration 5 P"}
+        },
+        {
+          "grade": "Assistant Director - Administration",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with a professional body",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 63, "snippet": "Principal Administration Officer 6 N Assistant Director - Administration 5 P"}
+        }
+      ]
+    },
+    {
+      "name": "Office Administrative Personnel (Secretarial)",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Office Administrative Assistant III",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE mean grade C-(minus) with at least C (plain) in English or Kiswahili Language or equivalent",
+            "Business Education Single and Group Certificates (BES & GC) from KNEC (Typewriting II minimum 40 w.p.m./Computerized Document Processing II, etc.)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade",
+            "Taking oral dictation; word and data processing from manuscripts; operating office equipment",
+            "Attending to visitors/clients; handling telephone calls and appointments"
+          ],
+          "progression_to": "Office Administrative Assistant II, CASB 11",
+          "salary": null,
+          "evidence": {"page": 67, "snippet": "OFFICE ADMINISTRATIVE ASSISTANT III, JOB GRADE \"G\"/CASB 12 This is the entry and training grade for this cadre. ... 1. Kenya Certificate of Secondary Education mean grade C-(minus) with at least C (plain) in English or Kiswahili Language ... 2. Business Education Single and Group Certificates (BES & GC) from the Kenya National Examinations Council"}
+        },
+        {
+          "grade": "Office Administrative Assistant II",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Office Administrative Assistant I, CASB 10",
+          "salary": null,
+          "evidence": {"page": 66, "snippet": "Office Administrative Assistant III 12 G Office Administrative Assistant II 11 H Office Administrative Assistant I 10 J Administrative Assistant I 9 K"}
+        },
+        {
+          "grade": "Office Administrative Assistant I",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Administrative Assistant I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 66, "snippet": "Office Administrative Assistant I 10 J Administrative Assistant I 9 K Senior Administrative Assistant 8 L"}
+        },
+        {
+          "grade": "Administrative Assistant I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Administrative Assistant, CASB 8",
+          "salary": null,
+          "evidence": {"page": 66, "snippet": "Administrative Assistant I 9 K Senior Administrative Assistant 8 L Chief Administrative Assistant 7 M"}
+        },
+        {
+          "grade": "Senior Administrative Assistant",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Chief Administrative Assistant, CASB 7",
+          "salary": null,
+          "evidence": {"page": 66, "snippet": "Senior Administrative Assistant 8 L Chief Administrative Assistant 7 M Principal Administrative Assistant 6 N"}
+        },
+        {
+          "grade": "Chief Administrative Assistant",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Administrative Assistant, CASB 6",
+          "salary": null,
+          "evidence": {"page": 66, "snippet": "Chief Administrative Assistant 7 M Principal Administrative Assistant 6 N"}
+        },
+        {
+          "grade": "Principal Administrative Assistant",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 66, "snippet": "Chief Administrative Assistant 7 M Principal Administrative Assistant 6 N"}
+        }
+      ]
+    },
+    {
+      "name": "Receptionist",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Assistant Receptionist II",
+          "job_group_or_csg": "CASB 13 / Job Grade F",
+          "rank": 1,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Assisting in welcoming visitors; compiling daily records of visitors",
+            "Receiving, guiding and directing visitors; issuing visitors passes; sorting incoming mails"
+          ],
+          "progression_to": "Assistant Receptionist I, CASB 12",
+          "salary": null,
+          "evidence": {"page": 70, "snippet": "Assistant Receptionist II 13 F Assistant Receptionist I 12 G Receptionist III 11 H Receptionist II 10 J Receptionist I 9 K Senior Receptionist 8 L ... Direct Appointment will normally be made in the grade CASB 13 or CASB 11 for Assistant Receptionist II (certificate holder) or Receptionist I & II (diploma holder)"}
+        },
+        {
+          "grade": "Assistant Receptionist I",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Assistant Receptionist II for a minimum period of three (3) years with proven experience",
+            "Certificate in Customer Service, Public Relations, Hospitality Management, International Relations and Diplomacy, Communication Management, Event Management, Front Office or equivalent"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Receptionist III, CASB 11",
+          "salary": null,
+          "evidence": {"page": 71, "snippet": "For appointment to this grade, a candidate must have: 1. Served in the grade of Assistant Receptionist II for a minimum period of three (3) years with proven experience; 2. Certificate in Customer Service, Public Relations, Hospitality Management, International Relations and Diplomacy"}
+        },
+        {
+          "grade": "Receptionist III",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 3,
+          "entry_requirements": [
+            "Diploma in Customer Service, Public Relations, Hospitality Management, International Relations and Diplomacy, Communication Management, Event Management, Front Office or equivalent",
+            "Proficiency in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Compiling daily records of visitors; responding to visitors' queries; issuing visitors passes"
+          ],
+          "progression_to": "Receptionist II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 71, "snippet": "RECEPTIONIST III, JOB GRADE \"H\"/ CASB 11 ... For appointment to this grade, a candidate must have: 1. Diploma in Customer Service, Public Relations, Hospitality Management, International Relations and Diplomacy, Communication Management, Event Management, Front Office"}
+        },
+        {
+          "grade": "Receptionist II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Receptionist III for a minimum period of three (3) years",
+            "Diploma in Customer Service, Public Relations, Hospitality Management, International Relations and Diplomacy, Communication Management, Event Management, Front Office or equivalent"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Receptionist I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 71, "snippet": "For appointment to this grade, an officer must have: 1. Served in the grade of Receptionist III for a minimum period of three (3) years; 2. Diploma in Customer Service, Public Relations, Hospitality Management, International Relations and Diplomacy"}
+        },
+        {
+          "grade": "Receptionist I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Receptionist II for a minimum period of three (3) years with proven experience",
+            "Diploma in Customer Service, Public Relations, Hospitality Management, International Relations and Diplomacy, Communication Management, Event Management, Front Office or equivalent",
+            "Certificate in Supervisory Skills Course"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Receptionist, CASB 8",
+          "salary": null,
+          "evidence": {"page": 72, "snippet": "RECEPTIONIST I, JOB GRADE \" K \"/ CASB 9 ... Served in the grade of Receptionist II for a minimum period of three (3) years with proven experience; Diploma in Customer Service, Public Relations, Hospitality Management, International Relations and Diplomacy"}
+        },
+        {
+          "grade": "Senior Receptionist",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 70, "snippet": "Receptionist I 9 K Senior Receptionist 8 L"}
+        }
+      ]
+    },
+    {
+      "name": "Records Management Officer / Assistant",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Records Management Assistant III",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE mean grade C- (minus) with at least C (plain) in English or Kiswahili Language or equivalent",
+            "A Diploma in Records/Information Management or equivalent from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training level for this sub-cadre",
+            "Sorting, opening files and filing documents; taking minutes and distribution of mail; dispatching mails"
+          ],
+          "progression_to": "Records Management Assistant II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 73, "snippet": "RECORDS MANAGEMENT ASSISTANT III, JOB GROUP 'H', / CASB 11 This is the entry and training level for this sub-cadre. ... A Diploma in Records/ Information Management or equivalent qualifications from a recognized institution; and Proficiency in computer applications"}
+        },
+        {
+          "grade": "Records Management Assistant II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Records Management Assistant I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 72, "snippet": "Records Management Assistant III 11 H Records Management Assistant II 10 J Records Management Assistant I 9 K Senior Records Management Assistant 8 L"}
+        },
+        {
+          "grade": "Records Management Assistant I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Records Management Assistant, CASB 8",
+          "salary": null,
+          "evidence": {"page": 72, "snippet": "Records Management Assistant I 9 K Senior Records Management Assistant 8 L Records Management Officer II 10 J"}
+        },
+        {
+          "grade": "Senior Records Management Assistant",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Records Management Officer II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 72, "snippet": "Senior Records Management Assistant 8 L Records Management Officer II 10 J"}
+        },
+        {
+          "grade": "Records Management Officer II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 5,
+          "entry_requirements": [
+            "Bachelor's degree in Information Science/Records Management or any relevant equivalent qualification",
+            "Certificate in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry grade for degree holders"
+          ],
+          "progression_to": "Records Management Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 73, "snippet": "For appointment to this grade, a candidate must be in possession of: 1. Bachelor's degree in Information Science/ Records Management or any relevant equivalent qualification from a recognized Institution; and 2. Certificate in computer applications"}
+        },
+        {
+          "grade": "Records Management Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Records Management Officer II or in a relevant and comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in Records/Information Management, Information/Library Science or equivalent"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Records Management Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 74, "snippet": "For appointment to this grade, an officer must have: Served in the grade of Records Management officer II or in a relevant and comparable position for a minimum period of three (3) years; Bachelor's degree in any of the following: Records/ Information Management"}
+        },
+        {
+          "grade": "Senior Records Management Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Records Management Officer I or in a comparable and relevant position in the Public Service for a minimum period of three (3) years",
+            "Bachelor's degree in Records/Information Management, Information/Library Science or equivalent",
+            "Certificate in Senior Management Course (min 4 weeks)"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Chief Records Management Officer, CASB 7",
+          "salary": null,
+          "evidence": {"page": 74, "snippet": "For appointment to this grade, an officer must have: Served in the grade of Records Management officer I or in a comparable and relevant position in the Public Service for a minimum period of three (3) years; ... Certificate in Senior Management Course from a recognized institution lasting not less than four (4) weeks"}
+        },
+        {
+          "grade": "Chief Records Management Officer",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of Senior Records Management Officer or in a relevant and comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in Records/Information Management, Information/Library Science or equivalent",
+            "Certificate in Senior Management Course (min 4 weeks)"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Records Management Officer, CASB 6",
+          "salary": null,
+          "evidence": {"page": 74, "snippet": "For appointment to this grade, an officer must have: Served in the grade of Senior Records Management officer or in a relevant and comparable position for a minimum period of three (3) years; ... Certificate in Senior Management Course from a recognized institution lasting not less than four (4) weeks"}
+        },
+        {
+          "grade": "Principal Records Management Officer",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 72, "snippet": "Chief Records Management Officer 7 M Principal Records Management officer 6 N"}
+        }
+      ]
+    },
+    {
+      "name": "Clerical Officer",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Clerical Officer III",
+          "job_group_or_csg": "CASB 13 / Job Grade F",
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE mean grade C- or any other equivalent qualification from a recognized institution",
+            "Proficiency in computer application"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry grade for this cadre",
+            "Collecting, collating and compiling data; receiving, recording and filing documents and correspondences",
+            "Controlling movements of records and files; carrying out messengerial duties"
+          ],
+          "progression_to": "Clerical Officer II, CASB 12",
+          "salary": null,
+          "evidence": {"page": 76, "snippet": "CLERICAL OFFICER III, JOB GRADE \"F\"/ CASB 13 ... For appointment to this grade, a candidate must have: 1. Kenya Certificate of Secondary Education mean grade C- or any other equivalent qualification from a recognized in institution; and 2. Proficiency in computer application"}
+        },
+        {
+          "grade": "Clerical Officer II",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Clerical Officer I, CASB 11",
+          "salary": null,
+          "evidence": {"page": 76, "snippet": "Clerical Officer III 13 F Clerical Officer II 12 G Clerical Officer I 11 H Senior Clerical Officer 10 J Chief Clerical Officer 9 K ... Direct appointment will normally be made in the grades of Clerical Officer III or Clerical Officer II for Certificate holders"}
+        },
+        {
+          "grade": "Clerical Officer I",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Clerical Officer, CASB 10",
+          "salary": null,
+          "evidence": {"page": 76, "snippet": "Clerical Officer I 11 H Senior Clerical Officer 10 J Chief Clerical Officer 9 K"}
+        },
+        {
+          "grade": "Senior Clerical Officer",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Chief Clerical Officer, CASB 9",
+          "salary": null,
+          "evidence": {"page": 76, "snippet": "Senior Clerical Officer 10 J Chief Clerical Officer 9 K"}
+        },
+        {
+          "grade": "Chief Clerical Officer",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 76, "snippet": "Senior Clerical Officer 10 J Chief Clerical Officer 9 K"}
+        }
+      ]
+    },
+    {
+      "name": "Maintenance Staff / Artisan",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Artisan III",
+          "job_group_or_csg": "CASB 13 / Job Grade F",
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE mean grade D (plain) or its equivalent",
+            "Certificate in Construction, Electrical Engineering, Mechanical Engineering, Masonry, Carpentry, Plumbing or equivalent from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Carrying out electrical and mechanical works",
+            "Repairing furniture, machines and equipment; maintaining buildings, plant and equipment"
+          ],
+          "progression_to": "Artisan II, CASB 12",
+          "salary": null,
+          "evidence": {"page": 78, "snippet": "ARTISAN III, JOB GRADE 'F'/ CASB 13 ... For appointment to this grade, a candidate must have: - Kenya Certificate of Secondary Education mean grade D (plain) or its equivalent qualification; and Certificate in Construction, Electrical Engineering, Mechanical Engineering, Masonry, Carpentry, Plumbing"}
+        },
+        {
+          "grade": "Artisan II",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Artisan II (as written in the document; contextually Artisan III) or in a comparable position for a minimum period of three (3) years; OR",
+            "Certificate in Construction, Mechanical Engineering, Electrical Engineering, Masonry, Carpentry, Plumbing or equivalent",
+            "Proficiency in computer application; shown merit and ability"
+          ],
+          "experience": "3 years (or direct entry with certificate)",
+          "professional_body": null,
+          "duties": [
+            "Preparing budget for materials and labour; carrying out electrical and mechanical works"
+          ],
+          "progression_to": "Artisan I, CASB 11",
+          "salary": null,
+          "evidence": {"page": 79, "snippet": "For appointment to this grade, an officer must have: 1. served in the grade of Artisan II or in a comparable position for a minimum period of three (3) years; OR 2. Certificate in any of the following disciplines: Construction, Mechanical engineering, Electrical Engineering, Masonry, Carpentry, Plumbing"}
+        },
+        {
+          "grade": "Artisan I",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Maintenance Officer III, CASB 11",
+          "salary": null,
+          "evidence": {"page": 78, "snippet": "Artisan III 13 F Artisan II 12 G Artisan I 11 H Maintenance Officer III 11 H Maintenance Officer II 10 J Maintenance Officer I 9 K Senior Maintenance Officer 8 L"}
+        },
+        {
+          "grade": "Maintenance Officer III",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Maintenance Officer II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 78, "snippet": "Artisan I 11 H Maintenance Officer III 11 H Maintenance Officer II 10 J Maintenance Officer I 9 K"}
+        },
+        {
+          "grade": "Maintenance Officer II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Maintenance Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 78, "snippet": "Maintenance Officer II 10 J Maintenance Officer I 9 K Senior Maintenance Officer 8 L"}
+        },
+        {
+          "grade": "Maintenance Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Maintenance Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 78, "snippet": "Maintenance Officer I 9 K Senior Maintenance Officer 8 L"}
+        },
+        {
+          "grade": "Senior Maintenance Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 78, "snippet": "Maintenance Officer I 9 K Senior Maintenance Officer 8 L"}
+        }
+      ]
+    },
+    {
+      "name": "Driver",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Driver III",
+          "job_group_or_csg": "CASB 14 / Job Grade E",
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE D plain or its equivalent",
+            "Valid driving license free from any current endorsements, valid for the classes of vehicles the officer is required to drive",
+            "Passed the Suitability Test for Drivers Grade I",
+            "First-Aid Certificate Course lasting not less than one (1) week from St. John Ambulance or KIHBT or any other recognized institution",
+            "Valid Certificate of Good Conduct"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Driving vehicles as authorized; carrying out routine checks on vehicles' cooling, oil, electrical and brake systems, tyre pressure",
+            "Maintenance of work tickets; ensuring security and safety of the vehicle, passengers and/or goods"
+          ],
+          "progression_to": "Driver II, CASB 13",
+          "salary": null,
+          "evidence": {"page": 81, "snippet": "DRIVER III, JOB GRADE \"E\"/ CASB 14 ... For appointment to this grade, a candidate must have: 1. KCSE D plain or its equivalent; 2. Valid driving license free from any current endorsements ... 4. First -Aid Certificate Course lasting not less than one (1) week ... 5. Valid Certificate of Good Conduct"}
+        },
+        {
+          "grade": "Driver II",
+          "job_group_or_csg": "CASB 13 / Job Grade F",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Driver III for a minimum period of three (3) years"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [
+            "Driving vehicles and detecting common mechanical faults; carrying out minor repairs"
+          ],
+          "progression_to": "Driver I, CASB 12",
+          "salary": null,
+          "evidence": {"page": 81, "snippet": "DRIVER II, JOB GRADE \"F\"/ CASB 13 ... For appointment to this grade, an officer must have: - 1. Served in the grade of Driver III for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Driver I",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Driver, CASB 11",
+          "salary": null,
+          "evidence": {"page": 80, "snippet": "Driver III 14 E Driver II 13 F Driver I 12 G Senior Driver 11 H Chief Driver 10 J Principal Driver 9 K"}
+        },
+        {
+          "grade": "Senior Driver",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Chief Driver, CASB 10",
+          "salary": null,
+          "evidence": {"page": 80, "snippet": "Senior Driver 11 H Chief Driver 10 J Principal Driver 9 K"}
+        },
+        {
+          "grade": "Chief Driver",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Driver, CASB 9",
+          "salary": null,
+          "evidence": {"page": 80, "snippet": "Chief Driver 10 J Principal Driver 9 K"}
+        },
+        {
+          "grade": "Principal Driver",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 80, "snippet": "Chief Driver 10 J Principal Driver 9 K"}
+        }
+      ]
+    },
+    {
+      "name": "Catering Services Personnel (Kitchen Stewards, Cooks, Waiters)",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Kitchen Steward III",
+          "job_group_or_csg": "CASB 16 / Job Grade C",
+          "rank": 1,
+          "entry_requirements": [
+            "KCSE mean grade D (plain)"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade for kitchen stewards",
+            "Cleaning up all cutlery, crockery and silverware after usage; cleaning the kitchen and replenishing used items",
+            "Operating kitchen equipment; emptying garbage bins"
+          ],
+          "progression_to": "Kitchen Steward II, CASB 15",
+          "salary": null,
+          "evidence": {"page": 84, "snippet": "For appointment to this grade, a candidate must be in possession of the Kenya Certificate of Secondary Education (KCSE) mean grade D (plain)"}
+        },
+        {
+          "grade": "Kitchen Steward II",
+          "job_group_or_csg": "CASB 15 / Job Grade D",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Kitchen Steward III for a minimum period of three (3) years",
+            "KCSE mean grade D (plain)"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Kitchen Steward I, CASB 14",
+          "salary": null,
+          "evidence": {"page": 84, "snippet": "For appointment to this grade, a candidate must have: 1. Served in the grade of Kitchen Steward III for a minimum period of three (3) years; 2. Kenya Certificate of Secondary Education (KCSE) mean grade D (plain)"}
+        },
+        {
+          "grade": "Kitchen Steward I",
+          "job_group_or_csg": "CASB 14 / Job Grade E",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Kitchen Steward II for a minimum period of three (3) years",
+            "KCSE mean grade D (plain)"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Head Cook / Head Waiter, CASB 11 (or Catering Supervisor, CASB 10)",
+          "salary": null,
+          "evidence": {"page": 84, "snippet": "KITCHEN STEWARD I, JOB GRADE \"E\"/ CASB 14 ... 1. Served in the grade of Kitchen Steward II for a minimum period of three (3) years, 2. Kenya Certificate of Secondary Education (KCSE) mean grade D (plain)"}
+        },
+        {
+          "grade": "Cook III",
+          "job_group_or_csg": "CASB 14 / Job Grade E",
+          "rank": 4,
+          "entry_requirements": [
+            "KCSE mean grade C- (Minus) or its equivalent qualification",
+            "Certificate in Food Production from Kenya Utalii College or its equivalent from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Cook II, CASB 13",
+          "salary": null,
+          "evidence": {"page": 84, "snippet": "For direct appointment to this grade, a candidate must: be in possession of Kenya Certificate of Secondary Education (KCSE) mean grade C- (Minus) or its equivalent qualification; and Certificate in Food Production from Kenya Utalii College or its equivalent from a recognized institution"}
+        },
+        {
+          "grade": "Cook II",
+          "job_group_or_csg": "CASB 13 / Job Grade F",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Cook III for a minimum period of three (3) years",
+            "KCSE mean grade C- (Minus) or equivalent; Certificate in Food Production from Kenya Utalii College or equivalent"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Cook I, CASB 12",
+          "salary": null,
+          "evidence": {"page": 84, "snippet": "For appointment to this grade a candidate must have served in the grade of Cook III for a minimum period of three (3) years, Kenya certificate of Secondary Education (KCSE) mean grade C- (Minus) ... Certificate in Food Production from Kenya Utalii College"}
+        },
+        {
+          "grade": "Cook I",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Head Cook, CASB 11",
+          "salary": null,
+          "evidence": {"page": 83, "snippet": "Cook II 13 F Cook III 14 E Cook I 12 G Head cook 11 H"}
+        },
+        {
+          "grade": "Head Cook",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Catering Supervisor, CASB 10",
+          "salary": null,
+          "evidence": {"page": 83, "snippet": "Cook I 12 G Head cook 11 H Waiter III 14 E Waiter II 13 F Waiter I 12 G Head waiter 11 H Catering Supervisor 10 J"}
+        },
+        {
+          "grade": "Waiter III",
+          "job_group_or_csg": "CASB 14 / Job Grade E",
+          "rank": 8,
+          "entry_requirements": [
+            "KCSE mean grade D (Plain) or its equivalent qualification",
+            "Food and Beverage Sales and Service Certificate from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Waiter II, CASB 13",
+          "salary": null,
+          "evidence": {"page": 85, "snippet": "For appointment to this grade, a candidate must be in possession of: Kenya Certificate of Secondary Education (KCSE) mean grade D (Plain) or its equivalent qualification; Food and Beverage Sales and Service Certificate from a recognized institution; and Proficiency in computer applications"}
+        },
+        {
+          "grade": "Waiter II",
+          "job_group_or_csg": "CASB 13 / Job Grade F",
+          "rank": 9,
+          "entry_requirements": [
+            "Served in the grade of Waiter II (as written; contextually Waiter III) for a minimum period of three (3) years",
+            "KCSE mean grade D (Plain) or equivalent; Food and Beverage Sales and Service Certificate"
+          ],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Waiter I, CASB 12",
+          "salary": null,
+          "evidence": {"page": 85, "snippet": "1. Served in the grade of Waiter II for a minimum period of three 2. (3) years; 3. Kenya Certificate of Secondary Education (KCSE) mean grade D (Plain) ... 4. Food and Beverage Sales and Service Certificate from a recognized institution"}
+        },
+        {
+          "grade": "Waiter I",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 10,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Head Waiter, CASB 11",
+          "salary": null,
+          "evidence": {"page": 83, "snippet": "Waiter III 14 E Waiter II 13 F Waiter I 12 G Head waiter 11 H"}
+        },
+        {
+          "grade": "Head Waiter",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 11,
+          "entry_requirements": [
+            "A Diploma in Food and Beverage Sales and Service from Kenya Utalii College or equivalent; OR",
+            "Served in the grade of Waiter I for a minimum period of three (3) years with KCSE mean grade D (Plain) and a Food and Beverage Sales and Service Certificate"
+          ],
+          "experience": "3 years (or direct entry with Diploma)",
+          "professional_body": null,
+          "duties": [
+            "Ensuring tables are set up before and after meals; taking orders and serving food and drinks",
+            "Supervising the other waiters"
+          ],
+          "progression_to": "Catering Supervisor, CASB 10",
+          "salary": null,
+          "evidence": {"page": 86, "snippet": "HEAD WAITER, JOB GRADE \"H\"/ CASB 11 ... For appointment to this grade, a candidate must be in possession of: 1. A Diploma in Food and Beverage Sales and Service from Kenya Utalii College ... OR 3. Served in the grade of Waiter I for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Catering Supervisor",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 12,
+          "entry_requirements": [
+            "A Diploma in Hotel Management from Kenya Utalii College or equivalent; OR",
+            "Served in the grade of Head Cook/Head Waiter for a minimum period of three (3) years with KCSE mean grade D (Plain) and a Food and Beverage Sales and Service Certificate"
+          ],
+          "experience": "3 years as Head Cook/Head Waiter (or direct entry with Diploma)",
+          "professional_body": null,
+          "duties": [
+            "Preparing and executing duty rosters for all the cafeteria staff",
+            "Preparation of menus and overseeing the preparation and serving of meals; ordering all food items and dealing with suppliers"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 86, "snippet": "CATERING SUPERVISOR, JOB GRADE \"J\"/ CASB 10 ... For appointment to this grade, a candidate must be in possession of: 1. A Diploma in Hotel Management from Kenya Utalii College ... OR 1. Served in the grade of Head Cook/ Head Waiter for a minimum period of three (3) years"}
+        }
+      ]
+    },
+    {
+      "name": "Office Attendant",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Office Attendant V",
+          "job_group_or_csg": "CASB 18 / Job Grade A",
+          "rank": 1,
+          "entry_requirements": [
+            "Kenya Certificate of Primary Education Certificate or any other equivalent qualification"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Cleaning of offices, kitchen, lavatories and entire compound; tending and cultivating a garden",
+            "Preparing and serving tea; dispatching letters; delivering documents/correspondences"
+          ],
+          "progression_to": "Office Attendant IV, CASB 17",
+          "salary": null,
+          "evidence": {"page": 88, "snippet": "OFFICE ATTENDANT V, JOB GRADE \"A\"/ CASB 18 ... b) Requirement for Appointment For appointment to this grade, a candidate must have: Kenya Certificate of Primary Education Certificate or any other equivalent qualification"}
+        },
+        {
+          "grade": "Office Attendant IV",
+          "job_group_or_csg": "CASB 17 / Job Grade B",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Office Attendant III, CASB 16",
+          "salary": null,
+          "evidence": {"page": 87, "snippet": "Office Attendant V 18 A Office Attendant IV 17 B Office Attendant III 16 C Office Attendant II 15 D Office Attendant I 14 E"}
+        },
+        {
+          "grade": "Office Attendant III",
+          "job_group_or_csg": "CASB 16 / Job Grade C",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Office Attendant II, CASB 15",
+          "salary": null,
+          "evidence": {"page": 87, "snippet": "Office Attendant III 16 C Office Attendant II 15 D Office Attendant I 14 E Assistant Office Superintendent 13 F"}
+        },
+        {
+          "grade": "Office Attendant II",
+          "job_group_or_csg": "CASB 15 / Job Grade D",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Office Attendant I, CASB 14",
+          "salary": null,
+          "evidence": {"page": 87, "snippet": "Direct appointment will normally be made in the grades of Office Attendant V for primary certificate holders and Office Attendant II for secondary certificate holders"}
+        },
+        {
+          "grade": "Office Attendant I",
+          "job_group_or_csg": "CASB 14 / Job Grade E",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Office Superintendent, CASB 13",
+          "salary": null,
+          "evidence": {"page": 87, "snippet": "Office Attendant I 14 E Assistant Office Superintendent 13 F Office Superintendent 12 G"}
+        },
+        {
+          "grade": "Assistant Office Superintendent",
+          "job_group_or_csg": "CASB 13 / Job Grade F",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Office Superintendent, CASB 12",
+          "salary": null,
+          "evidence": {"page": 87, "snippet": "Assistant Office Superintendent 13 F Office Superintendent 12 G"}
+        },
+        {
+          "grade": "Office Superintendent",
+          "job_group_or_csg": "CASB 12 / Job Grade G",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 87, "snippet": "Assistant Office Superintendent 13 F Office Superintendent 12 G"}
+        }
+      ]
+    },
+    {
+      "name": "Internal Auditor",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Internal Auditor II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Commerce (Accounting/Finance option), Economics, Mathematics, Statistics or equivalent from a recognized institution",
+            "Certificate in computer application skills"
+          ],
+          "experience": null,
+          "professional_body": "Member of Institute of Internal Auditors (IIA); CPA(K), CIA and post-graduate Diploma in Internal Auditing are recognized qualifications",
+          "duties": [
+            "Entry grade; on-the-job training under supervision of senior officers",
+            "Reconciliation of budgetary allocations with monthly expenditure summaries",
+            "Undertaking audit assignments relating to pre-audit of payments and review of internal control systems"
+          ],
+          "progression_to": "Internal Auditor I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 90, "snippet": "INTERNAL AUDITOR II, JOB GRADE \"J\"/CASB 10 ... For appointment to this grade, an officer must have: Bachelor's degree in any of the following disciplines: Commerce (Accounting/Finance option), Economics, Mathematics, Statistics or its equivalent qualification ... and Certificate in computer application skills"}
+        },
+        {
+          "grade": "Internal Auditor I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as an Internal Auditor II for a minimum period of three (3) years",
+            "Bachelor's degree in Commerce (Accounting/Finance option), Economics, Mathematics, Statistics or equivalent",
+            "Certificate in computer application skills"
+          ],
+          "experience": "3 years",
+          "professional_body": "Member of IIA",
+          "duties": [],
+          "progression_to": "Senior Internal Auditor, CASB 8",
+          "salary": null,
+          "evidence": {"page": 90, "snippet": "For appointment to this grade, an officer must have: Served as an Internal Auditor II for a minimum period of three (3) years; Bachelor's degree in any of the following disciplines: Commerce (Accounting/Finance option), Economics, Mathematics, Statistics"}
+        },
+        {
+          "grade": "Senior Internal Auditor",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 3,
+          "entry_requirements": [
+            "Served as an Internal Auditor I for a minimum period of three (3) years",
+            "Bachelor's degree in Commerce (Accounting/Finance option), Economics, Mathematics, Statistics or equivalent"
+          ],
+          "experience": "3 years",
+          "professional_body": "Member of IIA",
+          "duties": [],
+          "progression_to": "Chief Internal Auditor, CASB 7",
+          "salary": null,
+          "evidence": {"page": 91, "snippet": "For appointment to this grade, an officer must have: 1. Served as an Internal Auditor I for a minimum period of three (3) years; 2. Bachelor's degree in any of the following disciplines: Commerce (Accounting/Finance option), Economics, Mathematics, Statistics"}
+        },
+        {
+          "grade": "Chief Internal Auditor",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Member of IIA",
+          "duties": [],
+          "progression_to": "Principal Internal Auditor, CASB 6",
+          "salary": null,
+          "evidence": {"page": 90, "snippet": "Chief Internal Auditor 7 M Principal Internal Auditor 6 N Senior Principal Internal Auditor 5 P"}
+        },
+        {
+          "grade": "Principal Internal Auditor",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Member of IIA",
+          "duties": [],
+          "progression_to": "Senior Principal Internal Auditor, CASB 5",
+          "salary": null,
+          "evidence": {"page": 90, "snippet": "Principal Internal Auditor 6 N Senior Principal Internal Auditor 5 P"}
+        },
+        {
+          "grade": "Senior Principal Internal Auditor",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Member of IIA",
+          "duties": [],
+          "progression_to": "Chief Principal Internal Auditor, CASB 4",
+          "salary": null,
+          "evidence": {"page": 90, "snippet": "Senior Principal Internal Auditor 5 P Chief Principal Internal Auditor 4 Q"}
+        },
+        {
+          "grade": "Chief Principal Internal Auditor",
+          "job_group_or_csg": "CASB 4 / Job Grade Q",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Member of IIA",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 90, "snippet": "Senior Principal Internal Auditor 5 P Chief Principal Internal Auditor 4 Q"}
+        }
+      ]
+    },
+    {
+      "name": "Supply Chain Management Officer / Assistant",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Supply Chain Management Assistant III",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 1,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Registration with KISM (recognized qualification for the cadre)",
+          "duties": [
+            "Entry and training grade for Diploma holders",
+            "Maintaining security and safe custody of stores; undertaking procurement and storage activities; issuing and rationing of stores"
+          ],
+          "progression_to": "Supply Chain Management Assistant II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 94, "snippet": "SUPPLY CHAIN MANAGEMENT ASSISTANT III, JOB GRADE \"H\"/ CASB 11 This is the entry and training grade for this cadre. ... maintaining security and safe custody of stores; undertaking procurement and storage activities"}
+        },
+        {
+          "grade": "Supply Chain Management Assistant II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "KISM",
+          "duties": [],
+          "progression_to": "Supply Chain Management Assistant I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 93, "snippet": "Supply Chain Management Assistant III 11 H Supply Chain Management Assistant II 10 J Supply Chain Management Assistant I 9 K Senior Supply Chain Management Assistant 8 L"}
+        },
+        {
+          "grade": "Supply Chain Management Assistant I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "KISM",
+          "duties": [],
+          "progression_to": "Senior Supply Chain Management Assistant, CASB 8",
+          "salary": null,
+          "evidence": {"page": 93, "snippet": "Supply Chain Management Assistant I 9 K Senior Supply Chain Management Assistant 8 L"}
+        },
+        {
+          "grade": "Senior Supply Chain Management Assistant",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "KISM",
+          "duties": [],
+          "progression_to": "Supply Chain Management Officer II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 93, "snippet": "Senior Supply Chain Management Assistant 8 L Supply Chain Management Officer II 10 J"}
+        },
+        {
+          "grade": "Supply Chain Management Officer II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "KISM",
+          "duties": [
+            "Entry grade for degree holders"
+          ],
+          "progression_to": "Supply Chain Management Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 93, "snippet": "Supply Chain Management Officer II 10 J Supply Chain Management Officer I 9 K Senior Supply Chain Management Officer 8 L Chief Supply Chain Management Officer 7 M"}
+        },
+        {
+          "grade": "Supply Chain Management Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "KISM",
+          "duties": [],
+          "progression_to": "Senior Supply Chain Management Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 93, "snippet": "Supply Chain Management Officer I 9 K Senior Supply Chain Management Officer 8 L"}
+        },
+        {
+          "grade": "Senior Supply Chain Management Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "KISM",
+          "duties": [],
+          "progression_to": "Chief Supply Chain Management Officer, CASB 7",
+          "salary": null,
+          "evidence": {"page": 93, "snippet": "Senior Supply Chain Management Officer 8 L Chief Supply Chain Management Officer 7 M"}
+        },
+        {
+          "grade": "Chief Supply Chain Management Officer",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of Chief Supply Chain Management Officer (as written; contextually Senior SCM Officer) or a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in Supply Chain Management, Commerce (Supplies Management option), Procurement and Supplies Management, Business Administration, Logistics or equivalent",
+            "Certificate in Senior Management Course (min 4 weeks); registered with KISM and in good standing"
+          ],
+          "experience": "3 years",
+          "professional_body": "KISM",
+          "duties": [],
+          "progression_to": "Principal Supply Chain Management Officer, CASB 6",
+          "salary": null,
+          "evidence": {"page": 96, "snippet": "For appointment to this grade, an officer must have: 1. Served in the grade of Chief Supply Chain Management Officer or a comparable position for a minimum period of three (3) years; ... 4. Registered with a professional body (KISM) and membership of good standing"}
+        },
+        {
+          "grade": "Principal Supply Chain Management Officer",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "KISM",
+          "duties": [],
+          "progression_to": "Senior Principal Supply Chain Management Officer, CASB 5",
+          "salary": null,
+          "evidence": {"page": 93, "snippet": "Principal Supply Chain Management Officer 6 N Senior Principal Supply Chain Management Officer 5 P"}
+        },
+        {
+          "grade": "Senior Principal Supply Chain Management Officer",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 10,
+          "entry_requirements": [
+            "Served in the grade of Principal Supply Chain Management Officer or a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in the listed SCM disciplines; Master degree in the listed SCM disciplines",
+            "Registered with KISM and in good standing; professional practicing certificate; Strategic Leadership Course"
+          ],
+          "experience": "3 years",
+          "professional_body": "KISM",
+          "duties": [
+            "Formulating and implementing the strategies and policies for procurement of goods and services",
+            "Preparing procurement plans in accordance with the budget process"
+          ],
+          "progression_to": "Chief Principal Supply Chain Management Officer, CASB 4",
+          "salary": null,
+          "evidence": {"page": 97, "snippet": "For appointment to this grade, an officer must have: 1. Served in the grade of Principal Supply Chain Management Officer or a comparable position for a minimum period of three (3) years; 2. Bachelor's degree ... 3. Master degree"}
+        },
+        {
+          "grade": "Chief Principal Supply Chain Management Officer",
+          "job_group_or_csg": "CASB 4 / Job Grade Q",
+          "rank": 11,
+          "entry_requirements": [
+            "Served in the grade of Senior Principal Supply Chain Management Officer or a comparable position for a minimum period of three (3) years",
+            "Bachelor's degree in the listed SCM disciplines; Master degree in the listed SCM disciplines"
+          ],
+          "experience": "3 years",
+          "professional_body": "KISM",
+          "duties": [
+            "Supervision of all staff within the department; interpretation of relevant laws, regulations and policies",
+            "Convening and providing secretarial services to the Tender Committee"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 97, "snippet": "CHIEF PRINCIPAL SUPPLY CHAIN MANAGEMENT OFFICER, JOB GRADE \"Q\"/CASB 4 ... For appointment to this grade, an officer must have: 1. Served in the grade of Senior Principal Supply Chain Management Officer or a comparable position for a minimum period of three (3) years"}
+        }
+      ]
+    },
+    {
+      "name": "Legal Services (Legal Clerk / Legal Counsel)",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Legal Clerk III",
+          "job_group_or_csg": "CASB 11 / Job Grade H",
+          "rank": 1,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry grade for Diploma holders in legal services"
+          ],
+          "progression_to": "Legal Clerk II, CASB 10",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Legal Clerk III 11 H Legal Clerk II 10 J Legal Clerk I 9 K Senior Legal Clerk 8 L ... Direct appointment will normally be made in the grade of Legal Clerk III for Diploma holders"}
+        },
+        {
+          "grade": "Legal Clerk II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Legal Clerk I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Legal Clerk II 10 J Legal Clerk I 9 K Senior Legal Clerk 8 L"}
+        },
+        {
+          "grade": "Legal Clerk I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Legal Clerk, CASB 8",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Legal Clerk I 9 K Senior Legal Clerk 8 L"}
+        },
+        {
+          "grade": "Senior Legal Clerk",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Legal Officer I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Legal Clerk I 9 K Senior Legal Clerk 8 L"}
+        },
+        {
+          "grade": "Legal Officer I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry grade for degree holders not admitted to the bar"
+          ],
+          "progression_to": "Senior Legal Officer, CASB 8",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Direct appointment will normally be made in the grade of Legal Clerk III for Diploma holders and Legal Officer I (CASB 9) for Degree holders not admitted to the bar. Entry level for Legal officers admitted to the bar will be Chief Legal Officer."}
+        },
+        {
+          "grade": "Senior Legal Officer",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Chief Legal Officer, CASB 7",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Legal Officer I 9 K Senior Legal Officer 8 L Chief Legal Officer 7 M"}
+        },
+        {
+          "grade": "Chief Legal Officer",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Admission as an advocate of the High Court of Kenya; current/valid practicing certificate (recognized qualifications)",
+          "duties": [
+            "Entry level for Legal officers admitted to the bar"
+          ],
+          "progression_to": "Principal Legal Officer, CASB 6",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Entry level for Legal officers admitted to the bar will be Chief Legal Officer. ... Legal Officer I 9 K Senior Legal Officer 8 L Chief Legal Officer 7 M Principal Legal Officer 6 N"}
+        },
+        {
+          "grade": "Principal Legal Officer",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 8,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Advocate of the High Court of Kenya; practicing certificate",
+          "duties": [],
+          "progression_to": "Senior Principal Legal Counsel, CASB 5",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Chief Legal Officer 7 M Principal Legal Officer 6 N Senior Principal Legal Counsel 5 P"}
+        },
+        {
+          "grade": "Senior Principal Legal Counsel",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 9,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Advocate of the High Court of Kenya; practicing certificate",
+          "duties": [],
+          "progression_to": "Chief Principal Legal Counsel, CASB 4",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Principal Legal Officer 6 N Senior Principal Legal Counsel 5 P Chief Principal Legal Counsel 4 Q"}
+        },
+        {
+          "grade": "Chief Principal Legal Counsel",
+          "job_group_or_csg": "CASB 4 / Job Grade Q",
+          "rank": 10,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Advocate of the High Court of Kenya; practicing certificate",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "Senior Principal Legal Counsel 5 P Chief Principal Legal Counsel 4 Q"}
+        }
+      ]
+    },
+    {
+      "name": "Fiscal Analyst",
+      "sector": "County Assembly Service",
+      "grades": [
+        {
+          "grade": "Fiscal Analyst II",
+          "job_group_or_csg": "CASB 10 / Job Grade J",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's degree in Economics, Statistics, Finance, Mathematics or any other equivalent qualification from a recognized institution",
+            "Proficiency in computer application"
+          ],
+          "experience": null,
+          "professional_body": "CIFA Parts I-III and ICPAK registration are recognized qualifications for the cadre",
+          "duties": [
+            "Entry and training grade for fiscal analysts",
+            "Assisting in preparing budgetary information reports to MCAs and relevant House Committees",
+            "Analysis of CIDP in relation to annual budgets; monitoring the budgetary cycle"
+          ],
+          "progression_to": "Fiscal Analyst I, CASB 9",
+          "salary": null,
+          "evidence": {"page": 103, "snippet": "FISCAL ANALYST II, JOB GRADE \"J\"/CASB 10 This is an entry and training grade for fiscal analysts. ... For appointment to this grade, a candidate must have: Bachelor's degree in any of the following disciplines: Economics, Statistics, Finance, Mathematics ... and Proficiency in computer application"}
+        },
+        {
+          "grade": "Fiscal Analyst I",
+          "job_group_or_csg": "CASB 9 / Job Grade K",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CIFA / ICPAK",
+          "duties": [],
+          "progression_to": "Senior Fiscal Analyst, CASB 8",
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "Fiscal Analyst II 10 J Fiscal Analyst I 9 K Senior Fiscal Analyst 8 L Chief Fiscal Analyst 7 M"}
+        },
+        {
+          "grade": "Senior Fiscal Analyst",
+          "job_group_or_csg": "CASB 8 / Job Grade L",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CIFA / ICPAK",
+          "duties": [],
+          "progression_to": "Chief Fiscal Analyst, CASB 7",
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "Senior Fiscal Analyst 8 L Chief Fiscal Analyst 7 M Principal Fiscal Analyst 6 N"}
+        },
+        {
+          "grade": "Chief Fiscal Analyst",
+          "job_group_or_csg": "CASB 7 / Job Grade M",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CIFA / ICPAK",
+          "duties": [],
+          "progression_to": "Principal Fiscal Analyst, CASB 6",
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "Chief Fiscal Analyst 7 M Principal Fiscal Analyst 6 N"}
+        },
+        {
+          "grade": "Principal Fiscal Analyst",
+          "job_group_or_csg": "CASB 6 / Job Grade N",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CIFA / ICPAK",
+          "duties": [],
+          "progression_to": "Senior Principal Fiscal Analyst, CASB 5",
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "Principal Fiscal Analyst 6 N Senior Principal Fiscal Analyst 5 P"}
+        },
+        {
+          "grade": "Senior Principal Fiscal Analyst",
+          "job_group_or_csg": "CASB 5 / Job Grade P",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CIFA / ICPAK",
+          "duties": [],
+          "progression_to": "Chief Principal Fiscal Analyst, CASB 4",
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "Senior Principal Fiscal Analyst 5 P Chief Principal Fiscal Analyst 4 Q"}
+        },
+        {
+          "grade": "Chief Principal Fiscal Analyst",
+          "job_group_or_csg": "CASB 4 / Job Grade Q",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "CIFA / ICPAK",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "Senior Principal Fiscal Analyst 5 P Chief Principal Fiscal Analyst 4 Q"}
+        }
+      ]
+    }
+  ],
+  "notes": "Second Edition adopted by SOCATT-K on 12 November 2020 (Declaration, page 3). Grading uses an 18-grade CASB scale mapped to Civil Service Job Groups A-T (Conversion Grade table, page 8); most designations carry an 'SRC IPPD' grade column, treated here as the CASB grade with the Job Grade letter. Entry-level matrix (page 8): primary school certificate with vocational apprenticeship -> CASB 18/17; KCSE D+ with vocational training -> CASB 15/16; KCSE C- or D+ with post-secondary qualification -> CASB 13; relevant certificate -> CASB 12; Diploma (incl. Higher Diploma) -> CASB 11; general degree -> CASB 10; professional degree -> CASB 9; Master's degree is an appointment/promotional requirement for CASB grade 5 and above. Advancement also depends on vacancy, budgetary allocation, merit, Advisory Committee recommendation, and CASB approval; common establishment applies to the first two grades at entry. No salary bands are stated (salary: null throughout). For grades whose individual appointment specifications were not excerpted in detail, entry_requirements is left empty and the evidence cites the cadre's grading-structure table or the cadre-by-cadre summary (pages 107-111), so nothing is invented. Known document inconsistencies preserved: the cadre-by-cadre summary lists 'Sign Language Interpreter 11 H' twice (29 and 28), 'Fiscal Analyst II 10 K' (should be 10 J), duplicate/reordered serials, and the Catering grading table lists Cook II before Cook III; the Serjeant-at-Arms Chief (CASB 4) requirements are printed after the Information Services section break but belong to the Chief Serjeant-at-Arms grade; the Deputy Clerk (CASB 2) appears only in the summary and has no individual specification section in the body."
+}

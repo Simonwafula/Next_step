@@ -1,0 +1,240 @@
+{
+  "doc_id": "devolution_officers_career_2025",
+  "source_file": "/tmp/opencode/schemes/devolution_officers_career_2025.pdf",
+  "title": "Career Guideline for Devolution Officers",
+  "issuer": "State Department for Devolution, Office of the Deputy President; approved by the Public Service Commission of Kenya",
+  "year": 2025,
+  "category": "career_guideline",
+  "page_count": 33,
+  "summary": "Approved (July 2025) career guideline for the Devolution Officers cadre in the Kenyan civil service, administered by the Principal Secretary for Devolution with the Public Service Commission. It defines the cadre's devolution and county capacity-building functions, an eight-grade CSG ladder from Devolution Officer II (CSG 11) to Secretary, Devolution (CSG 4), recognized qualifications, and job descriptions/specifications for each grade. Salaries are not stated anywhere in the document.",
+  "cadres": [
+    {
+      "name": "Devolution Officer",
+      "sector": "Public Service / Devolution (State Department for Devolution)",
+      "grades": [
+        {
+          "grade": "Devolution Officer II",
+          "job_group_or_csg": "CSG 11",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor's Degree in any of the following disciplines: Development Studies, Public Administration, Business Administration, Economics, Statistics, Sociology, Education, Entrepreneurship, Political Science or its equivalent qualification from a recognized institution",
+            "Proficiency in computer applications"
+          ],
+          "experience": null,
+          "professional_body": null,
+          "duties": [
+            "Entry and training grade; officer works under the guidance of a senior officer and may be deployed in Partnership and Intergovernmental Relations or County Capacity Building and Technical Assistance",
+            "Implementing policies, strategies, guidelines and frameworks pertaining to devolution and county capacity building",
+            "Collecting and compiling data on devolution programmes, intergovernmental disputes and research",
+            "Updating databases on civic education and technical assistance providers and county capacity building programmes",
+            "Collecting data on county performance indicators and service delivery assessments; distributing civic education IEC materials"
+          ],
+          "progression_to": "Devolution Officer I, CSG 10",
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "For appointment to thisgrade,a candidate must have:- (i) Bachelor'sDegree inanyofthefollowingdisciplines:DevelopmentStudies, Public Administration,Business Administration,Economics,Statistics, Sociology,Education,Entrepreneurship,Political Science oritsequivalent qualificationfromarecognized institution;and (ii) Proficiencyin computer applications."
+          }
+        },
+        {
+          "grade": "Devolution Officer I",
+          "job_group_or_csg": "CSG 10",
+          "rank": 2,
+          "entry_requirements": [
+            "Bachelor's Degree in Development Studies, Public Administration, Business Administration, Economics, Statistics, Sociology, Education, Entrepreneurship, Political Science or equivalent",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Minimum of three (3) years in the grade of Devolution Officer II or in a comparable position",
+          "professional_body": null,
+          "duties": [
+            "Implementing devolution policies and frameworks; maintaining data on collaborations, partnerships and intergovernmental disputes",
+            "Administering monitoring and evaluation tools for tracking implementation of devolution policies",
+            "Implementing the Devolution Performance Assessment Framework and county capacity building programmes",
+            "Collecting, compiling and analyzing citizens' petitions and grievances"
+          ],
+          "progression_to": "Senior Devolution Officer, CSG 9",
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "Served for a minimum period of three (3) years in the grade of Devolution Officerll orin a comparableposition;"
+          }
+        },
+        {
+          "grade": "Senior Devolution Officer",
+          "job_group_or_csg": "CSG 9",
+          "rank": 3,
+          "entry_requirements": [
+            "Bachelor's Degree in Development Studies, Public Administration, Business Administration, Economics, Statistics, Sociology, Education, Entrepreneurship, Political Science or equivalent",
+            "Membership to a relevant professional body where applicable and in good standing",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative service period of six (6) years, three (3) of which at the grade of Devolution Officer I or in a comparable position",
+          "professional_body": "Membership to a relevant professional body and in good standing (where applicable)",
+          "duties": [
+            "Assessing devolution policy implementation progress across national and county levels",
+            "Analyzing data on intergovernmental relations research and preparing draft reports on intergovernmental sectoral fora",
+            "Implementing local economic development (LED) frameworks and undertaking county capacity needs assessments",
+            "Sensitizing stakeholders on capacity building policies; preparing reports on county performance"
+          ],
+          "progression_to": "Principal Devolution Officer, CSG 8",
+          "salary": null,
+          "evidence": {
+            "page": 14,
+            "snippet": "Cumulative service period of six(6) years,three (3)of which must have beenatthegradeofDevolutionOfficerIorinacomparableposition;"
+          }
+        },
+        {
+          "grade": "Principal Devolution Officer",
+          "job_group_or_csg": "CSG 8",
+          "rank": 4,
+          "entry_requirements": [
+            "Bachelor's Degree in Development Studies, Public Administration, Business Administration, Economics, Statistics, Sociology, Education, Entrepreneurship, Political Science or equivalent",
+            "Certificate in Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in Devolution Course lasting not less than two (2) weeks OR Certificate in Policy Formulation OR Data Analysis OR Negotiation Skills (minimum two weeks) OR Trainer of Trainers' OR Local Economic Development Course, each lasting not less than two (2) weeks",
+            "Membership to a relevant professional body and in good standing (where applicable)",
+            "Proficiency in computer applications",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative service period of nine (9) years, three (3) of which at the grade of Senior Devolution Officer or in a comparable position",
+          "professional_body": "Membership to a relevant professional body and in good standing (where applicable)",
+          "duties": [
+            "Developing and implementing devolution policies, strategies and frameworks; preparing concept papers and research proposals",
+            "Developing tools to track implementation of devolution policies and legal frameworks",
+            "Developing alternative dispute resolution mechanism frameworks for intergovernmental disputes",
+            "Developing and implementing the Devolution Performance Assessment Framework and county capacity needs assessments",
+            "Developing and implementing local economic development (LED) frameworks"
+          ],
+          "progression_to": "Assistant Director, Devolution Affairs, CSG 7",
+          "salary": null,
+          "evidence": {
+            "page": 16,
+            "snippet": "Cumulative serviceperiodofnine(9)years,three(3)ofwhich must have beenatthegradeofSeniorDevolutionOfficerorinacomparableposition;"
+          }
+        },
+        {
+          "grade": "Assistant Director, Devolution Affairs",
+          "job_group_or_csg": "CSG 7",
+          "rank": 5,
+          "entry_requirements": [
+            "Bachelor's Degree in Development Studies, Public Administration, Business Administration, Economics, Statistics, Sociology, Education, Entrepreneurship, Political Science or equivalent",
+            "Master's Degree in Policy Analysis, Law, Statistics, Economics, Data Science, Monitoring and Evaluation, Project Planning and Management, Business Administration, Public Administration, Sociology, Peace and Conflict Studies, Education, Development Studies, Strategic Management or equivalent",
+            "Certificate in Leadership Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in Devolution Course lasting not less than two (2) weeks OR Certificate in Policy Formulation OR Data Analysis OR Negotiation Skills (minimum two weeks) OR Trainer of Trainers' OR Local Economic Development Course, each lasting not less than two (2) weeks",
+            "Membership to a relevant professional body and in good standing (where applicable)",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative service period of twelve (12) years, three (3) of which at the grade of Principal Devolution Officer or in a comparable position",
+          "professional_body": "Membership to a relevant professional body and in good standing (where applicable)",
+          "duties": [
+            "May be deployed in Intergovernmental Relations, Devolution Policy and Research, or Devolution Collaborations and Partnerships; or in Capacity Building and Technical Assistance, County Performance Assessment, or Civic Education and Citizen Participation",
+            "Coordinating consultation and cooperation between National and County Governments and preparing agendas for intergovernmental sectoral fora",
+            "Conducting qualitative and quantitative research on devolution and preparing research papers",
+            "Coordinating capacity building and technical assistance to county governments and induction of incoming county governments",
+            "Coordinating county performance assessments and civic education programmes"
+          ],
+          "progression_to": "Deputy Director, Devolution Affairs, CSG 6",
+          "salary": null,
+          "evidence": {
+            "page": 22,
+            "snippet": "Cumulativeserviceperiod of twelve(12)years,three(3)ofwhich must havebeenatthegradeofPrincipalDevolutionOfficerorinacomparable position;"
+          }
+        },
+        {
+          "grade": "Deputy Director, Devolution Affairs",
+          "job_group_or_csg": "CSG 6",
+          "rank": 6,
+          "entry_requirements": [
+            "Bachelor's Degree in Development Studies, Public Administration, Business Administration, Economics, Statistics, Sociology, Education, Entrepreneurship, Political Science or equivalent",
+            "Master's Degree in Policy Analysis, Law, Statistics, Economics, Data Science, Monitoring and Evaluation, Project Planning and Management, Business Administration, Public Administration, Sociology, Peace and Conflict Studies, Education, Development Studies, Strategic Management or equivalent",
+            "Certificate in Leadership course lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in Devolution Course lasting not less than two (2) weeks OR Certificate in Policy Formulation OR Data Analysis OR Negotiation Skills (minimum two weeks) OR Trainer of Trainers' OR Local Economic Development Course, each lasting not less than two (2) weeks",
+            "Membership to a relevant professional body and in good standing (where applicable)",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "Cumulative service period of fifteen (15) years, three (3) of which at the grade of Assistant Director, Devolution Affairs or in a comparable position",
+          "professional_body": "Membership to a relevant professional body and in good standing (where applicable)",
+          "duties": [
+            "Coordinating development and review of policies and frameworks on intergovernmental relations, devolution policy and research, or devolution collaborations and partnerships",
+            "Drafting intergovernmental agreements between National and County Governments",
+            "Overseeing qualitative and quantitative research on devolution and dissemination of findings",
+            "Spearheading capacity building and technical assistance to county governments",
+            "Spearheading county performance assessments and civic education campaigns"
+          ],
+          "progression_to": "Director, Devolution Affairs, CSG 5",
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "Cumulative service period offifteen(15)years,three (3)ofwhich must havebeenatthegradeofAssistantDirector,DevolutionAffairs orina comparableposition;"
+          }
+        },
+        {
+          "grade": "Director, Devolution Affairs",
+          "job_group_or_csg": "CSG 5",
+          "rank": 7,
+          "entry_requirements": [
+            "Bachelor's Degree in Development Studies, Public Administration, Business Administration, Economics, Statistics, Sociology, Education, Entrepreneurship, Political Science or equivalent",
+            "Master's Degree in Policy Analysis, Law, Statistics, Economics, Data Science, Monitoring and Evaluation, Project Planning and Management, Business Administration, Public Administration, Sociology, Peace and Conflict Studies, Education, Development Studies, Strategic Management or equivalent",
+            "Certificate in Leadership course lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in Devolution Course lasting not less than two (2) weeks OR Certificate in Policy Formulation OR Data Analysis OR Negotiation Skills (minimum two weeks) OR Trainer of Trainers' OR Local Economic Development Course, each lasting not less than two (2) weeks",
+            "Membership to a relevant professional body and in good standing (where applicable)",
+            "Proficiency in computer applications",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results",
+            "Exhibited thorough understanding of national goals, policies and objectives and ability to relate them to devolved functions"
+          ],
+          "experience": "Cumulative service period of fifteen (15) years, five (5) of which at least at the grade of Assistant Director, Devolution Affairs or in a comparable position",
+          "professional_body": "Membership to a relevant professional body and in good standing (where applicable)",
+          "duties": [
+            "Overseeing development and review of devolution policies, strategies, guidelines and frameworks",
+            "Facilitating consultation and cooperation between National and County Governments and convention of consultative fora",
+            "Overseeing devolution research and dissemination of findings; managing research funding, grants and resource allocation",
+            "Overseeing provision of technical assistance and capacity building to county governments",
+            "Spearheading assessment of performance of concurrent functions and devolution knowledge management"
+          ],
+          "progression_to": "Secretary, Devolution, CSG 4",
+          "salary": null,
+          "evidence": {
+            "page": 30,
+            "snippet": "Cumulativeserviceperiodoffifteen(15)years,five(5)ofwhichmust have been at least at thegrade of AssistantDirector,DevolutionAffairs orin a comparableposition;"
+          }
+        },
+        {
+          "grade": "Secretary, Devolution",
+          "job_group_or_csg": "CSG 4",
+          "rank": 8,
+          "entry_requirements": [
+            "Served at the grade of Director, Devolution Affairs or in a comparable position (OCR of the service-period wording is partially dropped; see notes)",
+            "Bachelor's Degree in Development Studies, Public Administration, Business Administration, Economics, Statistics, Sociology, Education, Entrepreneurship, Political Science or equivalent",
+            "Master's Degree in Policy Analysis, Law, Statistics, Economics, Data Science, Monitoring and Evaluation, Project Planning and Management, Business Administration, Public Administration, Sociology, Peace and Conflict Studies, Education, Development Studies, Strategic Management or equivalent",
+            "Certificate in Leadership course lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in Devolution Course lasting not less than two (2) weeks OR Certificate in Data Analysis OR Trainer of Trainers' OR Local Economic Development Course, each lasting not less than two (2) weeks",
+            "Membership to a relevant professional body and in good standing (where applicable)",
+            "Proficiency in computer applications",
+            "Fulfilled the requirements of Chapter Six (6) of the Constitution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results",
+            "Exhibited thorough understanding of national goals, policies and objectives and ability to relate them to devolved functions"
+          ],
+          "experience": "Served at the grade of Director, Devolution Affairs or in a comparable position (stated service period not legible in OCR)",
+          "professional_body": "Membership to a relevant professional body and in good standing (where applicable)",
+          "duties": [
+            "Providing strategic leadership in development, implementation and review of policies on devolution and intergovernmental relations",
+            "Overseeing provision of technical assistance and capacity building to county governments",
+            "Providing leadership in resource mobilization for devolution and intergovernmental relations",
+            "Overseeing devolution and intergovernmental relations research to inform data-driven policies",
+            "Overseeing implementation of alternative dispute resolution mechanisms and Devolution Sector Working Group"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 32,
+            "snippet": "For appointment to thisgrade,an Officer must have:- (i) beenat the grade ofDirector,DevolutionAffairs or ina comparable position:"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "OCR (scanned) text: words are frequently run together, so snippets reproduce that spacing; a few list numbering artefacts (e.g. duplicated roman numerals) exist. Page 7 Table 1 OCR prints 'SeniorDevolutionOfficer 6', but the table of contents and section 2.3 confirm CSG 9, so CSG 9 is used. For Secretary, Devolution (CSG 4), the first specification item reads 'beenat the grade ofDirector...' with the lead-in wording (likely a minimum service period in years) lost to OCR; only the legible text is recorded. The guideline recognizes Master's disciplines and short certificates (management, leadership, devolution and alternatives) in section 1.8; no salary scales or allowances are stated. The guideline was approved by the Public Service Commission (approval stamp page 2) and becomes operational on approval, superseding any existing guideline."
+}

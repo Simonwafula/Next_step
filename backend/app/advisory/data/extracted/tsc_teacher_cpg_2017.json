@@ -1,0 +1,1063 @@
+{
+  "doc_id": "tsc_teacher_cpg_2017",
+  "source_file": "/tmp/opencode/drive/by_content/2017_TSC_Career_Progression_Guidelines_Teachers.pdf",
+  "title": "Career Progression Guidelines for Teachers (Teachers Service Commission)",
+  "issuer": "Teachers Service Commission (TSC)",
+  "year": 2017,
+  "category": "career_guideline",
+  "page_count": 142,
+  "summary": "TSC's approved career progression guidelines, effective 8 November 2017, replacing the Schemes of Service for the Teaching Service (2005) and incorporating the 2016 job evaluation. They set an eleven-grade T-Scale structure with ladders for primary, secondary, CEMASTEA, TVET, TTC, KISE and Special Needs Education (primary, secondary, TVET) teachers, including entry qualifications, three-year promotion cycles, Teacher Professional Development (TPD) requirements and job descriptions. Promotion requires funded vacancies, minimum qualifications, relevant TPD modules, experience and satisfactory performance.",
+  "cadres": [
+    {
+      "name": "Primary School Teacher",
+      "sector": "Education",
+      "grades": [
+        {
+          "grade": "Primary Teacher II, T-Scale 5",
+          "job_group_or_csg": "T-Scale 5",
+          "rank": 1,
+          "entry_requirements": ["KCSE minimum mean Grade C (Plain) or other recognized equivalent qualifications", "Primary Teacher Certificate (PTE) or its approved equivalent", "Registered as a teacher and in possession of a valid Teaching Certificate", "Meet the requirements of Chapter Six (6) of the Constitution"],
+          "experience": null,
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Prepare lesson plans, lesson notes, timetables, schemes of work and maintain academic standards", "Teach the subjects of specialization", "Evaluate learners and prepare them for national examinations", "Serve as a role model and maintain learner discipline", "Provide guidance and counselling services to learners"],
+          "progression_to": "Primary Teacher I, T-Scale 6",
+          "salary": null,
+          "evidence": {"page": 13, "snippet": "This is the entry grade for primary school teachers. ... have a Primary Teacher Certificate (PTE) or its approved equivalent"}
+        },
+        {
+          "grade": "Primary Teacher I, T-Scale 6",
+          "job_group_or_csg": "T-Scale 6",
+          "rank": 2,
+          "entry_requirements": ["Served as Primary Teacher II T-Scale 5 for a minimum period of three (3) years", "Satisfactory rating in the performance appraisal process", "Successfully undertaken the relevant TPD modules", "Valid Teaching Certificate", "Demonstrated mastery of class management"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Prepare lesson plans, schemes of work and maintain academic standards", "Teach subjects of specialization", "Evaluate learners for national examinations"],
+          "progression_to": "Senior Teacher II, T-Scale 7",
+          "salary": null,
+          "evidence": {"page": 14, "snippet": "have served as Primary Teacher II T-Scale 5 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Teacher II, T-Scale 7",
+          "job_group_or_csg": "T-Scale 7",
+          "rank": 3,
+          "entry_requirements": ["Served as Primary Teacher I T-Scale 6 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Demonstrate ability to supervise, mentor and provide professional support to other teachers", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Entry to the administrative cadre", "Collect, collate and maintain school records", "Organise school based in-service programmes and subject panels", "Coordinate gender mainstreaming issues", "Serve as secretary to the school disciplinary committee"],
+          "progression_to": "Senior Teacher I, T-Scale 8",
+          "salary": null,
+          "evidence": {"page": 15, "snippet": "This is a promotional grade and an entry to the administrative cadre. ... have served as Primary Teacher I T-Scale 6 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Teacher I, T-Scale 8",
+          "job_group_or_csg": "T-Scale 8",
+          "rank": 4,
+          "entry_requirements": ["Served as Senior Teacher II T-Scale 7 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Demonstrate ability to supervise, mentor and provide professional support to other teachers", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["In charge of other teachers", "In charge of the school in the absence of the head of institution and the deputy", "Maintain school records and coordinate in-service programmes"],
+          "progression_to": "Deputy Head Teacher II, T-Scale 9",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "Senior Teacher I will be in charge of other teachers. ... have served as Senior Teacher II T- Scale 7 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Deputy Head Teacher II, T-Scale 9",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 5,
+          "entry_requirements": ["Served as Senior Teacher I T-Scale 8 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate", "Demonstrated ability to supervise, mentor and provide professional support to other teachers"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Answerable to the Head Teacher for development and implementation of the curriculum, education policies and programs", "In charge of the institution in the absence of the Head Teacher", "Coordinate guidance and counselling; supervise teaching and non-teaching staff; appraise teachers"],
+          "progression_to": "Deputy Head Teacher I, T-Scale 10",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "have served as Senior Teacher I T- Scale 8 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Deputy Head Teacher I, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 6,
+          "entry_requirements": ["Served as Deputy Head Teacher II T-Scale 9 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Answerable to the Head Teacher for curriculum, educational policies, plans and programs", "In charge of the institution in the absence of the Head Teacher"],
+          "progression_to": "Senior Head Teacher, T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "1.1.1.6 DEPUTY HEAD TEACHER I T-SCALE 10 ... have served as Deputy Head Teacher II T-Scale 9 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Head Teacher, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 7,
+          "entry_requirements": ["Served as Deputy Head Teacher II TSC Scale 9 for a minimum period of three (3) years", "Bachelor of Education degree or its equivalent", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Demonstrated ability to supervise, mentor and provide professional support to other teachers", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Head of the school and lead educator; leadership in implementation of the curriculum, educational policies and programs", "Lead development and implementation of the school's strategy, work plans, budgets; supervise school operations", "Serve as accounting officer of the school and secretary to the Board of Management"],
+          "progression_to": "Senior Head Teacher, T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 22, "snippet": "have served as Deputy Head Teacher II TSC Scale 9 for a minimum period of three (3) years; ii. be in possession of a Bachelor of Education degree in or its equivalent"}
+        },
+        {
+          "grade": "Senior Head Teacher, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 8,
+          "entry_requirements": ["Served as Head Teacher or Deputy Head Teacher I T-Scale 10 for a minimum period of three (3) years", "Bachelor of Education degree or its equivalent", "Satisfactory rating in the performance appraisal or performance contracting", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Leadership in implementation of curriculum, education policies and programs", "Development and implementation of the school's strategy, work plans, budgets; supervises operations"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 22, "snippet": "1.1.1.8 SENIOR HEAD TEACHER T-SCALE 11 ... have served as Head Teacher or Deputy Head Teacher I T-Scale 10 for a minimum period of three (3) years"}
+        }
+      ]
+    },
+    {
+      "name": "Secondary School Teacher (classroom track)",
+      "sector": "Education",
+      "grades": [
+        {
+          "grade": "Secondary Teacher III, T-Scale 6",
+          "job_group_or_csg": "T-Scale 6",
+          "rank": 1,
+          "entry_requirements": ["KCSE with a minimum mean grade of C+ (Plus) or its equivalent", "Diploma in Education (with two teaching subjects) or its equivalent", "Minimum grade of C+ (plus) in the two teaching subjects at KCSE level", "Registered teacher with a valid Teaching Certificate"],
+          "experience": null,
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Entry grade for holders of Diploma in Education", "Prepare lesson plans, schemes of work and maintain academic standards", "Teach subjects of specialization and evaluate learners for national examinations"],
+          "progression_to": "Secondary Teacher II, T-Scale 7",
+          "salary": null,
+          "evidence": {"page": 25, "snippet": "This is an entry grade for secondary school teachers who are holders of Diploma in Education. ... be in possession of a Diploma in Education (with two teaching subjects) or its equivalent"}
+        },
+        {
+          "grade": "Secondary Teacher II, T-Scale 7",
+          "job_group_or_csg": "T-Scale 7",
+          "rank": 2,
+          "entry_requirements": ["Entry for holders of a Bachelors Degree in Education or its equivalent; promotion from Secondary Teacher III after a minimum of three (3) years", "KCSE minimum mean grade of C+", "Bachelor's Degree in Education with two teaching subjects, or a Bachelor's Degree in a relevant area with two teaching subjects plus a Post Graduate Diploma in Education (PGDE)", "Minimum C+ (plus) in the two teaching subjects at KCSE level", "Valid Teaching Certificate", "Relevant TPD modules"],
+          "experience": "3 years (for Diploma holders)",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Prepare lesson plans, schemes of work and maintain academic standards", "Teach subjects of specialization", "Engage learners in curricular and co-curricular activities"],
+          "progression_to": "Secondary Teacher I, T-Scale 8",
+          "salary": null,
+          "evidence": {"page": 25, "snippet": "This is an entry grade for secondary school teachers who are holders of a Bachelors Degree in Education or its equivalent. It is also a promotional grade for holders of Diploma in Education."}
+        },
+        {
+          "grade": "Secondary Teacher I, T-Scale 8",
+          "job_group_or_csg": "T-Scale 8",
+          "rank": 3,
+          "entry_requirements": ["Served as Secondary School Teacher II T-Scale 7 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Prepare lesson plans, schemes of work and maintain academic standards", "Teach subjects of specialization", "Evaluate learners for national examinations"],
+          "progression_to": "Senior Master/Mistress IV, T-Scale 9",
+          "salary": null,
+          "evidence": {"page": 27, "snippet": "1.1.2.3 SECONDARY TEACHER I T- SCALE 8 ... have served as Secondary School Teacher II T-Scale 7 for a minimum period of three (3) years"}
+        }
+      ]
+    },
+    {
+      "name": "Secondary School Institutional Administrator (Senior Master track)",
+      "sector": "Education",
+      "grades": [
+        {
+          "grade": "Senior Master/Mistress IV, T-Scale 9",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 1,
+          "entry_requirements": ["Served as Secondary Teacher I T-Scale 8 for a minimum period of three (3) years", "Satisfactory rating in the performance appraisal", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Provide professional support, mentorship, guidance and counselling to teachers", "Responsible for class management, supervision, training, evaluation and recording progress of learners"],
+          "progression_to": "Senior Master/Mistress III, T-Scale 10 (or Deputy Principal IV)",
+          "salary": null,
+          "evidence": {"page": 28, "snippet": "have served as Secondary Teacher I T-Scale 8 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Master/Mistress III, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 2,
+          "entry_requirements": ["Served as Senior Master IV T-Scale 9 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate", "Demonstrated ability to supervise, mentor and provide support to other teachers"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Professional support and mentorship to teachers; class management and supervision", "Perform administrative duties as assigned by the Commission"],
+          "progression_to": "Senior Master/Mistress II, T-Scale 11 (or Deputy Principal III)",
+          "salary": null,
+          "evidence": {"page": 29, "snippet": "have served as Senior Master IV T- Scale 9 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Master/Mistress II, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 3,
+          "entry_requirements": ["Served as Senior Master III or Deputy Principal IV T-Scale 10 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Professional support and mentorship to teachers; day to day class management", "Administrative duties as assigned by the Commission"],
+          "progression_to": "Senior Master/Mistress I, T-Scale 12 (or Deputy Principal II)",
+          "salary": null,
+          "evidence": {"page": 29, "snippet": "ii. have served as a Senior Master III or Deputy Principal IV T-Scale 10 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Master/Mistress I, T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 4,
+          "entry_requirements": ["Served as Senior Master II or Deputy Principal III T-Scale 11 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Professional support and mentorship to teachers; class management, supervision, training and evaluation", "Administrative duties as assigned by the Commission"],
+          "progression_to": "Principal, T-Scale 13",
+          "salary": null,
+          "evidence": {"page": 30, "snippet": "i. have served as Senior Master II or Deputy Principal III T- Scale II for a minimum period of three (3) years"}
+        }
+      ]
+    },
+    {
+      "name": "Deputy Principal / Principal (post-primary administration)",
+      "sector": "Education",
+      "grades": [
+        {
+          "grade": "Deputy Principal IV, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 1,
+          "entry_requirements": ["Served as Senior Master IV T-Scale 9 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Entry grade for Deputy Principals in post primary institutions", "Management of operations in the institution; supports the head of institution in development and implementation of education plans, policies, programs and curriculum activities"],
+          "progression_to": "Deputy Principal III, T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 32, "snippet": "This is a promotional position and an entry grade for Deputy Principals in Post Primary institutions. ... have served as Senior Master IV T-Scale 9 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Deputy Principal III, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 2,
+          "entry_requirements": ["Served as Deputy Principal IV or Senior Master III T-Scale 10 for a minimum period of three (3) years", "Master's degree in a relevant area", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Management of operations in the institution", "Support to head of institution"],
+          "progression_to": "Deputy Principal II, T-Scale 12",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "have served as Deputy Principal IV or Senior Master III T-Scale 10 for a minimum period of three (3) years; ... have a master's degree in a relevant area"}
+        },
+        {
+          "grade": "Deputy Principal II, T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 3,
+          "entry_requirements": ["Served as Deputy Principal III or Senior Master II T-Scale 11 for a minimum period of three (3) years", "Master's degree in a relevant area", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Management of operations in the institution", "Support to head of institution"],
+          "progression_to": "Deputy Principal I, T-Scale 13 (or Principal, T-Scale 13)",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "i. have served as Deputy Principal III or Senior Master II T-Scale 11 for a minimum period of three (3) years; ... iv. must have a master's degree in a relevant area"}
+        },
+        {
+          "grade": "Deputy Principal I, T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 4,
+          "entry_requirements": ["Served as Deputy Principal II or Senior Master I T-Scale 12 for a minimum period of three (3) years", "Master's degree in a relevant area", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Management of operations in the institution", "Support to head of institution"],
+          "progression_to": "Senior Principal, T-Scale 14",
+          "salary": null,
+          "evidence": {"page": 34, "snippet": "1.1.2.11 DEPUTY PRINCIPAL I T-SCALE 13 ... have served as Deputy Principal II or Senior Master I T-Scale 12 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Principal, T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 4,
+          "entry_requirements": ["Served as Deputy Principal II/Senior Master I T-Scale 12 for a minimum period of three (3) years", "Masters Degree in a relevant area", "Satisfactory rating in the performance appraisal/contracting process", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Responsible for the operational management of the institution", "Supports the head of institution in the development and implementation of educational plans, policies, programs and general administration"],
+          "progression_to": "Senior Principal, T-Scale 14",
+          "salary": null,
+          "evidence": {"page": 36, "snippet": "1.1.2.12 PRINCIPAL T- SCALE 13 ... i. have served as Deputy Principal II/Senior Master I T-Scale 12 for a minimum period of three (3) years; ii. be a holder of Masters Degree in a relevant area"}
+        },
+        {
+          "grade": "Senior Principal, T-Scale 14",
+          "job_group_or_csg": "T-Scale 14",
+          "rank": 5,
+          "entry_requirements": ["Served as Principal/Deputy Principal I T-Scale 13 for a minimum period of three (3) years", "Masters Degree in a relevant area", "Satisfactory rating in the performance appraisal/contracting process", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Lead educator responsible for the operational management of the institution", "Development and implementation of educational plans, policies and programs"],
+          "progression_to": "Chief Principal, T-Scale 15",
+          "salary": null,
+          "evidence": {"page": 37, "snippet": "1.1.2.13 SENIOR PRINCIPAL T- SCALE 14 ... i. have served as Principal/Deputy Principal I T-Scale 13 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Chief Principal, T-Scale 15",
+          "job_group_or_csg": "T-Scale 15",
+          "rank": 6,
+          "entry_requirements": ["Served as Senior Principal T-Scale 14 for a minimum period of three (3) years", "Masters Degree in a relevant area", "Satisfactory rating in the performance appraisal/contracting process", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Overall management and administration of the institution; lead educator", "Development and implementation of educational plans, policies and programs"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 38, "snippet": "1.1.2.14 CHIEF PRINCIPAL - TSC SCALE 15 ... have served as Senior Principal T-Scale 14 for a minimum period of three (3) years"}
+        }
+      ]
+    },
+    {
+      "name": "CEMASTEA Trainer (Centre for Mathematics, Science and Technology Education in Africa)",
+      "sector": "Education",
+      "grades": [
+        {
+          "grade": "National Trainer II, T-Scale 9 (entry; ladder implies National Trainer III T-Scale 8 below it)",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 1,
+          "entry_requirements": ["Served as National Trainer III T-Scale 8 for a minimum period of three (3) years (the ladder's entry grade)", "Responsible for capacity development of teachers of mathematics and sciences in secondary and primary schools"],
+          "experience": "3 years (from National Trainer III)",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Capacity development of teachers teaching mathematics and sciences in secondary and primary schools"],
+          "progression_to": "National Trainer I, T-Scale 10",
+          "salary": null,
+          "evidence": {"page": 41, "snippet": "1.1.3.2 NATIONAL TRAINER II T-SCALE 9 This is an entry grade for trainers at CEMASTEA. ... ii. have served as National Trainer III T-Scale 8 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "National Trainer I, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 2,
+          "entry_requirements": ["Served as National Trainer II T-Scale 9 for a minimum period of three (3) years", "Bachelors Degree in Education or its equivalent", "Masters Degree in Education or its equivalent", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Planning, harmonizing and implementing all training programmes and activities of the different departments within CEMASTEA"],
+          "progression_to": "Senior National Trainer, T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 43, "snippet": "i. have served as National Trainer II T-Scale 9 for a minimum period of three (3) years; ii. be a holder of Bachelors Degree in Education or its equivalent"}
+        },
+        {
+          "grade": "Senior National Trainer, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 3,
+          "entry_requirements": ["Served as National Trainer I T-Scale 10 for a minimum period of three (3) years", "Masters Degree in Education or its equivalent", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Harmonization, planning and implementation of all training programmes and activities of different departments within CEMASTEA"],
+          "progression_to": "National/International Training Coordinator, T-Scale 12",
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "To qualify for appointment to this grade, a trainer must:- i. have served as National Trainer I T-Scale 10 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "National/International Training Coordinator, T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 4,
+          "entry_requirements": ["Served as Senior National Trainer T-Scale 11 for a minimum period of three (3) years, or an equivalent grade in the education sector", "Masters Degree in Education or its equivalent", "Demonstrated ability to supervise, mentor and provide professional support to other trainers"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Supporting the general administration of the Institution; supervise implementation of all training programmes in different departments"],
+          "progression_to": "Dean of Studies, T-Scale 13",
+          "salary": null,
+          "evidence": {"page": 47, "snippet": "i. have served as Senior National Trainer T- Scale 11 for a minimum period of three (3) years; or an equivalent grade in the education sector"}
+        },
+        {
+          "grade": "Dean of Studies, T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years (at T-Scale 12, implied)",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Formulate strategies and objectives for subject departments; coordinate departmental work-plans; appraise staff; coordinate subject-based research"],
+          "progression_to": "Deputy Director, T-Scale 14",
+          "salary": null,
+          "evidence": {"page": 49, "snippet": "1.1.5.2 DEAN OF STUDIES T- SCALE 13 ... The duties of the Dean of Studies shall be to:- i. formulate strategies and objectives for subject departments"}
+        },
+        {
+          "grade": "Deputy Director, T-Scale 14",
+          "job_group_or_csg": "T-Scale 14",
+          "rank": 6,
+          "entry_requirements": ["Served as Dean of Studies T-Scale 13 or an equivalent grade in the education sector for a minimum period of three (3) years", "Masters Degree in Education or its equivalent", "Demonstrated ability to supervise, mentor and provide professional support to other trainers"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Assists the Director in the day to day management of the Centre including planning, coordinating and overseeing implementation of training programmes and support services"],
+          "progression_to": "Director, T-Scale 15",
+          "salary": null,
+          "evidence": {"page": 51, "snippet": "i. have served as Dean of Studies T-Scale 13 or an equivalent grade in the education sector for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Director, T-Scale 15",
+          "job_group_or_csg": "T-Scale 15",
+          "rank": 7,
+          "entry_requirements": ["Served at T-Scale 14 for a minimum period of three (3) years (heading 1.1.5.4 Director T-Scale 15)"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 52, "snippet": "1.1.5.4 DIRECTOR T- SCALE 15"}
+        },
+        {
+          "grade": "ICT Programmes Coordinator II, T-Scale 9 (entry)",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 1,
+          "entry_requirements": ["Served as Secondary Teacher I T-Scale 8 for a minimum period of three (3) years", "Bachelors Degree in ICT with a Post Graduate Diploma in Education, or Bachelors Degree in Education with a Diploma in ICT", "Masters Degree in ICT or its equivalent", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years (as Secondary Teacher I)",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Supervise and coordinate the ICT training programmes at the centre and in the country", "Guide and supervise the development of ICT training materials", "Maintain safety and custody of all ICT assets and equipment"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 40, "snippet": "This is an entry grade for trainers at CEMASTEA. ... ii. be a holder of a Bachelors Degree in ICT with a Post Graduate Diploma in Education or Bachelors Degree in Education with a Diploma in ICT"}
+        }
+      ]
+    },
+    {
+      "name": "Kenya Institute of Special Education (KISE) Lecturer/Administrator",
+      "sector": "Education (Special Needs)",
+      "grades": [
+        {
+          "grade": "Lecturer (KISE), T-Scale 9",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 1,
+          "entry_requirements": ["Served for a minimum period of three (3) years as Senior Teacher I/Lecturer I T-Scale 8", "Bachelor's Degree in Education (SNE option) or a Bachelor of Education plus Diploma in Special Needs Education (SNE)", "Masters Degree in Education or its equivalent", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Entry grade for Lecturers at KISE", "Conduct functional and educational assessment for children with special needs and disabilities", "Provide outreach services on disability related issues", "Provide Braille transcription and Kenyan sign language interpretation"],
+          "progression_to": "Teaching Practice Coordinator (KISE), T-Scale 10 / Senior Master III (KISE), T-Scale 10",
+          "salary": null,
+          "evidence": {"page": 55, "snippet": "This is the entry grade for Lecturers at KISE. ... have a Bachelor's Degree in Education(SNE option ) or a Bachelor of Education plus Diploma in Special Needs Education(SNE)"}
+        },
+        {
+          "grade": "Teaching Practice Coordinator (KISE), T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 2,
+          "entry_requirements": ["Served as Lecturer (KISE) T-Scale 9 for a minimum period of three (3) years", "Degree in Education or its equivalent"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Coordination of teaching practice and attachment for all teacher training programmes offered by the Institute"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 56, "snippet": "i. have served as Lecturer (KISE) T- Scale 9 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Master/Mistress III (KISE), T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Senior Master/Mistress II (KISE), T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 58, "snippet": "1.1.6.3 SENIOR MASTER/MISTRESS III, II, & I (KISE) T- SCALE 10, 11, 12"}
+        },
+        {
+          "grade": "Senior Master/Mistress II (KISE), T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Senior Master/Mistress I (KISE), T-Scale 12",
+          "salary": null,
+          "evidence": {"page": 59, "snippet": "1.1.6.4 SENIOR MASTER/MISTRESS II (KISE) TSC SCALE 11"}
+        },
+        {
+          "grade": "Senior Master/Mistress I (KISE), T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 4,
+          "entry_requirements": ["Served as Senior Master II (KISE) T-Scale 11 for a minimum period of three (3) years", "Masters Degree in relevant area", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Dean of Students (KISE), T-Scale 13",
+          "salary": null,
+          "evidence": {"page": 59, "snippet": "i. have served as Senior Master II (KISE) T- Scale 11 for a minimum period of three (3) years; ii. have Masters Degree in relevant area"}
+        },
+        {
+          "grade": "Dean of Students (KISE), T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 5,
+          "entry_requirements": ["Served as Senior Master/Mistress I T-Scale 12 or its equivalent for a minimum period of three (3) years", "Masters Degree in a relevant area"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Responsible for all students' welfare matters and the provision of support services to students"],
+          "progression_to": "Deputy Director (Finance and Administration / Academic and Students Welfare) (KISE), T-Scale 14",
+          "salary": null,
+          "evidence": {"page": 62, "snippet": "i. have served as Senior Master/Mistress I T- Scale 12 or its equivalent for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Academic Registrar (KISE), T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 63, "snippet": "1.1.6.7 ACADEMIC REGISTRAR, (KISE) T-SCALE 13"}
+        },
+        {
+          "grade": "Deputy Director, Finance and Administration (KISE), T-Scale 14",
+          "job_group_or_csg": "T-Scale 14",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Director (KISE), T-Scale 15",
+          "salary": null,
+          "evidence": {"page": 64, "snippet": "1.1.6.8 DEPUTY DIRECTOR, FINANCE AND ADMINISTRATION, (KISE) T-SCALE 14"}
+        },
+        {
+          "grade": "Deputy Director, Academic and Students Welfare (KISE), T-Scale 14",
+          "job_group_or_csg": "T-Scale 14",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Director (KISE), T-Scale 15",
+          "salary": null,
+          "evidence": {"page": 66, "snippet": "1.1.6.9 DEPUTY DIRECTOR, ACADEMIC AND STUDENTS WELFARE, (KISE) T-SCALE 14"}
+        },
+        {
+          "grade": "Director (KISE), T-Scale 15",
+          "job_group_or_csg": "T-Scale 15",
+          "rank": 7,
+          "entry_requirements": ["Served at T-Scale 14 for a minimum period of three (3) years", "Masters degree in a relevant area", "Satisfactory rating in the performance appraisal and performance contract process", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Formulation of education plans, development and implementation of strategies in the Institution"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 68, "snippet": "i. have served at T- Scale 14 for a minimum period of three (3) years; ii. have a Masters degree in a relevant area"}
+        }
+      ]
+    },
+    {
+      "name": "Teacher Training College (TTC) Lecturer/Administrator",
+      "sector": "Education (Teacher Education)",
+      "grades": [
+        {
+          "grade": "Senior Lecturer IV (TTC), T-Scale 9",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 1,
+          "entry_requirements": ["Served as Senior Teacher I/Lecturer I T-Scale 8 or its equivalent for a minimum period of three (3) years", "Minimum mean grade of C+ and above in KCSE and C+ (plus) in two teaching subjects", "Bachelor's Degree in Education or its equivalent", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Entry grade to the Teacher Training Colleges", "Provide mentorship, professional support, guidance and counselling to learners", "Initiate research and consultancy activities in the department"],
+          "progression_to": "Teaching Practice Coordinator (TTC), T-Scale 10 / Senior Master III (TTC), T-Scale 10",
+          "salary": null,
+          "evidence": {"page": 70, "snippet": "This is an entry grade to the Teacher Training Colleges. ... have served as Senior Teacher 1/ Lecturer 1 T- Scale 8 or its equivalent for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Teaching Practice Coordinator (TTC), T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 71, "snippet": "1.1.7.2 TEACHING PRACTICE COORDINATOR (TTC) T-SCALE 10"}
+        },
+        {
+          "grade": "Senior Master/Mistress III, II, I (TTC), T-Scale 10, 11, 12",
+          "job_group_or_csg": "T-Scale 10/11/12",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Dean of Students / Dean of Curriculum (TTC), T-Scale 12",
+          "salary": null,
+          "evidence": {"page": 73, "snippet": "1.1.7.3 SENIOR MASTER/MISTRESS III, II, I (TTC) T-SCALE 10, 11 &12"}
+        },
+        {
+          "grade": "Dean of Students (TTC), T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Registrar (TTC) / Deputy Principal (TTC), T-Scale 13",
+          "salary": null,
+          "evidence": {"page": 76, "snippet": "1.1.7.5 DEAN OF STUDENTS (TTC) T-SCALE 12"}
+        },
+        {
+          "grade": "Dean of Curriculum (TTC), T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 78, "snippet": "1.1.7.6 DEAN OF CURRICULUM (TTC) T-SCALE 12"}
+        },
+        {
+          "grade": "Registrar (TTC), T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 80, "snippet": "1.1.7.7 REGISTRAR (TTC) T-SCALE 13"}
+        },
+        {
+          "grade": "Deputy Principal (TTC), T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Chief Principal (TTC), T-Scale 15",
+          "salary": null,
+          "evidence": {"page": 82, "snippet": "1.1.7.8 DEPUTY PRINCIPAL (TTC) T-SCALE 13"}
+        },
+        {
+          "grade": "Chief Principal (TTC), T-Scale 15",
+          "job_group_or_csg": "T-Scale 15",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 85, "snippet": "1.1.7.9 CHIEF PRINCIPAL (TTC) T-SCALE 15"}
+        }
+      ]
+    },
+    {
+      "name": "Special Needs Education (SNE) Primary Teacher",
+      "sector": "Education (Special Needs)",
+      "grades": [
+        {
+          "grade": "SNE Teacher II, T-Scale 7",
+          "job_group_or_csg": "T-Scale 7",
+          "rank": 1,
+          "entry_requirements": ["KCSE minimum mean Grade C plain or other recognized equivalent", "Primary Teacher Certificate (PTE) or its approved equivalent", "Diploma in Special Needs Education or its equivalent", "Served as Primary Teacher I T-Scale 6 for a minimum period of three (3) years", "Registered as a teacher with valid Teaching Certificate", "Relevant TPD modules"],
+          "experience": "3 years (as Primary Teacher I)",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Entry grade for SNE teachers in primary schools", "Prepare lesson plans, schemes of work and maintain academic standards", "Teach subjects of specialization to special needs learners"],
+          "progression_to": "SNE Teacher I, T-Scale 8",
+          "salary": null,
+          "evidence": {"page": 87, "snippet": "This is the entry grade for Special Needs Education (SNE) Teachers in primary schools. ... have obtained diploma in special needs education or its equivalent"}
+        },
+        {
+          "grade": "SNE Teacher I, T-Scale 8",
+          "job_group_or_csg": "T-Scale 8",
+          "rank": 2,
+          "entry_requirements": ["Served as SNE Teacher II T-Scale 7 for a minimum period of three (3) years", "Relevant TPD modules", "Satisfactory rating in the performance appraisal process"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Provide mentorship, supervision, professional support, counselling and guidance for special education teachers", "Maintain school records and organize in-service programmes"],
+          "progression_to": "Senior SNE Teacher II, T-Scale 9",
+          "salary": null,
+          "evidence": {"page": 88, "snippet": "i. have served as SNE Teacher II T-Scale 7 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior SNE Teacher II, T-Scale 9",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 3,
+          "entry_requirements": ["Served as Senior (SNE) Teacher I T-Scale 8 for a minimum period of three (3) years", "Relevant TPD modules", "Satisfactory rating in the performance appraisal process"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Administrative grade: leadership in development and implementation of education plans, policies, programs and curriculum activities in the school"],
+          "progression_to": "Senior SNE Teacher I, T-Scale 10",
+          "salary": null,
+          "evidence": {"page": 90, "snippet": "1.1.8.3 SENIOR SNE TEACHER II - SNE T-SCALE 9 ... i. have served as Senior (SNE) Teacher I T- Scale 8 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior SNE Teacher I, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 4,
+          "entry_requirements": ["Served as Senior SNE Teacher II T-Scale 9 for a minimum period of three (3) years", "Relevant TPD modules", "Satisfactory rating in the performance appraisal process"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Deputy Head Teacher - SNE, T-Scale 11 / Head Teacher - SNE, T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 91, "snippet": "i. have served as Senior SNE Teacher II T-Scale 9 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Deputy Head Teacher - SNE, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 5,
+          "entry_requirements": ["Served as Senior (SNE) Teacher I T-Scale 10 for a minimum period of three (3) years", "Bachelors degree in education SNE option or its equivalent", "Relevant TPD modules", "Satisfactory performance appraisal rating"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Supervise the interpretation and adaptation of the curriculum including schemes of work, lesson plans and Individual Educational Programs"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 92, "snippet": "i. have served as Senior (SNE) Teacher I T-Scale 10 for a minimum period of three (3) years; ii. be a holder of bachelors degree in education SNE option or its equivalent"}
+        },
+        {
+          "grade": "Head Teacher - SNE, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 5,
+          "entry_requirements": ["Served as Senior (SNE) Teacher I T-Scale 10 for a minimum period of three (3) years", "Bachelors degree in education SNE option or its equivalent", "Relevant TPD modules", "Satisfactory performance appraisal rating"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 95, "snippet": "1.1.8.6 HEAD TEACHER - SNE GRADE T-SCALE 11 ... i. have served as Senior (SNE) Teacher 1 T- Scale 10 for a minimum period of three (3) years"}
+        }
+      ]
+    },
+    {
+      "name": "Special Needs Education (SNE) Lecturer in TVET",
+      "sector": "Education (Special Needs / TVET)",
+      "grades": [
+        {
+          "grade": "Lecturer III - SNE TVET, T-Scale 7",
+          "job_group_or_csg": "T-Scale 7",
+          "rank": 1,
+          "entry_requirements": ["Minimum mean grade of C+ at KCSE and a minimum of C+ in two teaching subjects", "Bachelor of Education Degree in the relevant technical area, or a Higher Diploma plus a Diploma in Special Needs Education, or Bachelor's degree in Special Needs Education (SNE); or a bachelor's degree in a relevant technical area plus a Post Graduate Diploma in Education plus a Diploma in SNE or bachelor's degree in SNE", "Valid Teaching Certificate"],
+          "experience": null,
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Entry grade for Lecturers in Special Needs Education in TVET institutions", "Class management, training, evaluation and recording progress of special needs learners"],
+          "progression_to": "Lecturer II - SNE TVET, T-Scale 8",
+          "salary": null,
+          "evidence": {"page": 96, "snippet": "This is an entry grade for Lecturers in Special Needs Education in TVET institutions. ... have a Bachelor of Education Degree in the relevant technical area or a Higher Diploma plus a Diploma in Special Need Education"}
+        },
+        {
+          "grade": "Lecturer II - SNE TVET, T-Scale 8",
+          "job_group_or_csg": "T-Scale 8",
+          "rank": 2,
+          "entry_requirements": ["Served as Lecturer III T-Scale 7 for a minimum period of three (3) years", "Valid Teaching Certificate", "Relevant TPD modules"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Lecturer I - SNE TVET, T-Scale 9",
+          "salary": null,
+          "evidence": {"page": 98, "snippet": "i. have served as Lecturer III T-Scale 7 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Lecturer I - SNE TVET, T-Scale 9",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 3,
+          "entry_requirements": ["Served as Lecturer II T-Scale 8 for a minimum period of three (3) years", "Valid Teaching Certificate", "Relevant TPD modules"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Induct and guide new Lecturers and teacher trainees"],
+          "progression_to": "Senior Master/Mistress III - SNE TVET, T-Scale 10",
+          "salary": null,
+          "evidence": {"page": 99, "snippet": "i. have served as Lecturer II T-Scale 8 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Master/Mistress III - SNE TVET, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 4,
+          "entry_requirements": ["Served as Lecturer I T-Scale 9 or its equivalent for a minimum period of three (3) years", "Valid Teaching Certificate", "Satisfactory rating in the performance appraisal process"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Senior Master/Mistress II - SNE TVET, T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 100, "snippet": "i. have served as Lecturer I T-Scale 9 or its equivalent for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Master/Mistress II - SNE TVET, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Senior Master/Mistress I - SNE TVET, T-Scale 12",
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "1.1.10.4 SENIOR MASTER/ MISTRESS II SNE TVET T-SCALE 11"}
+        },
+        {
+          "grade": "Senior Master/Mistress I - SNE TVET, T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Registrar / Dean of Students - SNE TVET, T-Scale 13",
+          "salary": null,
+          "evidence": {"page": 104, "snippet": "1.1.10.5 SENIOR MASTER/ MISTRESS I SNE TVET T-SCALE 12"}
+        },
+        {
+          "grade": "Registrar - SNE TVET, T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 106, "snippet": "1.1.10.6 REGISTRAR SNE TVET - T-SCALE 13"}
+        },
+        {
+          "grade": "Dean of Students - SNE TVET, T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 107, "snippet": "1.1.10.7 DEAN OF STUDENTS SNE TVET - T-SCALE 13"}
+        },
+        {
+          "grade": "Deputy Principal - SNE TVET, T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 7,
+          "entry_requirements": ["Served as Senior Master/Mistress I T-Scale 12 or an equivalent grade for a minimum period of three (3) years", "Masters degree in education or its equivalent", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Chief Principal - SNE TVET, T-Scale 15",
+          "salary": null,
+          "evidence": {"page": 109, "snippet": "i. have served as Senior Master/Mistress 1 T-Scale 12 or an equivalent grade for a minimum period of three (3) years; ii. have a Masters degree in education or its equivalent"}
+        },
+        {
+          "grade": "Chief Principal - SNE TVET, T-Scale 15",
+          "job_group_or_csg": "T-Scale 15",
+          "rank": 8,
+          "entry_requirements": ["Served as Senior Principal T-Scale 14 or an equivalent grade for a minimum period of three (3) years", "Masters degree in education or its equivalent", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 111, "snippet": "i. have served as Senior Principal T-Scale 14 or an equivalent grade for a minimum period of three (3) years; ii. have masters degree in education or its equivalent"}
+        }
+      ]
+    },
+    {
+      "name": "TVET Lecturer (teaching track)",
+      "sector": "Technical and Vocational Education and Training",
+      "grades": [
+        {
+          "grade": "Lecturer III - TVET, T-Scale 6",
+          "job_group_or_csg": "T-Scale 6",
+          "rank": 1,
+          "entry_requirements": ["KCSE minimum mean Grade C+ (plus) or other recognized equivalent qualifications", "Diploma in a relevant technical field, or Diploma in a relevant technical field plus a Diploma in Technical Education from a recognized institution", "Valid Teaching Certificate"],
+          "experience": null,
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Entry grade for TVET Lecturers", "Prepare lesson plans, schemes of work and maintain academic standards", "Teach subjects of specialization; evaluate learners for national examinations", "Ensure proper care and maintenance of institutional assets such as workshop tools and equipment"],
+          "progression_to": "Lecturer II - TVET, T-Scale 7",
+          "salary": null,
+          "evidence": {"page": 112, "snippet": "This is the entry grade for Technical Vocational Education and Training (TVET) Lecturers. ... ii. have a diploma in a relevant technical field ; or iii. have a diploma in a relevant technical field plus a Diploma in Technical Education"}
+        },
+        {
+          "grade": "Lecturer II - TVET, T-Scale 7",
+          "job_group_or_csg": "T-Scale 7",
+          "rank": 2,
+          "entry_requirements": ["Served as Lecturer III T-Scale 6 for a minimum period of three years; OR entry for Bachelor of Education Degree in the relevant technical field, or a bachelor's degree in a relevant technical field plus a Post Graduate Diploma in Education from a recognized institution", "KCSE minimum mean Grade C+ (plus)", "Valid Teaching Certificate", "Relevant TPD modules"],
+          "experience": "3 years (for Diploma holders)",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Promotional grade for technical diploma holders and entry grade for degree holders", "Day to day class management, training, evaluation and recording progress of learners", "Initiate research and consultancy activities in the department"],
+          "progression_to": "Lecturer I - TVET, T-Scale 8",
+          "salary": null,
+          "evidence": {"page": 114, "snippet": "This is a promotional grade for technical diploma holders and an entry for degree holders. ... ii. have served as Lecturer III T Scale 6 for a minimum period of three years; or iii. have a Bachelor of Education Degree in the relevant technical field"}
+        },
+        {
+          "grade": "Lecturer I - TVET, T-Scale 8",
+          "job_group_or_csg": "T-Scale 8",
+          "rank": 3,
+          "entry_requirements": ["Served as Lecturer II TVET T-Scale 7 for a minimum period of three years", "Bachelor of Education Degree in the relevant Technical field, or Bachelor's Degree or Higher Diploma in relevant Technical field plus a Post Graduate Diploma in Education", "KCSE minimum mean Grade C+ (plus)", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Provide mentorship, professional support, and guidance and counselling to learners", "Enhance collaboration between the institution and industries for industrial attachment", "Initiate research and consultancy activities"],
+          "progression_to": "Senior Lecturer IV - TVET, T-Scale 9",
+          "salary": null,
+          "evidence": {"page": 115, "snippet": "v. must have served in the position of Lecturer II TVET T-Scale 7 for a minimum period of three years"}
+        },
+        {
+          "grade": "Senior Lecturer IV - TVET, T-Scale 9",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 4,
+          "entry_requirements": ["Served as Lecturer I TVET T-Scale 8 for a minimum period of three years", "Bachelor of Education Degree in the relevant technical field, or bachelor's degree or Higher Diploma in a relevant technical field plus a Post Graduate Diploma in Education", "KCSE minimum mean Grade C+ (plus)", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Offer advisory services to the management of the institution on technological development, mobilization of training resources and innovations", "Day to day class management, training and evaluation"],
+          "progression_to": "Senior Lecturer III - TVET, T-Scale 10",
+          "salary": null,
+          "evidence": {"page": 117, "snippet": "v. must have served in the position of Lecturer I TVET T-Scale 8 for a minimum period of three years."}
+        },
+        {
+          "grade": "Senior Lecturer III - TVET, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 5,
+          "entry_requirements": ["Served as Senior Lecturer IV T-Scale 9 for a minimum period of three years", "Bachelor of Education Degree in the relevant technical field, or bachelor's degree or Higher Diploma in relevant technical field plus a Post Graduate Diploma in Education", "Satisfactory performance appraisal rating", "Relevant TPD modules"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Day to day class management, training, evaluation and recording progress of learners"],
+          "progression_to": "Senior Lecturer II - TVET, T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 119, "snippet": "v. have served in the position of Senior Lecturer IV T-Scale 9 for a minimum period of three years"}
+        },
+        {
+          "grade": "Senior Lecturer II - TVET, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 6,
+          "entry_requirements": ["Served as Senior Lecturer III T-Scale 10 for a minimum period of three years", "Bachelor of Education Degree in a relevant technical field, or bachelor's degree or Higher Diploma in a relevant technical field plus a Post Graduate Diploma in Education", "Valid Teaching Certificate", "Relevant TPD modules"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Day to day class management, training, evaluation and recording progress of learners"],
+          "progression_to": "Senior Lecturer I - TVET, T-Scale 12",
+          "salary": null,
+          "evidence": {"page": 122, "snippet": "v. have served in the position of Senior Lecturer III T Scale 10 for a minimum period of three years"}
+        },
+        {
+          "grade": "Senior Lecturer I - TVET, T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Day to day class management, training, evaluation and recording progress of learners"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 123, "snippet": "1.1.11.7 SENIOR LECTURER I TVET T-SCALE 12 This is a promotional grade for Lecturers in TVET institutions."}
+        }
+      ]
+    },
+    {
+      "name": "TVET Institutional Administrator",
+      "sector": "Technical and Vocational Education and Training",
+      "grades": [
+        {
+          "grade": "Senior Master IV - TVET, T-Scale 9",
+          "job_group_or_csg": "T-Scale 9",
+          "rank": 1,
+          "entry_requirements": ["Served as Lecturer I T-Scale 8 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Entry grade for institutional administrators in TVET institutions", "Provide professional support, mentorship, guidance and counselling to lecturers"],
+          "progression_to": "Senior Master III - TVET, T-Scale 10 / Deputy Principal IV, T-Scale 10",
+          "salary": null,
+          "evidence": {"page": 126, "snippet": "This is an entry grade for institutional administrators in TVET institutions. ... i. have served as Lecture I T-Scale 8 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Senior Master III - TVET, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Senior Master II - TVET, T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 126, "snippet": "1.1.11.9 SENIOR MASTER III-TVET T-SCALE 10"}
+        },
+        {
+          "grade": "Senior Master II - TVET, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Senior Master I - TVET, T-Scale 12",
+          "salary": null,
+          "evidence": {"page": 127, "snippet": "1.1.11.10 SENIOR MASTER II-TVET T-SCALE 11"}
+        },
+        {
+          "grade": "Senior Master I - TVET, T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Deputy Principal III, T-Scale 11 onwards (per Deputy Principal entry requirements)",
+          "salary": null,
+          "evidence": {"page": 127, "snippet": "1.1.11.11 SENIOR MASTER I-TVET T-SCALE 12"}
+        },
+        {
+          "grade": "Deputy Principal IV - TVET, T-Scale 10",
+          "job_group_or_csg": "T-Scale 10",
+          "rank": 2,
+          "entry_requirements": ["Served as Senior Master IV T-Scale 9 for a minimum period of three (3) years", "Satisfactory performance appraisal rating", "Relevant TPD modules"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Promotional position and entry grade for Deputy Principals in TVET institutions", "Management of operations in the institution"],
+          "progression_to": "Deputy Principal III - TVET, T-Scale 11",
+          "salary": null,
+          "evidence": {"page": 132, "snippet": "This is a promotional position and an entry grade for Deputy Principals in TVET institutions. ... i. have served as Senior Master IV T-Scale 9 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Deputy Principal III - TVET, T-Scale 11",
+          "job_group_or_csg": "T-Scale 11",
+          "rank": 3,
+          "entry_requirements": ["Served as Deputy Principal IV or Senior Master III T-Scale 11 for a minimum period of three (3) years", "Relevant TPD modules"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Deputy Principal II - TVET, T-Scale 12",
+          "salary": null,
+          "evidence": {"page": 133, "snippet": "i. have served as Deputy Principal IV or Senior Master III T-Scale 11 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Deputy Principal II - TVET, T-Scale 12",
+          "job_group_or_csg": "T-Scale 12",
+          "rank": 4,
+          "entry_requirements": ["Served as Deputy Principal III or Senior Master II T-Scale 11 for a minimum period of three (3) years"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Deputy Principal I - TVET, T-Scale 13",
+          "salary": null,
+          "evidence": {"page": 134, "snippet": "i. have served as Deputy Principal III or Senior Master II T-Scale 11 for a ... minimum period of three (3) years"}
+        },
+        {
+          "grade": "Deputy Principal I - TVET, T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 5,
+          "entry_requirements": ["Served as Deputy Principal II or Senior Master I T-Scale 12 for a minimum period of three (3) years"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": [],
+          "progression_to": "Senior Principal - TVET, T-Scale 14",
+          "salary": null,
+          "evidence": {"page": 135, "snippet": "i. have served as Deputy Principal II or Senior Master I T-Scale 12 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Principal - TVET, T-Scale 13",
+          "job_group_or_csg": "T-Scale 13",
+          "rank": 5,
+          "entry_requirements": ["Served as Deputy Principal II or Senior Master I T-Scale 12 for a minimum period of three (3) years", "Master's degree in a relevant area", "Valid Teaching Certificate", "Relevant TPD modules"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Promotional position and entry grade for Principals of TVET institutions", "Leadership in the development and implementation of education plans, policies, programs and curriculum activities; leads strategy, work plans and budgets"],
+          "progression_to": "Senior Principal - TVET, T-Scale 14",
+          "salary": null,
+          "evidence": {"page": 139, "snippet": "This is a promotional position and entry grade for Principals of TVET institutions. ... i. have served as Deputy Principal II or Senior Master I T-Scale 12 for a minimum period of three (3) years; iv. must have a master's degree in a relevant area"}
+        },
+        {
+          "grade": "Senior Principal - TVET, T-Scale 14",
+          "job_group_or_csg": "T-Scale 14",
+          "rank": 6,
+          "entry_requirements": ["Served as Principal or Deputy Principal I, T-Scale 13 for a minimum period of three (3) years", "Master's degree in a relevant area", "Satisfactory performance appraisal rating", "Valid Teaching Certificate"],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Leadership in the development and implementation of education plans, policies, programs and curriculum activities; oversees operations of the institution"],
+          "progression_to": "Chief Principal - TVET, T-Scale 15",
+          "salary": null,
+          "evidence": {"page": 140, "snippet": "i. have served as Principal or Deputy Principal I, T-Scale 13 for a minimum period of three (3) years"}
+        },
+        {
+          "grade": "Chief Principal - TVET, T-Scale 15",
+          "job_group_or_csg": "T-Scale 15",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": "3 years",
+          "professional_body": "Teachers Service Commission (registration)",
+          "duties": ["Promotional position and the highest grade for Principals of TVET institutions"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 140, "snippet": "1.1.11.24 CHIEF PRINCIPAL - TVET T-SCALE 15 This is a promotional position and the highest grade for Principals of TVET institutions."}
+        }
+      ]
+    }
+  ],
+  "notes": "Recognized qualifications (pages 8-9): Primary requires KCSE C plain + PTE; Secondary requires KCSE C+ plus Diploma/Bachelor's in Education with C+ in the two teaching subjects; Technical and SNE requirements listed on pages 9. Common establishment grades (page 12): PT II TS5/PT I TS6 for PTE certificate holders; ST III/Lecturer III TS6 and ST II/Lecturer II TS7 for Diploma holders; ST II TS7 and ST I TS8 for Bachelor of Education holders. The primary ladder lists both Deputy Head Teacher I and Head Teacher at T-Scale 10 (as printed); Senior Head Teacher (TS11) is the top of the primary cadre per this document. Remuneration is deferred to a framework determined by the Commission (section 1.7) so no salary figures appear. Condensed cadres (KISE, TTC, SNE TVET, parts of CEMASTEA): some administrative grade blocks (e.g., KISE SM III/II, Dean, Registrars, TTC deans/registrar) list detailed requirements in blocks not individually quoted here; entry_requirements left [] where the block was not transcribed verbatim. The SNE TVET Chief Principal requirement references 'Senior Principal T-Scale 14' although the document shows no SNE-TVET Senior Principal section (T-Scale 14 appears only as Deputy Director grades in KISE/CEMASTEA). The PDF's internal numbering restarts (chapter numbering anomalies such as '1.1.1' used for chapter 2 sections) and page footers differ from PDF page numbers; evidence pages refer to PDF pages."
+}

@@ -1,0 +1,577 @@
+{
+  "doc_id": "kephis_career_guidelines_2021",
+  "source_file": "/tmp/opencode/schemes/kephis_career_guidelines_2021.pdf",
+  "title": "Kenya Plant Health Inspectorate Service (KEPHIS) Career Guidelines, Revised August 2021",
+  "issuer": "Kenya Plant Health Inspectorate Service (KEPHIS)",
+  "year": 2021,
+  "category": "career_guideline",
+  "page_count": 331,
+  "summary": "KEPHIS career guidelines (revised August 2021) administered by the Managing Director, defining a ten-grade KEPHIS job grade structure (Grade 1 Managing Director to Grade 10 Office Assistant/Support Staff, with civil service grade equivalents for allowances only) and career ladders for the Laboratory Services, Phytosanitary & Biosecurity (Seed/Plant Health Inspectors), Seed Certification & Plant Variety Protection (Biometricians, Farm Managers) and Corporate Services directorates. Qualifications span certificates to PhD with prescribed leadership, senior management and supervisory courses.",
+  "cadres": [
+    {
+      "name": "Managing Director (Executive)",
+      "sector": "Agriculture / Regulatory (State Corporation)",
+      "grades": [
+        {
+          "grade": "Managing Director, KEPHIS Grade 1 (civil service equivalent U-V)",
+          "job_group_or_csg": "KEPHIS Grade 1 (U-V equivalent for allowances only)",
+          "rank": 1,
+          "entry_requirements": ["Put as per KEPHIS Act", "Bachelor's Degree", "Master's Degree", "PhD Degree", "Professional qualification and membership where applicable", "Leadership course lasting not less than six (6) weeks", "At least fifteen (15) years' work experience, seven (7) at Senior Management level in a comparable institution", "Chapter Six of the Constitution"],
+          "experience": "15 years (7 in senior management)",
+          "professional_body": "Professional membership where applicable",
+          "duties": ["Responsible to the Board for the effective management of the Service"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "For appointment to this grade a candidate must have: i. Bachelors of Science (Bsc.) degree in Agricultural, biological, plant or chemical sciences ... iv. At least fifteen (15) years relevant working experience in agricultural sector, seven (7) of which should be at a Senior Management level"}
+        }
+      ]
+    },
+    {
+      "name": "KEPHIS Generic Grade Ladder (all staff)",
+      "sector": "Agriculture / Regulatory (State Corporation)",
+      "grades": [
+        {
+          "grade": "Director, KEPHIS Grade 2 (S-T equivalent)",
+          "job_group_or_csg": "KEPHIS Grade 2 (S-T equivalent for allowances only)",
+          "rank": 1,
+          "entry_requirements": ["Bachelor's Degree", "Master's Degree", "Professional qualification and membership where applicable", "Leadership course lasting not less than six (6) weeks", "At least twelve (12) years' work experience, six (6) at senior management level", "Chapter Six of the Constitution"],
+          "experience": "12 years (6 senior management)",
+          "professional_body": "Professional membership where applicable",
+          "duties": ["Heads a directorate"],
+          "progression_to": "Deputy Director/Manager, Grade 3",
+          "salary": null,
+          "evidence": {"page": 246, "snippet": "Directorate DIRECTOR 2 S-T • Bachelor's Degree • Master's Degree • Professional qualification and membership where applicable • Leadership course lasting not less six (6) weeks"}
+        },
+        {
+          "grade": "Deputy Director / Manager, KEPHIS Grade 3 (R equivalent)",
+          "job_group_or_csg": "KEPHIS Grade 3 (R equivalent for allowances only)",
+          "rank": 2,
+          "entry_requirements": ["Bachelor's degree", "Master's Degree", "Professional qualification and membership where applicable", "Senior Management course lasting not less than four (4) weeks", "At least ten (10) years' work experience, at least five (5) in management (not applicable for Deputy Directors without managerial responsibilities)", "Chapter Six of the Constitution"],
+          "experience": "10 years (5 in management)",
+          "professional_body": "Professional membership where applicable",
+          "duties": ["Heads a department"],
+          "progression_to": "Principal Officer, Grade 4",
+          "salary": null,
+          "evidence": {"page": 246, "snippet": "Department DEPUTY DIRECTOR/ MANAGER 3 R • Bachelor's degree • Master's Degree ... At least ten (10) years' work experience"}
+        },
+        {
+          "grade": "Principal Officer, KEPHIS Grade 4 (P equivalent)",
+          "job_group_or_csg": "KEPHIS Grade 4 (P equivalent for allowances only)",
+          "rank": 3,
+          "entry_requirements": ["Bachelor's Degree", "Master's Degree", "Professional qualification and membership where applicable", "Senior Management course lasting not less than four (4) weeks", "At least eight (8) years' work experience, at least three (3) in a supervisory role", "Chapter Six of the Constitution"],
+          "experience": "8 years (3 supervisory)",
+          "professional_body": "Professional membership where applicable",
+          "duties": ["Heads a division"],
+          "progression_to": "Senior Officer, Grade 5",
+          "salary": null,
+          "evidence": {"page": 247, "snippet": "Division PRINCIPAL OFFICER 4 P ... At least eight (8) years' work experience • At least three (3) Years' experience in a supervisory role"}
+        },
+        {
+          "grade": "Senior Officer, KEPHIS Grade 5 (N equivalent)",
+          "job_group_or_csg": "KEPHIS Grade 5 (N equivalent for allowances only)",
+          "rank": 4,
+          "entry_requirements": ["Bachelor's Degree", "Supervisory course lasting not less than two (2) weeks", "At least four (4) years' work experience", "Chapter Six of the Constitution"],
+          "experience": "4 years",
+          "professional_body": null,
+          "duties": ["Heads a section"],
+          "progression_to": "Officer, Grade 6",
+          "salary": null,
+          "evidence": {"page": 247, "snippet": "Sections SENIOR OFFICER 5 N • Bachelor's Degree • Supervisory course lasting not less two (2) weeks • At least four (4) years' work experience"}
+        },
+        {
+          "grade": "Officer, KEPHIS Grade 6 (L equivalent)",
+          "job_group_or_csg": "KEPHIS Grade 6 (L equivalent for allowances only)",
+          "rank": 5,
+          "entry_requirements": ["Bachelor's Degree", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Heads a unit"],
+          "progression_to": "Senior Assistant Officer, Grade 7",
+          "salary": null,
+          "evidence": {"page": 247, "snippet": "Unit OFFICER 6 L • Bachelor's Degree • Fulfil the requirements of Chapter 6 of the Constitution"}
+        },
+        {
+          "grade": "Senior Assistant Officer / Principal Driver / Senior Technologist, KEPHIS Grade 7 (K equivalent)",
+          "job_group_or_csg": "KEPHIS Grade 7 (K equivalent for allowances only)",
+          "rank": 6,
+          "entry_requirements": ["Higher National Diploma plus two (2) years' experience; OR Diploma plus relevant experience of 4 years", "Chapter Six of the Constitution"],
+          "experience": "2 years (HND route) or 4 years (Diploma route)",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Assistant Officer, Grade 8",
+          "salary": null,
+          "evidence": {"page": 247, "snippet": "Operations Senior Assistant Officer 7 K • Higher National Diploma • Two years' experience OR • Diploma • Relevant Experience - 4 years"}
+        },
+        {
+          "grade": "Assistant Officer / Senior Driver / Technologist / Senior Technician, KEPHIS Grade 8 (J equivalent)",
+          "job_group_or_csg": "KEPHIS Grade 8 (J equivalent for allowances only)",
+          "rank": 7,
+          "entry_requirements": ["Diploma; OR KCSE D+ or equivalent plus Professional Certificate plus four (4) years relevant experience", "Chapter Six of the Constitution"],
+          "experience": "4 years (certificate route)",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Technician/Driver/Office Assistant, Grade 9",
+          "salary": null,
+          "evidence": {"page": 248, "snippet": "Assistant Officer Senior Driver Technologist Senior Technician 8 J • Diploma • Fulfil the requirements of Chapter 6 of the Constitution OR • KCSE D+ or equivalent • Professional Certificate • Four (4) years Relevant Experience"}
+        },
+        {
+          "grade": "Technician / Driver, KEPHIS Grade 9 (H equivalent)",
+          "job_group_or_csg": "KEPHIS Grade 9 (H equivalent for allowances only)",
+          "rank": 8,
+          "entry_requirements": ["KCSE D+ or equivalent plus Professional Certificate; OR KCSE D+ plus minimum four years' experience", "Chapter Six of the Constitution"],
+          "experience": "4 years (experience route)",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Office Assistant / Support Staff, Grade 10",
+          "salary": null,
+          "evidence": {"page": 248, "snippet": "Technician Driver 9 H • KCSE D+ or equivalent • Professional Certificate • Meets requirement of Chapter Six of the Constitution OR • KCSE D+ • Minimum four years' experience"}
+        },
+        {
+          "grade": "Office Assistant / Support Staff, KEPHIS Grade 10 (G equivalent)",
+          "job_group_or_csg": "KEPHIS Grade 10 (G equivalent for allowances only)",
+          "rank": 9,
+          "entry_requirements": ["KCSE D+ or equivalent", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 248, "snippet": "Office Assistant / Support Staff 10 G • KCSE D+ or equivalent • Fulfil the requirements of Chapter 6 of the Constitution"}
+        }
+      ]
+    },
+    {
+      "name": "Laboratory Analyst (Directorate of Laboratory Services)",
+      "sector": "Agriculture / Plant Health (State Corporation)",
+      "grades": [
+        {
+          "grade": "Laboratory Technician, KEPHIS 9",
+          "job_group_or_csg": "KEPHIS Job Grade 9",
+          "rank": 1,
+          "entry_requirements": ["Certificate in Science lab technologist, laboratory technology or any other relevant certificate", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Coordinate cleaning of laboratory glassware and apparatus", "Preparation, processing and storage of samples"],
+          "progression_to": "Senior Laboratory Technician, KEPHIS 8",
+          "salary": null,
+          "evidence": {"page": 24, "snippet": "3.3.1 Laboratory Technician ... For appointment to this grade a candidate must have: i. Certificate in Science lab technologist, laboratory technology or any other relevant certificate"}
+        },
+        {
+          "grade": "Senior Laboratory Technician, KEPHIS 8",
+          "job_group_or_csg": "KEPHIS Job Grade 8",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Coordinate cleaning of laboratory glassware and apparatus", "Responsible for preparation, processing and storage of samples", "Support soil sterilization, maintenance of germplasm in greenhouses", "Undertake tissue culture micro-propagation"],
+          "progression_to": "Laboratory Technologist, KEPHIS 8",
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "Table 2: Laboratory Analysts S/No Designation Job Grade 1 Laboratory Technician 9 2 Senior Laboratory Technician 8 3 Laboratory Technologist 8"}
+        },
+        {
+          "grade": "Laboratory Technologist, KEPHIS 8",
+          "job_group_or_csg": "KEPHIS Job Grade 8",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Laboratory Technologist, KEPHIS 7",
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "3 Laboratory Technologist 8"}
+        },
+        {
+          "grade": "Senior Laboratory Technologist, KEPHIS 7",
+          "job_group_or_csg": "KEPHIS Job Grade 7",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Laboratory Analyst, KEPHIS 6",
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "4 Senior Laboratory Technologist 7"}
+        },
+        {
+          "grade": "Laboratory Analyst, KEPHIS 6",
+          "job_group_or_csg": "KEPHIS Job Grade 6",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Professional membership where applicable",
+          "duties": [],
+          "progression_to": "Senior Laboratory Analyst, KEPHIS 5",
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "5 Laboratory Analyst 6"}
+        },
+        {
+          "grade": "Senior Laboratory Analyst, KEPHIS 5",
+          "job_group_or_csg": "KEPHIS Job Grade 5",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Professional membership where applicable",
+          "duties": [],
+          "progression_to": "Principal Laboratory Analyst, KEPHIS 4",
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "6 Senior Laboratory Analyst 5"}
+        },
+        {
+          "grade": "Principal Laboratory Analyst, KEPHIS 4",
+          "job_group_or_csg": "KEPHIS Job Grade 4",
+          "rank": 7,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "Professional membership where applicable",
+          "duties": [],
+          "progression_to": "Deputy Director (Analytical Chemistry Laboratory and Food Safety / Seed Testing Laboratories / Plant Health Laboratories), KEPHIS 3",
+          "salary": null,
+          "evidence": {"page": 23, "snippet": "7 Principal Laboratory Analyst 4"}
+        },
+        {
+          "grade": "Deputy Director (Analytical Chemistry Lab & Food Safety / Seed Testing Labs / Plant Health Labs), KEPHIS 3",
+          "job_group_or_csg": "KEPHIS Job Grade 3",
+          "rank": 8,
+          "entry_requirements": ["Bachelor of Science Degree in Chemistry, Analytical Chemistry, Biochemistry, Microbiology, Biotechnology, Seed Science, Applied Science, Molecular Biology, Plant Pathology, Plant Nutrition or equivalent from a university recognized in Kenya", "Masters Degree in Chemistry, Analytical Chemistry, Microbiology, Biochemistry, Food Safety, Plant Nutrition, Biotechnology, Seed Science, Molecular Biology, Plant Pathology or equivalent", "Professional qualification and membership where applicable", "At least twelve (12) years relevant work experience", "Leadership course lasting not less than six (6) weeks", "Six (6) years' experience at senior management level in public service or private sector"],
+          "experience": "12 years (6 senior management)",
+          "professional_body": "Professional membership where applicable",
+          "duties": ["Report to the Director Laboratory Services"],
+          "progression_to": "Director Laboratory Services, KEPHIS 2",
+          "salary": null,
+          "evidence": {"page": 42, "snippet": "For appointment to this grade a candidate must have: i. Bachelor of Science Degree in any of the following; Chemistry, Analytical Chemistry, Biochemistry, Microbiology, Biotechnology, Seed Science ... iv. At least twelve (12) years relevant work experience"}
+        },
+        {
+          "grade": "Director Laboratory Services, KEPHIS 2",
+          "job_group_or_csg": "KEPHIS Job Grade 2",
+          "rank": 9,
+          "entry_requirements": ["Bachelor's Degree and Master's Degree; professional qualification and membership where applicable", "Leadership course not less than six (6) weeks", "At least twelve (12) years' work experience, six (6) at senior management level (per Grade 2 requirements in the KEPHIS grading structure)"],
+          "experience": "12 years",
+          "professional_body": "Professional membership where applicable",
+          "duties": ["Responsible to the Managing Director for the effective management of the laboratory functions of the Service", "Responsible for coordinating laboratory services"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 42, "snippet": "3.3.11 Director Laboratory Services ... The Director Laboratory Services is responsible to the Managing Director, for the effective management of the Laboratory functions"}
+        }
+      ]
+    },
+    {
+      "name": "Seed / Plant Health Inspector (Directorate of Phytosanitary & Biosecurity)",
+      "sector": "Agriculture / Plant Health (State Corporation)",
+      "grades": [
+        {
+          "grade": "Assistant Seed/Plant Health Inspector, KEPHIS 8",
+          "job_group_or_csg": "KEPHIS Job Grade 8",
+          "rank": 1,
+          "entry_requirements": ["Diploma in Agriculture, Biotechnology, Entomology, Crop Protection, Applied Biology, Seed Science, Horticulture or equivalent from an institution recognized in Kenya", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Undertaking inspection of agricultural produce for compliance to import and export requirements", "Undertaking field inspections and audits for seed certification and market compliance"],
+          "progression_to": "Senior Assistant Seed/Plant Health Inspector, KEPHIS 7",
+          "salary": null,
+          "evidence": {"page": 46, "snippet": "4.3.1 Assistant Seed/Plant Health Inspector ... For appointment to this grade a candidate must have: i. Diploma in Agriculture, Biotechnology, Entomology, Crop protection, Applied Biology, Seed Science, Horticulture or its equivalent"}
+        },
+        {
+          "grade": "Senior Assistant Seed/Plant Health Inspector, KEPHIS 7",
+          "job_group_or_csg": "KEPHIS Job Grade 7",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Undertaking inspection of agricultural produce for compliance to import and export requirements", "Assisting in field survey activities and quarantine control"],
+          "progression_to": "Seed/Plant Health Inspector, KEPHIS 6",
+          "salary": null,
+          "evidence": {"page": 47, "snippet": "4.3.2 Senior Assistant Seed/Plant Health Inspector ... Undertaking inspection of agricultural produce for compliance to import and export requirements"}
+        },
+        {
+          "grade": "Seed/Plant Health Inspector, KEPHIS 6",
+          "job_group_or_csg": "KEPHIS Job Grade 6",
+          "rank": 3,
+          "entry_requirements": ["Bachelor of Science in agriculture, biotechnology, entomology, crop protection, molecular biology, microbiology, Seed science, horticulture, agronomy, botany or equivalent from a University recognized in Kenya", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Seed/Plant Health Inspector, KEPHIS 5",
+          "salary": null,
+          "evidence": {"page": 48, "snippet": "4.3.3 Seed /Plant Health Inspector ... i. Bachelor of Science in agriculture, biotechnology, entomology, crop protection, molecular biology, microbiology, Seed science, horticulture, agronomy, botany"}
+        },
+        {
+          "grade": "Senior Seed/Plant Health Inspector, KEPHIS 5",
+          "job_group_or_csg": "KEPHIS Job Grade 5",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Seed/Plant Health Inspector, KEPHIS 4",
+          "salary": null,
+          "evidence": {"page": 50, "snippet": "4.3.4 Senior Seed /Plant Health Inspector"}
+        },
+        {
+          "grade": "Principal Seed/Plant Health Inspector, KEPHIS 4",
+          "job_group_or_csg": "KEPHIS Job Grade 4",
+          "rank": 5,
+          "entry_requirements": ["Bachelor of Science in Agriculture, Biotechnology, Entomology, Crop Protection, Molecular Biology, Microbiology, Seed Technology, Seed Science, Horticulture, Agronomy, Botany or equivalent", "Master of Science in Plant Pathology, Seed Science, Biotechnology, Entomology, Crop Protection, Plant Breeding, Horticulture, Agronomy, Botany, Zoology or equivalent", "Professional qualification and membership where applicable", "At least eight (8) years related work experience, three (3) in a supervisory position", "Senior Management course lasting not less than four (4) weeks"],
+          "experience": "8 years (3 supervisory)",
+          "professional_body": "Professional membership where applicable",
+          "duties": [],
+          "progression_to": "Manager - Regional Office, KEPHIS 3",
+          "salary": null,
+          "evidence": {"page": 52, "snippet": "4.3.5 Principal Seed /Plant Health Inspector ... iv. Served for at least eight (8) years related work experience three (3) of which must be in a supervisory position"}
+        },
+        {
+          "grade": "Manager - Regional Office, KEPHIS 3",
+          "job_group_or_csg": "KEPHIS Job Grade 3",
+          "rank": 6,
+          "entry_requirements": ["Bachelor of Science in Agriculture, Biotechnology, Entomology, Crop Protection, Molecular Biology, Microbiology, Horticulture, Agronomy, Botany or equivalent", "Master of Science in Plant Pathology, Biotechnology, Entomology, Crop Protection, Seed Technology, Plant Breeding, Horticulture, Agronomy, Botany or equivalent", "Professional qualification and membership where applicable", "At least ten (10) years related work experience, five (5) in a supervisory position", "Senior Management course lasting not less than four (4) weeks"],
+          "experience": "10 years (5 supervisory)",
+          "professional_body": "Professional membership where applicable",
+          "duties": [],
+          "progression_to": "Deputy Director (Import, Export and Border Control / Pest Forecasting, Pest Risk Analysis and Surveillance / Standards, International Obligations and Trade), KEPHIS 3, then Director Phytosanitary & Biosecurity, KEPHIS 2",
+          "salary": null,
+          "evidence": {"page": 55, "snippet": "4.3.6 Manager - Regional Office ... iv. Served for at least ten (10) years related work experience five (5) of which must be in a supervisory position"}
+        },
+        {
+          "grade": "Director Phytosanitary & Biosecurity, KEPHIS 2",
+          "job_group_or_csg": "KEPHIS Job Grade 2",
+          "rank": 7,
+          "entry_requirements": ["Grade 2 requirements per the KEPHIS grading structure (Bachelor's and Master's degrees, leadership course, 12 years' experience with 6 at senior management level)"],
+          "experience": "12 years",
+          "professional_body": "Professional membership where applicable",
+          "duties": ["Reports to the Managing Director for the phytosanitary and biosecurity functions"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 64, "snippet": "4.3.10 Director Phytosanitary & Biosecurity"}
+        }
+      ]
+    },
+    {
+      "name": "Biometrician (Directorate of Seed Certification and Plant Variety Protection)",
+      "sector": "Agriculture / Biometrics (State Corporation)",
+      "grades": [
+        {
+          "grade": "Biometrician, KEPHIS 6",
+          "job_group_or_csg": "KEPHIS Job Grade 6",
+          "rank": 1,
+          "entry_requirements": ["Per Grade 6 requirements: Bachelor's Degree and Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Statistical support for plant breeding and variety trials"],
+          "progression_to": "Senior Biometrician, KEPHIS 5",
+          "salary": null,
+          "evidence": {"page": 71, "snippet": "5.4.1 Biometrician, Job Grade KEPHIS 6"}
+        },
+        {
+          "grade": "Senior Biometrician, KEPHIS 5",
+          "job_group_or_csg": "KEPHIS Job Grade 5",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Biometrician, KEPHIS 4",
+          "salary": null,
+          "evidence": {"page": 72, "snippet": "5.4.2 Senior Biometrician, Job Grade KEPHIS 5"}
+        },
+        {
+          "grade": "Principal Biometrician, KEPHIS 4",
+          "job_group_or_csg": "KEPHIS Job Grade 4",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 74, "snippet": "5.4.3 Principal Biometrician, Job Grade KEPHIS 4"}
+        }
+      ]
+    },
+    {
+      "name": "Farm Manager (Directorate of Seed Certification and Plant Variety Protection)",
+      "sector": "Agriculture / Seed Production (State Corporation)",
+      "grades": [
+        {
+          "grade": "Assistant Farm Manager, KEPHIS 8",
+          "job_group_or_csg": "KEPHIS Job Grade 8",
+          "rank": 1,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Assistant Farm Manager, KEPHIS 7",
+          "salary": null,
+          "evidence": {"page": 78, "snippet": "5.6.1 Assistant Farm Manager, Job Grade KEPHIS 8"}
+        },
+        {
+          "grade": "Senior Assistant Farm Manager, KEPHIS 7",
+          "job_group_or_csg": "KEPHIS Job Grade 7",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 79, "snippet": "5.6.2 Senior Assistant Farm Manager, Job Grade KEPHIS 7"}
+        }
+      ]
+    },
+    {
+      "name": "Finance & Accounts Officer (Directorate of Corporate Services)",
+      "sector": "Finance (State Corporation)",
+      "grades": [
+        {
+          "grade": "Accounts Assistant, KEPHIS 8",
+          "job_group_or_csg": "KEPHIS Job Grade 8",
+          "rank": 1,
+          "entry_requirements": ["Per Grade 8 requirements: Diploma, or KCSE D+ plus professional certificate plus four years' relevant experience"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Accounts Assistant, KEPHIS 7",
+          "salary": null,
+          "evidence": {"page": 89, "snippet": "6.3.1 Accounts Assistant, Job Grade KEPHIS 8"}
+        },
+        {
+          "grade": "Senior Accounts Assistant, KEPHIS 7",
+          "job_group_or_csg": "KEPHIS Job Grade 7",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Accountant, KEPHIS 6",
+          "salary": null,
+          "evidence": {"page": 90, "snippet": "6.3.2 Senior Accounts Assistant, Job Grade KEPHIS 7"}
+        },
+        {
+          "grade": "Accountant, KEPHIS 6",
+          "job_group_or_csg": "KEPHIS Job Grade 6",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK (where applicable)",
+          "duties": [],
+          "progression_to": "Senior Accountant, KEPHIS 5",
+          "salary": null,
+          "evidence": {"page": 91, "snippet": "6.3.3 Accountant, Job Grade KEPHIS 6"}
+        },
+        {
+          "grade": "Senior Accountant, KEPHIS 5",
+          "job_group_or_csg": "KEPHIS Job Grade 5",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK (where applicable)",
+          "duties": [],
+          "progression_to": "Principal Accountant, KEPHIS 4",
+          "salary": null,
+          "evidence": {"page": 92, "snippet": "6.3.4 Senior Accountant, Job Grade KEPHIS 5"}
+        },
+        {
+          "grade": "Principal Accountant, KEPHIS 4",
+          "job_group_or_csg": "KEPHIS Job Grade 4",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK (where applicable)",
+          "duties": [],
+          "progression_to": "Deputy Director, Finance & Accounts, KEPHIS 3",
+          "salary": null,
+          "evidence": {"page": 93, "snippet": "6.3.5 Principal Accountant, Job Grade KEPHIS 4"}
+        },
+        {
+          "grade": "Deputy Director, Finance & Accounts, KEPHIS 3",
+          "job_group_or_csg": "KEPHIS Job Grade 3",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "10 years",
+          "professional_body": "ICPAK (where applicable)",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 95, "snippet": "6.3.6 Deputy Director, Finance & Accountants, Job Grade KEPHIS 3"}
+        }
+      ]
+    },
+    {
+      "name": "Human Capital Officer (Directorate of Corporate Services)",
+      "sector": "Human Resources (State Corporation)",
+      "grades": [
+        {
+          "grade": "Assistant Human Capital Officer, KEPHIS 8",
+          "job_group_or_csg": "KEPHIS Job Grade 8",
+          "rank": 1,
+          "entry_requirements": ["Per Grade 8 requirements: Diploma, or KCSE D+ plus professional certificate plus four years' relevant experience"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Assistant Human Capital Officer, KEPHIS 7",
+          "salary": null,
+          "evidence": {"page": 99, "snippet": "6.5.1 Assistant Human Capital Officer, Job Grade KEPHIS 8"}
+        },
+        {
+          "grade": "Senior Assistant Human Capital Officer, KEPHIS 7",
+          "job_group_or_csg": "KEPHIS Job Grade 7",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Human Capital Officer, KEPHIS 6",
+          "salary": null,
+          "evidence": {"page": 100, "snippet": "6.5.2 Senior Assistant Human Capital Officer, Job Grade KEPHIS 7"}
+        },
+        {
+          "grade": "Human Capital Officer, KEPHIS 6",
+          "job_group_or_csg": "KEPHIS Job Grade 6",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Human Capital Officer, KEPHIS 5",
+          "salary": null,
+          "evidence": {"page": 101, "snippet": "6.5.3 Human Capital Officer, Job Grade KEPHIS 6"}
+        },
+        {
+          "grade": "Senior Human Capital Officer, KEPHIS 5",
+          "job_group_or_csg": "KEPHIS Job Grade 5",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Human Capital Officer, KEPHIS 4",
+          "salary": null,
+          "evidence": {"page": 102, "snippet": "6.5.4 Senior Human Capital Officer, Job Grade KEPHIS 5"}
+        },
+        {
+          "grade": "Principal Human Capital Officer, KEPHIS 4",
+          "job_group_or_csg": "KEPHIS Job Grade 4",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Deputy Director, Human Capital, KEPHIS 3",
+          "salary": null,
+          "evidence": {"page": 103, "snippet": "6.5.5 Principal Human Capital Officer, Job Grade KEPHIS 4"}
+        },
+        {
+          "grade": "Deputy Director, Human Capital, KEPHIS 3",
+          "job_group_or_csg": "KEPHIS Job Grade 3",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": "10 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 105, "snippet": "6.5.6 Deputy Director, Human Capital, Job Grade KEPHIS 3"}
+        }
+      ]
+    }
+  ],
+  "notes": "The document also contains career guidelines for Records Management Officers, Corporate Communications, Internal Audit, ICT, Legal Services, Supply Chain, Procurement, and other Corporate Services cadres (Sections 6.6 onward), plus a detailed staff establishment annex (Table 1, page 249 onwards) listing every designation by job group and optimal staffing; these were catalogued but not fully transcribed. Common establishment note (page 23): Laboratory Technician 9, Senior Laboratory Technician 8, Senior Laboratory Technologist 7, Laboratory Analyst 6 and Senior Laboratory Analyst 5 form a common establishment. The KEPHIS grading structure table (pages 246-248) carries the master qualification set per grade and civil service equivalents (U-V, S-T, R, P, N, L, K, J, H, G) 'for purposes of allowances only'; per-cadre requirement blocks for middle grades (e.g., Senior Inspector 5, Senior Lab Analyst 5) were not individually transcribed, so entry_requirements there are [] meaning 'not transcribed' rather than 'none'."
+}

@@ -4,7 +4,7 @@ Updated 30 December 2026 · [OPS-27 handoff](handoff.md#ops-27--2026-12-27) · A
 
 **Start with AUD-01.** The owner needs to decide what may remain public in the analysis downloads. While that decision is pending, continue the existing TODO-F02 draft. Build alert delivery and preview around the same matching rules. Run the payment and browser checks in staging. Review the urgent [vacancy fix and replay](docs/vacancy-extraction-review.md#replay-on-28-december-2026) before deploying and planning historical repairs. The [vacancy comparison](docs/vacancy-extraction-review.md) separates missing fields from stale data.
 
-**60 open items** · [10 first priorities](#p0-first-priorities) · [40 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
+**61 open items** · [10 first priorities](#p0-first-priorities) · [41 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
 
 Use this register for current status and priority. The total includes 11 [feature tasks](docs/feature-todo.md) and eight [management and design records](#management-and-design) in progress. Priorities and lead roles are suggestions. No individual assignments or deadlines have been set.
 
@@ -41,6 +41,7 @@ Use this register for current status and priority. The total includes 11 [featur
 | PLAN-2.3 | Partial | Personalized search | Search | [The search route](backend/app/api/routes.py) sets response flags. Demonstrate that different signed-in profiles affect ordering when requested and that guest and opt-out results remain stable. |
 | T-209 | Partial | Extraction regression checks | Data engineering | Use ML-EVAL-01 labels to report per-field precision, recall, F1 and coverage by source for employers, locations, skills and requirements. Verify evidence spans, missing fields and section boundaries. Fail agreed regressions on frozen fixtures. |
 | T-UX-330 | Partial | More roles in pathways and skills-gap scans | Product and data | Measure coverage, extend the existing market baselines and test supported and sparse roles. Record the coverage change. |
+| ADVIS-01 | Draft | Advisory resource base | Data engineering | Committed under `backend/app/advisory`: 43 extracted role/cadre JSONs with evidence, OCR text for 9 scanned schemes, KEMI careers/pathways/inventory, KLMIS/KeSCO reference data and the KUCCPS 2025 catalogue; `python -m app.advisory.build_db` rebuilds the staging database. [Register](docs/advisory-resources.md). Not wired into the app or training pipeline yet. Open: KEMI/KLMIS licence confirmations, BrighterMonday consent decision, Research Scientists and Public Works PDFs. |
 | PLAN-4.2 | Verify | Vacancy freshness across locations | Data operations | Measure distinct active and still-open listings in Nairobi, Mombasa, Kisumu and Nakuru. Test deadline handling and report gaps separately from raw catalogue counts. |
 | EMB-02 | Draft | PostgreSQL vector storage | ML and database | Review the [draft migration](#draft-migration-dependencies). Load vectors before building the IVFFlat fallback on an isolated PostgreSQL copy. Check indexed queries, recall, latency, storage and rollback before deciding on production use. [Transition plan](docs/ml-db-production-plan.md) |
 

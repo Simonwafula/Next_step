@@ -1,0 +1,757 @@
+{
+  "doc_id": "kntc_staff_guidelines_2023",
+  "source_file": "/tmp/opencode/drive/by_content/2023_KNTC_Staff_Career_Guidelines.pdf",
+  "title": "Career Guidelines for Staff of the Kenya National Trading Corporation Ltd (KNTC)",
+  "issuer": "Kenya National Trading Corporation Ltd (KNTC)",
+  "year": 2023,
+  "category": "career_guideline",
+  "page_count": 226,
+  "summary": "KNTC's July 2023 career guidelines, administered by the Managing Director in consultation with the Board, defining a KNTC job grade structure (Grade 1 Managing Director/CEO down to Grade 10 Office Assistant) with about two dozen professional and support cadres including legal services, sales, purchasing, warehousing, quality management, finance, accounts, ICT, supply chain management, internal audit, administration, security, records, estates, artisans, drivers and office assistants. Each grade carries duties, person specifications and Chapter Six requirements; several adjacent grades form common establishments.",
+  "cadres": [
+    {
+      "name": "Managing Director / Chief Executive Officer",
+      "sector": "Corporate Management (State Corporation)",
+      "grades": [
+        {
+          "grade": "Managing Director / Chief Executive Officer, KNTC Job Grade 1",
+          "job_group_or_csg": "KNTC Job Grade 1",
+          "rank": 1,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Overall leadership of the Corporation, accountable to the Board"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 10, "snippet": "2.1. MANAGING DIRECTOR/CHIEF EXECUTIVE OFFICER, KNTC JOB GRADE 1"}
+        }
+      ]
+    },
+    {
+      "name": "Legal Services Officer (Company Secretary / General Manager Legal Services)",
+      "sector": "Legal (State Corporation)",
+      "grades": [
+        {
+          "grade": "Legal Assistant, KNTC Job Grade 8",
+          "job_group_or_csg": "KNTC Job Grade 8",
+          "rank": 1,
+          "entry_requirements": ["Diploma in Law from a recognized institution", "Proficient in computer applications", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Compiling contract documentation; undertaking legal research", "Case management (matrix of legal matters, action points)", "Preparing and filing court documents; maintaining the court diary"],
+          "progression_to": "Senior Legal Assistant, KNTC 7",
+          "salary": null,
+          "evidence": {"page": 15, "snippet": "2.2.1. LEGAL ASSISTANT: JOB GRADE KNTC 8 ... i) A Diploma in Law degree from a recognized institution; ii) Be proficient in computer applications"}
+        },
+        {
+          "grade": "Senior Legal Assistant, KNTC Job Grade 7",
+          "job_group_or_csg": "KNTC Job Grade 7",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Legal Officer, KNTC 6",
+          "salary": null,
+          "evidence": {"page": 16, "snippet": "2.2.2. SENIOR LEGAL ASSISTANT: JOB GRADE KNTC 7"}
+        },
+        {
+          "grade": "Legal Officer, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 3,
+          "entry_requirements": ["Bachelor of Law degree from a recognized institution", "Post graduate diploma in legal studies from the Council of Legal Education", "Admitted as an advocate of the High Court of Kenya", "Proficient in computer applications", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": "Advocate of the High Court of Kenya (admission); LSK membership at senior levels",
+          "duties": ["Legal advice and litigation support for the Corporation"],
+          "progression_to": "Senior Legal Officer, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 17, "snippet": "LEGAL OFFICER, JOB GRADE KNTC 6 ... i) A Bachelor of Law degree from a recognized institution; ii) Post graduate diploma in legal studies from the Council of Legal Education iii) Have been admitted as an advocate of the High Court Kenya"}
+        },
+        {
+          "grade": "Senior Legal Officer, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 4,
+          "entry_requirements": ["Bachelor of Laws degree from a recognized institution", "Postgraduate Diploma in Legal Studies from the Council of Legal Education", "Admitted as an advocate of the High Court of Kenya", "Valid practicing certificate", "At least four (4) years relevant work experience", "Proficient in computer applications", "Chapter Six of the Constitution"],
+          "experience": "4 years",
+          "professional_body": "Advocate of the High Court of Kenya",
+          "duties": [],
+          "progression_to": "Principal Legal Officer, KNTC 4",
+          "salary": null,
+          "evidence": {"page": 19, "snippet": "For appointment to this grade, an officer must: i) Have Bachelor of Laws degree from a recognized institution; ... vi) Have at least four (4) years relevant work experience"}
+        },
+        {
+          "grade": "Principal Legal Officer, KNTC Job Grade 4",
+          "job_group_or_csg": "KNTC Job Grade 4",
+          "rank": 5,
+          "entry_requirements": ["Bachelor of Laws degree from a recognized institution", "Postgraduate Diploma in Legal Studies from the Council of Legal Education", "At least eight (8) years relevant work experience, three (3) of which in a supervisory role", "Admitted advocate of the High Court of Kenya with valid practicing certificate", "Member of LSK in good standing"],
+          "experience": "8 years (3 supervisory)",
+          "professional_body": "Law Society of Kenya",
+          "duties": [],
+          "progression_to": "Manager, Legal Services, KNTC 3",
+          "salary": null,
+          "evidence": {"page": 20, "snippet": "PRINCIPAL LEGAL OFFICER, JOB GRADE KNTC 4 ... iii) Have at least eight (8) years relevant work experience three(3) of which should have been in a supervisory role ... vi) Be a member of LSK in good standing"}
+        },
+        {
+          "grade": "Manager, Legal Services, KNTC Job Grade 3",
+          "job_group_or_csg": "KNTC Job Grade 3",
+          "rank": 6,
+          "entry_requirements": ["Masters Degree in Law, Business Administration, Public Administration or equivalent from a recognized institution (plus the professional legal requirements of the cadre)"],
+          "experience": null,
+          "professional_body": "Advocate of the High Court of Kenya",
+          "duties": [],
+          "progression_to": "General Manager, Legal Services, KNTC 2",
+          "salary": null,
+          "evidence": {"page": 22, "snippet": "MANAGER, LEGAL SERVICES, JOB GRADE KNTC 3 ... For appointment to this grade, an officer must: i) Have Masters Degree in any of the following disciplines: Law, Business Administration, Public Administration"}
+        },
+        {
+          "grade": "General Manager, Legal Services, KNTC Job Grade 2",
+          "job_group_or_csg": "KNTC Job Grade 2",
+          "rank": 7,
+          "entry_requirements": ["At least twelve (12) years' work experience with at least five (5) in a senior management role"],
+          "experience": "12 years (5 senior management)",
+          "professional_body": "Advocate of the High Court of Kenya",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 25, "snippet": "SERVICES, JOB GRADE KNTC 2 ... For appointment to this grade, an officer must: i) At least twelve (12) years' work experience with at least 5 in senior management role"}
+        }
+      ]
+    },
+    {
+      "name": "Sales Officer",
+      "sector": "Sales and Marketing (State Corporation)",
+      "grades": [
+        {
+          "grade": "Sales Officer, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 1,
+          "entry_requirements": ["Bachelor's Degree in Marketing, Commerce (Marketing option), Business Administration, Business Management, Economics or related field from a recognized institution", "Computer proficiency", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": "MSK/CIM membership required at Principal level",
+          "duties": ["Entry and training grade", "Prospecting and pursuing business leads, tenders and follow-up for closure", "Preparing client quotations and invoices; preparing periodic sales reports"],
+          "progression_to": "Senior Sales Officer, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 30, "snippet": "SALES OFFICER JOB GRADE KNTC 6 This will be the entry and training grade for this cadre. ... i) Have a Bachelor's Degree in any of the following disciplines:- Marketing, Commerce (Marketing option), Business Administration"}
+        },
+        {
+          "grade": "Senior Sales Officer, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 2,
+          "entry_requirements": ["Minimum of four (4) years relevant work experience", "Bachelor's Degree in Commerce or Business Administration (Marketing option) or equivalent", "Proficient in computer applications", "Chapter Six of the Constitution"],
+          "experience": "4 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Sales Officer, KNTC 4",
+          "salary": null,
+          "evidence": {"page": 31, "snippet": "For appointment to this grade, an officer must:- i) Have a minimum of four (4) years relevant work experience; ii) Bachelor's Degree in any of the followings disciplines:- Commerce or Business Administration (Marketing option)"}
+        },
+        {
+          "grade": "Principal Sales Officer, KNTC Job Grade 4",
+          "job_group_or_csg": "KNTC Job Grade 4",
+          "rank": 3,
+          "entry_requirements": ["Minimum eight (8) years relevant work experience with three (3) years at supervisory level", "Bachelor's Degree in Commerce or Business Administration (Marketing option) or equivalent", "Masters Degree in Commerce or Business Administration (Marketing option) or equivalent", "Registered member of MSK or CIM in good standing", "Certificate in management course lasting not less than four (4) weeks", "Computer proficiency", "Chapter Six of the Constitution"],
+          "experience": "8 years (3 supervisory)",
+          "professional_body": "MSK or CIM",
+          "duties": [],
+          "progression_to": "Manager, Sales, KNTC 3",
+          "salary": null,
+          "evidence": {"page": 33, "snippet": "PRINCIPAL SALES OFFICER, JOB GRADE KNTC 4 ... i) Have a minimum eight (8) years relevant work experience with three (3) years at supervisory level ... iv) Be a registered member of MSK or CIM and in good standing."}
+        },
+        {
+          "grade": "Manager, Sales, KNTC Job Grade 3",
+          "job_group_or_csg": "KNTC Job Grade 3",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "MSK/CIM",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 36, "snippet": "MANAGER, SALES JOB GRADE KNTC 3"}
+        }
+      ]
+    },
+    {
+      "name": "Purchasing Officer",
+      "sector": "Procurement (State Corporation)",
+      "grades": [
+        {
+          "grade": "Purchasing Officer, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 1,
+          "entry_requirements": ["Bachelor Degree in Marketing, Business Administration or any other related field from a recognized institution", "Proficiency in computer applications", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Researching potential vendors; comparing and evaluating offers from suppliers", "Negotiating contract terms and pricing; tracking orders and ensuring timely delivery", "Monitoring stock levels and preparing purchase reports including cost analyses"],
+          "progression_to": "Senior Purchasing Officer, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 41, "snippet": "PURCHASING OFFICER, JOB GRADE KNTC 6 ... i) Bachelor Degree in Marketing, Business Administration or any other related field from a recognized institution"}
+        },
+        {
+          "grade": "Senior Purchasing Officer, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Purchasing Officer, KNTC 4",
+          "salary": null,
+          "evidence": {"page": 42, "snippet": "SENIOR PURCHASING OFFICER JOB GRADE KNTC 5"}
+        },
+        {
+          "grade": "Principal Purchasing Officer, KNTC Job Grade 4",
+          "job_group_or_csg": "KNTC Job Grade 4",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Purchasing Manager, KNTC 3",
+          "salary": null,
+          "evidence": {"page": 43, "snippet": "PRINCIPAL PURCHASING OFFICER, JOB GRADE KNTC 4"}
+        },
+        {
+          "grade": "Purchasing Manager, KNTC Job Grade 3",
+          "job_group_or_csg": "KNTC Job Grade 3",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 45, "snippet": "PURCHASING MANAGER, JOB GRADE KNTC 3"}
+        }
+      ]
+    },
+    {
+      "name": "Warehousing Officer",
+      "sector": "Supply Chain / Warehousing (State Corporation)",
+      "grades": [
+        {
+          "grade": "Warehousing Assistant, KNTC Job Grade 8",
+          "job_group_or_csg": "KNTC Job Grade 8",
+          "rank": 1,
+          "entry_requirements": ["Diploma in Supplies Management, Business Administration or any other related field from a recognized institution", "Proficiency in computer applications", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Warehousing Assistant, KNTC 7",
+          "salary": null,
+          "evidence": {"page": 52, "snippet": "WAREHOUSING ASSISTANT, JOB GRADE KNTC 8 ... i) Have Diploma in Supplies Management, Business Administration or any other related field from a recognized institution"}
+        },
+        {
+          "grade": "Senior Warehousing Assistant, KNTC Job Grade 7",
+          "job_group_or_csg": "KNTC Job Grade 7",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Warehousing Officer, KNTC 6",
+          "salary": null,
+          "evidence": {"page": 54, "snippet": "SENIOR WAREHOUSING ASSISTANT, JOB GRADE KNTC 7"}
+        },
+        {
+          "grade": "Warehousing Officer, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Warehousing Officer, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 56, "snippet": "WAREHOUSING OFFICER, JOB GRADE KNTC 6"}
+        },
+        {
+          "grade": "Senior Warehousing Officer, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Manager, Warehousing, KNTC 3",
+          "salary": null,
+          "evidence": {"page": 57, "snippet": "SENIOR WAREHOUSING OFFICER, JOB GRADE KNTC 5"}
+        },
+        {
+          "grade": "Manager, Warehousing, KNTC Job Grade 3",
+          "job_group_or_csg": "KNTC Job Grade 3",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "General Manager, Supply Chain Management, KNTC 2",
+          "salary": null,
+          "evidence": {"page": 60, "snippet": "MANAGER, WAREHOUSING JOB GRADE KNTC 3"}
+        },
+        {
+          "grade": "General Manager, Supply Chain Management, KNTC Job Grade 2",
+          "job_group_or_csg": "KNTC Job Grade 2",
+          "rank": 6,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 62, "snippet": "MANAGEMENT, JOB GRADE KNTC 2"}
+        }
+      ]
+    },
+    {
+      "name": "Quality Management Officer",
+      "sector": "Quality Management (State Corporation)",
+      "grades": [
+        {
+          "grade": "Quality Management Officer, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 1,
+          "entry_requirements": ["Bachelors Degree in Business Management, Quality Management, Supply Chain or equivalent from a recognized institution", "Proficient in computer applications", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Quality Management Officer, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 66, "snippet": "QUALITY MANAGEMENT OFFICER, JOB GRADE KNTC 6 ... i) Have Bachelors Degree in any of the following disciplines:- Business Management, Quality Management, Supply Chain"}
+        },
+        {
+          "grade": "Senior Quality Management Officer, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Manager, Quality Management, KNTC 3",
+          "salary": null,
+          "evidence": {"page": 67, "snippet": "SENIOR QUALITY MANAGEMENT OFFICER, JOB GRADE KNTC 5"}
+        },
+        {
+          "grade": "Manager, Quality Management, KNTC Job Grade 3",
+          "job_group_or_csg": "KNTC Job Grade 3",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 70, "snippet": "MANAGER, QUALITY MANAGEMENT, JOB GRADE KNTC 3"}
+        }
+      ]
+    },
+    {
+      "name": "Finance Officer",
+      "sector": "Finance (State Corporation)",
+      "grades": [
+        {
+          "grade": "Finance Assistant, KNTC Job Grade 8",
+          "job_group_or_csg": "KNTC Job Grade 8",
+          "rank": 1,
+          "entry_requirements": ["Entry grade for Diploma holders (Diploma in a finance/accounting field from a recognized institution)"],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Retrieving archived vouchers within the division", "Participating in preparing payment vouchers, imprests and committal documents", "Capturing data and maintaining primary records such as cashbooks, ledgers, vote books and registers", "Maintaining registers and an efficient filing system"],
+          "progression_to": "Senior Finance Assistant, KNTC 7",
+          "salary": null,
+          "evidence": {"page": 75, "snippet": "FINANCE ASSISTANT, JOB GRADE KNTC 8 This is the entry grade for Diploma holders. ... iii) Capturing data, maintenance of primary records such as cashbooks, ledgers, vote books, registers"}
+        },
+        {
+          "grade": "Senior Finance Assistant, KNTC Job Grade 7",
+          "job_group_or_csg": "KNTC Job Grade 7",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Finance Officer, KNTC 6",
+          "salary": null,
+          "evidence": {"page": 77, "snippet": "SENIOR FINANCE ASSISTANT, JOB GRADE KNTC 7"}
+        },
+        {
+          "grade": "Manager, Finance, KNTC Job Grade 3",
+          "job_group_or_csg": "KNTC Job Grade 3",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "General Manager, Finance, KNTC 2",
+          "salary": null,
+          "evidence": {"page": 84, "snippet": "JOB GRADE KNTC 3 (Manager, Finance)"}
+        },
+        {
+          "grade": "General Manager, Finance, KNTC Job Grade 2",
+          "job_group_or_csg": "KNTC Job Grade 2",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 105, "snippet": "JOB GRADE KNTC 2"}
+        }
+      ]
+    },
+    {
+      "name": "Accountant",
+      "sector": "Finance / Accounting (State Corporation)",
+      "grades": [
+        {
+          "grade": "Accounts Assistant, KNTC Job Grade 8",
+          "job_group_or_csg": "KNTC Job Grade 8",
+          "rank": 1,
+          "entry_requirements": ["Diploma in Accountancy, Accounts Technician Certificate final (ATD II) or equivalent from a recognized institution; OR Part I of the Certified Public Accountants (CPA) Examination or equivalent", "Computer proficiency", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": "KASNEB (ATD/CPA)",
+          "duties": ["Preparing vouchers; writing and dispatching cheques and updating cheque registers", "Balancing of cashbooks, imprests and advances ledgers", "Posting payments and receipts in the ERP system"],
+          "progression_to": "Senior Accounts Assistant, KNTC 7",
+          "salary": null,
+          "evidence": {"page": 89, "snippet": "ACCOUNTS ASSISTANT, JOB GRADE KNTC 8 ... i) Diploma in Accountancy, Accounts Technician Certificate final (ATD II) or equivalent ... OR ii) Part I of the Certified Public Accountants (CPA) Examination"}
+        },
+        {
+          "grade": "Senior Accounts Assistant, KNTC Job Grade 7",
+          "job_group_or_csg": "KNTC Job Grade 7",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "KASNEB (CPA)",
+          "duties": [],
+          "progression_to": "Accountant, KNTC 6",
+          "salary": null,
+          "evidence": {"page": 90, "snippet": "SENIOR ACCOUNTS ASSISTANT, JOB GRADE KNTC 7"}
+        },
+        {
+          "grade": "Accountant, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK",
+          "duties": [],
+          "progression_to": "Manager, Accounts, KNTC 3",
+          "salary": null,
+          "evidence": {"page": 91, "snippet": "ACCOUNTANT, JOB GRADE KNTC 6"}
+        },
+        {
+          "grade": "Manager, Accounts, KNTC Job Grade 3",
+          "job_group_or_csg": "KNTC Job Grade 3",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "ICPAK",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 95, "snippet": "MANAGER, ACCOUNTS JOB GRADE KNTC 3"}
+        }
+      ]
+    },
+    {
+      "name": "Administration Officer",
+      "sector": "Administration (State Corporation)",
+      "grades": [
+        {
+          "grade": "Administration Officer, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 1,
+          "entry_requirements": ["Bachelor's degree in Business Administration, Public Administration or equivalent from a recognized institution", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Administration Officer, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 134, "snippet": "ADMINISTRATION OFFICER: JOB GRADE KNTC 6 ... i) Bachelor's degree in any of the following disciplines: Business Administration, Public Administration, or its equivalent qualification"}
+        },
+        {
+          "grade": "Senior Administration Officer, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": ["Supervising preparation of administrative reports", "Participating in development of administrative plans and budget"],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 134, "snippet": "SENIOR ADMINISTRATION OFFICER: JOB GRADE KNTC 5 ... i) Supervising preparation of administrative reports"}
+        }
+      ]
+    },
+    {
+      "name": "Information & Communications Technology (ICT) Officer",
+      "sector": "ICT (State Corporation)",
+      "grades": [
+        {
+          "grade": "ICT Officer, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 1,
+          "entry_requirements": ["Bachelors Degree in Information Technology, Computer Science, Computer Engineering or any other relevant and equivalent qualification from a recognized Institution", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior ICT Officer, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 144, "snippet": "JOB GRADE KNTC 6 ... i) Bachelors Degree in any of the following disciplines: - Information Technology, Computer Science, Computer Engineering or any other relevant"}
+        },
+        {
+          "grade": "Senior Information Communication Technology Officer, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal ICT Officer, KNTC 4",
+          "salary": null,
+          "evidence": {"page": 145, "snippet": "SENIOR INFORMATION COMMUNICATION TECHNOLOGY OFFICER, JOB GRADE KNTC 5"}
+        },
+        {
+          "grade": "Manager, ICT, KNTC Job Grade 3",
+          "job_group_or_csg": "KNTC Job Grade 3",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 150, "snippet": "TECHNOLOGY, JOB GRADE KNTC 3"}
+        }
+      ]
+    },
+    {
+      "name": "Supply Chain Management Officer",
+      "sector": "Supply Chain (State Corporation)",
+      "grades": [
+        {
+          "grade": "Supply Chain Management Officer, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 1,
+          "entry_requirements": ["Bachelor's degree in Procurement with specialization in Supply Chain Management or Logistics or Contract Management or equivalent from a recognized institution", "Member of professional body either KISM or CIPS in good standing", "Proficient in computer applications", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": "KISM or CIPS",
+          "duties": [],
+          "progression_to": "Senior Supply Chain Management Officer, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 167, "snippet": "SUPPLY CHAIN MANAGEMENT OFFICER, JOB GRADE KNTC 6 ... i) Bachelor's degree in any of the following disciplines: Procurement with specialization in Supply chain management or Logistics or Contract management"}
+        },
+        {
+          "grade": "Senior Supply Chain Management Officer, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "KISM or CIPS",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 168, "snippet": "SENIOR SUPPLY CHAIN MANAGEMENT OFFICER, JOB GRADE KNTC 5"}
+        }
+      ]
+    },
+    {
+      "name": "Office Administrator",
+      "sector": "Office Administration (State Corporation)",
+      "grades": [
+        {
+          "grade": "Assistant Office Administrator, KNTC Job Grade 8",
+          "job_group_or_csg": "KNTC Job Grade 8",
+          "rank": 1,
+          "entry_requirements": ["KNEC examinations: Typewriting III (min 50 w.p.m.)/Computerized Document Processing III; Shorthand III (100 w.p.m.); Business English III/Communications I; Office Management III; Secretarial Duties II; Commerce II; OR Diploma in Secretarial Studies from KNEC"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Office Administrator, KNTC 6",
+          "salary": null,
+          "evidence": {"page": 187, "snippet": "ASSISTANT OFFICE ADMINISTRATOR, JOB GRADE KNTC 8 ... (i) Have passed the following examinations from the Kenya National Examinations Company (KNEC); i) Typewriting III (Minimum 50 w.p.m.)"}
+        },
+        {
+          "grade": "Office Administrator, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Office Administrator, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 190, "snippet": "OFFICE ADMINISTRATOR, JOB GRADE KNTC 6"}
+        },
+        {
+          "grade": "Senior Office Administrator, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Principal Office Administrator, KNTC 4",
+          "salary": null,
+          "evidence": {"page": 191, "snippet": "SENIOR OFFICE ADMINISTRATOR, JOB GRADE KNTC 5"}
+        },
+        {
+          "grade": "Principal Office Administrator, KNTC Job Grade 4",
+          "job_group_or_csg": "KNTC Job Grade 4",
+          "rank": 4,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Executive Assistant, KNTC 3",
+          "salary": null,
+          "evidence": {"page": 192, "snippet": "PRINCIPAL OFFICE ADMINISTRATOR, JOB GRADE KNTC 4"}
+        },
+        {
+          "grade": "Executive Assistant, KNTC Job Grade 3",
+          "job_group_or_csg": "KNTC Job Grade 3",
+          "rank": 5,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 193, "snippet": "EXECUTIVE ASSISTANT, JOB GRADE KNTC 3"}
+        }
+      ]
+    },
+    {
+      "name": "Security Officer",
+      "sector": "Security (State Corporation)",
+      "grades": [
+        {
+          "grade": "Security Officer, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 1,
+          "entry_requirements": ["Bachelors degree in Criminology or equivalent from a recognized institution", "Previous work experience as a Police officer, KDF or related government security agencies", "Proficiency in computer applications", "Chapter Six of the Constitution"],
+          "experience": "Previous security-agency service",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Security Officer, KNTC 5",
+          "salary": null,
+          "evidence": {"page": 196, "snippet": "SECURITY OFFICER, JOB GRADE KNTC 6 ... i) Bachelors degree in Criminology or equivalent qualification from a recognized institution; ii) Previous work experience as a Police officer, KDF or related government security agencies"}
+        },
+        {
+          "grade": "Senior Security Officer, KNTC Job Grade 5",
+          "job_group_or_csg": "KNTC Job Grade 5",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 198, "snippet": "SENIOR SECURITY OFFICER, JOB GRADE KNTC 5"}
+        }
+      ]
+    },
+    {
+      "name": "Artisan",
+      "sector": "Trades / Technical Services (State Corporation)",
+      "grades": [
+        {
+          "grade": "Artisan, KNTC Job Grade 8",
+          "job_group_or_csg": "KNTC Job Grade 8",
+          "rank": 1,
+          "entry_requirements": ["Served in the grade of Artisan I or comparable position for at least four (4) years (text prints 'six (4) years')", "National Trade Test Certificate Grade I in Carpentry, Masonry, Welding, Painting, Plumbing or another approved field from a recognized institution", "Registered with the National Construction Authority", "Demonstrated merit and ability in work performance"],
+          "experience": "4 years (as printed)",
+          "professional_body": "National Construction Authority",
+          "duties": [],
+          "progression_to": "Senior Artisan, KNTC 7",
+          "salary": null,
+          "evidence": {"page": 214, "snippet": "ARTISAN, JOB GRADE KNTC 8 ... i) Served in the grade of Artisan I or in a comparable and relevant position for at least six (4) years: ii) National Trade Test Certificate Grade I in any of the following areas"}
+        },
+        {
+          "grade": "Senior Artisan, KNTC Job Grade 7",
+          "job_group_or_csg": "KNTC Job Grade 7",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": "National Construction Authority",
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 215, "snippet": "SENIOR ARTISAN, JOB GRADE KNTC 7"}
+        }
+      ]
+    },
+    {
+      "name": "Driver",
+      "sector": "Transport (State Corporation)",
+      "grades": [
+        {
+          "grade": "Driver, KNTC Job Grade 9",
+          "job_group_or_csg": "KNTC Job Grade 9",
+          "rank": 1,
+          "entry_requirements": ["Three (3) years relevant work experience", "KCSE mean grade D (plain) or equivalent", "Valid driving license free from any current endorsements for the classes of vehicles required", "Passed the Occupational Test II for Drivers", "Defensive Driving Certificate from the Automobile Association (AA) of Kenya or equivalent", "First Aid Certificate course lasting not less than one week"],
+          "experience": "3 years",
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Driver, KNTC 8",
+          "salary": null,
+          "evidence": {"page": 218, "snippet": "DRIVER , JOB GRADE KNTC 9 ... (i) Have three (3) years relevant work experience; (ii) Have Kenya Certificate of Secondary Education mean grade D (plain) ... (v) Defensive Driving Certificate from the Automobile Association (AA) of Kenya"}
+        },
+        {
+          "grade": "Senior Driver, KNTC Job Grade 8",
+          "job_group_or_csg": "KNTC Job Grade 8",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Executive Driver, KNTC 6",
+          "salary": null,
+          "evidence": {"page": 219, "snippet": "SENIOR DRIVER, JOB GRADE KNTC 8"}
+        },
+        {
+          "grade": "Executive Driver, KNTC Job Grade 6",
+          "job_group_or_csg": "KNTC Job Grade 6",
+          "rank": 3,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 222, "snippet": "EXECUTIVE DRIVER, JOB GRADE KNTC 6"}
+        }
+      ]
+    },
+    {
+      "name": "Office Assistant",
+      "sector": "Support Services (State Corporation)",
+      "grades": [
+        {
+          "grade": "Office Assistant, KNTC Job Grade 10",
+          "job_group_or_csg": "KNTC Job Grade 10",
+          "rank": 1,
+          "entry_requirements": ["KCSE mean grade D (plain) or equivalent", "Proficient in computer applications", "Certificate of good conduct from the National Police Service", "Chapter Six of the Constitution"],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": "Senior Office Assistant, KNTC 9",
+          "salary": null,
+          "evidence": {"page": 225, "snippet": "OFFICE ASSISTANT, JOB GRADE KNTC 10 ... i) Have Kenya Certificate of Secondary Education mean grade D (plain) or equivalent qualification; ... iii) Certificate of good conduct from the National Police Service"}
+        },
+        {
+          "grade": "Senior Office Assistant, KNTC Job Grade 9",
+          "job_group_or_csg": "KNTC Job Grade 9",
+          "rank": 2,
+          "entry_requirements": [],
+          "experience": null,
+          "professional_body": null,
+          "duties": [],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {"page": 226, "snippet": "SENIOR OFFICE ASSISTANT, JOB GRADE KNTC 9"}
+        }
+      ]
+    }
+  ],
+  "notes": "Career guidelines issued July 2023; entry is by direct appointment or advancement based on merit, experience and Chapter Six of the Constitution. Common-establishment notes in the text: Legal Assistant/Senior (Grades 8/7) and Legal Officer/Senior (6/5); Sales Officer/Senior (6/5); Purchasing Officer/Senior (6/5); Warehousing Assistant/Senior (8/7) and Warehousing Officer/Senior (6/5). CADRES LISTED IN THE TABLE OF CONTENTS BUT NOT FULLY TRANSCRIBED HERE (grade ladders exist in the document; only entry-grade snapshots above are included, and some intermediate grades were not transcribed): Business Development Officers (2.9), Strategy and Planning Officers (2.11), Human Resource Management Officers (2.12), Corporate Communication Officers (2.15), Internal Audit Officers (2.18, up to General Manager Internal Audit KNTC 2), Records Management Officers (2.21, Senior Records Management Assistant KNTC 7), Estate Administration Officers (2.22, Estate Administrator KNTC 6 to Senior KNTC 5). Some headings were split by page breaks in the OCR text (e.g., 'SERVICES, JOB GRADE KNTC 2'); headings reconstructed conservatively. No salary scales are stated in the guidelines."
+}

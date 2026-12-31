@@ -1,0 +1,3396 @@
+[
+ {
+  "name": "Accountant",
+  "summary": "Keeps track of money so organisations stay healthy and honest.",
+  "description": "Accountants record transactions, prepare financial reports, manage tax and advise on budgets. Accuracy and integrity are central to the work.",
+  "education_path": "After Senior School (Social Sciences), study Commerce or Accounting and pursue professional qualifications such as CPA.",
+  "work_environment": "Companies, banks, audit firms, government and self-employment.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "accountant",
+  "related": [
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain",
+   "community-development-officer"
+  ]
+ },
+ {
+  "name": "Actor",
+  "summary": "Brings characters and stories to life on stage and screen.",
+  "description": "Actors rehearse and perform roles in theatre, film and TV, using voice, movement and emotion to tell stories.",
+  "education_path": "After Senior School (Arts and Sports Science), study Theatre and Film or train through drama schools and practice.",
+  "work_environment": "Theatres, film and TV sets, and online platforms.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Theatre & Film",
+  "slug": "actor",
+  "related": [
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator",
+   "fashion-designer"
+  ]
+ },
+ {
+  "name": "Aerospace Engineer",
+  "summary": "Comes from Physics. Builds forces, energy, motion, electricity and optics.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Aviation",
+  "slug": "aerospace-engineer",
+  "related": [
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter",
+   "civil-engineer"
+  ]
+ },
+ {
+  "name": "Agricultural Extension Officer",
+  "summary": "Comes from Agriculture. Builds crop and soil science, animal husbandry and irrigation.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Agriculture",
+  "slug": "agricultural-extension-officer",
+  "related": [
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst",
+   "data-scientist"
+  ]
+ },
+ {
+  "name": "Agronomist",
+  "summary": "Comes from Agriculture. Builds crop and soil science, animal husbandry and irrigation.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Agriculture",
+  "slug": "agronomist",
+  "related": [
+   "agricultural-extension-officer",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst",
+   "data-scientist"
+  ]
+ },
+ {
+  "name": "Air Traffic Controller",
+  "summary": "Comes from Aviation. Builds flight principles, navigation and air traffic systems.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Aviation",
+  "slug": "air-traffic-controller",
+  "related": [
+   "aerospace-engineer",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter",
+   "civil-engineer"
+  ]
+ },
+ {
+  "name": "Animator",
+  "summary": "Makes characters and scenes move for film, games and media.",
+  "description": "Animators create motion frame by frame or with software, telling stories through moving images.",
+  "education_path": "After Senior School (Arts and Sports Science), study Animation or Digital Media.",
+  "work_environment": "Studios, advertising, gaming and film.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "animator",
+  "related": [
+   "actor",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator",
+   "fashion-designer"
+  ]
+ },
+ {
+  "name": "App Developer",
+  "summary": "Comes from Computer Studies. Builds programming, systems thinking and data management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Computer Studies",
+  "slug": "app-developer",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst",
+   "data-scientist"
+  ]
+ },
+ {
+  "name": "Architect",
+  "summary": "Comes from Building & Construction. Builds structural design, materials and site management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Building & Construction",
+  "slug": "architect",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter",
+   "civil-engineer"
+  ]
+ },
+ {
+  "name": "Archivist",
+  "summary": "Comes from History & Citizenship. Builds historical inquiry, research, civic awareness and leadership.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "archivist",
+  "related": [
+   "accountant",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain",
+   "community-development-officer"
+  ]
+ },
+ {
+  "name": "Art Teacher",
+  "summary": "Comes from Fine Arts. Builds drawing, painting, sculpture, design and visual communication.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "art-teacher",
+  "related": [
+   "actor",
+   "animator",
+   "artist",
+   "choreographer",
+   "curator",
+   "fashion-designer"
+  ]
+ },
+ {
+  "name": "Artist",
+  "summary": "Comes from Fine Arts. Builds drawing, painting, sculpture, design and visual communication.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "artist",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "choreographer",
+   "curator",
+   "fashion-designer"
+  ]
+ },
+ {
+  "name": "Author",
+  "summary": "Comes from Literature in English. Builds literary analysis, creativity, interpretation and writing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": "Literature in English",
+  "slug": "author",
+  "related": [
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent",
+   "interpreter"
+  ]
+ },
+ {
+  "name": "Automotive Technician",
+  "summary": "Comes from Power Mechanics. Builds automotive systems, engines and maintenance.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Power Mechanics",
+  "slug": "automotive-technician",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "aviation-technician",
+   "carpenter",
+   "civil-engineer"
+  ]
+ },
+ {
+  "name": "Aviation Technician",
+  "summary": "Comes from Aviation. Builds flight principles, navigation and air traffic systems.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Aviation",
+  "slug": "aviation-technician",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "carpenter",
+   "civil-engineer"
+  ]
+ },
+ {
+  "name": "Bank Manager",
+  "summary": "Comes from Business Studies. Builds entrepreneurship, financial literacy, marketing and management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "bank-manager",
+  "related": [
+   "accountant",
+   "archivist",
+   "banker",
+   "business-consultant",
+   "chaplain",
+   "community-development-officer"
+  ]
+ },
+ {
+  "name": "Banker",
+  "summary": "Helps people and businesses manage, save and borrow money.",
+  "description": "Bankers open and manage accounts, assess loans and advise customers on saving and financial products.",
+  "education_path": "After Senior School (Social Sciences), study Finance, Commerce or Economics and grow through professional banking courses.",
+  "work_environment": "Banks, microfinance institutions and SACCOs.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "banker",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "business-consultant",
+   "chaplain",
+   "community-development-officer"
+  ]
+ },
+ {
+  "name": "Biochemist",
+  "summary": "Comes from Chemistry. Builds chemical reactions, lab technique and analytical thinking.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Chemistry",
+  "slug": "biochemist",
+  "related": [
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist",
+   "lab-technician"
+  ]
+ },
+ {
+  "name": "Biotechnologist",
+  "summary": "Uses living systems to develop products in health, farming and industry.",
+  "description": "Biotechnologists apply biology and technology to improve crops, develop medicines and solve health and environmental problems.",
+  "education_path": "After Senior School (STEM), study Biotechnology or a related life-science degree.",
+  "work_environment": "Research labs, agriculture, pharmaceuticals and universities.",
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Biology",
+  "slug": "biotechnologist",
+  "related": [
+   "biochemist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist",
+   "lab-technician"
+  ]
+ },
+ {
+  "name": "Business Consultant",
+  "summary": "Comes from Business Studies. Builds entrepreneurship, financial literacy, marketing and management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "business-consultant",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "chaplain",
+   "community-development-officer"
+  ]
+ },
+ {
+  "name": "Carpenter",
+  "summary": "Comes from Wood Work. Builds carpentry, joinery and furniture design.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Wood Work",
+  "slug": "carpenter",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "civil-engineer"
+  ]
+ },
+ {
+  "name": "Caterer",
+  "summary": "Prepares and serves food for events, institutions and businesses.",
+  "description": "Caterers plan menus, prepare food in quantity and serve it at weddings, parties, schools and workplaces. The work combines cooking skill with planning, budgeting and customer care, and many caterers run their own business.",
+  "education_path": "After Senior School, take a catering and accommodation or food production course at a TVET college. Experience with an established caterer builds the skills to start your own.",
+  "work_environment": "In kitchens and at event venues, often moving between sites, with early mornings and weekend work around events.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Home Science",
+  "slug": "caterer",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "chef",
+   "cybersecurity-analyst",
+   "data-scientist"
+  ]
+ },
+ {
+  "name": "Chaplain",
+  "summary": "Comes from Christian Religious Education. Builds ethical reasoning, leadership, counselling and community service.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Christian Religious Education",
+  "slug": "chaplain",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "community-development-officer"
+  ]
+ },
+ {
+  "name": "Chef",
+  "summary": "Prepares and presents food in hotels, restaurants and kitchens.",
+  "description": "Chefs plan menus, cook and present food, and run a clean, safe kitchen. The work rewards creativity, speed, teamwork and a good sense of taste, and can grow into running a restaurant or a food business.",
+  "education_path": "After Senior School, take a course in food production, culinary arts or hospitality at a TVET college or hotel school. Experience in busy kitchens builds skill quickly.",
+  "work_environment": "In hotel, restaurant and institutional kitchens, on shifts, standing and under time pressure.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Home Science",
+  "slug": "chef",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "cybersecurity-analyst",
+   "data-scientist"
+  ]
+ },
+ {
+  "name": "Chemist",
+  "summary": "Studies substances and how they react to create useful products.",
+  "description": "Chemists analyse materials, run experiments and develop products from medicines to fertilisers, ensuring quality and safety.",
+  "education_path": "After Senior School (STEM), study Chemistry or Industrial Chemistry at university.",
+  "work_environment": "Laboratories, manufacturing, research institutes and quality control.",
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Chemistry",
+  "slug": "chemist",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist",
+   "lab-technician"
+  ]
+ },
+ {
+  "name": "Choreographer",
+  "summary": "Comes from Music & Dance. Builds performance, composition, choreography and stage presentation.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Music & Dance",
+  "slug": "choreographer",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "curator",
+   "fashion-designer"
+  ]
+ },
+ {
+  "name": "Civil Engineer",
+  "summary": "Plans and builds roads, bridges, buildings and water systems.",
+  "description": "Civil engineers design and oversee the construction of the infrastructure a country runs on, balancing safety, cost and the environment.",
+  "education_path": "After Senior School (STEM), study Civil Engineering at university or a construction-related course at a TVET college.",
+  "work_environment": "Construction sites, consulting firms and government works departments.",
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Building & Construction",
+  "slug": "civil-engineer",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Clinical Officer",
+  "summary": "Diagnoses and treats common illnesses on the front line of care.",
+  "description": "Clinical officers examine patients, diagnose and treat common conditions and refer complex cases, often in health centres.",
+  "education_path": "After Senior School (STEM), study Clinical Medicine at a college or university and register with the clinical officers council.",
+  "work_environment": "Health centres, dispensaries, hospitals and community clinics.",
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Biology",
+  "slug": "clinical-officer",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "environmental-scientist",
+   "food-scientist",
+   "lab-technician"
+  ]
+ },
+ {
+  "name": "Coach",
+  "summary": "Trains athletes and teams to perform at their best.",
+  "description": "Coaches plan training, develop skills and tactics, and motivate athletes physically and mentally, often managing whole teams.",
+  "education_path": "After Senior School (Arts and Sports Science), study Sports Science or Physical Education and earn coaching certifications.",
+  "work_environment": "Schools, clubs, academies and national teams.",
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "coach",
+  "related": [
+   "fitness-trainer",
+   "physical-education-teacher",
+   "physiotherapist",
+   "professional-athlete",
+   "recreation-officer",
+   "sports-manager"
+  ]
+ },
+ {
+  "name": "Communication Officer",
+  "summary": "Manages how an organisation shares information with the public.",
+  "description": "Communication officers write press releases, run social media and shape the messages and image of an organisation.",
+  "education_path": "After Senior School (Social Sciences), study Communication, Public Relations or Journalism.",
+  "work_environment": "Companies, government, NGOs and agencies.",
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": null,
+  "slug": "communication-officer",
+  "related": [
+   "author",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent",
+   "interpreter"
+  ]
+ },
+ {
+  "name": "Community Development Officer",
+  "summary": "Works with communities to improve lives and livelihoods.",
+  "description": "Community development officers organise projects, mobilise resources and empower groups to solve local problems.",
+  "education_path": "After Senior School (Social Sciences), study Community Development, Social Work or Sociology.",
+  "work_environment": "NGOs, county government and development agencies.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Christian Religious Education",
+  "slug": "community-development-officer",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Content Creator",
+  "summary": "Comes from Literature in English. Builds literary analysis, creativity, interpretation and writing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": "Literature in English",
+  "slug": "content-creator",
+  "related": [
+   "author",
+   "communication-officer",
+   "copywriter",
+   "editor",
+   "foreign-correspondent",
+   "interpreter"
+  ]
+ },
+ {
+  "name": "Copywriter",
+  "summary": "Comes from Literature in English. Builds literary analysis, creativity, interpretation and writing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": "Literature in English",
+  "slug": "copywriter",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "editor",
+   "foreign-correspondent",
+   "interpreter"
+  ]
+ },
+ {
+  "name": "Counsellor",
+  "summary": "Supports people through personal, social and career challenges.",
+  "description": "Counsellors listen, guide and help people cope with difficulties and make good decisions, including about school and careers.",
+  "education_path": "After Senior School (Social Sciences), study Counselling or Psychology and gain supervised practice.",
+  "work_environment": "Schools, hospitals, workplaces and community organisations.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Christian Religious Education",
+  "slug": "counsellor",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Curator",
+  "summary": "Comes from Fine Arts. Builds drawing, painting, sculpture, design and visual communication.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "curator",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "fashion-designer"
+  ]
+ },
+ {
+  "name": "Customs Officer",
+  "summary": "Checks goods crossing the border and collects duties.",
+  "description": "Customs officers inspect goods entering and leaving the country, collect taxes and duties, and stop the smuggling of illegal or dangerous items. It calls for honesty, sharp attention to detail and a good grasp of trade rules.",
+  "education_path": "After Senior School, study business, economics, law or customs and tax administration, then join the Kenya Revenue Authority or a clearing and forwarding firm.",
+  "work_environment": "At ports, airports, border posts and warehouses, often in shifts.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "customs-officer",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Cybersecurity Analyst",
+  "summary": "Protects systems and data from digital threats.",
+  "description": "Cybersecurity analysts monitor networks, investigate incidents and put safeguards in place to keep information safe from attackers.",
+  "education_path": "After Senior School (STEM), study Computer Science or IT, and add cybersecurity certifications and hands-on practice.",
+  "work_environment": "Banks, government, telcos and any organisation that depends on secure systems.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Computer Studies",
+  "slug": "cybersecurity-analyst",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "data-scientist"
+  ]
+ },
+ {
+  "name": "Data Scientist",
+  "summary": "Finds patterns in data to help organisations make decisions.",
+  "description": "Data scientists collect, clean and analyse data, build models and communicate insights. They blend mathematics, statistics and programming.",
+  "education_path": "After Senior School (STEM), study Statistics, Computer Science, Mathematics or a related degree, then specialise in data and analytics.",
+  "work_environment": "Banks, telcos, research institutions, government and technology firms.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Computer Studies",
+  "slug": "data-scientist",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Dietitian",
+  "summary": "Comes from Home Science. Builds nutrition, food preparation, textiles and family resources.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Home Science",
+  "slug": "dietitian",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Diplomat",
+  "summary": "Represents the country and builds relations with other nations.",
+  "description": "Diplomats negotiate agreements, promote trade and culture, and support citizens abroad on behalf of their country.",
+  "education_path": "After Senior School (Social Sciences), study International Relations, Law or Political Science.",
+  "work_environment": "Ministry of Foreign Affairs, embassies and international bodies.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "diplomat",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Driver",
+  "summary": "Transports people or goods safely by road.",
+  "description": "Drivers move people or goods safely and on time, care for their vehicle and follow traffic and safety rules. The work needs a valid licence, good road sense, patience and reliability - from matatu and truck driving to personal and company drivers.",
+  "education_path": "After Senior School, get a licence from a registered driving school, and add PSV or heavy-vehicle classes for commercial work. Defensive-driving certificates help.",
+  "work_environment": "On the road, in and around vehicles, often for long hours and in traffic.",
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Power Mechanics",
+  "slug": "driver",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Economist",
+  "summary": "Studies how societies use resources to guide better decisions.",
+  "description": "Economists analyse data on production, trade and money to advise governments and businesses on policy and strategy.",
+  "education_path": "After Senior School (Social Sciences), study Economics at university, often to postgraduate level.",
+  "work_environment": "Government, banks, research institutes and international organisations.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "economist",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Editor",
+  "summary": "Comes from Literature in English. Builds literary analysis, creativity, interpretation and writing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": "Literature in English",
+  "slug": "editor",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "foreign-correspondent",
+   "interpreter"
+  ]
+ },
+ {
+  "name": "Electrical Engineer",
+  "summary": "Comes from Electricity. Builds electrical systems, electronics and renewable energy.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Electricity",
+  "slug": "electrical-engineer",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Electrician",
+  "summary": "Installs and maintains electrical wiring and systems.",
+  "description": "Electricians wire buildings, install and repair electrical equipment, and keep power systems safe and working.",
+  "education_path": "After Senior School (STEM), train in Electrical Installation at a TVET institution and gain certification.",
+  "work_environment": "Construction sites, homes, factories and self-employment.",
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Electricity",
+  "slug": "electrician",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Entrepreneur",
+  "summary": "Spots opportunities and builds businesses around them.",
+  "description": "Entrepreneurs turn ideas into ventures: they identify needs, take smart risks, organise resources and lead teams to create value and jobs.",
+  "education_path": "After Senior School (Social Sciences), business or any studies help, but experience, mentorship and starting small matter most.",
+  "work_environment": "Anywhere , from a market stall to a growing company you build yourself.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "entrepreneur",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Environmental Manager",
+  "summary": "Comes from Geography. Builds map reading, spatial analysis, field research and data interpretation.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Geography",
+  "slug": "environmental-manager",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Environmental Scientist",
+  "summary": "Comes from Chemistry. Builds chemical reactions, lab technique and analytical thinking.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Chemistry",
+  "slug": "environmental-scientist",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "food-scientist",
+   "lab-technician"
+  ]
+ },
+ {
+  "name": "Fashion Designer",
+  "summary": "Comes from Fine Arts. Builds drawing, painting, sculpture, design and visual communication.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "fashion-designer",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Film Director",
+  "summary": "Comes from Theatre & Film. Builds acting, scriptwriting, directing and film production.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Theatre & Film",
+  "slug": "film-director",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Film Editor",
+  "summary": "Comes from Media Technology. Builds audio-visual production, broadcasting and digital editing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Media Technology",
+  "slug": "film-editor",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Film Producer",
+  "summary": "Plans and manages the making of films and shows.",
+  "description": "Film producers organise budgets, teams and schedules and steer a project from idea to finished film.",
+  "education_path": "After Senior School (Arts and Sports Science), study Film Production or Media.",
+  "work_environment": "Film and TV production companies and independent projects.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Theatre & Film",
+  "slug": "film-producer",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Financial Analyst",
+  "summary": "Comes from Business Studies. Builds entrepreneurship, financial literacy, marketing and management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "financial-analyst",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Firefighter",
+  "summary": "Puts out fires and rescues people in emergencies.",
+  "description": "Firefighters respond to fires, accidents and other emergencies, rescue people and protect property, and teach the public how to stay safe. It calls for fitness, courage, teamwork and calm under pressure.",
+  "education_path": "After Senior School, join a county fire service or the National Youth Service and complete firefighting and rescue training. Further courses cover fire safety, hazardous materials and emergency response.",
+  "work_environment": "At fire stations and emergency scenes, on shifts, often outdoors and in hazardous conditions.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "firefighter",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Fisheries Officer",
+  "summary": "Comes from Marine & Fisheries. Builds aquatic ecosystems, vessel operations and fish processing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Marine & Fisheries",
+  "slug": "fisheries-officer",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Fitness Trainer",
+  "summary": "Helps people get fit, strong and healthy through exercise.",
+  "description": "Fitness trainers design workouts, coach technique and motivate clients to reach their health and fitness goals.",
+  "education_path": "After Senior School (Arts and Sports Science), study Sports Science or earn fitness and personal-training certifications.",
+  "work_environment": "Gyms, sports clubs and private or online coaching.",
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "fitness-trainer",
+  "related": [
+   "coach",
+   "physical-education-teacher",
+   "physiotherapist",
+   "professional-athlete",
+   "recreation-officer",
+   "sports-manager"
+  ]
+ },
+ {
+  "name": "Food Scientist",
+  "summary": "Comes from Chemistry. Builds chemical reactions, lab technique and analytical thinking.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Chemistry",
+  "slug": "food-scientist",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "lab-technician"
+  ]
+ },
+ {
+  "name": "Foreign Correspondent",
+  "summary": "A career in the Languages & Literature track.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": null,
+  "slug": "foreign-correspondent",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "interpreter"
+  ]
+ },
+ {
+  "name": "GIS Analyst",
+  "summary": "Comes from Geography. Builds map reading, spatial analysis, field research and data interpretation.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Geography",
+  "slug": "gis-analyst",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Graphic Designer",
+  "summary": "Communicates ideas visually through design.",
+  "description": "Graphic designers create logos, layouts, adverts and digital graphics, combining creativity with an eye for detail and the needs of a client.",
+  "education_path": "After Senior School (Arts and Sports Science), study Design or Fine Art, and build a strong portfolio.",
+  "work_environment": "Agencies, media houses, in-house design teams and freelance work.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "graphic-designer",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Hairdresser & Barber",
+  "summary": "Cuts, styles and cares for hair.",
+  "description": "Hairdressers and barbers cut, style, treat and groom hair, and advise clients on care. The work is creative and people-facing, rewards good hands and customer care, and can lead to owning a salon or barbershop.",
+  "education_path": "After Senior School, take a cosmetology, hairdressing or barbering course at a TVET or beauty college, or train on the job in a salon.",
+  "work_environment": "In salons and barbershops, on your feet, working closely with clients.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Home Science",
+  "slug": "hairdresser-barber",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Historian",
+  "summary": "Comes from History & Citizenship. Builds historical inquiry, research, civic awareness and leadership.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "historian",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Hotel Manager",
+  "summary": "Comes from Home Science. Builds nutrition, food preparation, textiles and family resources.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Home Science",
+  "slug": "hotel-manager",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Housekeeper",
+  "summary": "Keeps hotel rooms and guest areas clean, fresh and welcoming.",
+  "description": "Housekeepers clean and prepare guest rooms, care for linens and keep hotels, lodges and serviced homes spotless. The work needs thoroughness, honesty, speed and pride in a job well done, and leads to supervisory and executive housekeeping roles.",
+  "education_path": "After Senior School, take a housekeeping and accommodation operations course at a TVET college or hotel school, or start on the job in a hotel and train through experience.",
+  "work_environment": "In hotels, lodges, hospitals and serviced apartments, on shifts, physically active and often behind the scenes.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Home Science",
+  "slug": "housekeeper",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Human Resource Officer",
+  "summary": "Comes from Business Studies. Builds entrepreneurship, financial literacy, marketing and management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "human-resource-officer",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Illustrator",
+  "summary": "Creates drawings and images that bring ideas and stories to life.",
+  "description": "Illustrators draw images for books, adverts, games and media, combining imagination with strong drawing skills.",
+  "education_path": "After Senior School (Arts and Sports Science), study Fine Art, Illustration or Design and build a portfolio.",
+  "work_environment": "Publishing, advertising, gaming and freelance.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "illustrator",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Immigration Officer",
+  "summary": "Controls who enters and leaves the country.",
+  "description": "Immigration officers check travel documents at borders and airports, process passports, visas and permits, and help enforce immigration law. The work needs attention to detail, integrity, good judgement and clear communication.",
+  "education_path": "After Senior School, study public administration, law or international relations, then join the immigration department. Officer roles usually require a diploma or degree.",
+  "work_environment": "At airports, border points and immigration offices, often in shifts.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "immigration-officer",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Interior Designer",
+  "summary": "Designs indoor spaces that are functional and beautiful.",
+  "description": "Interior designers plan layouts and choose colours, furniture and lighting to make spaces work well and look good.",
+  "education_path": "After Senior School (Arts and Sports Science), study Interior Design or Design.",
+  "work_environment": "Design firms, real estate, hospitality and freelance.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "interior-designer",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Interpreter",
+  "summary": "A career in the Languages & Literature track.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": null,
+  "slug": "interpreter",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent"
+  ]
+ },
+ {
+  "name": "Journalist",
+  "summary": "Gathers and reports stories that inform the public.",
+  "description": "Journalists research, interview, write and present news across print, broadcast and digital media, holding facts and fairness at the centre.",
+  "education_path": "After Senior School (Social Sciences), study Journalism or Communication, and build a portfolio of published work.",
+  "work_environment": "Newsrooms, radio and TV stations, online media and freelance work.",
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": "Literature in English",
+  "slug": "journalist",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent"
+  ]
+ },
+ {
+  "name": "Lab Technician",
+  "summary": "Comes from Biology. Builds life processes, ecology, cell biology and genetics.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Biology",
+  "slug": "lab-technician",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist"
+  ]
+ },
+ {
+  "name": "Language Teacher",
+  "summary": "A career in the Languages & Literature track.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": null,
+  "slug": "language-teacher",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent"
+  ]
+ },
+ {
+  "name": "Lawyer",
+  "summary": "Advises and represents people on their rights and the law.",
+  "description": "Lawyers research the law, draft documents, advise clients and argue cases. Strong reading, writing and reasoning skills are essential.",
+  "education_path": "After Senior School (Social Sciences), study Law at university, complete the Advocates Training Programme and get admitted to the bar.",
+  "work_environment": "Law firms, courts, companies, NGOs and government.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "lawyer",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Marine Biologist",
+  "summary": "Comes from Marine & Fisheries. Builds aquatic ecosystems, vessel operations and fish processing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Marine & Fisheries",
+  "slug": "marine-biologist",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Marketing Manager",
+  "summary": "Comes from Business Studies. Builds entrepreneurship, financial literacy, marketing and management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "marketing-manager",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Mechanical Engineer",
+  "summary": "Designs and builds machines, engines and mechanical systems.",
+  "description": "Mechanical engineers design, test and improve everything from engines to manufacturing equipment, combining physics, mathematics and practical problem solving.",
+  "education_path": "After Senior School (STEM), study Mechanical Engineering at university or a related course at a TVET institution.",
+  "work_environment": "Factories, energy plants, construction sites and design offices.",
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Power Mechanics",
+  "slug": "mechanical-engineer",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Media Producer",
+  "summary": "Comes from Media Technology. Builds audio-visual production, broadcasting and digital editing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Media Technology",
+  "slug": "media-producer",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Medical Doctor",
+  "summary": "Comes from Biology. Builds life processes, ecology, cell biology and genetics.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Biology",
+  "slug": "medical-doctor",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist"
+  ]
+ },
+ {
+  "name": "Multimedia Designer",
+  "summary": "Comes from Fine Arts. Builds drawing, painting, sculpture, design and visual communication.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "multimedia-designer",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Museum Curator",
+  "summary": "Comes from History & Citizenship. Builds historical inquiry, research, civic awareness and leadership.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "museum-curator",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Music Producer",
+  "summary": "Guides the creation of recorded music from idea to finished track.",
+  "description": "Music producers work with artists to shape songs, arrange sound and oversee recording, mixing and mastering.",
+  "education_path": "After Senior School (Arts and Sports Science), study Music Production or learn through studios and mentorship.",
+  "work_environment": "Studios, record labels and freelance.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Music & Dance",
+  "slug": "music-producer",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Music Teacher",
+  "summary": "Teaches learners to sing, play instruments and understand music.",
+  "description": "Music teachers plan lessons, develop talent and guide learners and choirs to perform and appreciate music.",
+  "education_path": "After Senior School (Arts and Sports Science), study Music or Music Education and register to teach.",
+  "work_environment": "Schools, colleges, churches and private tuition.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Music & Dance",
+  "slug": "music-teacher",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Musician",
+  "summary": "Comes from Music & Dance. Builds performance, composition, choreography and stage presentation.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Music & Dance",
+  "slug": "musician",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Naval Engineer",
+  "summary": "Comes from Marine & Fisheries. Builds aquatic ecosystems, vessel operations and fish processing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Marine & Fisheries",
+  "slug": "naval-engineer",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Network Engineer",
+  "summary": "Builds and maintains the computer networks organisations rely on.",
+  "description": "Network engineers design, set up and troubleshoot the networks that connect computers, servers and the internet.",
+  "education_path": "After Senior School (STEM), study IT, Computer Science or networking and add certifications such as CCNA.",
+  "work_environment": "Telcos, banks, internet providers and IT departments.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Computer Studies",
+  "slug": "network-engineer",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Nurse",
+  "summary": "Cares for and supports patients through treatment and recovery.",
+  "description": "Nurses monitor patients, give medication, assist procedures and educate patients and families. They are the day-to-day backbone of patient care.",
+  "education_path": "After Senior School (STEM), pursue a diploma or degree in Nursing at a college or university, then register with the nursing council.",
+  "work_environment": "Hospitals, health centres, schools and community outreach programmes.",
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Biology",
+  "slug": "nurse",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist"
+  ]
+ },
+ {
+  "name": "Oceanographer",
+  "summary": "Comes from Marine & Fisheries. Builds aquatic ecosystems, vessel operations and fish processing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Marine & Fisheries",
+  "slug": "oceanographer",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Performing Artist",
+  "summary": "Entertains and moves audiences through music, dance or drama.",
+  "description": "Performing artists rehearse and perform, develop their craft and often build a personal brand. Discipline and creativity work hand in hand.",
+  "education_path": "After Senior School (Arts and Sports Science), study Music or Performing Arts, or train through studios, mentors and constant practice.",
+  "work_environment": "Stages, studios, events, film and online platforms.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Music & Dance",
+  "slug": "performing-artist",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Pharmacist",
+  "summary": "Prepares and dispenses medicines and advises on their safe use.",
+  "description": "Pharmacists dispense prescriptions, check for drug interactions and counsel patients on how to take medicines safely.",
+  "education_path": "After Senior School (STEM), study Pharmacy at university and register with the pharmacy board.",
+  "work_environment": "Pharmacies, hospitals, drug manufacturers and regulatory bodies.",
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Biology",
+  "slug": "pharmacist",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist"
+  ]
+ },
+ {
+  "name": "Photographer",
+  "summary": "Comes from Fine Arts. Builds drawing, painting, sculpture, design and visual communication.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Fine Arts",
+  "slug": "photographer",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Physical Education Teacher",
+  "summary": "Comes from Sports & Recreation. Builds physical fitness, teamwork, coaching and sports management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "physical-education-teacher",
+  "related": [
+   "coach",
+   "fitness-trainer",
+   "physiotherapist",
+   "professional-athlete",
+   "recreation-officer",
+   "sports-manager"
+  ]
+ },
+ {
+  "name": "Physicist",
+  "summary": "Comes from Physics. Builds forces, energy, motion, electricity and optics.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Physics",
+  "slug": "physicist",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist"
+  ]
+ },
+ {
+  "name": "Physiotherapist",
+  "summary": "Helps people move and recover from injury.",
+  "description": "Physiotherapists assess movement problems and use exercise and hands-on techniques to restore function and manage pain.",
+  "education_path": "After Senior School (Arts and Sports Science or STEM), study Physiotherapy at university and register to practise.",
+  "work_environment": "Hospitals, sports clubs, rehabilitation centres and private clinics.",
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "physiotherapist",
+  "related": [
+   "coach",
+   "fitness-trainer",
+   "physical-education-teacher",
+   "professional-athlete",
+   "recreation-officer",
+   "sports-manager"
+  ]
+ },
+ {
+  "name": "Pilot",
+  "summary": "Comes from Aviation. Builds flight principles, navigation and air traffic systems.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Aviation",
+  "slug": "pilot",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Plumber",
+  "summary": "Installs and repairs water, drainage and gas systems.",
+  "description": "Plumbers fit and fix pipes, taps, toilets, tanks and drainage so water and waste flow safely. The trade is practical and hands-on, needs careful problem solving, and is always needed in homes and buildings.",
+  "education_path": "After Senior School, take a plumbing course at a TVET college and gain on-the-job experience through apprenticeship. Certification opens the way to contracting.",
+  "work_environment": "In homes, buildings and on construction sites, indoors and outdoors, sometimes in tight spaces.",
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Building & Construction",
+  "slug": "plumber",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Police Officer",
+  "summary": "Keeps people safe, prevents crime and enforces the law.",
+  "description": "Police officers patrol communities, respond to incidents, investigate crime and give evidence in court. The work needs sound judgement, physical fitness, honesty and the ability to stay calm and deal fairly with people.",
+  "education_path": "After Senior School, apply to the National Police Service and complete training at a police training college. Further study in criminology, law or forensic science opens specialised and senior roles.",
+  "work_environment": "Police stations, patrols, traffic duty, investigation units and community policing, often in shifts.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "police-officer",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Policy Analyst",
+  "summary": "Comes from History & Citizenship. Builds historical inquiry, research, civic awareness and leadership.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "policy-analyst",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Prison Officer",
+  "summary": "Keeps prisons safe and helps offenders rehabilitate.",
+  "description": "Prison (correctional) officers supervise people in custody, keep order and safety, and support the education, work and rehabilitation programmes that help offenders return to society. It needs firmness, fairness, patience and good communication.",
+  "education_path": "After Senior School, join the Kenya Prisons Service through recruitment and training. Further study in criminology, social work or counselling supports specialised and senior roles.",
+  "work_environment": "In correctional facilities, on shifts, working closely with inmates and colleagues.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "prison-officer",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Procurement Officer",
+  "summary": "Comes from Business Studies. Builds entrepreneurship, financial literacy, marketing and management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "procurement-officer",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Professional Athlete",
+  "summary": "Comes from Sports & Recreation. Builds physical fitness, teamwork, coaching and sports management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "professional-athlete",
+  "related": [
+   "coach",
+   "fitness-trainer",
+   "physical-education-teacher",
+   "physiotherapist",
+   "recreation-officer",
+   "sports-manager"
+  ]
+ },
+ {
+  "name": "Public Administrator",
+  "summary": "Runs public offices and delivers government services to citizens.",
+  "description": "Public administrators plan, organise and manage government departments so services reach the public efficiently.",
+  "education_path": "After Senior School (Social Sciences), study Public Administration, Governance or Management.",
+  "work_environment": "National and county government and public agencies.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "public-administrator",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Publisher",
+  "summary": "Comes from Literature in English. Builds literary analysis, creativity, interpretation and writing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": "Literature in English",
+  "slug": "publisher",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent"
+  ]
+ },
+ {
+  "name": "Quantity Surveyor",
+  "summary": "Comes from Building & Construction. Builds structural design, materials and site management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Building & Construction",
+  "slug": "quantity-surveyor",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Real Estate Agent",
+  "summary": "Helps people buy, sell and rent property.",
+  "description": "Real estate agents connect buyers, sellers, landlords and tenants, show properties, negotiate deals and handle the paperwork. It rewards good people skills, honesty, local knowledge and drive.",
+  "education_path": "After Senior School, study real estate, land economics, business or marketing, and register with the relevant professional body. Many start as sales agents and grow from there.",
+  "work_environment": "On the move between properties, in offices and meeting clients.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Business Studies",
+  "slug": "real-estate-agent",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Recreation Officer",
+  "summary": "Comes from Sports & Recreation. Builds physical fitness, teamwork, coaching and sports management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "recreation-officer",
+  "related": [
+   "coach",
+   "fitness-trainer",
+   "physical-education-teacher",
+   "physiotherapist",
+   "professional-athlete",
+   "sports-manager"
+  ]
+ },
+ {
+  "name": "Research Scientist",
+  "summary": "Investigates questions to expand knowledge and solve problems.",
+  "description": "Research scientists design experiments, gather evidence and publish findings that advance fields from medicine to agriculture and the environment.",
+  "education_path": "After Senior School (STEM), study a science degree, then postgraduate research in your area of interest.",
+  "work_environment": "Universities, research institutes, laboratories and industry R&D teams.",
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": null,
+  "slug": "research-scientist",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist"
+  ]
+ },
+ {
+  "name": "Scriptwriter",
+  "summary": "Writes the stories and dialogue behind films, TV and plays.",
+  "description": "Scriptwriters create plots, characters and dialogue, turning ideas into scripts for screen and stage.",
+  "education_path": "After Senior School (Arts and Sports Science), study Scriptwriting, Film or Creative Writing.",
+  "work_environment": "Film and TV, theatre and freelance.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Theatre & Film",
+  "slug": "scriptwriter",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Sign Language Interpreter",
+  "summary": "Comes from Sign Language. Builds visual communication, interpretation and inclusion.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": "Sign Language",
+  "slug": "sign-language-interpreter",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent"
+  ]
+ },
+ {
+  "name": "Social Worker",
+  "summary": "Comes from Christian Religious Education. Builds ethical reasoning, leadership, counselling and community service.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Christian Religious Education",
+  "slug": "social-worker",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Software Developer",
+  "summary": "Designs and builds the apps, websites and systems we use daily.",
+  "description": "Software developers write and test code, solve problems and turn ideas into working digital products. Creativity and logical thinking matter as much as coding.",
+  "education_path": "After Senior School (STEM), study Computer Science, Software Engineering or IT at university or TVET, and keep building projects to grow your skills.",
+  "work_environment": "Tech companies, banks, startups and increasingly remote work from anywhere.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Computer Studies",
+  "slug": "software-developer",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Solar Energy Specialist",
+  "summary": "Comes from Electricity. Builds electrical systems, electronics and renewable energy.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Electricity",
+  "slug": "solar-energy-specialist",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Soldier (Defence Forces)",
+  "summary": "Serves and protects the country in the armed forces.",
+  "description": "Soldiers defend the country, keep peace and respond to emergencies and disasters. The work demands discipline, fitness, teamwork and courage, and offers training in many trades from engineering to medicine and communications.",
+  "education_path": "After Senior School, join the Kenya Defence Forces through recruitment and basic military training. Specialist and officer routes follow, and further study can lead to technical, medical or command roles.",
+  "work_environment": "In barracks, in the field and on operations - often away from home, in shifts and in demanding conditions.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "History & Citizenship",
+  "slug": "soldier",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Sound Engineer",
+  "summary": "Records, mixes and shapes sound for music, film and events.",
+  "description": "Sound engineers set up equipment, capture and balance audio, and produce clear, high-quality sound.",
+  "education_path": "After Senior School (Arts and Sports Science), study Sound Engineering or Music Technology and practise in studios.",
+  "work_environment": "Recording studios, concerts, radio, TV and events.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Music & Dance",
+  "slug": "sound-engineer",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Speechwriter",
+  "summary": "Comes from Literature in English. Builds literary analysis, creativity, interpretation and writing.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": "Literature in English",
+  "slug": "speechwriter",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent"
+  ]
+ },
+ {
+  "name": "Sports Manager",
+  "summary": "Runs the business and organisation side of sport.",
+  "description": "Sports managers organise teams, events and facilities, handle budgets and promote athletes and clubs.",
+  "education_path": "After Senior School (Arts and Sports Science), study Sports Management or Business.",
+  "work_environment": "Clubs, academies, federations and events.",
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "sports-manager",
+  "related": [
+   "coach",
+   "fitness-trainer",
+   "physical-education-teacher",
+   "physiotherapist",
+   "professional-athlete",
+   "recreation-officer"
+  ]
+ },
+ {
+  "name": "Sports Nutritionist",
+  "summary": "Comes from Sports & Recreation. Builds physical fitness, teamwork, coaching and sports management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "sports-nutritionist",
+  "related": [
+   "coach",
+   "fitness-trainer",
+   "physical-education-teacher",
+   "physiotherapist",
+   "professional-athlete",
+   "recreation-officer"
+  ]
+ },
+ {
+  "name": "Sports Psychologist",
+  "summary": "Comes from Sports & Recreation. Builds physical fitness, teamwork, coaching and sports management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "sports-psychologist",
+  "related": [
+   "coach",
+   "fitness-trainer",
+   "physical-education-teacher",
+   "physiotherapist",
+   "professional-athlete",
+   "recreation-officer"
+  ]
+ },
+ {
+  "name": "Sports Scientist",
+  "summary": "Comes from Sports & Recreation. Builds physical fitness, teamwork, coaching and sports management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Sports Science",
+  "subjects": [
+   "Sports & Recreation"
+  ],
+  "key_subject": "Sports & Recreation",
+  "slug": "sports-scientist",
+  "related": [
+   "coach",
+   "fitness-trainer",
+   "physical-education-teacher",
+   "physiotherapist",
+   "professional-athlete",
+   "recreation-officer"
+  ]
+ },
+ {
+  "name": "Tailor",
+  "summary": "Makes and mends clothes to fit and to order.",
+  "description": "Tailors and dressmakers measure, cut and sew clothes, alter garments and create designs to order. The work rewards a good eye, neat hands and creativity, and can grow into a fashion business.",
+  "education_path": "After Senior School, take a tailoring, dressmaking or fashion and design course at a TVET college, or learn through apprenticeship with an experienced tailor.",
+  "work_environment": "In workshops, tailoring shops and at home, working with fabric and sewing machines.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Home Science",
+  "slug": "tailor",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Teacher",
+  "summary": "Helps learners grow their knowledge, skills and character.",
+  "description": "Teachers plan lessons, explain ideas, assess progress and mentor learners. Patience, communication and a love of a subject go a long way.",
+  "education_path": "After Senior School (Social Sciences), study Education at university or a teacher-training college and register with the teaching council.",
+  "work_environment": "Schools, colleges and increasingly online and community learning settings.",
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": null,
+  "slug": "teacher",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Theatre Artist",
+  "summary": "Comes from Theatre & Film. Builds acting, scriptwriting, directing and film production.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Theatre & Film",
+  "slug": "theatre-artist",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Tourism Guide",
+  "summary": "A career in the Languages & Literature track.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": null,
+  "slug": "tourism-guide",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent"
+  ]
+ },
+ {
+  "name": "Translator",
+  "summary": "Converts spoken or written content from one language to another.",
+  "description": "Translators and interpreters carry meaning accurately between languages, helping people understand one another.",
+  "education_path": "After Senior School (Social Sciences), study Languages, Linguistics or Translation.",
+  "work_environment": "Media, government, courts, NGOs and freelance.",
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": null,
+  "slug": "translator",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent"
+  ]
+ },
+ {
+  "name": "Urban Planner",
+  "summary": "Comes from Geography. Builds map reading, spatial analysis, field research and data interpretation.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "Social Sciences",
+  "track": "Humanities & Business Studies",
+  "subjects": [
+   "Business Studies",
+   "Christian Religious Education",
+   "Geography",
+   "Hindu Religious Education",
+   "History & Citizenship",
+   "Islamic Religious Education"
+  ],
+  "key_subject": "Geography",
+  "slug": "urban-planner",
+  "related": [
+   "accountant",
+   "archivist",
+   "bank-manager",
+   "banker",
+   "business-consultant",
+   "chaplain"
+  ]
+ },
+ {
+  "name": "Veterinarian",
+  "summary": "Comes from Biology. Builds life processes, ecology, cell biology and genetics.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Pure Sciences",
+  "subjects": [
+   "Biology",
+   "Chemistry",
+   "General Science",
+   "Physics"
+  ],
+  "key_subject": "Biology",
+  "slug": "veterinarian",
+  "related": [
+   "biochemist",
+   "biotechnologist",
+   "chemist",
+   "clinical-officer",
+   "environmental-scientist",
+   "food-scientist"
+  ]
+ },
+ {
+  "name": "Voice Coach",
+  "summary": "Trains singers and speakers to use their voice well.",
+  "description": "Voice coaches develop vocal technique, breathing and confidence for performers, presenters and public speakers.",
+  "education_path": "After Senior School (Arts and Sports Science), study Music or Performing Arts and specialise in voice.",
+  "work_environment": "Studios, schools, theatres and private coaching.",
+  "pathway": "Arts and Sports Science",
+  "track": "Arts",
+  "subjects": [
+   "Fine Arts",
+   "Music & Dance",
+   "Theatre & Film"
+  ],
+  "key_subject": "Music & Dance",
+  "slug": "voice-coach",
+  "related": [
+   "actor",
+   "animator",
+   "art-teacher",
+   "artist",
+   "choreographer",
+   "curator"
+  ]
+ },
+ {
+  "name": "Waiter",
+  "summary": "Serves guests food and drinks in restaurants and hotels.",
+  "description": "Waiters and waitresses welcome guests, take orders, serve food and drinks and make sure every guest leaves happy. The work rewards a friendly manner, a sharp memory, teamwork and grace under pressure, and it is many people's first step into the hospitality industry.",
+  "education_path": "After Senior School, take a food and beverage service or hospitality course at a TVET college or hotel school, or start on the job and train up. Experience and short courses lead to supervisor, head waiter and restaurant management roles.",
+  "work_environment": "In restaurants, hotels, clubs and at events, on shifts including evenings and weekends, on your feet and with people all day.",
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Home Science",
+  "slug": "waiter",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Web Developer",
+  "summary": "Comes from Computer Studies. Builds programming, systems thinking and data management.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Applied Sciences",
+  "subjects": [
+   "Agriculture",
+   "Computer Studies",
+   "Home Science"
+  ],
+  "key_subject": "Computer Studies",
+  "slug": "web-developer",
+  "related": [
+   "agricultural-extension-officer",
+   "agronomist",
+   "app-developer",
+   "caterer",
+   "chef",
+   "cybersecurity-analyst"
+  ]
+ },
+ {
+  "name": "Welder",
+  "summary": "Comes from Metal Work. Builds fabrication, welding and machine tools.",
+  "description": null,
+  "education_path": null,
+  "work_environment": null,
+  "pathway": "STEM",
+  "track": "Technical Studies",
+  "subjects": [
+   "Aviation",
+   "Building & Construction",
+   "Electricity",
+   "Marine & Fisheries",
+   "Media Technology",
+   "Metal Work",
+   "Power Mechanics",
+   "Wood Work"
+  ],
+  "key_subject": "Metal Work",
+  "slug": "welder",
+  "related": [
+   "aerospace-engineer",
+   "air-traffic-controller",
+   "architect",
+   "automotive-technician",
+   "aviation-technician",
+   "carpenter"
+  ]
+ },
+ {
+  "name": "Writer",
+  "summary": "Creates written content that informs, tells stories or persuades.",
+  "description": "Writers research and craft articles, books, scripts and copy, shaping ideas into clear and engaging words.",
+  "education_path": "After Senior School (Social Sciences), study Literature, Journalism or Communication and write constantly.",
+  "work_environment": "Publishing, media, advertising and freelance.",
+  "pathway": "Social Sciences",
+  "track": "Languages & Literature",
+  "subjects": [
+   "Arabic",
+   "Fasihi ya Kiswahili",
+   "French",
+   "German",
+   "Indigenous Language",
+   "Literature in English",
+   "Mandarin Chinese",
+   "Sign Language"
+  ],
+  "key_subject": "Literature in English",
+  "slug": "writer",
+  "related": [
+   "author",
+   "communication-officer",
+   "content-creator",
+   "copywriter",
+   "editor",
+   "foreign-correspondent"
+  ]
+ }
+]

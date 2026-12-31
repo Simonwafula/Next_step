@@ -1,0 +1,1169 @@
+{
+ "pathways": [
+  {
+   "id": 1,
+   "name": "STEM",
+   "description": "Science, Technology, Engineering and Mathematics.",
+   "tracks": [
+    {
+     "name": "Pure Sciences",
+     "subjects": [
+      "Biology",
+      "Chemistry",
+      "General Science",
+      "Physics"
+     ],
+     "careers": [
+      {
+       "name": "Nurse",
+       "slug": "nurse"
+      },
+      {
+       "name": "Pharmacist",
+       "slug": "pharmacist"
+      },
+      {
+       "name": "Clinical Officer",
+       "slug": "clinical-officer"
+      },
+      {
+       "name": "Research Scientist",
+       "slug": "research-scientist"
+      },
+      {
+       "name": "Chemist",
+       "slug": "chemist"
+      },
+      {
+       "name": "Biotechnologist",
+       "slug": "biotechnologist"
+      },
+      {
+       "name": "Medical Doctor",
+       "slug": "medical-doctor"
+      },
+      {
+       "name": "Biochemist",
+       "slug": "biochemist"
+      },
+      {
+       "name": "Physicist",
+       "slug": "physicist"
+      },
+      {
+       "name": "Environmental Scientist",
+       "slug": "environmental-scientist"
+      },
+      {
+       "name": "Food Scientist",
+       "slug": "food-scientist"
+      },
+      {
+       "name": "Veterinarian",
+       "slug": "veterinarian"
+      },
+      {
+       "name": "Lab Technician",
+       "slug": "lab-technician"
+      }
+     ]
+    },
+    {
+     "name": "Technical Studies",
+     "subjects": [
+      "Aviation",
+      "Building & Construction",
+      "Electricity",
+      "Marine & Fisheries",
+      "Media Technology",
+      "Metal Work",
+      "Power Mechanics",
+      "Wood Work"
+     ],
+     "careers": [
+      {
+       "name": "Mechanical Engineer",
+       "slug": "mechanical-engineer"
+      },
+      {
+       "name": "Electrician",
+       "slug": "electrician"
+      },
+      {
+       "name": "Civil Engineer",
+       "slug": "civil-engineer"
+      },
+      {
+       "name": "Pilot",
+       "slug": "pilot"
+      },
+      {
+       "name": "Aerospace Engineer",
+       "slug": "aerospace-engineer"
+      },
+      {
+       "name": "Air Traffic Controller",
+       "slug": "air-traffic-controller"
+      },
+      {
+       "name": "Aviation Technician",
+       "slug": "aviation-technician"
+      },
+      {
+       "name": "Architect",
+       "slug": "architect"
+      },
+      {
+       "name": "Electrical Engineer",
+       "slug": "electrical-engineer"
+      },
+      {
+       "name": "Automotive Technician",
+       "slug": "automotive-technician"
+      },
+      {
+       "name": "Quantity Surveyor",
+       "slug": "quantity-surveyor"
+      },
+      {
+       "name": "Marine Biologist",
+       "slug": "marine-biologist"
+      },
+      {
+       "name": "Fisheries Officer",
+       "slug": "fisheries-officer"
+      },
+      {
+       "name": "Naval Engineer",
+       "slug": "naval-engineer"
+      },
+      {
+       "name": "Oceanographer",
+       "slug": "oceanographer"
+      },
+      {
+       "name": "Media Producer",
+       "slug": "media-producer"
+      },
+      {
+       "name": "Film Editor",
+       "slug": "film-editor"
+      },
+      {
+       "name": "Welder",
+       "slug": "welder"
+      },
+      {
+       "name": "Carpenter",
+       "slug": "carpenter"
+      },
+      {
+       "name": "Solar Energy Specialist",
+       "slug": "solar-energy-specialist"
+      },
+      {
+       "name": "Plumber",
+       "slug": "plumber"
+      },
+      {
+       "name": "Driver",
+       "slug": "driver"
+      }
+     ]
+    },
+    {
+     "name": "Applied Sciences",
+     "subjects": [
+      "Agriculture",
+      "Computer Studies",
+      "Home Science"
+     ],
+     "careers": [
+      {
+       "name": "Software Developer",
+       "slug": "software-developer"
+      },
+      {
+       "name": "Data Scientist",
+       "slug": "data-scientist"
+      },
+      {
+       "name": "Cybersecurity Analyst",
+       "slug": "cybersecurity-analyst"
+      },
+      {
+       "name": "Network Engineer",
+       "slug": "network-engineer"
+      },
+      {
+       "name": "Agronomist",
+       "slug": "agronomist"
+      },
+      {
+       "name": "Agricultural Extension Officer",
+       "slug": "agricultural-extension-officer"
+      },
+      {
+       "name": "Dietitian",
+       "slug": "dietitian"
+      },
+      {
+       "name": "Hotel Manager",
+       "slug": "hotel-manager"
+      },
+      {
+       "name": "Web Developer",
+       "slug": "web-developer"
+      },
+      {
+       "name": "App Developer",
+       "slug": "app-developer"
+      },
+      {
+       "name": "Chef",
+       "slug": "chef"
+      },
+      {
+       "name": "Tailor",
+       "slug": "tailor"
+      },
+      {
+       "name": "Hairdresser & Barber",
+       "slug": "hairdresser-barber"
+      },
+      {
+       "name": "Waiter",
+       "slug": "waiter"
+      },
+      {
+       "name": "Caterer",
+       "slug": "caterer"
+      },
+      {
+       "name": "Housekeeper",
+       "slug": "housekeeper"
+      }
+     ]
+    }
+   ],
+   "careers": [
+    {
+     "name": "Nurse",
+     "slug": "nurse"
+    },
+    {
+     "name": "Pharmacist",
+     "slug": "pharmacist"
+    },
+    {
+     "name": "Clinical Officer",
+     "slug": "clinical-officer"
+    },
+    {
+     "name": "Mechanical Engineer",
+     "slug": "mechanical-engineer"
+    },
+    {
+     "name": "Electrician",
+     "slug": "electrician"
+    },
+    {
+     "name": "Civil Engineer",
+     "slug": "civil-engineer"
+    },
+    {
+     "name": "Software Developer",
+     "slug": "software-developer"
+    },
+    {
+     "name": "Data Scientist",
+     "slug": "data-scientist"
+    },
+    {
+     "name": "Cybersecurity Analyst",
+     "slug": "cybersecurity-analyst"
+    },
+    {
+     "name": "Network Engineer",
+     "slug": "network-engineer"
+    },
+    {
+     "name": "Research Scientist",
+     "slug": "research-scientist"
+    },
+    {
+     "name": "Chemist",
+     "slug": "chemist"
+    },
+    {
+     "name": "Biotechnologist",
+     "slug": "biotechnologist"
+    },
+    {
+     "name": "Medical Doctor",
+     "slug": "medical-doctor"
+    },
+    {
+     "name": "Biochemist",
+     "slug": "biochemist"
+    },
+    {
+     "name": "Physicist",
+     "slug": "physicist"
+    },
+    {
+     "name": "Environmental Scientist",
+     "slug": "environmental-scientist"
+    },
+    {
+     "name": "Food Scientist",
+     "slug": "food-scientist"
+    },
+    {
+     "name": "Veterinarian",
+     "slug": "veterinarian"
+    },
+    {
+     "name": "Lab Technician",
+     "slug": "lab-technician"
+    },
+    {
+     "name": "Agronomist",
+     "slug": "agronomist"
+    },
+    {
+     "name": "Agricultural Extension Officer",
+     "slug": "agricultural-extension-officer"
+    },
+    {
+     "name": "Dietitian",
+     "slug": "dietitian"
+    },
+    {
+     "name": "Hotel Manager",
+     "slug": "hotel-manager"
+    },
+    {
+     "name": "Web Developer",
+     "slug": "web-developer"
+    },
+    {
+     "name": "App Developer",
+     "slug": "app-developer"
+    },
+    {
+     "name": "Pilot",
+     "slug": "pilot"
+    },
+    {
+     "name": "Aerospace Engineer",
+     "slug": "aerospace-engineer"
+    },
+    {
+     "name": "Air Traffic Controller",
+     "slug": "air-traffic-controller"
+    },
+    {
+     "name": "Aviation Technician",
+     "slug": "aviation-technician"
+    },
+    {
+     "name": "Architect",
+     "slug": "architect"
+    },
+    {
+     "name": "Electrical Engineer",
+     "slug": "electrical-engineer"
+    },
+    {
+     "name": "Automotive Technician",
+     "slug": "automotive-technician"
+    },
+    {
+     "name": "Quantity Surveyor",
+     "slug": "quantity-surveyor"
+    },
+    {
+     "name": "Marine Biologist",
+     "slug": "marine-biologist"
+    },
+    {
+     "name": "Fisheries Officer",
+     "slug": "fisheries-officer"
+    },
+    {
+     "name": "Naval Engineer",
+     "slug": "naval-engineer"
+    },
+    {
+     "name": "Oceanographer",
+     "slug": "oceanographer"
+    },
+    {
+     "name": "Media Producer",
+     "slug": "media-producer"
+    },
+    {
+     "name": "Film Editor",
+     "slug": "film-editor"
+    },
+    {
+     "name": "Welder",
+     "slug": "welder"
+    },
+    {
+     "name": "Carpenter",
+     "slug": "carpenter"
+    },
+    {
+     "name": "Solar Energy Specialist",
+     "slug": "solar-energy-specialist"
+    },
+    {
+     "name": "Chef",
+     "slug": "chef"
+    },
+    {
+     "name": "Plumber",
+     "slug": "plumber"
+    },
+    {
+     "name": "Tailor",
+     "slug": "tailor"
+    },
+    {
+     "name": "Hairdresser & Barber",
+     "slug": "hairdresser-barber"
+    },
+    {
+     "name": "Driver",
+     "slug": "driver"
+    },
+    {
+     "name": "Waiter",
+     "slug": "waiter"
+    },
+    {
+     "name": "Caterer",
+     "slug": "caterer"
+    },
+    {
+     "name": "Housekeeper",
+     "slug": "housekeeper"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "name": "Social Sciences",
+   "description": "Humanities, business and social studies.",
+   "tracks": [
+    {
+     "name": "Languages & Literature",
+     "subjects": [
+      "Arabic",
+      "Fasihi ya Kiswahili",
+      "French",
+      "German",
+      "Indigenous Language",
+      "Literature in English",
+      "Mandarin Chinese",
+      "Sign Language"
+     ],
+     "careers": [
+      {
+       "name": "Journalist",
+       "slug": "journalist"
+      },
+      {
+       "name": "Writer",
+       "slug": "writer"
+      },
+      {
+       "name": "Translator",
+       "slug": "translator"
+      },
+      {
+       "name": "Communication Officer",
+       "slug": "communication-officer"
+      },
+      {
+       "name": "Author",
+       "slug": "author"
+      },
+      {
+       "name": "Editor",
+       "slug": "editor"
+      },
+      {
+       "name": "Publisher",
+       "slug": "publisher"
+      },
+      {
+       "name": "Copywriter",
+       "slug": "copywriter"
+      },
+      {
+       "name": "Content Creator",
+       "slug": "content-creator"
+      },
+      {
+       "name": "Interpreter",
+       "slug": "interpreter"
+      },
+      {
+       "name": "Speechwriter",
+       "slug": "speechwriter"
+      },
+      {
+       "name": "Foreign Correspondent",
+       "slug": "foreign-correspondent"
+      },
+      {
+       "name": "Language Teacher",
+       "slug": "language-teacher"
+      },
+      {
+       "name": "Tourism Guide",
+       "slug": "tourism-guide"
+      },
+      {
+       "name": "Sign Language Interpreter",
+       "slug": "sign-language-interpreter"
+      }
+     ]
+    },
+    {
+     "name": "Humanities & Business Studies",
+     "subjects": [
+      "Business Studies",
+      "Christian Religious Education",
+      "Geography",
+      "Hindu Religious Education",
+      "History & Citizenship",
+      "Islamic Religious Education"
+     ],
+     "careers": [
+      {
+       "name": "Accountant",
+       "slug": "accountant"
+      },
+      {
+       "name": "Entrepreneur",
+       "slug": "entrepreneur"
+      },
+      {
+       "name": "Banker",
+       "slug": "banker"
+      },
+      {
+       "name": "Economist",
+       "slug": "economist"
+      },
+      {
+       "name": "Lawyer",
+       "slug": "lawyer"
+      },
+      {
+       "name": "Diplomat",
+       "slug": "diplomat"
+      },
+      {
+       "name": "Public Administrator",
+       "slug": "public-administrator"
+      },
+      {
+       "name": "Teacher",
+       "slug": "teacher"
+      },
+      {
+       "name": "Counsellor",
+       "slug": "counsellor"
+      },
+      {
+       "name": "Community Development Officer",
+       "slug": "community-development-officer"
+      },
+      {
+       "name": "Historian",
+       "slug": "historian"
+      },
+      {
+       "name": "Policy Analyst",
+       "slug": "policy-analyst"
+      },
+      {
+       "name": "Urban Planner",
+       "slug": "urban-planner"
+      },
+      {
+       "name": "Environmental Manager",
+       "slug": "environmental-manager"
+      },
+      {
+       "name": "GIS Analyst",
+       "slug": "gis-analyst"
+      },
+      {
+       "name": "Museum Curator",
+       "slug": "museum-curator"
+      },
+      {
+       "name": "Archivist",
+       "slug": "archivist"
+      },
+      {
+       "name": "Marketing Manager",
+       "slug": "marketing-manager"
+      },
+      {
+       "name": "Financial Analyst",
+       "slug": "financial-analyst"
+      },
+      {
+       "name": "Business Consultant",
+       "slug": "business-consultant"
+      },
+      {
+       "name": "Bank Manager",
+       "slug": "bank-manager"
+      },
+      {
+       "name": "Human Resource Officer",
+       "slug": "human-resource-officer"
+      },
+      {
+       "name": "Procurement Officer",
+       "slug": "procurement-officer"
+      },
+      {
+       "name": "Chaplain",
+       "slug": "chaplain"
+      },
+      {
+       "name": "Social Worker",
+       "slug": "social-worker"
+      },
+      {
+       "name": "Soldier (Defence Forces)",
+       "slug": "soldier"
+      },
+      {
+       "name": "Firefighter",
+       "slug": "firefighter"
+      },
+      {
+       "name": "Prison Officer",
+       "slug": "prison-officer"
+      },
+      {
+       "name": "Immigration Officer",
+       "slug": "immigration-officer"
+      },
+      {
+       "name": "Customs Officer",
+       "slug": "customs-officer"
+      },
+      {
+       "name": "Real Estate Agent",
+       "slug": "real-estate-agent"
+      },
+      {
+       "name": "Police Officer",
+       "slug": "police-officer"
+      }
+     ]
+    }
+   ],
+   "careers": [
+    {
+     "name": "Accountant",
+     "slug": "accountant"
+    },
+    {
+     "name": "Entrepreneur",
+     "slug": "entrepreneur"
+    },
+    {
+     "name": "Banker",
+     "slug": "banker"
+    },
+    {
+     "name": "Economist",
+     "slug": "economist"
+    },
+    {
+     "name": "Lawyer",
+     "slug": "lawyer"
+    },
+    {
+     "name": "Diplomat",
+     "slug": "diplomat"
+    },
+    {
+     "name": "Public Administrator",
+     "slug": "public-administrator"
+    },
+    {
+     "name": "Journalist",
+     "slug": "journalist"
+    },
+    {
+     "name": "Writer",
+     "slug": "writer"
+    },
+    {
+     "name": "Translator",
+     "slug": "translator"
+    },
+    {
+     "name": "Communication Officer",
+     "slug": "communication-officer"
+    },
+    {
+     "name": "Teacher",
+     "slug": "teacher"
+    },
+    {
+     "name": "Counsellor",
+     "slug": "counsellor"
+    },
+    {
+     "name": "Community Development Officer",
+     "slug": "community-development-officer"
+    },
+    {
+     "name": "Author",
+     "slug": "author"
+    },
+    {
+     "name": "Editor",
+     "slug": "editor"
+    },
+    {
+     "name": "Publisher",
+     "slug": "publisher"
+    },
+    {
+     "name": "Copywriter",
+     "slug": "copywriter"
+    },
+    {
+     "name": "Content Creator",
+     "slug": "content-creator"
+    },
+    {
+     "name": "Interpreter",
+     "slug": "interpreter"
+    },
+    {
+     "name": "Speechwriter",
+     "slug": "speechwriter"
+    },
+    {
+     "name": "Foreign Correspondent",
+     "slug": "foreign-correspondent"
+    },
+    {
+     "name": "Language Teacher",
+     "slug": "language-teacher"
+    },
+    {
+     "name": "Tourism Guide",
+     "slug": "tourism-guide"
+    },
+    {
+     "name": "Sign Language Interpreter",
+     "slug": "sign-language-interpreter"
+    },
+    {
+     "name": "Historian",
+     "slug": "historian"
+    },
+    {
+     "name": "Policy Analyst",
+     "slug": "policy-analyst"
+    },
+    {
+     "name": "Urban Planner",
+     "slug": "urban-planner"
+    },
+    {
+     "name": "Environmental Manager",
+     "slug": "environmental-manager"
+    },
+    {
+     "name": "GIS Analyst",
+     "slug": "gis-analyst"
+    },
+    {
+     "name": "Museum Curator",
+     "slug": "museum-curator"
+    },
+    {
+     "name": "Archivist",
+     "slug": "archivist"
+    },
+    {
+     "name": "Marketing Manager",
+     "slug": "marketing-manager"
+    },
+    {
+     "name": "Financial Analyst",
+     "slug": "financial-analyst"
+    },
+    {
+     "name": "Business Consultant",
+     "slug": "business-consultant"
+    },
+    {
+     "name": "Bank Manager",
+     "slug": "bank-manager"
+    },
+    {
+     "name": "Human Resource Officer",
+     "slug": "human-resource-officer"
+    },
+    {
+     "name": "Procurement Officer",
+     "slug": "procurement-officer"
+    },
+    {
+     "name": "Chaplain",
+     "slug": "chaplain"
+    },
+    {
+     "name": "Social Worker",
+     "slug": "social-worker"
+    },
+    {
+     "name": "Soldier (Defence Forces)",
+     "slug": "soldier"
+    },
+    {
+     "name": "Firefighter",
+     "slug": "firefighter"
+    },
+    {
+     "name": "Prison Officer",
+     "slug": "prison-officer"
+    },
+    {
+     "name": "Immigration Officer",
+     "slug": "immigration-officer"
+    },
+    {
+     "name": "Customs Officer",
+     "slug": "customs-officer"
+    },
+    {
+     "name": "Real Estate Agent",
+     "slug": "real-estate-agent"
+    },
+    {
+     "name": "Police Officer",
+     "slug": "police-officer"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "name": "Arts and Sports Science",
+   "description": "Creative arts, performing arts and sports.",
+   "tracks": [
+    {
+     "name": "Arts",
+     "subjects": [
+      "Fine Arts",
+      "Music & Dance",
+      "Theatre & Film"
+     ],
+     "careers": [
+      {
+       "name": "Performing Artist",
+       "slug": "performing-artist"
+      },
+      {
+       "name": "Music Teacher",
+       "slug": "music-teacher"
+      },
+      {
+       "name": "Sound Engineer",
+       "slug": "sound-engineer"
+      },
+      {
+       "name": "Music Producer",
+       "slug": "music-producer"
+      },
+      {
+       "name": "Voice Coach",
+       "slug": "voice-coach"
+      },
+      {
+       "name": "Graphic Designer",
+       "slug": "graphic-designer"
+      },
+      {
+       "name": "Illustrator",
+       "slug": "illustrator"
+      },
+      {
+       "name": "Animator",
+       "slug": "animator"
+      },
+      {
+       "name": "Interior Designer",
+       "slug": "interior-designer"
+      },
+      {
+       "name": "Actor",
+       "slug": "actor"
+      },
+      {
+       "name": "Film Producer",
+       "slug": "film-producer"
+      },
+      {
+       "name": "Scriptwriter",
+       "slug": "scriptwriter"
+      },
+      {
+       "name": "Artist",
+       "slug": "artist"
+      },
+      {
+       "name": "Musician",
+       "slug": "musician"
+      },
+      {
+       "name": "Film Director",
+       "slug": "film-director"
+      },
+      {
+       "name": "Theatre Artist",
+       "slug": "theatre-artist"
+      },
+      {
+       "name": "Choreographer",
+       "slug": "choreographer"
+      },
+      {
+       "name": "Fashion Designer",
+       "slug": "fashion-designer"
+      },
+      {
+       "name": "Art Teacher",
+       "slug": "art-teacher"
+      },
+      {
+       "name": "Curator",
+       "slug": "curator"
+      },
+      {
+       "name": "Photographer",
+       "slug": "photographer"
+      },
+      {
+       "name": "Multimedia Designer",
+       "slug": "multimedia-designer"
+      }
+     ]
+    },
+    {
+     "name": "Sports Science",
+     "subjects": [
+      "Sports & Recreation"
+     ],
+     "careers": [
+      {
+       "name": "Sports Manager",
+       "slug": "sports-manager"
+      },
+      {
+       "name": "Coach",
+       "slug": "coach"
+      },
+      {
+       "name": "Physiotherapist",
+       "slug": "physiotherapist"
+      },
+      {
+       "name": "Fitness Trainer",
+       "slug": "fitness-trainer"
+      },
+      {
+       "name": "Professional Athlete",
+       "slug": "professional-athlete"
+      },
+      {
+       "name": "Recreation Officer",
+       "slug": "recreation-officer"
+      },
+      {
+       "name": "Physical Education Teacher",
+       "slug": "physical-education-teacher"
+      },
+      {
+       "name": "Sports Scientist",
+       "slug": "sports-scientist"
+      },
+      {
+       "name": "Sports Nutritionist",
+       "slug": "sports-nutritionist"
+      },
+      {
+       "name": "Sports Psychologist",
+       "slug": "sports-psychologist"
+      }
+     ]
+    }
+   ],
+   "careers": [
+    {
+     "name": "Performing Artist",
+     "slug": "performing-artist"
+    },
+    {
+     "name": "Music Teacher",
+     "slug": "music-teacher"
+    },
+    {
+     "name": "Sound Engineer",
+     "slug": "sound-engineer"
+    },
+    {
+     "name": "Music Producer",
+     "slug": "music-producer"
+    },
+    {
+     "name": "Voice Coach",
+     "slug": "voice-coach"
+    },
+    {
+     "name": "Graphic Designer",
+     "slug": "graphic-designer"
+    },
+    {
+     "name": "Illustrator",
+     "slug": "illustrator"
+    },
+    {
+     "name": "Animator",
+     "slug": "animator"
+    },
+    {
+     "name": "Interior Designer",
+     "slug": "interior-designer"
+    },
+    {
+     "name": "Actor",
+     "slug": "actor"
+    },
+    {
+     "name": "Film Producer",
+     "slug": "film-producer"
+    },
+    {
+     "name": "Scriptwriter",
+     "slug": "scriptwriter"
+    },
+    {
+     "name": "Sports Manager",
+     "slug": "sports-manager"
+    },
+    {
+     "name": "Coach",
+     "slug": "coach"
+    },
+    {
+     "name": "Physiotherapist",
+     "slug": "physiotherapist"
+    },
+    {
+     "name": "Fitness Trainer",
+     "slug": "fitness-trainer"
+    },
+    {
+     "name": "Artist",
+     "slug": "artist"
+    },
+    {
+     "name": "Musician",
+     "slug": "musician"
+    },
+    {
+     "name": "Film Director",
+     "slug": "film-director"
+    },
+    {
+     "name": "Theatre Artist",
+     "slug": "theatre-artist"
+    },
+    {
+     "name": "Choreographer",
+     "slug": "choreographer"
+    },
+    {
+     "name": "Fashion Designer",
+     "slug": "fashion-designer"
+    },
+    {
+     "name": "Art Teacher",
+     "slug": "art-teacher"
+    },
+    {
+     "name": "Curator",
+     "slug": "curator"
+    },
+    {
+     "name": "Photographer",
+     "slug": "photographer"
+    },
+    {
+     "name": "Multimedia Designer",
+     "slug": "multimedia-designer"
+    },
+    {
+     "name": "Professional Athlete",
+     "slug": "professional-athlete"
+    },
+    {
+     "name": "Recreation Officer",
+     "slug": "recreation-officer"
+    },
+    {
+     "name": "Physical Education Teacher",
+     "slug": "physical-education-teacher"
+    },
+    {
+     "name": "Sports Scientist",
+     "slug": "sports-scientist"
+    },
+    {
+     "name": "Sports Nutritionist",
+     "slug": "sports-nutritionist"
+    },
+    {
+     "name": "Sports Psychologist",
+     "slug": "sports-psychologist"
+    }
+   ]
+  }
+ ],
+ "rules": {
+  "total": 7,
+  "compulsory_count": 4,
+  "elective_count": 3,
+  "min_own": 2,
+  "compulsory": [
+   "English",
+   "Kiswahili",
+   "Mathematics",
+   "Community Service Learning"
+  ],
+  "offered_to_all": [
+   "Physical Education",
+   "ICT"
+  ]
+ }
+}
