@@ -1,5 +1,9 @@
 # Handoff
 
+## ML-EVAL-12 · 2026-12-31
+
+Branch `feat/ML-EVAL-12-quality-drift` (stacked on EXTRACT-05): read-only `quality-drift` comparison of two saved quality audits with per-source alerts, a sample minimum, recovery clearing and unavailable metrics listed. Nine tests added; full suite 984 passed with the same four known failures. Local commit pending push (SSH permission denied). Derives metrics only from the extraction audit; ambiguous skills and ranking quality are not measured. Next: ML-EVAL-13 or EXTRACT-03 when its dependencies land.
+
 ## EXTRACT-05 · 2026-12-30
 
 Branch `feat/EXTRACT-05-extraction-quality` now includes EXTRACT-04. The validator in `backend/app/services/extraction_quality.py` was rewritten from a non-compiling draft. `python -m cli quality-audit` is read-only and prints JSON. Twenty synthetic tests pass. The full suite has the same four known failures as before, with 975 passed. Not merged or pushed (the GitHub SSH key is still rejected, which also blocks EXTRACT-04). Not run against stored production rows. The fifth source is not identified locally. Next: push both branches once SSH works, replay the audit on a copy of production data, then wire the fixes into EXTRACT-01 and EXTRACT-02.
