@@ -1,5 +1,13 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## OPS-29 · 2026-12-31 · Verification and branch cleanup
+
+Closed MGT-00 through MGT-05 from one read-only PostgreSQL snapshot, OPS-27.1 from the journal and processing logs, and EXTRACT-02 from two saved adverts and listing fallbacks. Added the ADVIS-01 decision from its draft. The [register](PLAN.md) has 53 unique open items, split 8 / 35 / 10. See the [evidence and remaining boundaries](docs/ops-29-review.md).
+
+Integrated the ML-EVAL-12 offline drift comparison from `c633468` on top of `e4acf96`. Reconciled both handoff histories. Removed four already-merged GitHub extraction branches and 26 local names after ancestry checks. Kept clean worktrees detached at their original commits. Preserved worktrees with changes, stashes and the live checkout.
+
+Ruff lint and format passed on 343 backend files. The full isolated SQLite suite passed 1,042 tests with APP_ENV=dev and the site's SKILL_EXTRACTOR_MODE=patterns. The default hybrid run passed 1,036 and failed six extraction cases. A separate focused pattern run passed 50 tests. Checked register counts, local links, Pilot JSON, both vacancy replays, aggregate directory counts and staged whitespace. No deployment, schema changes or production data writes.
+
 ## EXTRACT-05 · 2026-12-30 · Extraction integration
 
 Integrated EXTRACT-01 and EXTRACT-02 at `72285a1` with EXTRACT-04 at `e2414b3` and EXTRACT-05 at `6d6c3ba`. Published both pending feature branches. Combined the overlapping reception aliases and kept database management under a single tag. Reconciled the register and both handoff histories. No changes to authentication or production data.
@@ -1998,3 +2006,11 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - Tests: `backend/tests/test_extraction_quality.py`, 20 synthetic tests covering the 3991 and 3990 stored failure modes, inline and "Selection Criteria" headings, a prose control that mentions "must" without a heading, HR, marketing and sales positive controls that pass without errors, preferred-criterion and experience checks, destination checks, per-source reporting for the four publisher domains in the local benchmark, read-only and deterministic output, and the CLI JSON and file output.
 - Full backend suite on the minimal dev venv: 975 passed, 20 skipped, 4 failed, 4 collection errors. Failures are the same four as before: three reproduce on clean `main` (alembic CLI, Twilio, spaCy NER) and `test_auth_cookies::test_registration_login_and_profile_edits` depends on another session's uncommitted `auth_service.py` edit.
 - Not established: the fifth vacancy source is not identified in local data (the NER benchmark covers myjobmag.co.ke, jobwebkenya.com, brightermonday.co.ke and runinga.com), so five-source coverage is incomplete. No replay against stored production rows or the API was run; the audit has not been run on real data. EXTRACT-01 and EXTRACT-02 fixes are not in this branch.
+
+## ML-EVAL-12 · 2026-12-31
+
+- Branch `feat/ML-EVAL-12-quality-drift` stacked on EXTRACT-05. New `backend/app/services/quality_drift.py` compares two saved `quality-audit` reports per source and alerts when a rate rises by more than the absolute threshold (default 0.10). Metrics: missing requirements, lost line breaks, boilerplate, publisher-only skills, unsupported skills, location and employer gaps, preferred criteria stored as required, and failure rate. Sources with fewer than 20 jobs in either report are not compared. Ambiguous skills and ranking quality are reported as unavailable because the audit does not measure them.
+- `python -m cli quality-drift --reference <json> --current <json>` is read-only, needs no database, and exits 1 on an alert. Documented in `docs/runbook.md`.
+- Tests: `backend/tests/test_quality_drift.py`, 9 synthetic tests: degraded source alerts on the right metrics while a healthy source does not, alert fields, no baseline and small samples never alert, recovery clears the alert, unavailable metrics reported, wrapper and bare summary accepted, deterministic output, CLI exit codes.
+- Targeted set (extraction quality and quality drift): 29 passed. Full backend suite on the minimal dev venv: 984 passed, 20 skipped, 4 failed, 4 collection errors. Same four known failures: three reproduce on clean `main` (alembic CLI, Twilio, spaCy NER) and `test_auth_cookies::test_registration_login_and_profile_edits` depends on another session's uncommitted `auth_service.py` edit. The run took about 48 minutes because one other suite ran at the same time.
+- Not done: live scheduling, alerts wired to a notification channel, and ambiguous-skill and ranking baselines remain open. Push pending (SSH permission denied).

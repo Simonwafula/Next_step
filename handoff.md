@@ -1,5 +1,15 @@
 # Handoff
 
+## OPS-29 · 2026-12-31
+
+[Review and evidence](docs/ops-29-review.md) · [Current register](PLAN.md). Closed MGT-00 through MGT-05, EXTRACT-02 and OPS-27.1. ADVIS-01 needs a reuse decision. The offline ML-EVAL-12 comparison is integrated. Scheduled alerts and the remaining baselines stay open.
+
+Ruff passed. All 1,042 SQLite tests passed with the configured pattern extractor. The optional hybrid mode failed six tests. Preserve the live T-209 and profile edits before any pull or rollout. Do not combine the alert and vector migrations without reconciling their shared parent. Review the ingestion timeout and the duplicate email risk after a database rollback in the local alert drafts. No live changes were made.
+
+## ML-EVAL-12 · 2026-12-31
+
+Branch `feat/ML-EVAL-12-quality-drift` (stacked on EXTRACT-05): read-only `quality-drift` comparison of two saved quality audits with per-source alerts, a sample minimum, recovery clearing and unavailable metrics listed. Nine tests added; full suite 984 passed with the same four known failures. Local commit pending push (SSH permission denied). Derives metrics only from the extraction audit; ambiguous skills and ranking quality are not measured. Next: ML-EVAL-13 or EXTRACT-03 when its dependencies land.
+
 ## EXTRACT-05 · 2026-12-30 · Extraction integration
 
 The extraction merge combines `72285a1` with `6d6c3ba`, which contains `e2414b3`. The earlier SSH push failures for EXTRACT-04 and EXTRACT-05 are resolved. The live checkout still has separate profile edits. Deployment and historical repairs remain separate. Verify additional publisher layouts, application destinations and the quality report on a copy before EXTRACT-03.

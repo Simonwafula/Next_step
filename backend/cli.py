@@ -50,6 +50,7 @@ from app.services.analytics import (  # noqa: E402
     run_drift_checks,
 )
 from app.services.extraction_quality import audit_database  # noqa: E402
+from app.services.quality_drift import compare_reports  # noqa: E402
 from app.services.pipeline_service import (  # noqa: E402
     PipelineOptions,
     run_incremental_pipeline,
@@ -245,6 +246,24 @@ def quality_audit_cmd(
         typer.echo(f"Wrote {out}")
     else:
         typer.echo(payload)
+
+
+@app.command("quality-drift")
+def quality_drift_cmd(
+    reference: Path = typer.Option(..., help="Reference quality-audit JSON"),
+    current: Path = typer.Option(..., help="Current quality-audit JSON"),
+    max_rise: float = typer.Option(0.10, help="Max absolute rise in a finding rate"),
+    min_total: int = typer.Option(20, help="Min jobs per source in each report"),
+):
+    """Compare two saved quality audits. Read-only; exits 1 when an alert fires."""
+    ref_report = json.loads(reference.read_text(encoding="utf-8"))
+    cur_report = json.loads(current.read_text(encoding="utf-8"))
+    result = compare_reports(
+        ref_report, cur_report, max_rise=max_rise, min_total=min_total
+    )
+    typer.echo(json.dumps(result, indent=2, sort_keys=True))
+    if result["status"] == "alert":
+        raise typer.Exit(code=1)
 
 
 BENCHMARK_DIR = Path(__file__).resolve().parent / "var" / "ner" / "ner-benchmark-v1"

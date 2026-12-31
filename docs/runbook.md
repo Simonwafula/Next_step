@@ -280,6 +280,10 @@ Output lives in `backend/var/ner/ner-benchmark-v1/` (gitignored, blocked by the 
 
 The summary reports pass rate, average score and finding counts per source. A post fails when it has an error-level finding, such as an empty requirements section with source evidence, a CV promotion, a publisher-only skill, or a missing location. Warnings and info items do not fail a post. Checks are deterministic and documented in `backend/app/services/extraction_quality.py`. The audit reports defects. It does not repair them, and any repair needs a separate reviewed change.
 
+### Quality drift (ML-EVAL-12)
+
+`python -m cli quality-drift --reference <old.json> --current <new.json>` compares two saved `quality-audit` reports. It is read-only and needs no database. It exits 1 when a source's rate rose by more than `--max-rise` (default 0.10, absolute) for missing requirements, lost line breaks, boilerplate, publisher-only skills, unsupported skills, location or employer gaps, preferred criteria stored as required, or the failure rate. Sources with fewer than `--min-total` jobs (default 20) in either report are not compared. Ambiguous skills and ranking quality are reported as unavailable, because the audit does not measure them. Use the same extractor configuration and comparable samples for both reports. Check `sources_compared` before interpreting a zero exit code. A source missing from the current file will not raise an alert. An alert clears when a comparable audit returns within the threshold.
+
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).
 - Database lock timeouts during batch writes.

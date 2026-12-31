@@ -1,0 +1,10 @@
+{
+  "id": "OPS-29",
+  "title": "Reconcile finished tasks and clean merged branches",
+  "branch": "feat/OPS-29-branch-cleanup",
+  "status": "done",
+  "register": "PLAN.md",
+  "evidence": "docs/ops-29-review.md",
+  "checks": "Ruff lint and format, 1042 SQLite tests passed in patterns mode, 50 focused tests passed, 6 failures in hybrid mode, read-only PostgreSQL reconciliation, two saved vacancy replays",
+  "remaining": []
+}

@@ -77,7 +77,7 @@ The reconciliation fixture has six postings, one confirmed merge, one pending du
 
 [Browser and API checks](https://github.com/Simonwafula/Next_step/actions/runs/50857525339) include [temporary desktop and mobile screenshots](https://github.com/Simonwafula/Next_step/actions/runs/50857525339/artifacts/17460714253) with a synthetic manager and one synthetic vacancy. Set `MANAGEMENT_PREVIEW_DIR` to a local output directory when running the browser check to regenerate these images.
 
-[SQLite preflight](https://github.com/Simonwafula/Next_step/actions/runs/50857314568) reconciled 100,000 synthetic records split evenly between active and inactive postings. The test uses narrow rows and a single company. Its runtime is not an estimate for production. No live counts have been collected.
+[SQLite preflight](https://github.com/Simonwafula/Next_step/actions/runs/50857314568) reconciled 100,000 synthetic records split evenly between active and inactive postings. The test uses narrow rows and a single company. Its runtime is not an estimate for production. See the [31 December PostgreSQL reconciliation](ops-29-review.md#management-directories) for application counts.
 
 ## Company directory · Sprint 2 (MGT-01)
 
