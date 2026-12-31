@@ -23,7 +23,7 @@ For the full feature-by-feature matrix, evidence, gaps, and operator verificatio
 
 ## Partial, backend-only, or not yet live
 
-- **Profile editing** is partial: the form covers name, role, experience, education, skills, primary location, goals, and LinkedIn URL; phone, certifications, salary expectations, and multiple-location UI remain. CV upload/import is available separately; LinkedIn import/sync is not.
+- **Profile editing** (TODO-F02, pending merge/deploy): the form covers name, phone, role, canonical experience level, education, skills, certifications, multiple preferred locations, expected salary, goals, LinkedIn URL (linkedin.com only), and portfolio URL, with grounded suggestions from active postings. CV upload/import is available separately; LinkedIn import/sync is not.
 - **In-app notifications** are stored and listed, but email/WhatsApp delivery and read-state UI are not implemented.
 - **Job alert delivery** is only a Celery task; production uses systemd timers with no Celery worker, so alerts do not currently send.
 - **WhatsApp** outbound helper exists for configured/admin use; inbound `/whatsapp/webhook` is not proxied publicly and is not TwiML-compatible.

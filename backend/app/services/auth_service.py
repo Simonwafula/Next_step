@@ -42,8 +42,8 @@ security = HTTPBearer(auto_error=False)
 
 
 def calculate_profile_completeness(user: User, profile: UserProfile) -> float:
-    """Calculate profile completeness percentage."""
-    total_fields = 10
+    """Calculate profile completeness percentage over 12 weighted-equally fields."""
+    total_fields = 12
     completed_fields = 0
 
     # Basic user info
@@ -69,8 +69,12 @@ def calculate_profile_completeness(user: User, profile: UserProfile) -> float:
         completed_fields += 1
     if profile.salary_expectations:
         completed_fields += 1
+    if profile.certifications:
+        completed_fields += 1
+    if profile.linkedin_url or profile.portfolio_url:
+        completed_fields += 1
 
-    return (completed_fields / total_fields) * 100
+    return round((completed_fields / total_fields) * 100, 1)
 
 
 class AuthService:

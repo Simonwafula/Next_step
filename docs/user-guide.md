@@ -44,16 +44,27 @@ The dashboard has five sections:
 ### Profile editing
 
 You can edit:
-- full name,
+- full name and phone number (Kenyan numbers such as `0712 345 678`; saved as `+254712345678`),
 - current or target role,
-- experience level (`entry`, `mid`, `senior`, `executive`),
+- experience level (`entry`, `junior`, `mid`, `senior`, `lead`, `executive`, `director`),
 - education,
 - top skills (comma separated; saved as weighted skill entries),
-- primary preferred location,
+- certifications (comma separated),
+- preferred locations (comma separated; up to 10),
+- expected monthly salary in KES, as a minimum and maximum (optional),
 - career goals,
-- LinkedIn profile **URL** (stored as text only).
+- LinkedIn URL (must be a `linkedin.com` link) and portfolio or website URL (any `https` address).
 
-Not currently in the profile form: phone number, portfolio URL, certifications, multiple locations, and salary expectations. There is **no LinkedIn import/sync** yet.
+If a value is not valid, the form shows the reason and nothing is saved. There is **no LinkedIn import/sync** yet.
+
+### Suggestions from current postings
+
+The **Profile** tab shows suggestions built from active job postings seen in the last 60 days:
+- roles hiring now, in-demand skills you have not listed, and where postings are,
+- how many new postings arrived this week and how many mention your role,
+- a posted salary band for your role, shown only when stored postings support it.
+
+Each suggestion shows how many postings it is based on, and small counts are marked "few". Click a chip to add it to your form. The CV import preview shows the same chips. These are counts from the job board, not predictions about your chances.
 
 ### CV upload and import
 

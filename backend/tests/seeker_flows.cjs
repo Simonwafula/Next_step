@@ -20,6 +20,7 @@ class Element {
     addEventListener(key, callback) { this[key] = callback; }
     setAttribute(key, value) { this[key] = value; }
     appendChild(child) { this.children.push(child); }
+    replaceChildren() { this.children = []; }
     closest() { return this; }
     querySelector(selector) {
         if (selector === 'button[type="submit"]') return this.button ??= new Element();
@@ -196,10 +197,18 @@ async function accounts() {
     check(edits.full_name === 'Updated Name' && edits.career_goals === '', 'name and clear changes');
     check(!('skills' in edits || 'preferred_locations' in edits), 'unrelated fields untouched');
     field('profileSkillsInput').value = 'Excel, SQL';
-    field('profileLocation').value = 'Nairobi';
+    field('profileLocations').value = 'Nairobi, Nakuru';
     await field('profileEditForm').submit(event);
     check(edits.skills.Excel === 0.95 && edits.skills.SQL === 0.7, 'skill ratings');
-    check(edits.preferred_locations.join() === 'Nairobi,Kisumu', 'additional locations');
+    check(edits.preferred_locations.join() === 'Nairobi,Nakuru', 'all preferred locations saved');
+    field('profileCertifications').value = 'Google Data Analytics, CPA Part 1';
+    field('profileSalaryMin').value = '90000';
+    field('profileSalaryMax').value = '120000';
+    field('profilePhone').value = '0712 345 678';
+    await field('profileEditForm').submit(event);
+    check(edits.certifications.join() === 'Google Data Analytics,CPA Part 1', 'certifications saved as a list');
+    check(edits.salary_expectations.min === '90000' && edits.salary_expectations.max === '120000', 'salary saved');
+    check(edits.phone === '0712 345 678', 'phone sent for server normalisation');
 }
 
 search().then(accounts).catch(error => { console.error(error); process.exitCode = 1; });

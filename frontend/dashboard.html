@@ -392,43 +392,80 @@
                                 <div class="form-field"><label class="field-label" for="profileFullName">Full name</label>
                                 <input type="text" id="profileFullName" required maxlength="255" autocomplete="name" placeholder="Your full name"></div>
 
+                                <div class="form-field"><label class="field-label" for="profilePhone">Phone number</label>
+                                <input type="tel" id="profilePhone" autocomplete="tel" maxlength="40" placeholder="e.g. 0712 345 678" aria-describedby="profilePhoneHint">
+                                <span class="panel-note" id="profilePhoneHint">Kenyan mobile numbers; saved as +254 format.</span></div>
+
                                 <div class="form-field"><label class="field-label" for="profileCurrentRole">Current or target role</label>
-                                <input type="text" id="profileCurrentRole" placeholder="e.g. Data Analyst"></div>
+                                <input type="text" id="profileCurrentRole" maxlength="255" placeholder="e.g. Data Analyst"></div>
 
                                 <div class="form-field"><label class="field-label" for="profileExperience">Experience level</label>
                                 <select id="profileExperience">
                                     <option value="">Select level</option>
                                     <option value="entry">Entry level</option>
+                                    <option value="junior">Junior</option>
                                     <option value="mid">Mid-level</option>
                                     <option value="senior">Senior</option>
+                                    <option value="lead">Lead</option>
                                     <option value="executive">Executive</option>
+                                    <option value="director">Director</option>
                                 </select></div>
 
                                 <div class="form-field"><label class="field-label" for="profileEducation">Education</label>
-                                <input type="text" id="profileEducation" placeholder="e.g. BSc Computer Science"></div>
+                                <input type="text" id="profileEducation" maxlength="5000" placeholder="e.g. BSc Computer Science"></div>
 
                                 <div class="form-field"><label class="field-label" for="profileSkillsInput">Top skills (comma separated)</label>
                                 <input type="text" id="profileSkillsInput" placeholder="e.g. Python, Excel, Communication"></div>
 
-                                <div class="form-field"><label class="field-label" for="profileLocation">Primary preferred location</label>
-                                <input type="text" id="profileLocation" list="profileLocationList" placeholder="e.g. Nairobi"></div>
-                                <datalist id="profileLocationList">
-                                    <option value="Nairobi"></option>
-                                    <option value="Mombasa"></option>
-                                    <option value="Kisumu"></option>
-                                    <option value="Nakuru"></option>
-                                    <option value="Remote"></option>
-                                    <option value="Global"></option>
-                                </datalist>
+                                <div class="form-field"><label class="field-label" for="profileCertifications">Certifications (comma separated)</label>
+                                <input type="text" id="profileCertifications" maxlength="2000" placeholder="e.g. Google Data Analytics, CPA Part 1"></div>
+
+                                <div class="form-field"><label class="field-label" for="profileLocations">Preferred locations (comma separated)</label>
+                                <input type="text" id="profileLocations" placeholder="e.g. Nairobi, Nakuru, Remote"></div>
+
+                                <fieldset class="form-field">
+                                    <legend class="field-label">Expected monthly salary (optional)</legend>
+                                    <select id="profileSalaryCurrency" aria-label="Salary currency"><option>KES</option><option>USD</option></select>
+                                    <div class="form-actions">
+                                        <input type="number" id="profileSalaryMin" min="0" step="1" inputmode="numeric" placeholder="Minimum" aria-label="Minimum expected salary">
+                                        <input type="number" id="profileSalaryMax" min="0" step="1" inputmode="numeric" placeholder="Maximum" aria-label="Maximum expected salary">
+                                    </div>
+                                </fieldset>
 
                                 <div class="form-field"><label class="field-label" for="profileCareerGoals">Career goals</label>
-                                <input type="text" id="profileCareerGoals" placeholder="e.g. Move into management in 2 years"></div>
+                                <input type="text" id="profileCareerGoals" maxlength="5000" placeholder="e.g. Move into management in 2 years"></div>
 
                                 <div class="form-field"><label class="field-label" for="profileLinkedin">LinkedIn URL</label>
-                                <input type="url" id="profileLinkedin" placeholder="https://linkedin.com/in/yourname"></div>
+                                <input type="text" id="profileLinkedin" inputmode="url" placeholder="https://linkedin.com/in/yourname"></div>
+
+                                <div class="form-field"><label class="field-label" for="profilePortfolio">Portfolio or website URL</label>
+                                <input type="text" id="profilePortfolio" inputmode="url" placeholder="https://yourportfolio.example"></div>
 
                                 <button class="solid-btn" type="submit" id="profileSaveBtn">Save profile</button>
                             </form>
+
+                            <h4>Suggestions from current postings</h4>
+                            <p class="panel-note" id="suggestSummary" role="status">Loading suggestions…</p>
+                            <div class="suggestion-group" data-suggest-group="roles">
+                                <p class="field-label">Roles hiring now</p>
+                                <div class="chips" id="suggestRoles"></div>
+                            </div>
+                            <div class="suggestion-group" data-suggest-group="skills">
+                                <p class="field-label">In-demand skills you have not listed</p>
+                                <div class="chips" id="suggestSkills"></div>
+                            </div>
+                            <div class="suggestion-group" data-suggest-group="locations">
+                                <p class="field-label">Where postings are</p>
+                                <div class="chips" id="suggestLocations"></div>
+                            </div>
+                            <div class="suggestion-group" data-suggest-group="opportunities">
+                                <p class="field-label">Opportunities</p>
+                                <div class="data-list" id="suggestOpportunities"></div>
+                            </div>
+                            <div class="suggestion-group" data-suggest-group="salary">
+                                <p class="field-label">Posted salary for your role</p>
+                                <div class="data-list" id="suggestSalary"></div>
+                            </div>
                         </div>
                     </article>
 
@@ -462,9 +499,12 @@
                                     <select id="cvExperience">
                                         <option value="">Select level</option>
                                         <option value="entry">Entry level</option>
+                                        <option value="junior">Junior</option>
                                         <option value="mid">Mid-level</option>
                                         <option value="senior">Senior</option>
+                                        <option value="lead">Lead</option>
                                         <option value="executive">Executive</option>
+                                        <option value="director">Director</option>
                                     </select></div>
 
                                     <div class="form-field"><label class="field-label" for="cvEducation">Education</label>
@@ -485,6 +525,9 @@
                                     <div class="form-field"><label class="field-label" for="cvPortfolio">Portfolio or website URL</label>
                                     <input type="url" id="cvPortfolio" placeholder="https://yourportfolio.example"></div>
                                 </form>
+                                <h4>Suggestions from current postings</h4>
+                                <p class="panel-note">Tap a suggestion to add it to the fields above.</p>
+                                <div class="chips" id="cvSuggestChips"></div>
                                 <h4>Evidence to add</h4>
                                 <p class="panel-note" id="cvEvidenceNote"></p>
                                 <div class="data-list" id="cvEvidenceList"></div>

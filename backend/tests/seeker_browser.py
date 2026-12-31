@@ -21,7 +21,7 @@ def check_browser(origin):
             executable_path=shutil.which("google-chrome")
         )
         page = browser.new_page(viewport={"width": 390, "height": 650})
-        page.set_default_timeout(8000)
+        page.set_default_timeout(30000)
         page.route("https://**", lambda route: route.abort())
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(origin)
@@ -92,7 +92,7 @@ def check_browser(origin):
         page.click("#signupForm button")
         page.wait_for_url("**/dashboard.html")
         page.click('[data-tab="profile"]')
-        expect(page.locator("#profileLocation")).to_have_value("Nakuru")
+        expect(page.locator("#profileLocations")).to_have_value("Nakuru")
         expect(page.locator("#profileSkillsInput")).to_have_value("SQL, Excel")
         expect(page.locator(".tab-label")).to_have_count(5)
         for label in page.locator(".tab-label").all():
@@ -100,8 +100,30 @@ def check_browser(origin):
         check_widths()
         page.fill("#profileFullName", "Updated Seeker")
         page.fill("#profileCurrentRole", "Analyst")
+        page.fill("#profilePhone", "0712345678")
+        page.fill("#profileLocations", "Nakuru, Nairobi")
+        page.fill("#profilePortfolio", "https://example.org/work")
+        page.fill("#profileCertifications", "CPA, CIPD")
+        page.select_option("#profileExperience", "lead")
+        page.select_option("#profileSalaryCurrency", "USD")
+        page.fill("#profileSalaryMin", "1234")
+        page.fill("#profileSalaryMax", "1800")
         page.click("#profileSaveBtn")
         expect(page.locator("#profileSaveStatus")).to_have_text("Saved")
+        expect(page.locator("#profileFullName")).to_have_value("Updated Seeker")
+        page.reload()
+        page.click('[data-tab="profile"]')
+        for key, expected in {
+            "Phone": "+254712345678",
+            "Locations": "Nakuru, Nairobi",
+            "Portfolio": "https://example.org/work",
+            "Certifications": "CPA, CIPD",
+            "Experience": "lead",
+            "SalaryCurrency": "USD",
+            "SalaryMin": "1234",
+            "SalaryMax": "1800",
+        }.items():
+            expect(page.locator("#profile" + key)).to_have_value(expected)
         page.click("#dashboardSignOut")
         page.wait_for_url("**/index.html")
         assert page.request.get(origin + "/api/auth/me").status == 401

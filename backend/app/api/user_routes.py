@@ -19,6 +19,7 @@ from ..services.matching_service import (
     matching_service,
 )
 from ..services.skills_gap_service import skills_gap_service
+from ..services.profile_suggestions import build_profile_suggestions
 from ..services.subscription_service import subscription_service
 from ..services.candidate_evidence_service import (
     add_evidence,
@@ -262,6 +263,20 @@ async def get_job_match(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to calculate job match",
         )
+
+
+@router.get("/profile-suggestions")
+async def get_profile_suggestions(
+    q: str | None = Query(None, max_length=80),
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Grounded role, skill, location, opportunity and salary suggestions.
+
+    Figures count active postings from the last 60 days and never include
+    personal data. ``q`` narrows the lists for form autocomplete.
+    """
+    return build_profile_suggestions(db, current_user.profile, query=q)
 
 
 @router.get("/market-fit")
