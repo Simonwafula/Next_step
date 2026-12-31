@@ -1,0 +1,797 @@
+{
+  "doc_id": "medical_officers_dental_pharmacists_2016",
+  "source_file": "/tmp/opencode/schemes/medical_officers_dental_pharmacists_scheme_2016.pdf",
+  "title": "Revised Scheme of Service for Medical Officers, Dental Officers and Pharmacists",
+  "issuer": "Ministry of Public Service, Youth and Gender Affairs (Directorate of Public Service Management), approved by the Public Service Commission",
+  "year": 2016,
+  "category": "scheme_of_service",
+  "page_count": 34,
+  "summary": "Revised Scheme of Service for Medical Officers, Dental Officers and Pharmacists, approved by the Public Service Commission and issued by the Directorate of Public Service Management (letter Ref. MPYG/DPSM/HRM/4/1/VOL.II(122), October 2016), effective 31 August 2016. It establishes the grading structure, conversion arrangements, recognized qualifications, and job and appointment specifications for one grade of Director of Medical Services (Job Group U) and seven grades each of Medical Officers, Dental Officers and Pharmacists at Job Groups M to T. The Medical Officers cadre has eight grades (M to U), while the Dental Officers and Pharmacists cadres each end at Job Group T in the appendices and job specifications. No salary scales are stated.",
+  "cadres": [
+    {
+      "name": "Medical Officers",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Medical Officer, Job Group 'M'",
+          "job_group_or_csg": "M",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor of Medicine and Bachelor of Surgery (M.B; Ch.B.) degree from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Successfully completed one (1) year internship from a recognized institution",
+            "Registration licence from the Medical Practitioners and Dentists Board",
+            "Certificate in computer application skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": "Medical Practitioners and Dentists Board (registration licence)",
+          "duties": [
+            "Diagnosing, caring and treating diseases",
+            "Performing medical and surgical procedures",
+            "Preparing and responding to emergencies and disasters",
+            "Participating in management of medicines, medical instruments and equipment",
+            "Providing health education; maintaining medical records, health information and data",
+            "Counselling patients and their relatives on diagnoses and bereavement",
+            "Teaching and coaching medical students, nursing students and clinical officer interns",
+            "Preparing requisite documents for registration"
+          ],
+          "progression_to": "Senior Medical Officer, Job Group 'N'",
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "I. MEDICAL OFFICER, JOB GROUP 'M' ... For appointment to this grade a candidate must have"
+          }
+        },
+        {
+          "grade": "Senior Medical Officer, Job Group 'N'",
+          "job_group_or_csg": "N",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as Medical Officer for a minimum period of one (1) year",
+            "Bachelor of Medicine and Bachelor of Surgery (M.B.Ch.B) degree from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Registration Certificate by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "1 year as Medical Officer",
+          "professional_body": "Medical Practitioners and Dentists Board (registration certificate and valid practising licence)",
+          "duties": [
+            "Undertaking First-on-Call duties including clerking, investigating and managing patients",
+            "Conducting weekly clinic and theatre days",
+            "Undertaking medico-legal duties including filling of P.3 forms, court attendance and performing post mortems",
+            "Undertaking medical examinations and preparing medical reports",
+            "Responding to intern calls; training and supervising Medical Officers (Intern) and other students",
+            "Carrying out outreach services",
+            "Ensuring data and information is collected, transmitted and utilized to benefit the customer and service provider"
+          ],
+          "progression_to": "Assistant Director of Medical Services/Medical Specialist II, Job Group 'P'",
+          "salary": null,
+          "evidence": {
+            "page": 12,
+            "snippet": "II. SENIOR MEDICAL OFFICER, JOB GROUP N"
+          }
+        },
+        {
+          "grade": "Assistant Director of Medical Services/Medical Specialist II, Job Group 'P'",
+          "job_group_or_csg": "P",
+          "rank": 3,
+          "entry_requirements": [
+            "Served as Senior Medical Officer for a minimum period of three (3) years",
+            "Bachelor of Medicine and Bachelor of Surgery (M.B.Ch.B) degree from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Registration Certificate by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Senior Medical Officer",
+          "professional_body": "Medical Practitioners and Dentists Board (registration certificate and valid practising licence)",
+          "duties": [
+            "Reviewing patients and instructing in writing all the recommendations",
+            "Undertaking First-on-Call duties including clerking, investigating and managing patients",
+            "Conducting weekly clinic and theatre days",
+            "Managing health facilities at various tiers in communities",
+            "Responding to intern calls; training, supervising and mentoring Medical Officers (Intern) and other students",
+            "Undertaking medico-legal duties including P.3 forms, court attendance and performing post mortems",
+            "Undertaking medical examinations and preparing Medical Board Proceedings",
+            "Carrying out community diagnosis, care and treatment",
+            "Ensuring data and information is collected, transmitted and utilized",
+            "Conducting disease surveillance, prevention and control",
+            "Carrying out health education and promotion; preparing medical reports"
+          ],
+          "progression_to": "Senior Assistant Director of Medical Services/Medical Specialist I, Job Group 'Q'",
+          "salary": null,
+          "evidence": {
+            "page": 13,
+            "snippet": "II. ASSISTANT DIRECTOR OF MEDICAL SERVICES/MEDICAL SPECIALIST ... JOB GROUP 'P'"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director of Medical Services/Medical Specialist I, Job Group 'Q'",
+          "job_group_or_csg": "Q",
+          "rank": 4,
+          "entry_requirements": [
+            "Served as Assistant Director of Medical Services/Medical Specialist II for a minimum period of three (3) years",
+            "Bachelor of Medicine and Bachelor of Surgery (M.B.Ch.B) degree from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Masters degree in a recognized medical specialty (including Medicine, Anesthesia, Cardiothoracic Surgery, Dermatology, ENT, Otorhinolaryngology, Family Medicine, General Surgery, Geriatrics, Internal Medicine, Microbiology, Neurosurgery, Obstetrics and Gynaecology, Occupational Medicine, Ophthalmology, Orthopedic Surgery, Paediatrics and Child Health, Palliative Medicine, Pathology, Plastic and Reconstructive Surgery, Psychiatry, Public Health, Radiology, Health Systems Management, Health Economics, Health Informatics, Epidemiology, Global Health Policy, Public Health Microbiology and Emerging Infectious Diseases or Biostatistics) from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Certificate of Registration by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Assistant Director of Medical Services/Medical Specialist II",
+          "professional_body": "Medical Practitioners and Dentists Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Undertaking general diagnosis, care, treatment and rehabilitation of patients",
+            "Carrying out specialized clinical care and providing psycho-social interventions",
+            "Providing clinical services to patients",
+            "Training, consulting and performing surgeries in various health facilities",
+            "Carrying out forensic and medico-legal services",
+            "Coordinating disease surveillance, prevention and control",
+            "Coordinating health education and promotion",
+            "Implementing health projects and programmes",
+            "Maintaining up-to-date health information systems",
+            "Monitoring provision of health treatment and care",
+            "Undertaking health research and analyzing medical reports"
+          ],
+          "progression_to": "Deputy Director of Medical Services/Senior Medical Specialist, Job Group 'R'",
+          "salary": null,
+          "evidence": {
+            "page": 14,
+            "snippet": "IV. SENIOR ASSISTANT DIRECTOR OF MEDICAL SERVICES/MEDICAL SPECIALIST I, JOB GROUP Q"
+          }
+        },
+        {
+          "grade": "Deputy Director of Medical Services/Senior Medical Specialist, Job Group 'R'",
+          "job_group_or_csg": "R",
+          "rank": 5,
+          "entry_requirements": [
+            "Served as a Senior Assistant Director of Medical Services/Medical Specialist I for a minimum period of three (3) years",
+            "Bachelor of Medicine and Bachelor of Surgery (M.B.Ch.B) degree from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Masters degree in a recognized medical specialty from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Certificate of Registration by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Senior Assistant Director of Medical Services/Medical Specialist I",
+          "professional_body": "Medical Practitioners and Dentists Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Performing complex and advanced clinical patient management in area of specialization including Internal Medicine, Obstetrics and Gynecology, General Surgery, ENT Surgery, Ophthalmology, Psychiatry, Anesthesia, Pediatrics, Pathology, Radiology, Public Health or other specialties recognized by the Board",
+            "Coordinating training, coaching and mentoring of health personnel",
+            "Managing health stores including essential medicines and/or plant and equipment",
+            "Managing larger facilities/hospitals",
+            "Developing intervention activities or programs for the management of diseases and conditions",
+            "Developing medical Standard Operating Procedures (SOPs) and protocols",
+            "Developing training curricular and syllabi in collaboration with training institutions",
+            "Coordinating emergency response and clinical care",
+            "Coordinating health projects and programmes",
+            "Managing health information systems",
+            "Carrying out health surveys and research",
+            "Monitoring the provision of forensic and medico-legal services"
+          ],
+          "progression_to": "Senior Deputy Director of Medical Services II/Chief Medical Specialist, Job Group 'S'",
+          "salary": null,
+          "evidence": {
+            "page": 15,
+            "snippet": "V. DEPUTY DIRECTOR OF MEDICAL SERVICES/SENIOR MEDICAL SPECIALIST, JOB GROUP 'R'"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director of Medical Services II/Chief Medical Specialist, Job Group 'S'",
+          "job_group_or_csg": "S",
+          "rank": 6,
+          "entry_requirements": [
+            "Served as a Deputy Director of Medical Services/Senior Medical Specialist for a minimum period of three (3) years",
+            "Bachelor of Medicine and Bachelor of Surgery (M.B.Ch.B) degree from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Masters degree in a recognized medical specialty from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Registration Certificate by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown outstanding professional competence and administrative capability and initiative in the general organization and management of the health function (OCR text reads 'Pharmacy Function')"
+          ],
+          "experience": "3 years as Deputy Director of Medical Services/Senior Medical Specialist",
+          "professional_body": "Medical Practitioners and Dentists Board (registration certificate and valid practising licence)",
+          "duties": [
+            "Developing and coordinating implementation of health standards, guidelines and protocols",
+            "Undertaking specialized diagnosis, care, treatment and rehabilitation of patients",
+            "Assessing employees' fitness for continuation of work, age assessment and medical practice",
+            "Planning and managing national healthcare programs at the implementation level",
+            "Developing intervention activities or programs for training health staff in community health and health management",
+            "Promoting International Health Relations",
+            "Monitoring and evaluating health projects and programmes",
+            "Providing guidance, training and development of professional staff in clinical practice specialty",
+            "Coordinating outreach activities and services",
+            "Designing and undertaking research; coordinating health research",
+            "Analyzing, utilizing and disseminating research findings in planning activities to improve service delivery",
+            "Initiating development of an appropriate health information management system",
+            "Coordinating provision of quality health care and adherence to health standards",
+            "Providing specifications for procurement of health supplies and commodities",
+            "Coordinating training and development and performance management"
+          ],
+          "progression_to": "Senior Deputy Director of Medical Services I/Senior Chief Medical Specialist, Job Group 'T'",
+          "salary": null,
+          "evidence": {
+            "page": 16,
+            "snippet": "SENIOR DEPUTY DIRECTOR OF MEDICAL SERVICES ... CHIEF MEDICAL SPECIALIST, JOB GROUP 'S' ... served as a Deputy Director of Medical Services/Senior Medical Specialist for a minimum period of three (3) years"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director of Medical Services I/Senior Chief Medical Specialist, Job Group 'T'",
+          "job_group_or_csg": "T",
+          "rank": 7,
+          "entry_requirements": [
+            "Served as Senior Deputy Director of Medical Services I/Chief Medical Specialist for a minimum period of three (3) years",
+            "Bachelor of Medicine and Bachelor of Surgery (M.B.Ch.B) degree from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Masters degree in a recognized medical specialty from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Registration Certificate by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Reflected in work performance and results; demonstrated a clear understanding of National development policies, goals and objectives and ability to integrate them into the Medical Officers' function"
+          ],
+          "experience": "3 years as Senior Deputy Director of Medical Services I/Chief Medical Specialist",
+          "professional_body": "Medical Practitioners and Dentists Board (registration certificate and valid practising licence)",
+          "duties": [
+            "Formulating and reviewing health policies, strategies, guidelines and protocols",
+            "Overseeing provision of promotive, preventive, curative and rehabilitative health services",
+            "Providing subspecialized services to patients",
+            "Planning and managing national healthcare programs",
+            "Initiating and managing healthcare projects and programs",
+            "Developing intervention activities and programs for training health professionals in community health and health management",
+            "Initiating and coordinating operational and clinical research and facilitating implementation of research findings",
+            "Coordinating and providing specifications for procurement of health commodities",
+            "Ensuring adherence to health standards and guidelines",
+            "Facilitating training and development of medical and health staff",
+            "Mobilizing resources and promoting partnerships and collaborations with government agencies and development partners",
+            "Monitoring and evaluating provision of health services at all levels",
+            "Preparing planning and budgeting for the Department"
+          ],
+          "progression_to": "Director of Medical Services/Senior, Job Group 'U'",
+          "salary": null,
+          "evidence": {
+            "page": 17,
+            "snippet": "SENIOR DEPUTY DIRECTOR OF MEDICAL SERVICES I/SENIOR CHIEF MEDICAL SPECIALIST, JOB GROUP T"
+          }
+        },
+        {
+          "grade": "Director of Medical Services/Senior, Job Group 'U'",
+          "job_group_or_csg": "U",
+          "rank": 8,
+          "entry_requirements": [
+            "Served in the grade of Senior Deputy Director of Medical/Dental/Pharmaceutical Services or Chief Medical Specialist/Chief Dental Specialist/Chief Pharmaceutical Specialist I or any other health related field for a minimum period of three (3) years",
+            "Bachelors Degree in any Health field from an institution recognized by a relevant Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Registration Certificate by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in a related sub-specialty in a clinical or management field",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated a clear understanding of National development policies, goals and objectives and ability to integrate them into the health function (OCR reads 'Administrative Officers' function')",
+            "Thorough understanding of the global, regional and national developmental goals, policies and programs and the ability to relate them to the health ministry's mandate"
+          ],
+          "experience": "3 years in the grade of Senior Deputy Director of Medical/Dental/Pharmaceutical Services or Chief Medical Specialist/Chief Dental Specialist/Chief Pharmaceutical Specialist I, or any other health related field",
+          "professional_body": "Medical Practitioners and Dentists Board (registration certificate and valid practising licence)",
+          "duties": [
+            "Responsible to the Cabinet Secretary of Health for the organization, control and coordination of all forms of health services at national level",
+            "Overall planning, direction and development of health services including promotive, preventive, curative and rehabilitative services",
+            "Formulating and reviewing national health plans and programs, policies, regulations, strategies, guidelines and protocols",
+            "Providing specialized health opinion/advice",
+            "Overseeing and facilitating training and development of medical personnel",
+            "Providing expertise on all forms of alternative medicine and their integration with conventional medicine",
+            "Responding to health-related parliamentary questions and representing the Country's health sector at regional and international forums",
+            "Mobilizing resources to support health care programmes",
+            "Ensuring prudent allocation and utilization of resources",
+            "Fostering collaboration and partnership with development partners and other stakeholders in support of health care programmes and projects",
+            "Facilitating capacity building for health care services and performance management"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 18,
+            "snippet": "VIII. DIRECTOR OF MEDICAL SERVICES/SENIOR, JOB GROUP 'U'"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dental Officers",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Dental Officer, Job Group 'M'",
+          "job_group_or_csg": "M",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor of Dental Surgery (Ds) degree or any other equivalent qualification from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Successfully completed one (1) year internship from a recognized institution",
+            "Certificate of Registration by the Medical Practitioners and Dentists Board",
+            "Certificate in computer application skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": "Medical Practitioners and Dentists Board (certificate of registration)",
+          "duties": [
+            "Providing dental care including diagnosing common oral conditions, treating, prescribing and referring",
+            "Carrying out minor oral and maxillofacial surgery, prosthetics and conservative dentistry",
+            "Facilitating admission, disease investigations of patients, report writing and assisting in theatre activities",
+            "Collecting information on dental health information system",
+            "Organizing discharge summaries and follow-up of patients",
+            "Acting as the first on call on duty"
+          ],
+          "progression_to": "Senior Dental Officer, Job Group 'N'",
+          "salary": null,
+          "evidence": {
+            "page": 20,
+            "snippet": "I. DENTAL OFFICER, JOB GROUP 'M'"
+          }
+        },
+        {
+          "grade": "Senior Dental Officer, Job Group 'N'",
+          "job_group_or_csg": "N",
+          "rank": 2,
+          "entry_requirements": [
+            "Served in the grade of Dental Officer for a minimum period of one (1) year",
+            "Bachelor of Dental Surgery (Ds) degree or any other equivalent qualification from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Certificate of Registration by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown ability and demonstrated merit as reflected in work performance and results"
+          ],
+          "experience": "1 year as Dental Officer",
+          "professional_body": "Medical Practitioners and Dentists Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Admitting patients and undertaking minor oral and maxillofacial surgery, prosthetics, orthodontics, paedodontics, periodontology and conservative dentistry",
+            "Carrying out dental examinations, age assessment and writing dental reports",
+            "Participating in community sensitization and outreach programs on dental health care",
+            "Collecting information and updating dental health information system",
+            "Providing informal training and supervising other health workers",
+            "Writing discharge summaries and follow-up of patients",
+            "Diagnosing, investigating, treating patients and assisting in theatre activities",
+            "Acting as the first on call on duty"
+          ],
+          "progression_to": "Assistant Director of Dental Services/Dental Specialist II, Job Group 'P'",
+          "salary": null,
+          "evidence": {
+            "page": 20,
+            "snippet": "II. SENIOR DENTAL OFFICER, JOB GROUP 'N'"
+          }
+        },
+        {
+          "grade": "Assistant Director of Dental Services/Dental Specialist II, Job Group 'P'",
+          "job_group_or_csg": "P",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Senior Dental Officer for a minimum period of three (3) years",
+            "Bachelor of Dental Surgery (Ds) degree or any other equivalent qualification from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Certificate of Registration by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown ability and demonstrated merit as reflected in work performance and results"
+          ],
+          "experience": "3 years as Senior Dental Officer",
+          "professional_body": "Medical Practitioners and Dentists Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Managing dental conditions in a dental unit or health facility including diagnosing, investigating, treating and patient documentation",
+            "Performing specific dental care procedures including prosthodontics, paedodontics, orthodontics, restorative, periodontology and health education",
+            "Performing minor oral-facial surgeries",
+            "Providing formal and informal training and supervising other health workers",
+            "Maintaining an up-to-date dental health information system",
+            "Organizing community sensitization and outreach programs on dental health care",
+            "Disseminating information for health planning"
+          ],
+          "progression_to": "Senior Assistant Director of Dental Services/Dental Specialist I, Job Group 'Q'",
+          "salary": null,
+          "evidence": {
+            "page": 21,
+            "snippet": "ASSISTANT DIRECTOR OF DENTAL SERVICES/DENTAL SPECIALIST II, JOB GROUP 'P'"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director of Dental Services/Dental Specialist I, Job Group 'Q'",
+          "job_group_or_csg": "Q",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director Dental/Dental Specialist II for a minimum period of three (3) years",
+            "Bachelor of Dental Surgery (Ds) degree or any other equivalent qualification from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Masters of Dental Surgery degree in a recognized discipline (Paediatric Dentistry, Periodontology, Oral and Maxillofacial Surgery, Prosthodontics, Dental Biomaterials, Oral Medicine and Oral Pathology, Dental Anesthesia, Forensic Odontology, Restorative Dentistry, Endodontics, Oral Implantology, Orthodontics, Aesthetic Dentistry, Oral and Maxillofacial/Dental Radiology or Community Dentistry) or equivalent from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Certificate of Registration by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated ability and competence in organizing, performing and discharging the dental function"
+          ],
+          "experience": "3 years as Assistant Director Dental/Dental Specialist II",
+          "professional_body": "Medical Practitioners and Dentists Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Performing specific dental procedures including restorative, prosthodontics, paedodontics, orthodontics, minor oral-facial surgeries and periodontology",
+            "Being on call to review and manage dental health patients",
+            "Undertaking medico-legal duties including filling of P.3 forms",
+            "Undertaking dental examinations, age assessment and writing dental reports",
+            "Conducting outreach community oral health services and referring complex cases",
+            "Educating and creating awareness on prevention of dental diseases and dental health",
+            "Maintaining up-to-date dental health patients' records and biodata",
+            "Supervising, training and coaching dental interns and students",
+            "Ensuring dental health reports are prepared and submitted promptly",
+            "Coordinating preparation of annual work plans and ensuring adherence",
+            "Coordinating capacity building and deployment of dental personnel"
+          ],
+          "progression_to": "Deputy Director of Dental Services/Senior Dental Specialist, Job Group 'R'",
+          "salary": null,
+          "evidence": {
+            "page": 22,
+            "snippet": "SENIOR ASSISTANT DIRECTOR OF DENTAL SERVICES/DENTAL SPECIALIST I, JOB GROUP 'Q'"
+          }
+        },
+        {
+          "grade": "Deputy Director of Dental Services/Senior Dental Specialist, Job Group 'R'",
+          "job_group_or_csg": "R",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Senior Assistant Director Dental/Dental Specialist I for a minimum period of three (3) years",
+            "Bachelor of Dental Surgery (Ds) degree or any other equivalent qualification from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Masters of Dental Surgery degree in a recognized discipline from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Certificate of Registration by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Senior Assistant Director Dental/Dental Specialist I",
+          "professional_body": "Medical Practitioners and Dentists Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Providing clinical services in specialties including Paediatric Dentistry, Periodontology, Maxillofacial Surgery, Prosthodontics, Oral Medicine/Oral Pathology, Orthodontics, Oral and Maxillofacial Radiology, Community & Preventive Dentistry and Biomaterials",
+            "Interpreting dental health guidelines and strategies and implementing programs",
+            "Providing consultancy services in dental health in health facilities",
+            "Identifying areas of research and carrying out research in dental health",
+            "Providing guidance, training and coaching of dental staff and other health workers",
+            "Initiating development of a dental health information system",
+            "Coordinating submission of dental reports and ensuring hospital units are functioning",
+            "Managing staff performance reports in dental health services"
+          ],
+          "progression_to": "Senior Deputy Director of Dental Services II/Chief Dental Specialist, Job Group 'S'",
+          "salary": null,
+          "evidence": {
+            "page": 23,
+            "snippet": "V. DEPUTY DIRECTOR OF DENTAL SERVICES/SENIOR DENTAL SPECIALIST, JOB GROUP 'R'"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director of Dental Services II/Chief Dental Specialist, Job Group 'S'",
+          "job_group_or_csg": "S",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Deputy Director of Dental Services/Senior Dental Specialist for a minimum period of three (3) years",
+            "Bachelor of Dental Surgery (Ds) degree or any other equivalent qualification from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Masters of Dental Surgery degree in a recognized discipline from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Registration Certificate by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown outstanding professional competence and administrative capability and initiative in the general organization and management of the dental function (OCR text reads 'Pharmacy Function')"
+          ],
+          "experience": "3 years as Deputy Director of Dental Services/Senior Dental Specialist",
+          "professional_body": "Medical Practitioners and Dentists Board (registration certificate and valid practising licence)",
+          "duties": [
+            "Providing clinical services in dental specialties",
+            "Initiating development and review of dental health policies, guidelines, strategies and programs",
+            "Providing guidance on formulation, interpretation and implementation of dental health policies, guidelines, strategies and programs",
+            "Providing consultancy services in dental health in health facilities",
+            "Participating in planning, coordinating and implementing dental health programs and services",
+            "Overseeing training, guiding and mentoring of dental officers and interns",
+            "Managing departmental stores including essential dental medicines/consumables and equipment",
+            "Coordinating development and implementation of a dental health information system",
+            "Conducting ward rounds, theatres and clinics",
+            "Coordinating preparation of work plans and budgets and ensuring management of patient records",
+            "Overseeing development and maintenance of departmental inventories/stores and dental commodities",
+            "Overseeing collection and collation of patients' data for management and planning of dental health services",
+            "Initiating and coordinating research and dissemination of findings",
+            "Coordinating staff performance management in dental health services"
+          ],
+          "progression_to": "Senior Deputy Director of Dental Services I/Senior Chief Dental Specialist, Job Group 'T'",
+          "salary": null,
+          "evidence": {
+            "page": 24,
+            "snippet": "SENIOR DEPUTY DIRECTOR OF DENTAL SERVICES II ... CHIEF DENTAL SPECIALIST, JOB GROUP 'S'"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director of Dental Services I/Senior Chief Dental Specialist, Job Group 'T'",
+          "job_group_or_csg": "T",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Senior Deputy Director Dental I/Chief Dental Specialist for a minimum period of three (3) years",
+            "Bachelor of Dental Surgery (Ds) degree or any other equivalent qualification from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Masters of Dental Surgery degree in a recognized discipline from an institution recognized by the Medical Practitioners and Dentists Board",
+            "Registration Certificate by the Medical Practitioners and Dentists Board",
+            "Valid practising licence from Medical Practitioners and Dentists Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated high degree of professional competence and administrative capability required for effective planning, direction, control and coordination of the Dental Function",
+            "Thorough understanding of national goals, policies and objectives and ability to relate them to the Dental Function and aspirations of Vision 2030"
+          ],
+          "experience": "3 years as Senior Deputy Director Dental I/Chief Dental Specialist",
+          "professional_body": "Medical Practitioners and Dentists Board (registration certificate and valid practising licence)",
+          "duties": [
+            "Coordinating the formulation, implementation, interpretation and review of dental health policies, guidelines, strategies and programs",
+            "Planning, directing, coordinating, organizing and managing dental health programs and services",
+            "Coordinating development of intervention programs and guiding, training, mentoring and coaching staff in dental health services",
+            "Ensuring the implementation of quality management systems in dental health services",
+            "Managing health facility inventories of buildings, stores, plant and equipment and primary health care management",
+            "Facilitating dental research and ensuring implementation of findings",
+            "Coordinating resource mobilization and partnership development among governmental and non-governmental entities in the health sector",
+            "Participating in development of national plans and programs",
+            "Overseeing the implementation of the Medical Practitioners and Dentists Board's decisions",
+            "Providing consultancy services in dental health in health facilities",
+            "Establishing and ensuring implementation of a dental health information system and acting as custodian of patients and institutional records",
+            "Coordinating outreach activities and services",
+            "Ensuring staff performance management and development in dental services",
+            "Budgeting and ensuring prudent utilization of resources"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 25,
+            "snippet": "VII. SENIOR DEPUTY DIRECTOR OF DENTAL SERVICES I/SENIOR CHIEF DENTAL SPECIALIST, JOB GROUP 'T'"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pharmacists",
+      "sector": "Health",
+      "grades": [
+        {
+          "grade": "Pharmacist, Job Group 'M'",
+          "job_group_or_csg": "M",
+          "rank": 1,
+          "entry_requirements": [
+            "Bachelor of Pharmacy Degree (BPharm) from an institution recognized by the Pharmacy and Poisons Board",
+            "Registration Certificate by the Pharmacy and Poisons Board",
+            "Certificate in Computer Application Skills from a recognized institution"
+          ],
+          "experience": null,
+          "professional_body": "Pharmacy and Poisons Board (registration certificate)",
+          "duties": [
+            "Screening prescriptions for legal validity, drug contraindications, drug interactions, appropriateness of dose, frequency and duration of dosing and patient convenience",
+            "Preparing and dispensing medicines according to Good Dispensing Practices and counselling patients on use of medicines",
+            "Making extemporaneous preparations",
+            "Participating in ward rounds and identifying medicinal gaps and challenges",
+            "Recommending Over the Counter (OTC) medicines to patients/clients with simple medical conditions and making necessary referrals",
+            "Making entries into the relevant inventory management records and registers",
+            "If deployed in a manufacturing industry: providing quality assurance and control services, registering products, registering and licensing premises, and providing warehousing and logistics"
+          ],
+          "progression_to": "Senior Pharmacist, Job Group 'N'",
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "I. PHARMACIST, JOB GROUP 'M'"
+          }
+        },
+        {
+          "grade": "Senior Pharmacist, Job Group 'N'",
+          "job_group_or_csg": "N",
+          "rank": 2,
+          "entry_requirements": [
+            "Served as a Pharmacist for a minimum period of one (1) year",
+            "Bachelor of Pharmacy Degree (BPharm) from an institution recognized by the Pharmacy and Poisons Board",
+            "Certificate of Registration as a Pharmacist by the Pharmacy and Poisons Board",
+            "Valid practising licence from Pharmacy and Poisons Board",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "1 year as Pharmacist",
+          "professional_body": "Pharmacy and Poisons Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Screening prescriptions for legal validity, drug contraindications, drug interactions, appropriateness of dose, frequency and duration of dosing and patient convenience",
+            "Preparation and dispensing of medicines according to Good Dispensing Practices and counselling patients on use of medicines",
+            "Making extemporaneous preparations",
+            "Ordering, receiving, storage and issuing of pharmaceuticals",
+            "Making entries into the relevant inventory management records and registers",
+            "Participating in ward rounds to identify medicinal gaps and challenges",
+            "Filing and safe custody of patients' prescription records",
+            "Responding to requests on medicine information from the general public and health workers",
+            "Monitoring and reporting of medication errors",
+            "Preparing and disseminating drug availability lists to various specialist clinics"
+          ],
+          "progression_to": "Assistant Director of Pharmaceutical Services/Pharmaceutical Specialist II, Job Group 'P'",
+          "salary": null,
+          "evidence": {
+            "page": 27,
+            "snippet": "II. SENIOR PHARMACIST, JOB GROUP 'N'"
+          }
+        },
+        {
+          "grade": "Assistant Director of Pharmaceutical Services/Pharmaceutical Specialist II, Job Group 'P'",
+          "job_group_or_csg": "P",
+          "rank": 3,
+          "entry_requirements": [
+            "Served in the grade of Senior Pharmacist for a minimum period of two (2) years",
+            "Bachelor of Pharmacy (B Pharm) degree from an institution recognized by the Pharmacy and Poisons Board",
+            "Certificate of Registration as a Pharmacist by the Pharmacy and Poisons Board",
+            "Valid practising licence from Pharmacy and Poisons Board",
+            "Certificate in Senior Management Course lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown merit and ability as reflected in work performance and results"
+          ],
+          "experience": "2 years as Senior Pharmacist",
+          "professional_body": "Pharmacy and Poisons Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Selecting, quantifying, procuring and warehousing of medical supplies",
+            "Monitoring effective storage of specialized medical supplies requiring cold storage",
+            "Making entries into the relevant inventory management records and registers",
+            "Participating in ward rounds to monitor medicine use, interactions and adverse drug reactions",
+            "Carrying out continuing medical education for health workers in general",
+            "Conducting health education on appropriate use of medicines to patients",
+            "Participating in multidisciplinary clinical team activities of patient care",
+            "Reporting adverse drug reactions and poor quality medicines",
+            "Timely preparation of relevant monthly reports and submission to relevant offices",
+            "Training and mentoring of interns and students attached to the facility",
+            "Keeping safe custody and maintenance of up-to-date narcotic and psychotropic substances records",
+            "Running of poison information centers",
+            "Disseminating and providing new drug information to health workers and the general public",
+            "Supervising pharmaceutical services at lower level health facilities"
+          ],
+          "progression_to": "Senior Assistant Director of Pharmaceutical Services/Pharmaceutical Specialist I, Job Group 'Q'",
+          "salary": null,
+          "evidence": {
+            "page": 28,
+            "snippet": "ASSISTANT DIRECTOR OF PHARMACEAUTICAL SERVICES/PHARMACEAUTICAL SPECIALIST, JOB GROUP P"
+          }
+        },
+        {
+          "grade": "Senior Assistant Director of Pharmaceutical Services/Pharmaceutical Specialist I, Job Group 'Q'",
+          "job_group_or_csg": "Q",
+          "rank": 4,
+          "entry_requirements": [
+            "Served in the grade of Assistant Director of Pharmaceutical Services/Pharmaceutical Specialist II for a minimum period of three (3) years",
+            "Bachelor of Pharmacy (BPharm) degree from an institution recognized by the Pharmacy and Poisons Board",
+            "Master's degree in a recognized pharmaceutical field (including Pharmaceutical Policy Analysis and Formulation, Pharmacognosy and Complementary Medicine, Toxicology, Clinical Pharmacy, Pharmacovigilance and Pharmaco-epidemiology, Medicines Supplies Management, Medicines Regulation, Narcotic and Psychotropic Substances Control, Pharmaceutics, Pharmacology and Therapeutics, Pharmaceutical Analysis, Tropical and Infectious Diseases, Medicinal and Pharmaceutical Chemistry, Industrial Pharmacy, Health Systems Management, Pharmaceutical Care, Health Informatics, Health Economics, Epidemiology, Biostatistics, Medical Statistics, Drug Design and Development, Clinical Trials, Quality Assurance, Radio Pharmacy, Public Health, Microbiology or Molecular Pharmacology) from an institution recognized by the Pharmacy and Poisons Board",
+            "Certificate of Registration as a Pharmacist by the Pharmacy and Poisons Board",
+            "Valid practising licence from Pharmacy and Poisons Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than four (4) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Assistant Director of Pharmaceutical Services/Pharmaceutical Specialist II",
+          "professional_body": "Pharmacy and Poisons Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Coordinating pharmaceutical services in a health facility",
+            "Coordinating Medicine and Therapeutics Committee activities in a health facility",
+            "Developing and reviewing standard operating procedures for all pharmaceutical services in the facility",
+            "Conducting research on medicine utilization",
+            "Providing continuous professional development education to pharmacists",
+            "Evaluating appropriateness of donated medical supplies",
+            "Maintaining pharmaceutical inventories",
+            "Participating in facility management committees",
+            "Providing medicinal information in preparation of patient drug management therapies",
+            "Coordinating preparation of annual work plans and ensuring they are adhered to",
+            "Coordinating capacity building and deployment of dental personnel (as written in OCR)"
+          ],
+          "progression_to": "Deputy Director of Pharmaceutical Services/Senior Pharmaceutical Specialist, Job Group 'R'",
+          "salary": null,
+          "evidence": {
+            "page": 29,
+            "snippet": "SENIOR ASSISTANT DIRECTOR OF PHARMACEUTICAL, SERVICES/PHARMACEAUTICAL SPECIALIST I, JOB GROUP 'Q'"
+          }
+        },
+        {
+          "grade": "Deputy Director of Pharmaceutical Services/Senior Pharmaceutical Specialist, Job Group 'R'",
+          "job_group_or_csg": "R",
+          "rank": 5,
+          "entry_requirements": [
+            "Served in the grade of Senior Assistant Director of Pharmaceutical Services/Pharmaceutical Specialist I for a minimum period of three (3) years",
+            "Bachelor of Pharmacy (BPharm) degree from an institution recognized by the Pharmacy and Poisons Board",
+            "Master's degree in a recognized pharmaceutical field from an institution recognized by the Pharmacy and Poisons Board",
+            "Certificate of Registration as a Pharmacist by the Pharmacy and Poisons Board",
+            "Valid practising licence from Pharmacy and Poisons Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated professional competence and managerial capability as reflected in work performance and results"
+          ],
+          "experience": "3 years as Senior Assistant Director of Pharmaceutical Services/Pharmaceutical Specialist I",
+          "professional_body": "Pharmacy and Poisons Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Analyzing reports on adverse drug reactions and poor quality medicines",
+            "Setting up and running poison information centers",
+            "Conducting research and dissemination of findings on medicine utilization",
+            "Assessing and evaluating research proposals involving medicine use",
+            "Analyzing medicines for quality assurance",
+            "Coordinating pharmaceutical services in public health programs",
+            "Monitoring and evaluating effectiveness of medication therapy",
+            "Facilitating detection, prevention, response and provision of information on global public health crisis as per the International Health Regulations",
+            "Preparing work/strategic plans",
+            "Supervising and training staff"
+          ],
+          "progression_to": "Senior Deputy Director of Pharmaceutical Services II/Chief Pharmaceutical Specialist, Job Group 'S'",
+          "salary": null,
+          "evidence": {
+            "page": 30,
+            "snippet": "DEPUTY DIRECTOR OF PHARMACEUTICAL SERVICES/SENIOR PHARMACEAUTICAL SPECIALIST, JOB GROUP 'R'"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director of Pharmaceutical Services II/Chief Pharmaceutical Specialist, Job Group 'S'",
+          "job_group_or_csg": "S",
+          "rank": 6,
+          "entry_requirements": [
+            "Served in the grade of Deputy Director of Pharmaceutical Services/Senior Pharmaceutical Specialist for a minimum period of three (3) years",
+            "Bachelor of Pharmacy (BPharm) degree from an institution recognized by the Pharmacy and Poisons Board",
+            "Master's degree in a recognized pharmaceutical field from an institution recognized by the Pharmacy and Poisons Board",
+            "Certificate of Registration as a Pharmacist by the Pharmacy and Poisons Board",
+            "Valid practising licence from Pharmacy and Poisons Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate in computer application skills from a recognized institution",
+            "Shown outstanding professional competence and administrative capability and initiative in the general organization and management of the Pharmacy Function"
+          ],
+          "experience": "3 years as Deputy Director of Pharmaceutical Services/Senior Pharmaceutical Specialist",
+          "professional_body": "Pharmacy and Poisons Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "Preparing and assessing research proposals involving medicine use",
+            "Receiving and analyzing reports of adverse drug reactions and poor quality medicines",
+            "Analyzing medicines for quality assurance",
+            "Providing expertise and pharmaceutical care in approved areas of specialization",
+            "Coordinating Medicines and Therapeutic Committee activities",
+            "Assessing and evaluating research findings involving medicine use",
+            "Identifying areas of research and disseminating research findings on medicine utilization",
+            "Carrying out laboratory tests of medicines and medical devices to ensure quality assurance",
+            "Keeping custody and safe use of licit psychotropic and narcotic substances",
+            "Carrying out Pharmaco-vigilance activities (monitoring and reporting of adverse drug reactions and poor quality medicines)",
+            "Training, coaching and mentoring of pharmacy interns and students",
+            "Coordinating setting of targets and performance management",
+            "Supervising, disciplining and developing staff"
+          ],
+          "progression_to": "Senior Deputy Director of Pharmaceutical Services I/Senior Chief Pharmaceutical Specialist, Job Group 'T'",
+          "salary": null,
+          "evidence": {
+            "page": 31,
+            "snippet": "VI. SENIOR DEPUTY DIRECTOR OF PHARMACEUTICAL SERVICES I/CHIEF PHARMACEAUTICAL SPECIALIST, JOB GROUP 'S'"
+          }
+        },
+        {
+          "grade": "Senior Deputy Director of Pharmaceutical Services I/Senior Chief Pharmaceutical Specialist, Job Group 'T'",
+          "job_group_or_csg": "T",
+          "rank": 7,
+          "entry_requirements": [
+            "Served in the grade of Senior Deputy Director of Pharmaceutical Services II/Chief Pharmaceutical Specialist for a minimum period of three (3) years",
+            "Bachelor of Pharmacy (BPharm) degree from an institution recognized by the Pharmacy and Poisons Board",
+            "Master's degree in a recognized pharmaceutical field from an institution recognized by the Pharmacy and Poisons Board",
+            "Certificate in Strategic Leadership Development Programme lasting not less than six (6) weeks from a recognized institution",
+            "Certificate of Registration as a Pharmacist by the Pharmacy and Poisons Board",
+            "Valid practising licence from Pharmacy and Poisons Board",
+            "Certificate in computer application skills from a recognized institution",
+            "Demonstrated high degree of professional competence and administrative capability required for effective planning, direction, control and coordination of the Pharmacy Function",
+            "Thorough understanding of national goals, policies and objectives and ability to relate them to the Pharmacy Function and aspirations of Vision 2030"
+          ],
+          "experience": "3 years as Senior Deputy Director of Pharmaceutical Services II/Chief Pharmaceutical Specialist",
+          "professional_body": "Pharmacy and Poisons Board (certificate of registration and valid practising licence)",
+          "duties": [
+            "As Chief Pharmacist, head of the Pharmacy Department and responsible for the coordination and management of all pharmaceutical services",
+            "Formulating, interpreting and reviewing Pharmaceutical policies, laws, regulations, standards, guidelines, projects and programmes",
+            "Providing leadership and technical advice on pharmaceutical issues",
+            "Facilitating laboratory testing of medicines and medical devices to ensure quality assurance",
+            "Facilitating research and initiating implementation of research findings on medicine utilization",
+            "Advising on all forms of alternative medicine and their integration with conventional medicine",
+            "Providing specifications on procurement of drugs/medicines and commodities",
+            "Monitoring and evaluation of Pharmaceutical projects and programmes",
+            "Serving in statutory bodies as outlined in various legislations",
+            "Planning and budgeting for the Department",
+            "Capacity building and performance management"
+          ],
+          "progression_to": null,
+          "salary": null,
+          "evidence": {
+            "page": 32,
+            "snippet": "VII. SENIOR DEPUTY DIRECTOR OF PHARMACEUTICAL SERVICES I/SENIOR CHIEF PHARMACEUTICAL SPECIALIST, JOB GROUP T"
+          }
+        }
+      ]
+    }
+  ],
+  "notes": "Scanned 34-page OCR document with heavy glued-word formatting (for example 'MEDICALOFFICER,JOBGROUP', 'DENTALOFFICERS') and typos such as 'PHARMACEAUTICAL', 'PHAMARCISTS' and 'RECEIVED' stamps. The cover letter (page 3, Ref. MPYG/DPSM/HRM/4/1/VOL.II(122), October 2016) states the Scheme establishes one grade of Director of Medical Services and seven grades each of Medical Officers, Dental Officers and Pharmacists, effective 31 August 2016, administered by the Cabinet Secretary for Health with the Public Service Commission. Consistent with the letter and Appendices A-C (pages 6-8), Section 10 job specifications (pages 12-34) contain 8 Medical Officer grades (M, N, P, Q, R, S, T and U Director of Medical Services) but only 7 grades each for Dental Officers and Pharmacists (M, N, P, Q, R, S, T). No separate Director of Dental Services or Director of Pharmaceutical Services grade at Job Group U appears in the document, so no such grades were invented; extracted totals are 8 + 7 + 7 = 22 grades. OCR numbering of requirement bullets is often duplicated (i, i, ii, iv); Roman numerals for the S/T designations are inconsistent (S shown as I/ or II/Chief; normalized to II/Chief for S and I/Senior Chief for T, matching Appendix A-C ladder). The Director of Medical Services requirement text refers to integrating into the 'Administrative Officers' function' and the Medical S and Dental S grades refer to the 'Pharmacy Function', apparent copy-paste errors in the source/OCR. Pharmacist M requirement bullets omit an internship item (OCR jumps from (i) to (i)/(ii) and (iv)); Pharmacist P requires two (2) years as Senior Pharmacist while comparable grades elsewhere require three (3) years; Pharmacist Q states Strategic Leadership Development Programme lasting not less than four (4) weeks, unlike six (6) weeks in other senior grades; Pharmacist Q duties mention deployment of 'dental personnel', likely a source error. No salary scales or allowances are stated anywhere in the document."
+}

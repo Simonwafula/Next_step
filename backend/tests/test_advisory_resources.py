@@ -142,6 +142,7 @@ def test_build_db_reproduces_the_staging_database(tmp_path: Path) -> None:
         "clinical_officers_guidelines_2024",
         "county_assembly_career_guidelines",
         "engineering_technicians_career_2025",
+        "medical_officers_dental_pharmacists_2016",
         "tsc_teacher_cpg_2017",
         "tvcs_career_guidelines_2026_draft",
     ],

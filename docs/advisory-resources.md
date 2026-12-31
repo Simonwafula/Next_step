@@ -42,7 +42,7 @@ documents without a text layer are marked OCR; their text is committed under
 | Engineering Technicians CPG | https://ketrb.go.ke/sites/default/files/Career%20Progression%20Guideline%20for%20Engineering%20Technicians_compressed.pdf | OCR, 110 pp | 2025 |
 | Master plan for scarce and high-priority skills | https://mps.go.ke/sites/default/files/2025-03/Master%20plan%20for%20scarce%20and%20high%20priority%20skills%20in%20the%20Public%20Service%2C%202020.pdf | text, 95 pp | 2020 |
 | National Police Service uniformed CPG | http://nationalpolice.go.ke/sites/default/files/2024-08/Career%20Guidelines%20for%20NPS_2018_0.pdf | text, 339 pp | 2016 |
-| Medical Officers / Dental / Pharmacists scheme | https://www.narok.go.ke/wp-content/uploads/2021/01/Scheme-of-service-for-medical-officers-dental-officers-and-pharmacists.pdf | OCR | 2016 |
+| Medical Officers / Dental / Pharmacists scheme | https://www.narok.go.ke/wp-content/uploads/2021/01/Scheme-of-service-for-medical-officers-dental-officers-and-pharmacists.pdf | OCR, extracted | 2016 |
 | TSC career progression guidelines (teachers) | https://educationnewshub.co.ke/wp-content/uploads/2020/01/Teachers-Career-Progression-Guidelines.pdf (mirror; also newsblaze.co.ke copy) | text, 142 pp | 2017 |
 | TSC CPG proposed revision (draft) | https://educationnewshub.co.ke/wp-content/uploads/2026/06/PROPOSED-REVISED-CPG.pdf | text, draft | 2026 |
 | TSC circular on the 2017 CPG | https://newsblaze.co.ke/wp-content/uploads/2018/09/Circular-On-Career-Progression-Guidelines-For-Teaching-Service-1.pdf | OCR, 6 pp | 2017 |
@@ -138,7 +138,7 @@ Portal: https://labourmarket.go.ke/. Committed under `data/klmis/`:
 
 ## F. Structured role/cadre extraction
 
-One JSON per document under `data/extracted/` (43 documents). Each carries
+One JSON per document under `data/extracted/` (44 documents). Each carries
 `doc_id`, title, issuer, year, category, page count, summary, and a `cadres`
 list whose grade entries record entry requirements, experience,
 professional-body registration, duties, progression, salary where stated,
@@ -147,7 +147,12 @@ flagged in `notes`. Four general guides (PSC career management guide,
 National Career Guidance, KUCCPS catalogue, MKU student guide) have
 `cadres: []` with structure summarised in `summary`/`notes`.
 
-2026-12-30 build: 43 documents, 351 cadres, 1,381 grade entries.
+2026-12-31 build: 44 documents, 354 cadres, 1,403 grade entries. The
+Medical Officers/Dental Officers/Pharmacists scheme (2016) contributes 3
+cadres and 22 grades: the source establishes one Director of Medical
+Services grade (Job Group U) plus seven grades each of Medical Officers,
+Dental Officers and Pharmacists (M–T); only Medical Officers has the Job
+Group U grade, so Dental Officers and Pharmacists end at T.
 
 ## G. Terms and reuse status
 
