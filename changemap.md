@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## EXTRACT-01 and PLAN-4.1 · 2026-12-31 · Integration verified
+
+Verified [the integration commit](https://github.com/Simonwafula/Next_step/commit/5f484e472f956d4a2515187164d71962e843c713) on GitHub main. Closed the vacancy layout review and manual privacy workflow. Including AUD-01, three of six first priorities are complete. [PLAN.md](PLAN.md) has 48 open items with 3 first priorities, 35 next and 10 later.
+
+Keep TODO-F03 open for the installed schedule and external email, AUD-09 for hosted Paystack and AUD-15 for staging and confirmed open results. Preserve live edits and the private CSV withdrawal. Code rollout and historical changes remain separate. No vacancy was deactivated and no live account was erased.
+
 ## EXTRACT-01, PLAN-4.1, TODO-F03, AUD-09 and AUD-15 · 2026-12-31
 
 ### Historical vacancies and the guest journey

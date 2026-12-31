@@ -33,5 +33,5 @@
     "docs/ingestion-workflows.md"
   ],
   "checks": "Explicit opt-in, pause, unsubscribe, read controls, overlapping workers, commit failures, CLI and timer installation in isolation. Temporary systemd timer delivered once to loopback SMTP. The signed link paused the alert and revoked email consent.",
-  "verified_commit": "599fb78"
+  "verified_commit": "5f484e4"
 }

@@ -4,7 +4,7 @@ Updated 31 December 2026 · [OPS-27 handoff](handoff.md#ops-27--2026-12-27) · L
 
 **AUD-01 is closed.** The flagged CSV was withdrawn with owner approval. Before rollout, preserve the live T-209 and profile edits, review the [schema changes](#draft-migration-dependencies) and run the payment and browser checks in staging. Keep historical vacancies for training and market trends. The [guest check](docs/guest-search.md#catalogue-review-on-31-december-2026) found no confirmed open vacancy in 50 slots. Check fresh results after rollout.
 
-**50 open items** · [5 first priorities](#p0-first-priorities) · [35 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
+**48 open items** · [3 first priorities](#p0-first-priorities) · [35 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
 
 Use this register for current status and priority. The total includes 9 [feature tasks](docs/feature-todo.md) and two [design decisions](#management-and-design). The [31 December audit](docs/ops-29-review.md) records the management checks, scheduled runs and branch review. Priorities and lead roles are suggestions. No individual assignments or deadlines have been set.
 
@@ -14,11 +14,9 @@ Use this register for current status and priority. The total includes 9 [feature
 
 | ID | State | Work | Lead | Next action and completion check |
 | --- | --- | --- | --- | --- |
-| EXTRACT-01 | Verify | Preserve vacancy sections and requirements | Ingestion and frontend | [Eight publisher replays](docs/vacancy-extraction-review.md#publisher-review-on-31-december-2026) passed across five ingestion paths. Verify integration on GitHub. |
 | TODO-F03 | Verify | Deliver alerts and add notification controls | Product engineering | A one-shot systemd timer sent one message to a local SMTP capture. The signed link paused delivery and withdrew consent. Verify the installed schedule and approved external mailbox in staging. [Runbook](docs/runbook.md#job-alerts-and-account-privacy) |
 | AUD-09 | Verify | Paystack card and M-Pesa checkout | Payments and QA | [Simulated checkout](docs/payments.md#isolated-browser-check-on-31-december-2026) passed. Verify both hosted test channels, cancellation, decline, retry, genuine webhook and replay. Confirm one 30-day entitlement, one notification and account isolation. |
 | AUD-15 | Verify | Complete browser journey and live vacancies | QA | [Dated review](docs/guest-search.md#catalogue-review-on-31-december-2026) found 16/50 relevant, 49 expired and one directory. Repeat after rollout. On staging verify independent HTTPS, sign-in, both search paths, save, tracking, employer redirect, AUD-09 checkout, both sign-outs and 401 after reload. The isolated browser journey passed. |
-| PLAN-4.1 | Verify | Privacy, consent and deletion | Owner and product | Owner chose manual approval. Synthetic [review and restore](docs/runbook.md#manual-account-review) passed on SQLite and PostgreSQL. Confirm integration on GitHub. |
 
 ## P1 Next work
 
@@ -127,6 +125,8 @@ These are the milestones reconciled in this review. The [change log](changemap.m
 
 | IDs | Verified outcome | Evidence and remaining boundary |
 | --- | --- | --- |
+| EXTRACT-01 | Verified eight additional HTML pages across all five ingestion paths through storage, API and Chromium. | [Publisher review](docs/vacancy-extraction-review.md#publisher-review-on-31-december-2026) at `5f484e4`. Historical reconciliation stays in EXTRACT-03. |
+| PLAN-4.1 | Explicit email consent, withdrawal, manual approval, seeker erasure, financial retention and offline restore verified with synthetic accounts. | [Operator workflow](docs/runbook.md#manual-account-review) and [tests](backend/tests/test_account_erasure.py) at `5f484e4`. No live requests processed. |
 | AUD-01 | Withdrew the flagged CSV from public hosting and the release tree. Private copy verified. | 31 December 2026. HTTPS 404 on the withdrawn path and 200 on public controls. [Evidence](changemap.md#aud-01--2026-12-31--public-download-withdrawal). Git history retained. |
 | TODO-F02 | Direct profile editing, validation, completeness and persistence after reload passed. | [Integration](https://github.com/Simonwafula/Next_step/commit/599fb788b2251ee9fdce62a408e6105c2fba4e0b) and [profile tests](backend/tests/test_profile_completion.py). Deployment pending. |
 | TODO-F04 | Preview uses the delivery matcher. Chromium verified an empty result, one matching job and no alert before save. | [Preview tests](backend/tests/test_job_alert_preview.py) and [browser journey](backend/tests/seeker_browser.py). Deploy with TODO-F03. |

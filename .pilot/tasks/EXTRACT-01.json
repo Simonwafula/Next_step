@@ -2,10 +2,10 @@
   "id": "EXTRACT-01",
   "title": "Preserve vacancy sections and requirements",
   "branch": "feat/AUD-15-critical-verification",
-  "status": "in_progress",
+  "status": "done",
   "register": "PLAN.md",
   "evidence": "docs/vacancy-extraction-review.md",
-  "remaining": [
-    "Verify integration after the eight replays through five ingestion paths."
-  ]
+  "remaining": [],
+  "checks": "Eight publisher pages across five sources, application storage, evidence, API and Chromium. Historical repair stays separate.",
+  "verified_commit": "5f484e4"
 }
