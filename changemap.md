@@ -1,5 +1,9 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## TODO-F02 and TODO-F04 · 2026-12-31 · Remote verification
+
+Verified the [integration commit](https://github.com/Simonwafula/Next_step/commit/599fb788b2251ee9fdce62a408e6105c2fba4e0b) on GitHub after the 1,096-test run, browser checks and isolated migration rehearsal. Closed profile editing and alert preview. The [register](PLAN.md) now has 51 open items, with 6 first priorities, 35 next and 10 later. TODO-F03 remains open for scheduled delivery and provider verification. No production changes.
+
 ## TODO-F02, TODO-F03, TODO-F04, PLAN-4.1 and AUD-15.1 · 2026-12-31
 
 Integrated the profile, delivery and preview drafts in an isolated checkout based on `eea6ce5`. Reconciled the profile form with the live edits. Retained the original live worktree. Added an explicit email choice distinct from the old hardcoded delivery method. Existing alerts remain in-app only. A verified user may request administrator review for deletion or withdraw it. Requesting review pauses alerts and removes consent. There is no automatic erasure.

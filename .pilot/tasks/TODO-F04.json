@@ -2,10 +2,8 @@
   "id": "TODO-F04",
   "title": "Saved-search preview before creating an alert",
   "branch": "feat/TODO-F02-critical-workflows",
-  "status": "verify",
-  "remaining": [
-    "Verify remote integration and roll out alongside TODO-F03."
-  ],
+  "status": "done",
+  "remaining": [],
   "deliverables": [
     "backend/app/services/job_alert_service.py",
     "backend/app/api/user_routes.py",
@@ -20,5 +18,7 @@
     "docs/user-guide.md",
     "docs/userjourney.md"
   ],
-  "checks": "Matcher parity, no writes, empty state, count and sample preview in Chromium."
+  "checks": "Matcher parity, no writes, empty state, count and sample preview in Chromium.",
+  "verified_commit": "599fb78",
+  "deployment": "Pending rollout with TODO-F03 through e2f3a4b5c6d7"
 }

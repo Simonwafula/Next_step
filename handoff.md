@@ -1,5 +1,9 @@
 # Handoff
 
+## TODO-F02 and TODO-F04 · 2026-12-31 · Remote verification
+
+Verified the [integration commit](https://github.com/Simonwafula/Next_step/commit/599fb788b2251ee9fdce62a408e6105c2fba4e0b) on GitHub after the 1,096-test run, browser checks and isolated migration rehearsal. Closed profile editing and alert preview. The [register](PLAN.md) now has 51 open items, with 6 first priorities, 35 next and 10 later. TODO-F03 remains open for scheduled delivery and provider verification. No production changes.
+
 ## Critical seeker workflows · 2026-12-31
 
 The isolated `feat/TODO-F02-critical-workflows` integration reconciles profile editing, explicit alert consent, previews, notifications, deletion requests for manual review and password reset. All 1,096 tests, Ruff, Node and Chromium passed. Two isolated CLI runs delivered one notification. PostgreSQL upgrade and rollback passed. See the [register](PLAN.md), [change log](changemap.md) and [operator steps](docs/runbook.md#job-alerts-and-account-privacy).

@@ -2,7 +2,7 @@
   "id": "TODO-F03",
   "title": "Real job-alert delivery and in-app notification center",
   "branch": "feat/TODO-F02-critical-workflows",
-  "status": "verify",
+  "status": "in_progress",
   "remaining": [
     "Verify a scheduled run after approved migration and timer installation.",
     "Verify delivery to a test mailbox and unsubscribe after SMTP configuration."
@@ -32,5 +32,6 @@
     "docs/runbook.md",
     "docs/ingestion-workflows.md"
   ],
-  "checks": "Explicit opt-in, pause, unsubscribe, read controls, overlapping workers, commit failures, CLI and timer installation in isolation."
+  "checks": "Explicit opt-in, pause, unsubscribe, read controls, overlapping workers, commit failures, CLI and timer installation in isolation.",
+  "verified_commit": "599fb78"
 }

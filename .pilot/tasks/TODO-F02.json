@@ -2,10 +2,8 @@
   "id": "TODO-F02",
   "title": "Complete profile editing fields and consistency",
   "branch": "feat/TODO-F02-critical-workflows",
-  "status": "verify",
-  "remaining": [
-    "Verify remote integration and coordinate rollout through e2f3a4b5c6d7."
-  ],
+  "status": "done",
+  "remaining": [],
   "deliverables": [
     "backend/app/services/profile_fields.py",
     "backend/app/services/profile_suggestions.py",
@@ -26,5 +24,7 @@
     "docs/userjourney.md",
     "PLAN.md"
   ],
-  "checks": "Profile validation, persistence, completeness and Chromium reload. PostgreSQL migration round trip."
+  "checks": "Profile validation, persistence, completeness and Chromium reload. PostgreSQL migration round trip.",
+  "verified_commit": "599fb78",
+  "deployment": "Pending rollout with TODO-F03 through e2f3a4b5c6d7"
 }
