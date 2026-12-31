@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 from typing import List, Dict, Any, Optional
 from fastapi import APIRouter, Depends, HTTPException, status, Query, UploadFile, File
 from sqlalchemy.orm import Session, joinedload
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from ..db.database import get_db
 from ..services.auth_service import (
@@ -34,11 +34,20 @@ from ..services.cv_import_service import (
     parse_cv_text,
     safe_upload_filename,
 )
+from ..services.job_alert_service import (
+    ALERT_API_DELIVERY_METHODS,
+    normalize_delivery_methods,
+    normalize_frequency,
+    preview_alert_matches,
+)
+from ..services.job_alert_tokens import verify_unsubscribe_token
 from ..db.models import (
     User,
     SavedJob,
     JobApplication,
     JobAlert,
+    AccountDeletionRequest,
+    JobAlertDelivery,
     SearchHistory,
     UserNotification,
     JobPost,
@@ -47,7 +56,7 @@ from ..db.models import (
     Location,
     Skill,
 )
-from sqlalchemy import select, and_, desc, func
+from sqlalchemy import and_, delete, desc, func, select
 
 router = APIRouter()
 
@@ -97,11 +106,56 @@ class JobApplicationUpdate(BaseModel):
 
 
 class JobAlertRequest(BaseModel):
-    name: str
-    query: str
-    filters: Dict[str, Any] = {}
+    name: str = Field(min_length=1, max_length=255)
+    query: str = Field(min_length=1, max_length=500)
+    filters: Dict[str, Any] = Field(default_factory=dict)
     frequency: str = "daily"
-    delivery_methods: List[str] = ["email"]
+    delivery_methods: List[str] = Field(default_factory=list)
+    # Older cached pages always submitted ["email"] without asking.
+    email_opt_in: bool = Field(default=False, strict=True)
+
+    @property
+    def consented_methods(self) -> list[str]:
+        return self.delivery_methods if self.email_opt_in else []
+
+    @field_validator("name", "query")
+    @classmethod
+    def non_blank_text(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Alert name and query must not be blank")
+        return value.strip()
+
+    @field_validator("frequency")
+    @classmethod
+    def valid_frequency(cls, value: str) -> str:
+        return normalize_frequency(value)
+
+    @field_validator("delivery_methods")
+    @classmethod
+    def valid_delivery_methods(cls, value: List[str]) -> List[str]:
+        return normalize_delivery_methods(
+            value,
+            allowed=ALERT_API_DELIVERY_METHODS,
+        )
+
+
+class JobAlertPreviewRequest(BaseModel):
+    query: str = Field(min_length=1, max_length=500)
+    filters: Dict[str, Any] = Field(default_factory=dict)
+    frequency: str = "daily"
+
+    @field_validator("query")
+    @classmethod
+    def non_blank_query(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("query must not be blank")
+        return cleaned
+
+    @field_validator("frequency")
+    @classmethod
+    def valid_frequency(cls, value: str) -> str:
+        return normalize_frequency(value)
 
 
 class CareerAdviceRequest(BaseModel):
@@ -797,6 +851,95 @@ async def update_job_application(
     }
 
 
+# Account privacy
+def _lock_account(db: Session, user_id: int) -> None:
+    # Serialize requests with creation, reactivation and consent changes.
+    db.execute(select(User.id).where(User.id == user_id).with_for_update()).scalar_one()
+
+
+def _pending_deletion(db: Session, user_id: int) -> AccountDeletionRequest | None:
+    # Session.get is wrapped by the production hybrid session even for missing rows.
+    return db.execute(
+        select(AccountDeletionRequest).where(AccountDeletionRequest.user_id == user_id)
+    ).scalar_one_or_none()
+
+
+def _require_alerts_allowed(db: Session, user_id: int) -> None:
+    _lock_account(db, user_id)
+    if _pending_deletion(db, user_id):
+        raise HTTPException(
+            409, "Withdraw the pending account deletion request before enabling alerts."
+        )
+
+
+@router.get("/me/deletion-request")
+async def deletion_status(
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db)
+):
+    pending = _pending_deletion(db, current_user.id)
+    return {"pending": pending is not None}
+
+
+class DeletionConfirmation(BaseModel):
+    confirm: bool = Field(strict=True)
+
+
+@router.post("/me/deletion-request")
+async def request_deletion(
+    confirmation: DeletionConfirmation,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Record the account owner's request. An administrator must review it."""
+    if not current_user.is_verified:
+        raise HTTPException(403, "Verify your account before requesting deletion.")
+    if not confirmation.confirm:
+        raise HTTPException(422, "Confirm that you want to request account deletion.")
+    user_id = current_user.id
+    _lock_account(db, user_id)
+    if not _pending_deletion(db, user_id):
+        db.add(AccountDeletionRequest(user_id=user_id))
+        db.query(JobAlert).filter(JobAlert.user_id == user_id).update(
+            {"is_active": False, "delivery_methods": [], "delivery_opted_in_at": None},
+            synchronize_session=False,
+        )
+        db.commit()
+    return {"pending": True}
+
+
+@router.delete("/me/deletion-request")
+async def withdraw_deletion(
+    current_user: User = Depends(get_current_user), db: Session = Depends(get_db)
+):
+    _lock_account(db, current_user.id)
+    pending = _pending_deletion(db, current_user.id)
+    if pending:
+        db.delete(pending)
+        db.commit()
+    return {"pending": False}
+
+
+@router.get("/admin/deletion-requests")
+async def pending_deletions(
+    limit: int = Query(50, ge=1, le=100),
+    offset: int = Query(0, ge=0),
+    admin: User = Depends(require_admin()),
+    db: Session = Depends(get_db),
+):
+    rows = db.scalars(
+        select(AccountDeletionRequest)
+        .order_by(AccountDeletionRequest.requested_at, AccountDeletionRequest.user_id)
+        .offset(offset)
+        .limit(limit)
+    )
+    return {
+        "requests": [
+            {"user_id": row.user_id, "requested_at": row.requested_at.isoformat() + "Z"}
+            for row in rows
+        ]
+    }
+
+
 # Job Alerts
 @router.get("/job-alerts")
 async def get_job_alerts(
@@ -824,8 +967,11 @@ async def get_job_alerts(
                 "filters": alert.filters,
                 "is_active": alert.is_active,
                 "frequency": alert.frequency,
-                "delivery_methods": alert.delivery_methods,
+                "delivery_methods": alert.delivery_methods
+                if alert.delivery_opted_in_at
+                else [],
                 "jobs_found_total": alert.jobs_found_total,
+                "last_jobs_count": alert.last_jobs_count,
                 "last_triggered": alert.last_triggered.isoformat()
                 if alert.last_triggered
                 else None,
@@ -837,6 +983,21 @@ async def get_job_alerts(
     }
 
 
+@router.post("/job-alerts/preview")
+async def preview_job_alert(
+    request: JobAlertPreviewRequest,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Preview matches for unsaved alert criteria without writing any rows."""
+    return preview_alert_matches(
+        db,
+        query=request.query,
+        filters=request.filters,
+        frequency=request.frequency,
+    )
+
+
 @router.post("/job-alerts")
 async def create_job_alert(
     request: JobAlertRequest,
@@ -844,13 +1005,15 @@ async def create_job_alert(
     db: Session = Depends(get_db),
 ):
     """Create a new job alert."""
+    _require_alerts_allowed(db, current_user.id)
     alert = JobAlert(
         user_id=current_user.id,
         name=request.name,
         query=request.query,
         filters=request.filters,
         frequency=request.frequency,
-        delivery_methods=request.delivery_methods,
+        delivery_methods=request.consented_methods,
+        delivery_opted_in_at=datetime.utcnow() if request.consented_methods else None,
         is_active=True,
     )
 
@@ -869,6 +1032,7 @@ async def update_job_alert(
     db: Session = Depends(get_db),
 ):
     """Update a job alert."""
+    _require_alerts_allowed(db, current_user.id)
     alert = db.execute(
         select(JobAlert).where(
             and_(JobAlert.id == alert_id, JobAlert.user_id == current_user.id)
@@ -885,11 +1049,117 @@ async def update_job_alert(
     alert.query = request.query
     alert.filters = request.filters
     alert.frequency = request.frequency
-    alert.delivery_methods = request.delivery_methods
+    alert.delivery_methods = request.consented_methods
+    alert.delivery_opted_in_at = (
+        datetime.utcnow() if request.consented_methods else None
+    )
 
     db.commit()
 
     return {"message": "Job alert updated successfully"}
+
+
+def _owned_alert(db: Session, alert_id: int, user_id: int) -> JobAlert:
+    alert = db.execute(
+        select(JobAlert).where(
+            and_(JobAlert.id == alert_id, JobAlert.user_id == user_id)
+        )
+    ).scalar_one_or_none()
+    if not alert:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Job alert not found"
+        )
+    return alert
+
+
+class EmailPreference(BaseModel):
+    enabled: bool = Field(strict=True)
+
+
+@router.put("/job-alerts/{alert_id}/email")
+async def set_alert_email(
+    alert_id: int,
+    preference: EmailPreference,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    alert = _owned_alert(db, alert_id, current_user.id)
+    if preference.enabled:
+        _require_alerts_allowed(db, current_user.id)
+    alert.delivery_methods = ["email"] if preference.enabled else []
+    alert.delivery_opted_in_at = datetime.utcnow() if preference.enabled else None
+    db.commit()
+    return {"enabled": preference.enabled}
+
+
+@router.post("/job-alerts/{alert_id}/pause")
+@router.put("/job-alerts/{alert_id}/pause")
+async def pause_job_alert(
+    alert_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Pause a job alert so it stops delivering until resumed."""
+    alert = _owned_alert(db, alert_id, current_user.id)
+    alert.is_active = False
+    db.commit()
+    return {
+        "message": "Job alert paused",
+        "id": alert.id,
+        "is_active": False,
+    }
+
+
+@router.post("/job-alerts/{alert_id}/resume")
+@router.put("/job-alerts/{alert_id}/resume")
+async def resume_job_alert(
+    alert_id: int,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    """Resume a paused job alert."""
+    _require_alerts_allowed(db, current_user.id)
+    alert = _owned_alert(db, alert_id, current_user.id)
+    alert.is_active = True
+    db.commit()
+    return {
+        "message": "Job alert resumed",
+        "id": alert.id,
+        "is_active": True,
+    }
+
+
+@router.get("/job-alerts/unsubscribe")
+async def unsubscribe_job_alert(
+    token: str = Query(..., min_length=1),
+    db: Session = Depends(get_db),
+):
+    """Pause one alert from the signed link included in alert emails."""
+    verified = verify_unsubscribe_token(token)
+    if not verified:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid unsubscribe token",
+        )
+    alert_id, user_id = verified
+    alert = db.execute(
+        select(JobAlert).where(
+            and_(JobAlert.id == alert_id, JobAlert.user_id == user_id)
+        )
+    ).scalar_one_or_none()
+    if not alert:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Job alert not found"
+        )
+    alert.is_active = False
+    alert.delivery_methods = []
+    alert.delivery_opted_in_at = None
+    db.commit()
+    return {
+        "message": "Unsubscribed. Resuming the alert will only enable in-app notifications.",
+        "id": alert.id,
+        "is_active": False,
+    }
 
 
 @router.delete("/job-alerts/{alert_id}")
@@ -899,17 +1169,11 @@ async def delete_job_alert(
     db: Session = Depends(get_db),
 ):
     """Delete a job alert."""
-    alert = db.execute(
-        select(JobAlert).where(
-            and_(JobAlert.id == alert_id, JobAlert.user_id == current_user.id)
-        )
-    ).scalar_one_or_none()
+    alert = _owned_alert(db, alert_id, current_user.id)
 
-    if not alert:
-        raise HTTPException(
-            status_code=status.HTTP_404_NOT_FOUND, detail="Job alert not found"
-        )
-
+    # Remove delivery history first so Postgres foreign keys do not block the
+    # alert delete (SQLite tests do not always enforce cascades).
+    db.execute(delete(JobAlertDelivery).where(JobAlertDelivery.alert_id == alert.id))
     db.delete(alert)
     db.commit()
 
@@ -964,6 +1228,8 @@ async def get_notifications(
                 "title": notif.title,
                 "message": notif.message,
                 "data": notif.data,
+                "delivered_via": notif.delivered_via or [],
+                "delivery_status": notif.delivery_status or {},
                 "is_read": notif.is_read,
                 "created_at": notif.created_at.isoformat(),
                 "read_at": notif.read_at.isoformat() if notif.read_at else None,
@@ -996,7 +1262,7 @@ async def mark_notification_read(
         )
 
     notification.is_read = True
-    notification.read_at = db.execute(select(func.now())).scalar()
+    notification.read_at = datetime.utcnow()
 
     db.commit()
 
@@ -1016,7 +1282,7 @@ async def mark_all_notifications_read(
                 UserNotification.is_read.is_(False),
             )
         )
-        .values(is_read=True, read_at=func.now())
+        .values(is_read=True, read_at=datetime.utcnow())
     )
 
     db.commit()

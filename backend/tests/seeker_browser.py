@@ -22,6 +22,7 @@ def check_browser(origin):
         )
         page = browser.new_page(viewport={"width": 390, "height": 650})
         page.set_default_timeout(30000)
+        expect.set_options(timeout=30000)
         page.route("https://**", lambda route: route.abort())
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.goto(origin)
@@ -124,8 +125,17 @@ def check_browser(origin):
             "SalaryMax": "1800",
         }.items():
             expect(page.locator("#profile" + key)).to_have_value(expected)
+        expect(page.locator("#deletionStatus")).to_contain_text("Verify your account")
+        from app.db.database import SessionLocal
+        from app.db.models import User
+        from app.services.job_alert_service import process_job_alerts
+
+        with SessionLocal() as db:
+            db.query(User).one().is_verified = True
+            db.commit()
         page.click("#dashboardSignOut")
         page.wait_for_url("**/index.html")
+        page.reload()
         assert page.request.get(origin + "/api/auth/me").status == 401
         page.click('[data-auth-open="signin"]')
         page.fill("#signinEmail", "SEEKER@example.org")
@@ -154,8 +164,51 @@ def check_browser(origin):
         page.click(".js-track-job")
         expect(page.locator(".js-track-job")).to_have_text("Tracked")
         page.click("#saveSearchAlertBtn")
+        expect(page.locator("#jobAlertEmail")).not_to_be_checked()
+        page.fill("#jobAlertQuery", "zzznosuchvacancy")
+        page.click("#jobAlertPreviewBtn")
+        expect(page.locator("#jobAlertPreview .alert-preview-empty")).to_be_visible()
+        page.fill("#jobAlertQuery", "Analyst")
+        page.click("#jobAlertPreviewBtn")
+        expect(page.locator("#jobAlertPreview")).to_contain_text("1 matching job")
+        expect(page.locator("#jobAlertPreview .alert-preview-item")).to_have_count(1)
+        expect(page.locator("#jobAlertPreview .alert-preview-item")).to_contain_text(
+            "Data Analyst"
+        )
+        assert page.request.get(origin + "/api/users/job-alerts").json()["total"] == 0
         page.click('#jobAlertForm button[type="submit"]')
         expect(page.locator("#jobAlertStatus")).to_have_text("Job alert created.")
+        expect(page.locator("#jobAlertsList")).to_contain_text("In-app only")
+        page.click(".js-toggle-alert")
+        expect(page.locator(".js-toggle-alert")).to_have_text("Resume")
+        page.click(".js-toggle-alert")
+        expect(page.locator(".js-toggle-alert")).to_have_text("Pause")
+        page.click(".js-alert-email")
+        expect(page.locator(".js-alert-email")).to_have_text("Unsubscribe from email")
+        page.click(".js-alert-email")
+        expect(page.locator(".js-alert-email")).to_have_text("Email me matches")
+        assert process_job_alerts(email_enabled=False)["notifications_created"] == 1
+        assert process_job_alerts(email_enabled=False)["notifications_created"] == 0
+        page.goto(origin + "/dashboard.html#profile")
+        page.click('[data-tab="profile"]')
+        expect(page.locator("#notificationsList")).to_contain_text("Data Analyst")
+        page.locator(".js-notification-read").first.click()
+        expect(page.locator("#notificationStatus")).to_contain_text("marked as read")
+        page.once("dialog", lambda dialog: dialog.accept())
+        page.click("#deletionAction")
+        expect(page.locator("#deletionAction")).to_have_text(
+            "Withdraw deletion request"
+        )
+        page.reload()
+        page.click('[data-tab="profile"]')
+        expect(page.locator("#deletionAction")).to_have_text(
+            "Withdraw deletion request"
+        )
+        page.click("#deletionAction")
+        expect(page.locator("#deletionStatus")).to_contain_text("Request withdrawn")
+        assert not page.request.get(origin + "/api/users/job-alerts").json()["alerts"][
+            0
+        ]["is_active"]
         page.goto(origin + "/dashboard.html#applications")
         page.locator("#appliedStage select").select_option("interview")
         expect(page.locator("#interviewStage select")).to_have_value("interview")
@@ -167,7 +220,19 @@ def check_browser(origin):
         expect(page.get_by_text("Latest openings", exact=True)).to_be_visible()
         page.click("#logoutBtn")
         expect(page.locator("#logoutBtn")).to_be_hidden()
+        page.reload()
         assert page.request.get(origin + "/api/auth/profile").status == 401
+        page.click('[data-auth-open="signin"]')
+        page.locator('[data-auth-tab="reset"]').first.click()
+        page.fill("#resetEmail", "seeker@example.org")
+        with page.expect_response("**/api/auth/forgot-password") as reset:
+            page.click("#resetRequestForm button")
+        token = reset.value.json()["reset_token"]
+        page.goto(origin + "/reset.html?token=" + token)
+        expect(page.locator("#token")).to_have_value(token)
+        page.fill("#password", "new-sample-password-2")
+        page.click("#resetForm button")
+        expect(page.locator("#resetStatus")).to_contain_text("Password updated")
         assert not errors, errors
         browser.close()
 
@@ -239,5 +304,9 @@ if __name__ == "__main__":
             AUTH_COOKIE_DOMAIN="",
             NEXTSTEP_DISABLE_TRANSFORMERS="1",
             APP_ENV="dev",
+            # Several dashboard reloads in seconds exceed the default global limit.
+            RATE_LIMIT_PER_MINUTE="240",
+            SMTP_USER="",
+            SMTP_PASSWORD="",
         )
         run()

@@ -29,7 +29,7 @@ from ..services.auth_service import (
 from ..db.models import User
 from ..core.config import settings
 from ..core.rate_limiter import rate_limit
-from ..services.email_service import send_password_reset_email
+from ..services.email_service import is_email_configured, send_password_reset_email
 from ..services.profile_fields import ProfileFieldError, validate_profile_update
 
 router = APIRouter()
@@ -300,6 +300,11 @@ async def forgot_password(
     request: Request, payload: PasswordResetRequest, db: Session = Depends(get_db)
 ):
     """Request a password reset email."""
+    if settings.APP_ENV != "dev" and not is_email_configured():
+        raise HTTPException(
+            status_code=503,
+            detail="Password reset email is currently unavailable. Please try again later.",
+        )
     user = auth_service.get_user_by_email(db, payload.email)
     token = None
     if user:
@@ -309,7 +314,7 @@ async def forgot_password(
             user.email, reset_url, settings.PASSWORD_RESET_EXPIRE_MINUTES
         )
 
-    response = {"message": "If the email exists, reset instructions were sent."}
+    response = {"message": "If your account exists, check your inbox for a reset link."}
     if settings.APP_ENV == "dev" and token:
         response["reset_token"] = token
     return response

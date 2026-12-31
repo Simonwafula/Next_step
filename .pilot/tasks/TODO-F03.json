@@ -1,0 +1,36 @@
+{
+  "id": "TODO-F03",
+  "title": "Real job-alert delivery and in-app notification center",
+  "branch": "feat/TODO-F02-critical-workflows",
+  "status": "verify",
+  "remaining": [
+    "Verify a scheduled run after approved migration and timer installation.",
+    "Verify delivery to a test mailbox and unsubscribe after SMTP configuration."
+  ],
+  "deliverables": [
+    "backend/app/services/job_alert_service.py",
+    "backend/app/services/job_alert_tokens.py",
+    "backend/app/db/models.py",
+    "backend/alembic/versions/e1f2a3b4c5d6_add_job_alert_deliveries.py",
+    "backend/app/api/user_routes.py",
+    "backend/cli.py",
+    "backend/app/tasks/processing_tasks.py",
+    "frontend/dashboard.html",
+    "frontend/js/dashboard-ui.js",
+    "frontend/index.html",
+    "frontend/js/main.js",
+    "deploy/systemd/nextstep-job-alerts.service",
+    "deploy/systemd/nextstep-job-alerts.timer",
+    "scripts/install_systemd_units.sh",
+    "backend/tests/test_job_alert_delivery.py",
+    "docs/feature-todo.md",
+    "docs/feature-review.md",
+    "docs/features.md",
+    "docs/user-guide.md",
+    "docs/userjourney.md",
+    "docs/deployment.md",
+    "docs/runbook.md",
+    "docs/ingestion-workflows.md"
+  ],
+  "checks": "Explicit opt-in, pause, unsubscribe, read controls, overlapping workers, commit failures, CLI and timer installation in isolation."
+}

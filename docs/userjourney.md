@@ -17,9 +17,10 @@ See the [feature review](feature-review.md) for evidence and known gaps.
 - Uses guided modes (`explore`, `match`, `advance`) on the search page; these require an account.
 - Edits profile fields on the dashboard (name, phone, role, experience level, education, skills, certifications, preferred locations, expected salary, goals, LinkedIn and portfolio URLs), and sees grounded suggestions from active postings (TODO-F02).
 - Uploads a PDF/DOCX/TXT CV (max 2 MB) from the Profile tab, reviews/edits extracted fields, selects evidence items, and applies them to profile/evidence; the upload is processed in memory and not stored.
-- Reviews market fit, recommendations, saved roles, application tracker (kanban-style stages), activity feed, momentum chart, and in-app notifications.
-- Creates job alerts (name, query, frequency, delivery methods). Alert rows are saved, but scheduled email/WhatsApp delivery is not active yet.
+- Reviews market fit, recommendations, saved roles, application tracker (kanban-style stages), activity feed, momentum chart, and in-app notifications with mark-read/mark-all-read controls (pending rollout).
+- Previews new matches without saving, creates in-app alerts and can pause or resume them. Email needs opt-in, a verified address and configured SMTP. A signed unsubscribe link pauses the alert and withdraws email permission. The scheduled job still needs rollout.
 - Uses Professional-plan skills gap scan and career pathways (and AI career advice when an LLM provider is configured).
+- Can request deletion as a verified user. An administrator reviews the request. Withdrawing it leaves alerts paused and email turned off.
 - Requests password reset (requires operator SMTP configuration for actual mail delivery).
 
 ## 3) Returning User

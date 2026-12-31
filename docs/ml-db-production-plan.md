@@ -215,7 +215,7 @@ C5) Performance verification:
 
 D. PRODUCTION OPERATIONS (SYSTEMD + SCHEDULING)
 Follow [deployment](deployment.md) for the production user, shared environment,
-backend service, six systemd timers and release verification. Use the
+backend service, six systemd timers (seven after alert rollout) and release verification. Use the
 [runbook](runbook.md) for job locks, journal checks and recovery.
 
 E. HOW THESE INSTRUCTIONS GET INCORPORATED INTO THE REPO

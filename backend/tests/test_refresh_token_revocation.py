@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 from app.api.auth_routes import router as auth_router
 from app.core.config import settings
+from app.core import rate_limiter
 from app.db.database import get_db
 
 
@@ -196,3 +197,65 @@ def test_stale_logout_and_reset_cannot_revoke_new_login(
             == 200
         )
         assert client.get("/api/auth/me").status_code == 200
+
+
+def test_reset_reports_unavailable_mail_for_all_addresses(
+    db_session_factory, monkeypatch
+):
+    monkeypatch.setattr(rate_limiter, "rate_limiter", rate_limiter.RateLimiter())
+    client = _make_client(db_session_factory, monkeypatch)
+    _register(client, "mailtest@example.org")
+    monkeypatch.setattr(settings, "APP_ENV", "production")
+    monkeypatch.setattr(settings, "SMTP_USER", "")
+    for email in ("mailtest@example.org", "absent@example.org"):
+        response = client.post("/api/auth/forgot-password", json={"email": email})
+        assert response.status_code == 503
+        assert "unavailable" in response.json()["detail"]
+        assert "reset_token" not in response.json()
+
+
+def test_reset_email_contains_usable_link_without_token_in_response(
+    db_session_factory, monkeypatch
+):
+    from email import message_from_string
+    from unittest.mock import MagicMock
+    from urllib.parse import parse_qs, urlsplit
+
+    monkeypatch.setattr(rate_limiter, "rate_limiter", rate_limiter.RateLimiter())
+    client = _make_client(db_session_factory, monkeypatch)
+    address = "reset@example.org"
+    _register(client, address)
+    monkeypatch.setattr(settings, "APP_ENV", "production")
+    monkeypatch.setattr(settings, "SMTP_USER", "sender")
+    monkeypatch.setattr(settings, "SMTP_PASSWORD", "test-only")
+    monkeypatch.setattr(
+        settings, "PASSWORD_RESET_URL", "https://example.org/reset.html"
+    )
+    smtp = MagicMock()
+    monkeypatch.setattr("app.services.email_service.smtplib.SMTP", smtp)
+    response = client.post("/api/auth/forgot-password", json={"email": address})
+    assert response.status_code == 200 and "reset_token" not in response.json()
+    assert (
+        response.json()
+        == client.post(
+            "/api/auth/forgot-password", json={"email": "unknown@example.org"}
+        ).json()
+    )
+    send = smtp.return_value.__enter__.return_value.sendmail
+    send.assert_called_once()
+    _, recipients, raw = send.call_args.args
+    assert recipients == [address]
+    body = message_from_string(raw).get_payload(decode=True).decode()
+    (link,) = [
+        line
+        for line in body.splitlines()
+        if line.startswith("https://example.org/reset.html?")
+    ]
+    token = parse_qs(urlsplit(link).query)["token"][0]
+    assert (
+        client.post(
+            "/api/auth/reset-password",
+            json={"token": token, "new_password": "replacement-password-11"},
+        ).status_code
+        == 200
+    )

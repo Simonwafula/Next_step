@@ -1,10 +1,14 @@
 from datetime import datetime, timedelta
 
+from app.core.config import settings
 from app.db.models import JobAlert, User, UserNotification
 from app.tasks.processing_tasks import _process_job_alerts_sync
 
 
 def test_job_alert_hooks_send_email_and_whatsapp(db_session_factory, monkeypatch):
+    monkeypatch.setattr(settings, "TWILIO_ACCOUNT_SID", "test-sid")
+    monkeypatch.setattr(settings, "TWILIO_AUTH_TOKEN", "test-token")
+    monkeypatch.setattr(settings, "TWILIO_WHATSAPP_FROM", "+254700000001")
     db = db_session_factory()
     user = User(
         uuid="user-uuid",
@@ -19,6 +23,7 @@ def test_job_alert_hooks_send_email_and_whatsapp(db_session_factory, monkeypatch
     db.flush()
 
     alert = JobAlert(
+        delivery_opted_in_at=datetime.utcnow(),
         user_id=user.id,
         name="Backend Jobs",
         query="backend",

@@ -51,8 +51,16 @@ def test_fresh_sqlite_upgrade_downgrade_round_trip(
             "candidate_evidence",
             "assessment_session",
             "employer_account",
+            "job_alert_delivery",
+            "account_deletion_requests",
         } <= tables
 
+        assert "certifications" in {
+            c["name"] for c in inspector.get_columns("user_profiles")
+        }
+        assert "delivery_opted_in_at" in {
+            c["name"] for c in inspector.get_columns("job_alerts")
+        }
         assert "token_version" in {
             col["name"] for col in inspector.get_columns("users")
         }

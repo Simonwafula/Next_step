@@ -23,6 +23,7 @@ TIMERS=(
     nextstep-pipeline.timer
     nextstep-ingestion.timer
     nextstep-embeddings.timer
+    nextstep-job-alerts.timer
     nextstep-analytics.timer
     nextstep-drift.timer
     nextstep-ranking-train.timer

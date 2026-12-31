@@ -248,17 +248,24 @@
                 <div class="account-view" id="accountAlerts">
                     <div class="account-card">
                         <h3>Job alerts</h3>
-                        <p class="panel-note">Save your current search and get notified when matching roles appear.</p>
+                        <p class="panel-note">Preview recent matches before saving a search. Scheduled matches appear in your dashboard when delivery is enabled.</p>
                         <form class="auth-form alert-form" id="jobAlertForm">
                             <label class="form-label">Alert name<input type="text" id="jobAlertName" placeholder="Alert name" required></label>
                             <label class="form-label">Search query<input type="text" id="jobAlertQuery" placeholder="Search query" required></label>
                             <select id="jobAlertFrequency" aria-label="Alert frequency">
-                                <option value="daily">Daily</option>
+                                <option value="immediate">Immediate (hourly check)</option>
+                                <option value="daily" selected>Daily</option>
                                 <option value="weekly">Weekly</option>
                             </select>
-                            <button class="solid-btn" type="submit">Create alert</button>
+                            <label class="form-label"><input type="checkbox" id="jobAlertEmail"> Email me matching jobs at my verified address. I can unsubscribe at any time.</label>
+                            <p class="panel-note">Email delivery requires a verified account and a configured mail service. WhatsApp alerts are not available.</p>
+                            <div class="alert-form-actions">
+                                <button class="ghost-btn" type="button" id="jobAlertPreviewBtn">Preview matches</button>
+                                <button class="solid-btn" type="submit">Create alert</button>
+                            </div>
                         </form>
                         <p class="auth-message" id="jobAlertStatus" role="status"></p>
+                        <div class="alert-preview" id="jobAlertPreview" aria-live="polite" hidden></div>
                         <div class="alert-list" id="jobAlertsList"></div>
                         <p class="auth-message" id="jobAlertsEmpty">No job alerts yet.</p>
                     </div>
@@ -330,6 +337,7 @@
                 <button class="solid-btn auth-google" type="button" data-google-auth>Continue with Google</button>
                 <div class="auth-divider">or</div>
                 <form id="signupForm" class="auth-form">
+                    <p class="panel-note">We use your details to manage your account and match you with jobs. Email alerts are optional. You can manage alerts and request account deletion from your account.</p>
                     <label class="form-label">Full name<input type="text" id="signupName" autocomplete="name" maxlength="255" placeholder="Full name" required></label>
                     <label class="form-label">Email address<input type="email" id="signupEmail" autocomplete="email" placeholder="Email address" required></label>
                     <label class="form-label">Password (at least 8 characters)<input type="password" id="signupPassword" autocomplete="new-password" minlength="8" placeholder="Password (at least 8 characters)" required></label>
@@ -342,7 +350,7 @@
 
             <div class="auth-view" id="authReset">
                 <h3>Reset your password</h3>
-                <p class="auth-subtext">We will email you a reset link.</p>
+                <p class="auth-subtext">Request a password reset link by email.</p>
                 <form id="resetRequestForm" class="auth-form">
                     <label class="form-label">Email address<input type="email" id="resetEmail" autocomplete="email" placeholder="Email address" required></label>
                     <button class="solid-btn" type="submit">Send reset link</button>

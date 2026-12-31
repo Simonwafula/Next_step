@@ -6,7 +6,7 @@ Start with the [deployment guide](deployment.md) for the live layout, service ac
 
 - Check public availability with `curl -fsS https://nextstep.co.ke/api/health`. Both status and database should be `ok`.
 - Check the API process with `systemctl status nextstep-backend.service`.
-- Check the six schedules with `systemctl list-timers --all 'nextstep-*'`.
+- Check the six schedules (seven after alert rollout) with `systemctl list-timers --all 'nextstep-*'`.
 - Inspect the last pipeline run with `journalctl -u nextstep-pipeline.service -n 100 --no-pager`. Compare the most recent success with the expected schedule in [ingestion workflows](ingestion-workflows.md).
 - Use an administrator session for `GET /api/admin/pipeline/status` and `GET /api/ingestion/status`. The first reports stage results, model versions and coverage. The second reports catalogue totals and recent additions.
 

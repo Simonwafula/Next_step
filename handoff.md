@@ -1,5 +1,11 @@
 # Handoff
 
+## Critical seeker workflows · 2026-12-31
+
+The isolated `feat/TODO-F02-critical-workflows` integration reconciles profile editing, explicit alert consent, previews, notifications, deletion requests for manual review and password reset. All 1,096 tests, Ruff, Node and Chromium passed. Two isolated CLI runs delivered one notification. PostgreSQL upgrade and rollback passed. See the [register](PLAN.md), [change log](changemap.md) and [operator steps](docs/runbook.md#job-alerts-and-account-privacy).
+
+Keep the live T-209 and profile modifications intact. For an approved rollout, reconcile the checkout, back up the database and migrate through `e2f3a4b5c6d7` before starting the new API and enabling the alert timer. Confirm the website and reset origins, approved SMTP, scheduled delivery and staging Paystack. Public CSV disposition, data retention and actual erasure remain owner decisions.
+
 ## OPS-29 · 2026-12-31
 
 [Review and evidence](docs/ops-29-review.md) · [Current register](PLAN.md). Closed MGT-00 through MGT-05, EXTRACT-02 and OPS-27.1. ADVIS-01 needs a reuse decision. The offline ML-EVAL-12 comparison is integrated. Scheduled alerts and the remaining baselines stay open.
@@ -29,6 +35,25 @@ Branch `feat/EXTRACT-04-role-skills` (from `main`): role-section skill extractio
 Review `feat/EXTRACT-01-vacancy-details` for EXTRACT-01, EXTRACT-02 and EXTRACT-04. Both [source replays](docs/vacancy-extraction-review.md#replay-on-28-december-2026) passed with 10 and 6 duties. Ruff, 95 focused tests, Node and Chromium passed. The full SQLite run passed all 990 collected tests. A separate final run passed all 15 vacancy tests, including two added after collection. Both mobile replays also passed with role-only titles and employers recovered from the page. Check additional layouts and the employer destinations under AUD-15. Leave unrelated profile edits in the live checkout intact.
 
 EXTRACT-03 is a separate data operation. The read-only scan found 15 recoverable section candidates, 813 matching Nairobi markers and 18 conflicts. Test stale skill removal and embedding regeneration on a copy. Obtain approval before deployment or catalogue repair. No live changes.
+## TODO-F04 · 2026-12-30
+
+Implemented saved-search alert preview on `feat/TODO-F04-alert-preview`, stacked on `feat/TODO-F03-alert-delivery` (`5b926a1`) in `/tmp/opencode/todo-f04-wt`. Adds no migration and leaves the live checkout untouched. Pending push, merge and deploy (full suite interrupted by harness timeout/server restart).
+
+`job_alert_service.match_alert_jobs` is now the single shared matching path for delivery and preview. `preview_alert_matches` runs the same query/filter/recency/paging rules read-only, returns count and top five results with the frequency window, and explains empty results (`no_matches`, `outside_window`, `high_confidence_only`). New signed-in `POST /api/users/job-alerts/preview` serves it, and the homepage alert form has a **Preview matches** button that safely renders results and the empty explanation without creating an alert. Tests: `test_job_alert_preview.py` (5) and the preview flow in `seeker_flows.cjs`.
+
+Checks: Ruff check clean; Ruff format 338 files; `node --check frontend/js/main.js`, `seeker_flows.cjs`, `frontend_audit_ui.cjs` passed; targeted alert/dashboard pytest 26 passed. The full backend suite was attempted twice but terminated by the harness timeout/server restart before completing; it is not claimed as passed. Focused alert/dashboard tests and node flows passed. `git push -u origin feat/TODO-F04-alert-preview` failed with exit 128 (`git@github.com: Permission denied (publickey)`); the branch remains local pending SSH access. Deploy after TODO-F03 (migration `e1f2a3b4c5d6` and timer apply to F03; F04 has no schema or timer change). Next open item after TODO-F03/F04 review is TODO-F05.
+
+## TODO-F03 · 2026-12-29
+
+Implemented real job-alert delivery and the in-app notification center on `feat/TODO-F03-alert-delivery` (worktree `/tmp/opencode/todo-f03-wt`, based on `main` `81fb181`; local commit). Not merged or deployed; the live checkout was left untouched. Push is blocked by the missing GitHub SSH key.
+
+The shared `services/job_alert_service.py` now runs from both `python -m cli job-alerts` and the legacy Celery task. It matches active alerts with saved-search filters, writes one `UserNotification` and a unique `(alert_id, job_post_id)` `job_alert_delivery` ledger row, and enforces immediate/daily/weekly windows so timer reruns are idempotent. Email is attempted only when `SMTP_USER`/`SMTP_PASSWORD` are configured and includes a signed unsubscribe link; otherwise delivery status honestly records `not_configured`. Paused/deleted alerts stop; API pause/resume/unsubscribe routes, notification read-state/delivery fields, dashboard mark-read/mark-all-read UI and homepage alert frequency/email/pause controls are added. WhatsApp alert delivery stays out of scope and new alerts reject WhatsApp; legacy rows report `not_configured` without Twilio credentials.
+
+Deployment steps after review/merge: run `alembic -c backend/alembic.ini upgrade heads` (new head `e1f2a3b4c5d6`), install/enable `nextstep-job-alerts.timer` (every 15 minutes), verify one scheduled run, and approve SMTP configuration before claiming email delivery. `PLAN.md` records TODO-F03 as Draft and notes the migration ordering with TODO-F02/EMB-02 drafts.
+
+Checks: Ruff check clean; Ruff format 337 files formatted; full isolated suite `DATABASE_URL=sqlite:// /tmp/ns-pay02-dev/bin/pytest -q -p no:warnings backend/tests` -> 988 passed in 488.24s; final focused alert tests 12 passed; targeted scheduling/migration tests passed; `node --check` on `main.js`/`dashboard-ui.js`; `node backend/tests/seeker_flows.cjs` and `frontend_audit_ui.cjs` passed. See [ChangeMap](changemap.md#todo-f03--real-job-alert-delivery-and-in-app-notification-center-2026-12-29).
+
+Push attempt: `git push -u origin feat/TODO-F03-alert-delivery` failed with exit 128: `git@github.com: Permission denied (publickey).` / `fatal: Could not read from remote repository.` The branch remains local pending SSH access. Next open item after TODO-F03 review is TODO-F04 (preview alert matches using the same matching rules).
 
 ## ML-EVAL-01 · 2026-12-27
 

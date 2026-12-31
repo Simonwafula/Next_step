@@ -309,6 +309,7 @@ def test_systemd_units_cover_all_scheduled_jobs_and_installer_renders(tmp_path):
         "nextstep-pipeline.timer": ["pipeline", "--scrape", "--process", "--dedupe"],
         "nextstep-ingestion.timer": ["ingest-incremental", "--min-interval-seconds"],
         "nextstep-embeddings.timer": ["embed", "--require-semantic", "--batch-size 8"],
+        "nextstep-job-alerts.timer": ["job-alerts"],
         "nextstep-analytics.timer": ["analytics"],
         "nextstep-drift.timer": ["drift"],
         "nextstep-ranking-train.timer": ["train-ranking"],
@@ -319,6 +320,9 @@ def test_systemd_units_cover_all_scheduled_jobs_and_installer_renders(tmp_path):
         assert timer_path.exists(), timer_name
         timer_text = timer_path.read_text(encoding="utf-8")
         assert "OnCalendar=" in timer_text
+        if timer_name == "nextstep-job-alerts.timer":
+            # Stagger the alert writer between hourly jobs and embedding runs.
+            assert "OnCalendar=*-*-* *:07/15:00" in timer_text
         calendars.append(timer_text)
 
         service_name = timer_name.replace(".timer", ".service")
@@ -340,7 +344,7 @@ def test_systemd_units_cover_all_scheduled_jobs_and_installer_renders(tmp_path):
         for line in text.splitlines()
         if line.startswith("OnCalendar=") and ":15/30:" not in line
     }
-    assert len(unique_calendars) == 5
+    assert len(unique_calendars) == 6
 
     wrapper = REPO_ROOT / "scripts" / "run_scheduled_job.sh"
     installer = REPO_ROOT / "scripts" / "install_systemd_units.sh"
@@ -370,6 +374,7 @@ def test_systemd_units_cover_all_scheduled_jobs_and_installer_renders(tmp_path):
     assert "nextstep-pipeline.service" in installed
     assert "nextstep-ingestion.timer" in installed
     assert "nextstep-embeddings.timer" in installed
+    assert "nextstep-job-alerts.timer" in installed
     assert "nextstep-analytics.timer" in installed
     assert "nextstep-drift.timer" in installed
     assert "nextstep-ranking-train.timer" in installed

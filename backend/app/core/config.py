@@ -170,7 +170,7 @@ class Settings(BaseModel):
     # Password reset
     PASSWORD_RESET_URL: str = os.getenv(
         "PASSWORD_RESET_URL",
-        f"{os.getenv('WEBSITE_URL', 'http://localhost:5173')}/reset.html",
+        f"{WEBSITE_URL.rstrip('/')}/reset.html",
     )
     PASSWORD_RESET_EXPIRE_MINUTES: int = int(
         os.getenv("PASSWORD_RESET_EXPIRE_MINUTES", "30")

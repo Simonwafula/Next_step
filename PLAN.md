@@ -2,7 +2,7 @@
 
 Updated 31 December 2026 · [OPS-27 handoff](handoff.md#ops-27--2026-12-27) · Last recorded deployment `a3b4345` · Schema `d0e1f2a3b4c5`
 
-**Start with AUD-01.** The owner needs to decide what may remain public in the analysis downloads. While that decision is pending, review the [profile and alert drafts](#draft-migration-dependencies) before adding migrations. Run the payment and browser checks in staging. Review the urgent [vacancy fix and replay](docs/vacancy-extraction-review.md#replay-on-28-december-2026) before deploying and planning historical repairs. The [vacancy comparison](docs/vacancy-extraction-review.md) separates missing fields from stale data.
+**Start with AUD-01.** The owner needs to decide what may remain public in the analysis downloads. Before rollout, preserve the live T-209 and profile edits, review the [schema changes](#draft-migration-dependencies) and run the payment and browser checks in staging. Check the remaining [vacancy layouts](docs/vacancy-extraction-review.md) before planning historical repairs.
 
 **53 open items** · [8 first priorities](#p0-first-priorities) · [35 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
 
@@ -16,12 +16,12 @@ Use this register for current status and priority. The total includes 11 [featur
 | --- | --- | --- | --- | --- |
 | AUD-01 | Decision | Public analysis downloads | Owner | The document root is fixed. Review `frontend/assets/analysis_outputs/`, including the CSV flagged for contact details. Decide what to withdraw, redact or retain. Record the approved disposition and verify access from an independent client. [Hosting history](AGENTS.md#operational-log) |
 | EXTRACT-01 | Verify | Preserve vacancy sections and requirements | Ingestion and frontend | The [two MyJobMag replays](docs/vacancy-extraction-review.md#replay-on-28-december-2026) passed. Review the remaining live layouts. Keep headings and bullets, isolate duties, skills and required vs preferred qualifications, and exclude site text. Preserve original evidence. Test stored fields, API and rendered lists on both layouts, repeated bullets and missing headings. Check all five sources before rollout. |
-| TODO-F02 | Draft | Complete direct profile editing | Product engineering | Reconcile `efa5509` with the profile edits in the live checkout and rebase the [migration](#draft-migration-dependencies). Test phone, portfolio, certifications, salary, locations, seniority and URL validation. Verify edits and completeness after reload. [Profile fields](docs/feature-todo.md#todo-f02--complete-profile-editing-fields-and-consistency) |
-| TODO-F03 | Partial | Deliver alerts and add notification controls | Product engineering | Saved alerts exist. Review draft `5b926a1`. Protect delivery against a failed commit after email and overlapping runs. Verify one notification and at most one email per match and frequency, read and pause controls, deleted alerts, migration and scheduled run. [Delivery](docs/feature-todo.md#todo-f03--real-job-alert-delivery-and-in-app-notification-center) |
-| TODO-F04 | Draft | Preview alert matches | Product engineering | Review `42e4dd6` after TODO-F03. In a browser verify counts, sample jobs, empty state and that preview creates no alert and agrees with delivery. [Preview](docs/feature-todo.md#todo-f04--saved-search-preview-before-creating-an-alert) |
+| TODO-F02 | Verify | Complete direct profile editing | Product engineering | Profile edits and migration reconciled. Verify remote integration after validation and Chromium reload checks. |
+| TODO-F03 | Verify | Deliver alerts and add notification controls | Product engineering | The worker claims each alert/job before sending. Verify a scheduled run, read state, pause, email opt-in and unsubscribe on staging with an approved mailbox. [Runbook](docs/runbook.md#job-alerts-and-account-privacy) |
+| TODO-F04 | Verify | Preview alert matches | Product engineering | Check counts and samples against the first delivery, no writes and remote integration. |
 | AUD-09 | Verify | Paystack card and M-Pesa checkout | Payments and QA | In test mode exercise success, cancellation, decline, retry, provider webhook delivery and replay. Verify one settled order produces one 30-day entitlement and one notification. Check account isolation. [Payment checks](docs/payments.md#test-before-going-live) |
-| AUD-15 | Verify | Complete browser journey and live vacancies | QA | Repeat the ten guest queries on one dated snapshot. Independently judge the first five results per query, record relevance out of 50 and inspect live destinations separately. Record open, expired and unverifiable links. In staging test login, search, save, tracking, employer redirect, AUD-09 checkout and both sign-out buttons. Reload and confirm the account returns 401. [Guest protocol](docs/guest-search.md#guest-checks-for-aud-15) |
-| PLAN-4.1 | Decision | Privacy, consent and deletion | Owner and product | Review public notices, signup and alert consent, retention and deletion scope. Document the approved policy and test withdrawal and account deletion with synthetic records. |
+| AUD-15 | Verify | Complete browser journey and live vacancies | QA | The isolated seeker journey passed through both sign-outs. Repeat the ten guest queries on one dated snapshot. Independently judge the first five results per query, record relevance out of 50 and inspect live destinations separately. Record open, expired and unverifiable links. In staging test login, search, save, tracking, employer redirect, AUD-09 checkout and both sign-out buttons. Reload and confirm the account returns 401. [Guest protocol](docs/guest-search.md#guest-checks-for-aud-15) |
+| PLAN-4.1 | Decision | Privacy, consent and deletion | Owner and product | Explicit email opt-in, withdrawal and a reversible deletion request are implemented. Decide retention, backups, manual review, erasure and public notices. Verify approved removal on a synthetic account before rollout. |
 
 ## P1 Next work
 
@@ -82,7 +82,7 @@ The [management checks](docs/ops-29-review.md#management-directories) are comple
 | M-09 | Partial | Statistical and concurrency tests | QA and data | Compare current coverage to the audit. Add missing cases for sparse and non-finite inputs, model fallback, evaluation splits and competing writes. Run affected checks on SQLite and PostgreSQL. |
 | GOV-01.1 | Decision | Government feed scheduling | Data operations | Investigate the 31 December service timeout. Compare the government-only draft with the [dedicated ingestion timer](deploy/systemd/nextstep-ingestion.service). Confirm each source runs once per interval. Retire redundant scheduling or test the chosen schedule and update the runbook. |
 | PLAN-1.2 | Verify | Administrator and manager access | Operations | Recheck configured roles with designated accounts. Confirm the intended views and denials. Record results without account identifiers. [Access rules](docs/management.md) |
-| AUD-15.1 | Verify | Password reset delivery | Operations and QA | Verify actual SMTP delivery to a test mailbox, the intended reset destination, single use and old-session revocation. Link the outcome to AUD-15. |
+| AUD-15.1 | Verify | Password reset delivery | Operations and QA | A synthetic mailbox test covers the link and Chromium covers changing a password. Verify a real message and the HTTPS destination in staging. Recheck single use and old-session revocation. |
 
 ### Seeker features
 
@@ -112,15 +112,16 @@ The [feature specifications](docs/feature-todo.md) contain the detailed acceptan
 
 ## Draft migration dependencies
 
-Production is at `d0e1f2a3b4c5`. The following local changes are outside that release.
+Production is at `d0e1f2a3b4c5`. These changes are outside that release.
 
-| Task | Local commit | Migration | Parent and dependency |
+| Task | Source | Migration | Parent and dependency |
 | --- | --- | --- | --- |
-| TODO-F02 | `efa5509` | `e7f8a9b0c1d2` | Old parent `d5e6f7a8b9c0`. Rebase profile certifications before integration. |
-| TODO-F03 | `5b926a1` | `e1f2a3b4c5d6` | Parent `d0e1f2a3b4c5`. Alert delivery must precede preview and reminders. |
+| TODO-F02 | `668b15b` | `e7f8a9b0c1d2` | Profile certifications follow the deployed `d0e1f2a3b4c5`. |
+| TODO-F03 | Alert integration | `e1f2a3b4c5d6` | Delivery ledger and explicit opt-in follow `e7f8a9b0c1d2`. |
+| PLAN-4.1 | Privacy controls | `e2f3a4b5c6d7` | Pending requests follow `e1f2a3b4c5d6`. |
 | EMB-02 | `2a526f5` | `e6f7a8b9c0d1` | Parent `d0e1f2a3b4c5` on `feat/EMB-02-vector-storage`. A separate pgvector worktree has uncommitted changes. |
 
-Choose an order before combining the migrations. TODO-F03 and EMB-02 currently create two heads together. Verify a single head, a fresh install, an upgrade from the deployed schema and rollback on an isolated copy. See the [deployment guide](docs/deployment.md).
+The integrated chain has one head. PostgreSQL 16 passed a fresh install through the deployed revision, upgrade to head, rollback to the deployed revision and re-upgrade. Reconcile EMB-02 before combining it with this chain. See the [deployment guide](docs/deployment.md).
 
 ## Completed work
 

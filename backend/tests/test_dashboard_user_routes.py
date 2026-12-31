@@ -470,6 +470,9 @@ def test_create_job_alert_persists_query_and_filters(db_session_factory):
     assert alert.query == "data analyst"
     assert alert.filters["location"] == "Nairobi"
     assert alert.frequency == "weekly"
+    # The legacy homepage hardcoded email even when the user never opted in.
+    assert alert.delivery_opted_in_at is None
+    assert alert.delivery_methods == []
     db.close()
 
 

@@ -443,6 +443,18 @@ class User(Base):
     )
 
 
+class AccountDeletionRequest(Base):
+    """One pending manual review per account. No profile data is copied."""
+
+    __tablename__ = "account_deletion_requests"
+    user_id: Mapped[int] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"),
+        primary_key=True,
+        autoincrement=False,
+    )
+    requested_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+
 class UserProfile(Base):
     __tablename__ = "user_profiles"
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
@@ -703,6 +715,10 @@ class JobAlert(Base):
     frequency: Mapped[str] = mapped_column(String(50), default="daily")
     delivery_methods: Mapped[list] = mapped_column(JSONB, default=list)
 
+    # Legacy delivery_methods included email by default and do not prove consent.
+    delivery_opted_in_at: Mapped[datetime | None] = mapped_column(
+        DateTime, nullable=True
+    )
     jobs_found_total: Mapped[int] = mapped_column(Integer, default=0)
     last_triggered: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     last_jobs_count: Mapped[int] = mapped_column(Integer, default=0)
@@ -710,6 +726,38 @@ class JobAlert(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime, default=datetime.utcnow, onupdate=datetime.utcnow
+    )
+
+
+class JobAlertDelivery(Base):
+    """One recorded alert delivery per alert and matched job (TODO-F03).
+
+    The unique (alert_id, job_post_id) index makes timer reruns idempotent: a
+    job already included in a notification or email for an alert is never
+    delivered again for that alert.
+    """
+
+    __tablename__ = "job_alert_delivery"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    alert_id: Mapped[int] = mapped_column(
+        ForeignKey("job_alerts.id", ondelete="CASCADE"), index=True
+    )
+    job_post_id: Mapped[int] = mapped_column(
+        ForeignKey("job_post.id", ondelete="CASCADE"), index=True
+    )
+    notification_id: Mapped[int | None] = mapped_column(
+        ForeignKey("user_notifications.id", ondelete="SET NULL"), nullable=True
+    )
+    frequency: Mapped[str] = mapped_column(String(50))
+    notified_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    __table_args__ = (
+        Index(
+            "uq_job_alert_delivery_alert_job",
+            "alert_id",
+            "job_post_id",
+            unique=True,
+        ),
     )
 
 

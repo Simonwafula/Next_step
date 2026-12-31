@@ -19,7 +19,7 @@ Use the [master task register](../PLAN.md) for status, priority and sequencing. 
 - **Dependencies:** existing `UserProfile`, `CandidateEvidence`, `candidate_evidence_service`; decide which fields are free vs Professional.
 
 ### TODO-F02 — Complete profile editing fields and consistency
-- **Status (2026-12-27):** **Implemented on `feat/TODO-F02-profile-completion`** (stacked on TODO-F01; committed locally; not merged or deployed). The dashboard profile form now saves phone, a multi-location list, certifications, expected salary (KES or USD), and a portfolio URL, and uses the canonical experience levels. `GET/PUT /api/auth/profile` round-trips every field, and each invalid input returns one clear 422 message with nothing written. Profile completeness covers 12 fields. A new signed-in `GET /api/users/profile-suggestions` returns grounded roles, skills, locations, opportunities, and a posted-salary band from active postings in the last 60 days, each with its count and a low-confidence flag. The suggestions appear in the profile tab and as chips in the CV import preview. Tests: `backend/tests/test_profile_completion.py` plus the updated `test_auth_cookies.py` completeness value and `seeker_flows.cjs`. Deploy needs the Alembic migration `e7f8a9b0c1d2` (adds `user_profiles.certifications`). Limits: suggestions are counts, not predictions. There is no typeahead yet (the endpoint accepts `q`, but the form does not call it). Suggestions are not in the market tab.
+- **31 December 2026** — The profile form and API cover the original acceptance fields. The suggestions panel and CV preview use counts from recent active postings. Migration `e7f8a9b0c1d2` adds certifications after the deployed schema. See `test_profile_completion.py` and `seeker_browser.py`. Deployment is separate.
 - **Legacy claim:** "Auth & profiles (registration, login, profile management)" and premium "career profile" expectations.
 - **Verdict:** **Adopt.** Small, low-risk, improves matching and AI advice immediately.
 - **Scope:**
@@ -29,6 +29,7 @@ Use the [master task register](../PLAN.md) for status, priority and sequencing. 
 - **Acceptance:** every form field round-trips through `GET/PUT /api/auth/profile`; profile completeness reflects new fields; tests cover the UI contract and backend validation.
 
 ### TODO-F03 — Real job-alert delivery and in-app notification center
+- **31 December 2026** — CLI and Celery share one matcher. The worker commits unique delivery records and in-app notifications before any email attempt. Existing alerts and new defaults are in-app only. Sending requires an explicit choice, verification and SMTP. See the [runbook](runbook.md#job-alerts-and-account-privacy) for recovery and the remaining scheduled run.
 - **Legacy claim:** "Job alerts (notification system)", "email/WhatsApp alerts", and "priority alerts".
 - **Verdict:** **Adopt (email/in-app first).** Alert CRUD already exists, so users create alerts that currently never send.
 - **Scope:**
@@ -41,6 +42,7 @@ Use the [master task register](../PLAN.md) for status, priority and sequencing. 
 - **Dependencies:** `JobAlert`, `UserNotification`, `SearchHistory`, existing email helper, systemd timer conventions. WhatsApp delivery stays out of scope until credentials/budget are approved.
 
 ### TODO-F04 — Saved-search preview before creating an alert
+- **31 December 2026** — Signed-in preview uses the delivery matcher. It returns the count, up to five examples, the frequency window and an explanation for an empty result. Tests cover no writes and agreement with the first delivery. Requires rollout with TODO-F03.
 - **Legacy claim:** deferred MVP idea in `docs/crucible-12-rounds.md` ("preview matching jobs before saving alert").
 - **Verdict:** **Adopt once F03 works** (or alongside it). Reduces low-quality/empty alerts and sets frequency expectations.
 - **Scope:** add a "Preview matches" call on the alert form showing count and top results for the current query/filters without saving.

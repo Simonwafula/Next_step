@@ -1,6 +1,7 @@
 import json
 import subprocess
 import sys
+import time
 from pathlib import Path
 from typing import Optional
 
@@ -51,6 +52,7 @@ from app.services.analytics import (  # noqa: E402
 )
 from app.services.extraction_quality import audit_database  # noqa: E402
 from app.services.quality_drift import compare_reports  # noqa: E402
+from app.services.job_alert_service import process_job_alerts  # noqa: E402
 from app.services.pipeline_service import (  # noqa: E402
     PipelineOptions,
     run_incremental_pipeline,
@@ -721,6 +723,50 @@ def drift():
             )
             typer.echo(f"Skills drift score: {results['skills']['drift_score']}")
             typer.echo(f"Titles drift score: {results['titles']['drift_score']}")
+        finally:
+            db.close()
+
+
+@app.command()
+def job_alerts(
+    frequency: Optional[str] = typer.Option(
+        None,
+        "--frequency",
+        help="Limit to one alert frequency: immediate, daily, or weekly.",
+    ),
+):
+    """Match active job alerts and deliver in-app and email notifications."""
+    with job_locks("job_alerts") as acquired:
+        if not acquired:
+            typer.echo("job_alerts skipped: skipped_lock_held")
+            return
+        db = SessionLocal()
+        started = time.monotonic()
+        try:
+            try:
+                result = process_job_alerts(frequency=frequency, db=db)
+            except ValueError as exc:
+                typer.echo(f"Invalid frequency: {exc}", err=True)
+                raise typer.Exit(code=1)
+            result["duration_seconds"] = round(time.monotonic() - started, 3)
+            log_processing_event(
+                db,
+                process_type="job_alerts",
+                status=result.get("status", "success"),
+                message=(
+                    f"Job alerts completed: {result.get('notifications_created', 0)} "
+                    f"notifications, {result.get('jobs_alerted', 0)} jobs"
+                ),
+                details=result,
+            )
+            typer.echo(
+                f"Job alerts: {result.get('notifications_created', 0)} notifications, "
+                f"{result.get('jobs_alerted', 0)} jobs, "
+                f"{result.get('emails_sent', 0)} emails sent, "
+                f"{result.get('emails_skipped_not_configured', 0)} emails skipped "
+                "(SMTP not configured)"
+            )
+            typer.echo(json.dumps(result, sort_keys=True, default=str))
         finally:
             db.close()
 

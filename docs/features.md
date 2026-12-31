@@ -12,8 +12,9 @@ For the full feature-by-feature matrix, evidence, gaps, and operator verificatio
 - **Guided search modes** (`explore`, `match`, `advance`) for signed-in users, backed by role baselines.
 - **Accounts**: email/password signup and sign-in, session refresh, sign-out, password reset request/confirm, and Google OAuth (requires production credentials).
 - **CV upload and import**: signed-in dashboard Profile tab panel (`POST /api/users/cv/preview`, `POST /api/users/cv/apply`) accepts PDF, DOCX, or TXT up to 2 MB, extracts in memory without storing raw text, returns editable profile/evidence suggestions, and applies them idempotently with provenance after review.
-- **Seeker dashboard**: profile snapshot/editing (name, role, experience level, education, skills, primary location, career goals, LinkedIn URL), CV import panel, saved jobs, application tracker/Kanban, recommendations, market fit, job-alert CRUD, activity feed, momentum chart, notifications list, beta progress panel.
-- **Job alerts** can be created, updated, and deleted. Delivery scheduling is not active in the systemd deployment yet; see the review.
+- **Seeker dashboard**: profile snapshot/editing (name, role, experience level, education, skills, primary location, career goals, LinkedIn URL), CV import panel, saved jobs, application tracker/Kanban, recommendations, market fit, job-alert CRUD with pause/resume, activity feed, momentum chart, notification center with read controls, beta progress panel.
+- **Job alerts** (pending rollout) use a 15-minute schedule with hourly, daily and weekly windows. In-app notifications are the default. Email requires explicit consent, a verified user and configured mail service. Unsubscribe links pause the alert and revoke email consent.
+- **Alert match preview** (pending rollout with TODO-F03): the homepage alert form's **Preview matches** button calls `POST /api/users/job-alerts/preview` to show the count and top results for the current query, filters and frequency without saving anything. It uses the same matching rules as delivery and explains an empty result (no matches, older postings outside the frequency window, or high-confidence filtering).
 - **Professional plan tools**: skills gap scan and career pathways, with salary/intelligence provenance notes and upgrade prompts.
 - **AI career advice** on the dashboard, via configured LLM provider(s); degrades to a not-configured message when no provider key is available.
 - **Paystack checkout**: pending order, hosted checkout, callback status check, signed webhook fulfilment, one-time 30-day entitlement, and paywall on premium routes.
@@ -23,9 +24,9 @@ For the full feature-by-feature matrix, evidence, gaps, and operator verificatio
 
 ## Partial, backend-only, or not yet live
 
-- **Profile editing** (TODO-F02, pending merge/deploy): the form covers name, phone, role, canonical experience level, education, skills, certifications, multiple preferred locations, expected salary, goals, LinkedIn URL (linkedin.com only), and portfolio URL, with grounded suggestions from active postings. CV upload/import is available separately; LinkedIn import/sync is not.
-- **In-app notifications** are stored and listed, but email/WhatsApp delivery and read-state UI are not implemented.
-- **Job alert delivery** is only a Celery task; production uses systemd timers with no Celery worker, so alerts do not currently send.
+- **Profile editing** (TODO-F02, pending rollout): the form covers name, phone, role, canonical experience level, education, skills, certifications, multiple preferred locations, expected salary, goals, LinkedIn URL (linkedin.com only), and portfolio URL, with grounded suggestions from active postings. CV upload/import is available separately; LinkedIn import/sync is not.
+- **In-app notifications** in Profile support unread indicators, mark-read, mark-all-read and delivery status.
+- **Account privacy** lets verified users request deletion, check the pending state and withdraw a request. Requests pause alerts. An administrator reviews requests manually.
 - **WhatsApp** outbound helper exists for configured/admin use; inbound `/whatsapp/webhook` is not proxied publicly and is not TwiML-compatible.
 - **Assessments/verification**, **employer candidate ranking/shortlists/ratings**, manual **candidate evidence** endpoints, and **Career Insights API** are mounted and tested backend surfaces without a current frontend (CV import writes evidence directly; the manual evidence endpoints have no UI).
 - **AI CV builder, cover letters, interview questions** in `career_tools_service.py` are mock/unrouted and should not be advertised.

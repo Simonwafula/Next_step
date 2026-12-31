@@ -16,7 +16,7 @@ Operational guide for Next Step ingestion, analytics, and monitoring.
 - Ingestion completed within expected window.
 - New job count and duplicates within normal ranges.
 - Skill trend and role evolution aggregates updated.
-- Alerts delivered (email/WhatsApp) when thresholds are exceeded.
+- Job alert timer ran successfully and created notifications without duplicates; check `emails_skipped_not_configured` while SMTP is not approved.
 
 ## Common Commands
 ```bash
@@ -47,6 +47,7 @@ python -m cli post-process --limit 2000
 python -m cli dedupe
 python -m cli embed
 python -m cli analytics
+python -m cli job-alerts
 python -m cli drift
 python -m cli train-ranking --days-back 30
 ```
@@ -102,7 +103,7 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 
 ### Migrations and runtime checks (PIPE-05)
 
-- `alembic heads` reports a single head (`d0e1f2a3b4c5`). Before deploying a
+- `alembic heads` reports a single head (`e2f3a4b5c6d7`). Before deploying a
   schema change run `python scripts/check_runtime.py` with the production
   interpreter and compare with `alembic -c alembic.ini current` from
   `backend/`. Back up the database before an approved migration.
@@ -160,7 +161,7 @@ Use the active jobs with usable text to assess the rebuild.
 
 Enabled scheduled stages are defined in `deploy/systemd/` and installed with
 `sudo scripts/install_systemd_units.sh` (owner approval required on the live
-host; the script backs up existing units, reloads systemd, enables the six
+host; the script backs up existing units, reloads systemd, enables the seven
 timers, and prints `systemctl list-timers`).
 
 | Timer | Cadence (UTC) | Command |
@@ -168,6 +169,7 @@ timers, and prints `systemctl list-timers`).
 | `nextstep-pipeline.timer` | every 6h at 00/06/12/18 | `cli pipeline --scrape --no-ingest --process --dedupe --no-embed --no-analytics --strict` |
 | `nextstep-ingestion.timer` | every 4h at 01/05/09/13/17/21 | `cli ingest-incremental --min-interval-seconds 10800` |
 | `nextstep-embeddings.timer` | every 30m at :15/:45 | `cli embed --batch-size 8 --require-semantic` |
+| `nextstep-job-alerts.timer` | after rollout at :07/:22/:37/:52 | `cli job-alerts` requires the schema at `e2f3a4b5c6d7` |
 | `nextstep-analytics.timer` | daily 02:00 | `cli analytics` |
 | `nextstep-ranking-train.timer` | Monday 03:00 | `cli train-ranking --days-back 30` |
 | `nextstep-drift.timer` | daily 04:00 | `cli drift` |
@@ -198,6 +200,15 @@ timers, and prints `systemctl list-timers`).
   `jobs_with_text`, `jobs_without_text`, `coverage_pct`), logs an
   `Embedding coverage: ...` line on every run including no-op runs, and the CLI
   prints coverage and stores it in the `embedding` `ProcessingLog`.
+### Job alerts and account privacy
+
+After an approved deployment, check `journalctl -u nextstep-job-alerts.service` and the `job_alerts` processing log. On staging use a synthetic verified account, one new matching job and a test mailbox. Compare the preview and first scheduled delivery, then rerun. Expect one in-app notification and at most one email. Check pause, resume, unsubscribe, read state and deletion. Windows are one hour, one day and seven days.
+
+The worker commits the unique alert/job claim, notification and last delivery time before sending email. If a process stops after that commit, an email may be missed. Treat `unknown` as unconfirmed and avoid resending. Keep the ledger when rolling back code. A schema downgrade removes the ledger, opt-in timestamps, certifications and pending requests. Back up the database before migration and stop the alert timer before recovery.
+
+Old alerts start in-app only. New and edited alerts require both `delivery_methods: ["email"]` and `email_opt_in: true` to enable email. Older pages sent the delivery method automatically. A signed-in owner can also change the preference via `PUT /api/users/job-alerts/{id}/email`. For new mail require an explicit opt-in and a verified account. The worker reports `unverified`, `not_configured`, `sent`, `failed` or `unknown`. Check SMTP and the HTTPS destinations `WEBSITE_URL` and `PASSWORD_RESET_URL` before a test delivery. A signed unsubscribe link pauses one alert and removes email permission.
+
+Verified seekers can request review under Profile and withdraw while pending. `GET /api/users/admin/deletion-requests` lists account IDs and UTC request times for administrators, oldest first, with limit and offset. Recheck the queue before acting. Requests pause all alerts and remove consent. Withdrawal leaves alerts paused. No erasure job or retention period is defined. The owner must decide retention, backup handling and the manual review procedure before any data removal.
 
 ### Observability and audit fields (PIPE-06)
 

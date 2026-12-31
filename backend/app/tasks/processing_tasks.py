@@ -1,7 +1,7 @@
 import asyncio
 import logging
 from typing import Dict, Any, List
-from datetime import datetime, timedelta
+from datetime import datetime
 
 from ..core.celery_app import celery_app
 from ..db.database import get_db, SessionLocal
@@ -766,256 +766,24 @@ def process_job_alerts(self, frequency: str = "daily"):
 
 
 def _process_job_alerts_sync(frequency: str) -> Dict[str, Any]:
-    """Process job alerts synchronously (Celery-compatible)"""
-    from sqlalchemy import select, and_
-    from ..db.models import JobAlert, User, UserNotification
-    from ..services.search import search_jobs
-    from ..webhooks.whatsapp import send_whatsapp_message
+    """Process job alerts synchronously (Celery-compatible).
 
-    db = SessionLocal()
-    try:
-        # Get active alerts for the specified frequency
-        stmt = select(JobAlert).where(
-            and_(JobAlert.is_active.is_(True), JobAlert.frequency == frequency)
-        )
-        alerts = db.execute(stmt).scalars().all()
+    Delegates to the shared service used by the systemd timer CLI so both entry
+    points share the same idempotent delivery ledger and frequency handling.
+    """
+    from ..services import email_service
+    from ..services.job_alert_service import process_job_alerts
 
-        alerts_processed = 0
-        notifications_sent = 0
+    email_sender = send_email
+    if email_sender is email_service.send_email:
+        email_enabled = email_service.is_email_configured()
+    else:
+        # Tests and callers may inject a sender; treat that as configured.
+        email_enabled = True
 
-        # Calculate time window for new jobs
-        if frequency == "immediate":
-            hours_back = 1
-        elif frequency == "daily":
-            hours_back = 24
-        else:  # weekly
-            hours_back = 168
-
-        cutoff_time = datetime.utcnow() - timedelta(hours=hours_back)
-
-        for alert in alerts:
-            try:
-                filters = alert.filters or {}
-
-                # Keep saved search semantics without forwarding arbitrary keys.
-                refinements = {
-                    key: filters[key]
-                    for key in (
-                        "location",
-                        "seniority",
-                        "title",
-                        "company",
-                        "role_family",
-                        "county",
-                        "sector",
-                    )
-                    if isinstance(filters.get(key), str) and filters[key].strip()
-                }
-                matching_jobs_resp = search_jobs(
-                    db,
-                    q=alert.query,
-                    high_confidence_only=filters.get("high_confidence_only") is True,
-                    **refinements,
-                )
-
-                if isinstance(matching_jobs_resp, dict):
-                    matching_jobs = (
-                        matching_jobs_resp.get("jobs")
-                        or matching_jobs_resp.get("results")
-                        or []
-                    )
-                else:
-                    matching_jobs = matching_jobs_resp or []
-
-                # Filter for new jobs only
-                new_jobs = [
-                    job
-                    for job in matching_jobs
-                    if job.get("first_seen")
-                    and (
-                        job["first_seen"]
-                        if isinstance(job["first_seen"], datetime)
-                        else datetime.fromisoformat(
-                            str(job["first_seen"]).replace("Z", "")
-                        )
-                    )
-                    > cutoff_time
-                ]
-
-                if new_jobs:
-                    # Get user for this alert
-                    user = db.execute(
-                        select(User).where(User.id == alert.user_id)
-                    ).scalar_one_or_none()
-
-                    if user:
-                        # Create notification
-                        notification = UserNotification(
-                            user_id=user.id,
-                            type="job_alert",
-                            title=(f"🎯 {len(new_jobs)} new jobs match '{alert.name}'"),
-                            message=_format_job_alert_message(new_jobs[:5], alert.name),
-                            data={
-                                "alert_id": alert.id,
-                                "job_count": len(new_jobs),
-                                "job_ids": [j.get("id") for j in new_jobs[:10]],
-                            },
-                            delivered_via=[],
-                            delivery_status={},
-                        )
-                        db.add(notification)
-
-                        # Send email if in delivery methods
-                        if "email" in (alert.delivery_methods or []) and user.email:
-                            email_sent = _send_job_alert_email(
-                                user.email, alert.name, new_jobs[:10]
-                            )
-                            if email_sent:
-                                notification.delivered_via.append("email")
-                                notifications_sent += 1
-                                notification.delivery_status["email"] = "sent"
-                            else:
-                                notification.delivery_status["email"] = "failed"
-
-                        if "whatsapp" in (alert.delivery_methods or []) and (
-                            user.whatsapp_number or user.phone
-                        ):
-                            whatsapp_sent = _send_job_alert_whatsapp(
-                                send_whatsapp_message,
-                                user.whatsapp_number or user.phone,
-                                alert.name,
-                                new_jobs[:5],
-                            )
-                            if whatsapp_sent:
-                                notification.delivered_via.append("whatsapp")
-                                notifications_sent += 1
-                                notification.delivery_status["whatsapp"] = "sent"
-                            else:
-                                notification.delivery_status["whatsapp"] = "failed"
-
-                        # Update alert stats
-                        alert.last_triggered = datetime.utcnow()
-                        alert.last_jobs_count = len(new_jobs)
-                        alert.jobs_found_total = (alert.jobs_found_total or 0) + len(
-                            new_jobs
-                        )
-
-                        db.add(alert)
-                        db.add(notification)
-
-                alerts_processed += 1
-
-            except Exception as e:
-                logger.error(f"Error processing alert {alert.id}: {e}")
-                continue
-
-        db.commit()
-
-        return {
-            "status": "completed",
-            "frequency": frequency,
-            "alerts_processed": alerts_processed,
-            "notifications_sent": notifications_sent,
-            "processed_at": datetime.utcnow().isoformat(),
-        }
-
-    except Exception as e:
-        db.rollback()
-        logger.error(f"Job alert processing failed: {str(e)}")
-        raise
-    finally:
-        db.close()
-
-
-def _format_job_alert_message(jobs: List[Dict], alert_name: str) -> str:
-    """Format job alert message for notification"""
-    if not jobs:
-        return f"No new jobs found for '{alert_name}'"
-
-    message = f"New opportunities matching your '{alert_name}' alert:\n\n"
-
-    for i, job in enumerate(jobs[:5], 1):
-        title = job.get("title", "Unknown Title")
-        company = job.get("organization", "Unknown Company")
-        location = job.get("location", "")
-
-        message += f"{i}. {title}\n"
-        message += f"   🏢 {company}"
-        if location:
-            message += f" | 📍 {location}"
-        message += "\n"
-
-    if len(jobs) > 5:
-        message += f"\n...and {len(jobs) - 5} more opportunities!"
-
-    return message
-
-
-def _send_job_alert_email(
-    to_email: str,
-    alert_name: str,
-    jobs: List[Dict],
-) -> bool:
-    """Send job alert email digest"""
-    if not jobs:
-        return False
-
-    subject = f"🎯 {len(jobs)} new jobs match your '{alert_name}' alert"
-
-    body = "Hi there,\n\n"
-    body += (
-        f"Great news! We found {len(jobs)} new job(s) matching "
-        f"your '{alert_name}' job alert.\n\n"
+    return process_job_alerts(
+        frequency,
+        session_factory=SessionLocal,
+        email_sender=email_sender,
+        email_enabled=email_enabled,
     )
-    body += "Here are the top matches:\n\n"
-
-    for i, job in enumerate(jobs[:10], 1):
-        title = job.get("title", "Unknown Title")
-        company = job.get("organization", "Unknown Company")
-        location = job.get("location", "")
-        url = job.get("url", "")
-
-        body += f"{i}. {title}\n"
-        body += f"   Company: {company}\n"
-        if location:
-            body += f"   Location: {location}\n"
-        if url:
-            body += f"   Apply: {url}\n"
-        body += "\n"
-
-    body += "\n---\n"
-    body += "You're receiving this email because you set up a job alert on NextStep.\n"
-    body += "To manage your alerts, visit your account settings.\n"
-
-    return send_email(to_email, subject, body)
-
-
-def _run_async(coro):
-    try:
-        loop = asyncio.get_running_loop()
-    except RuntimeError:
-        return asyncio.run(coro)
-    return loop.run_until_complete(coro)
-
-
-def _send_job_alert_whatsapp(
-    send_func,
-    to_number: str,
-    alert_name: str,
-    jobs: List[Dict],
-) -> bool:
-    if not jobs:
-        return False
-
-    message = f"🎯 {len(jobs)} new jobs for '{alert_name}':\n\n"
-    for idx, job in enumerate(jobs[:5], 1):
-        title = job.get("title", "Unknown Title")
-        company = job.get("organization", "Unknown Company")
-        location = job.get("location", "")
-        message += f"{idx}. {title}\n"
-        message += f"   {company}"
-        if location:
-            message += f" | {location}"
-        message += "\n"
-
-    return bool(_run_async(send_func(to_number, message)))

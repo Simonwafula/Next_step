@@ -29,7 +29,7 @@ NextStep is a Kenyan job search and career intelligence site. It collects job po
 - Sign up with email and password. You can optionally add top skills and a preferred location during signup.
 - Sign in with Google is available when configured by the site operator.
 - You can sign in, refresh your session automatically, sign out (from homepage, dashboard, or account menu), and reset your password.
-- **Note:** password reset emails depend on the site's email (SMTP) configuration. If email is not configured, the page still shows the generic "If the email exists..." message but no email is sent.
+- Password reset requires email service. When it is unavailable, try again later. For configured mail, the same message appears for every address to keep account membership private.
 
 ## Signed-in seeker dashboard
 
@@ -38,8 +38,8 @@ The dashboard has five sections:
 - **Market**: your profile's market fit, including match distribution, missing skills, top counties, and top industries.
 - **Matches**: recommended jobs, saved roles, and quick counts.
 - **Tracker**: applications by stage (saved, applied, interview, offer, rejected), with cards you can move between stages.
-- **Plan**: profile completion checklist, activity feed, 7-day momentum chart, notifications, AI career advice field, and the upgrade button if you are on the free plan.
-- **Profile**: your profile summary, inline editing form, and **Import your CV** panel.
+- **Plan**: profile completion checklist, activity feed, 7-day momentum chart, AI career advice field, and the upgrade button if you are on the free plan.
+- **Profile**: your profile summary, inline editing form, **Import your CV**, notifications and account privacy controls.
 
 ### Profile editing
 
@@ -51,7 +51,7 @@ You can edit:
 - top skills (comma separated; saved as weighted skill entries),
 - certifications (comma separated),
 - preferred locations (comma separated; up to 10),
-- expected monthly salary in KES, as a minimum and maximum (optional),
+- expected monthly salary in KES or USD, as a minimum and maximum (optional),
 - career goals,
 - LinkedIn URL (must be a `linkedin.com` link) and portfolio or website URL (any `https` address).
 
@@ -85,11 +85,17 @@ On the dashboard **Profile** tab, use **Import your CV** to upload a PDF, DOCX, 
 
 ### Job alerts
 
-You can create, edit, pause/activate, and delete saved-search alerts (name, query, frequency, delivery methods). Alert rows are stored, but scheduled delivery is **not active** in the current systemd deployment (there is no Celery worker or job-alert timer). Creating an alert does not yet send email or WhatsApp messages.
+These controls are pending rollout. Choose **Save search**, enter your query and select an hourly, daily or weekly window. **Preview matches** shows recent matches and up to five examples without saving. If the list is empty, check the explanation and adjust the window or filters.
+
+Alerts start in-app only, including existing alerts. Check the email box when saving or choose **Email me matches** on a saved alert. Email requires verification and configured mail service. **Unsubscribe from email** keeps in-app matches active. The link in a message pauses the alert and turns off email. You can resume in-app alerts or delete the alert. WhatsApp alerts are unavailable.
+
+### Account privacy
+
+In **Profile**, verified users can request account deletion and confirm the request. This pauses alerts and withdraws email consent immediately. Your account remains active while an administrator reviews the request. You can withdraw it and resume alerts individually. Email requires a new opt-in.
 
 ### Notifications
 
-Recent in-app notifications are listed on the dashboard. Email/WhatsApp delivery and mark-as-read controls are not implemented in the UI.
+The dashboard Profile tab lists your newest in-app notifications with unread markers and per-channel delivery status (in-app, email sent/failed/not configured). Use **Mark read** on one notification or **Mark all read**; read state is saved to your account.
 
 ### Career tools (Professional plan)
 
@@ -133,4 +139,4 @@ AI **CV builder**, **cover-letter generator**, and **interview question** tools 
 - Scheduled jobs are systemd timers in `deploy/systemd/`; see `docs/deployment.md` and `docs/runbook.md`.
 - Payment setup and test checklist: `docs/payments.md`.
 
-*Last updated: 2026-12-27*
+*Last updated: 2026-12-29*

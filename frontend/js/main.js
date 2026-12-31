@@ -73,7 +73,10 @@ const jobAlertForm = document.getElementById('jobAlertForm');
 const jobAlertName = document.getElementById('jobAlertName');
 const jobAlertQuery = document.getElementById('jobAlertQuery');
 const jobAlertFrequency = document.getElementById('jobAlertFrequency');
+const jobAlertEmail = document.getElementById('jobAlertEmail');
 const jobAlertStatus = document.getElementById('jobAlertStatus');
+const jobAlertPreviewBtn = document.getElementById('jobAlertPreviewBtn');
+const jobAlertPreview = document.getElementById('jobAlertPreview');
 const jobAlertsList = document.getElementById('jobAlertsList');
 const jobAlertsEmpty = document.getElementById('jobAlertsEmpty');
 
@@ -331,7 +334,7 @@ const renderSavedJobs = (items) => {
         card.className = 'saved-item';
         const title = escapeHtml(item.title || 'Untitled role');
         const org = escapeHtml(item.organization || 'Unknown organization');
-        const location = escapeHtml(item.location || 'Location unspecified');
+        const location = item.location || 'Location unspecified';
         const href = escapeHtml(safeUrl(item.url));
         card.innerHTML = `
             <div>
@@ -373,11 +376,65 @@ const buildAlertNameFromSearch = () => {
     return parts.join(' · ').slice(0, 120);
 };
 
+const collectJobAlertCriteria = () => ({
+    query: jobAlertQuery?.value.trim() || searchInput.value.trim(),
+    filters: currentSearchFilters(),
+    frequency: jobAlertFrequency?.value || 'daily',
+});
+
+const renderJobAlertPreview = (payload) => {
+    if (!jobAlertPreview) return;
+    jobAlertPreview.innerHTML = '';
+    if (!payload) {
+        jobAlertPreview.hidden = true;
+        return;
+    }
+    jobAlertPreview.hidden = false;
+
+    const summary = document.createElement('p');
+    summary.className = payload.results?.length ? 'panel-note' : 'alert-preview-empty';
+    summary.textContent = payload.message || 'No matching jobs.';
+    jobAlertPreview.appendChild(summary);
+
+    const results = Array.isArray(payload.results) ? payload.results : [];
+    if (!results.length) return;
+
+    const list = document.createElement('div');
+    list.className = 'alert-preview-list';
+    results.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'alert-preview-item';
+        const title = escapeHtml(item.title || 'Untitled role');
+        const href = escapeHtml(safeUrl(item.apply_url || item.url));
+        const company = item.organization || item.company || 'Employer not listed';
+        const location = item.location || 'Location unspecified';
+        const date = item.posted_at || item.first_seen;
+        const posted = date ? new Date(date) : null;
+        const postedLabel = posted && !Number.isNaN(posted.getTime())
+            ? posted.toLocaleDateString('en-KE', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+            : '';
+        const dateLabel = postedLabel ? (item.posted_at ? 'Posted ' : 'First seen by NextStep ') + postedLabel : '';
+        const meta = [company, location, dateLabel].filter(Boolean).join(' · ');
+        const whyMatch = item.why_match
+            ? `<div class="alert-submeta">${escapeHtml(item.why_match)}</div>`
+            : '';
+        card.innerHTML = `
+            <h4><a href="${href}" target="_blank" rel="noopener">${title}</a></h4>
+            <div class="alert-meta">${escapeHtml(meta)}</div>
+            ${whyMatch}
+        `;
+        list.appendChild(card);
+    });
+    jobAlertPreview.appendChild(list);
+};
+
 const populateJobAlertDraft = () => {
     if (!jobAlertName || !jobAlertQuery || !jobAlertFrequency) return;
     jobAlertName.value = buildAlertNameFromSearch();
     jobAlertQuery.value = searchInput.value.trim();
     jobAlertFrequency.value = 'daily';
+    if (jobAlertEmail) jobAlertEmail.checked = false;
+    renderJobAlertPreview(null);
 };
 
 const renderJobAlerts = (alerts) => {
@@ -406,18 +463,35 @@ const renderJobAlerts = (alerts) => {
         const lastTriggered = alertItem.last_triggered
             ? new Date(alertItem.last_triggered).toLocaleDateString()
             : 'Not triggered yet';
+        const isActive = alertItem.is_active !== false;
+        const deliveryLabels = (Array.isArray(alertItem.delivery_methods) ? alertItem.delivery_methods : [])
+            .map((method) => {
+                if (method === 'email') return 'Email';
+                if (method === 'whatsapp') return 'WhatsApp (not available)';
+                return String(method || '').trim();
+            })
+            .filter(Boolean);
+        const deliverySummary = deliveryLabels.length ? deliveryLabels.join(' · ') : 'In-app only';
+        const optedIn = alertItem.delivery_methods?.includes('email') === true;
+        const alertId = escapeHtml(String(alertItem.id ?? ''));
+        const lastJobs = Number(alertItem.last_jobs_count || 0);
 
         card.innerHTML = `
             <div>
                 <h4>${escapeHtml(alertItem.name || 'Job alert')}</h4>
                 <div class="alert-meta">${escapeHtml(alertItem.query || '')}</div>
                 <div class="alert-submeta">
-                    ${escapeHtml(`${alertItem.frequency || 'daily'} · ${alertItem.jobs_found_total || 0} jobs found · Last: ${lastTriggered}`)}
+                    ${escapeHtml(`${isActive ? 'Active' : 'Paused'} · ${alertItem.frequency || 'daily'} · ${alertItem.jobs_found_total || 0} jobs found · Last: ${lastTriggered}`)}
+                </div>
+                <div class="alert-submeta">
+                    ${escapeHtml(`Delivery: ${deliverySummary}${lastJobs ? ` · Last match: ${lastJobs} job${lastJobs === 1 ? '' : 's'}` : ''}`)}
                 </div>
                 ${filterSummary ? `<div class="alert-submeta">${escapeHtml(filterSummary)}</div>` : ''}
             </div>
             <div class="alert-item-actions">
-                <button type="button" class="ghost-btn btn-sm js-delete-alert" data-alert-id="${alertItem.id}">Delete</button>
+                <button type="button" class="ghost-btn btn-sm js-toggle-alert" data-alert-id="${alertId}" data-next-active="${isActive ? 'false' : 'true'}">${isActive ? 'Pause' : 'Resume'}</button>
+                <button type="button" class="ghost-btn btn-sm js-alert-email" data-alert-id="${alertId}" data-enable="${!optedIn}">${optedIn ? 'Unsubscribe from email' : 'Email me matches'}</button>
+                <button type="button" class="ghost-btn btn-sm js-delete-alert" data-alert-id="${alertId}">Delete</button>
             </div>
         `;
         jobAlertsList.appendChild(card);
@@ -1319,7 +1393,7 @@ resetRequestForm.addEventListener('submit', async (event) => {
         });
         setResetMessage(data.reset_token
             ? `Reset token (dev): ${data.reset_token}`
-            : 'Check your email for a reset link.');
+            : data.message || 'If your account exists, check your inbox for a reset link.');
     } catch (error) {
         setResetMessage(error.message, true);
     }
@@ -1459,6 +1533,52 @@ dropdownTabs.forEach((button) => {
     });
 });
 
+jobAlertForm?.addEventListener('input', () => renderJobAlertPreview(null));
+
+jobAlertPreviewBtn?.addEventListener('click', async () => {
+    const auth = getAuth();
+    if (!auth?.access_token) {
+        openAuthModal('signin');
+        setAuthError(signinError, 'Sign in to preview job alert matches.');
+        return;
+    }
+
+    const { query, filters, frequency } = collectJobAlertCriteria();
+    if (!query) {
+        setJobAlertStatus('Enter a search query before previewing matches.', true);
+        return;
+    }
+
+    setJobAlertStatus('');
+    const originalLabel = jobAlertPreviewBtn.textContent || 'Preview matches';
+    jobAlertPreviewBtn.disabled = true;
+    jobAlertPreviewBtn.textContent = 'Checking...';
+    renderJobAlertPreview(null);
+
+    try {
+        const payload = await requestJson(`${apiBase}/users/job-alerts/preview`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${auth.access_token}`,
+            },
+            body: JSON.stringify({ query, filters, frequency }),
+        });
+        const latest = collectJobAlertCriteria();
+        const current = getAuth();
+        if (latest.query === query && latest.frequency === frequency &&
+            JSON.stringify(latest.filters) === JSON.stringify(filters) &&
+            (auth.access_token === current?.access_token ||
+             (auth.user?.id && auth.user.id === current?.user?.id))) renderJobAlertPreview(payload);
+    } catch (error) {
+        renderJobAlertPreview(null);
+        setJobAlertStatus(error.message || 'Could not preview matches.', true);
+    } finally {
+        jobAlertPreviewBtn.disabled = false;
+        jobAlertPreviewBtn.textContent = originalLabel;
+    }
+});
+
 jobAlertForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
     const auth = getAuth();
@@ -1468,7 +1588,7 @@ jobAlertForm?.addEventListener('submit', async (event) => {
         return;
     }
 
-    const query = jobAlertQuery?.value.trim() || searchInput.value.trim();
+    const { query, filters, frequency } = collectJobAlertCriteria();
     const name = jobAlertName?.value.trim() || buildAlertNameFromSearch();
     if (!query) {
         setJobAlertStatus('Enter a search query before creating an alert.', true);
@@ -1484,6 +1604,7 @@ jobAlertForm?.addEventListener('submit', async (event) => {
     }
 
     try {
+        const emailEnabled = jobAlertEmail?.checked === true;
         await requestJson(`${apiBase}/users/job-alerts`, {
             method: 'POST',
             headers: {
@@ -1493,12 +1614,15 @@ jobAlertForm?.addEventListener('submit', async (event) => {
             body: JSON.stringify({
                 name,
                 query,
-                filters: currentSearchFilters(),
-                frequency: jobAlertFrequency?.value || 'daily',
-                delivery_methods: ['email'],
+                filters,
+                frequency,
+                delivery_methods: emailEnabled ? ['email'] : [],
+                email_opt_in: emailEnabled,
             }),
         });
+        if (jobAlertEmail) jobAlertEmail.checked = false;
         setJobAlertStatus('Job alert created.');
+        renderJobAlertPreview(null);
         await loadJobAlerts(auth.access_token);
     } catch (error) {
         setJobAlertStatus(error.message || 'Could not create alert.', true);
@@ -1511,6 +1635,61 @@ jobAlertForm?.addEventListener('submit', async (event) => {
 });
 
 jobAlertsList?.addEventListener('click', async (event) => {
+    const emailButton = event.target.closest('.js-alert-email');
+    if (emailButton) {
+        const token = getAuth()?.access_token;
+        if (!token) return openAuthModal('signin');
+        emailButton.disabled = true;
+        const enabled = emailButton.dataset.enable === 'true';
+        try {
+            await requestJson(`${apiBase}/users/job-alerts/${Number(emailButton.dataset.alertId)}/email`, {
+                method: 'PUT',
+                headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ enabled }),
+            });
+            setJobAlertStatus(enabled ? 'Email requested for your verified address.' : 'Unsubscribed from email.');
+            await loadJobAlerts(token);
+        } catch (error) {
+            setJobAlertStatus(error.message || 'Could not change email delivery.', true);
+        } finally {
+            emailButton.disabled = false;
+        }
+        return;
+    }
+    const toggleButton = event.target.closest('.js-toggle-alert');
+    if (toggleButton) {
+        const auth = getAuth();
+        if (!auth?.access_token) {
+            openAuthModal('signin');
+            setAuthError(signinError, 'Sign in to manage job alerts.');
+            return;
+        }
+        const alertId = Number(toggleButton.dataset.alertId);
+        if (!alertId) return;
+        const resume = toggleButton.dataset.nextActive === 'true';
+        const originalLabel = toggleButton.textContent;
+        toggleButton.disabled = true;
+        toggleButton.textContent = resume ? 'Resuming...' : 'Pausing...';
+        setJobAlertStatus('');
+
+        const endpoint = resume
+            ? `${apiBase}/users/job-alerts/${alertId}/resume`
+            : `${apiBase}/users/job-alerts/${alertId}/pause`;
+        try {
+            await requestJson(endpoint, {
+                method: 'POST',
+                headers: { Authorization: `Bearer ${auth.access_token}` },
+            });
+            setJobAlertStatus(resume ? 'Job alert resumed.' : 'Job alert paused.');
+            await loadJobAlerts(auth.access_token);
+        } catch (error) {
+            toggleButton.disabled = false;
+            toggleButton.textContent = originalLabel;
+            setJobAlertStatus(error.message || 'Could not update alert.', true);
+        }
+        return;
+    }
+
     const button = event.target.closest('.js-delete-alert');
     if (!button) return;
 

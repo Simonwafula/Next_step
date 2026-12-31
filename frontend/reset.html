@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reset password - NextStep Careers</title>
     <meta name="description" content="Reset your NextStep Careers password.">
+    <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex">
     <link rel="stylesheet" href="styles/main.css">
     <style>
@@ -19,7 +20,7 @@
                 <p class="auth-subtext">Enter your reset token and new password.</p>
                 <form id="resetForm" class="auth-form">
                     <label class="sr-only" for="token">Reset token</label>
-                    <input type="text" id="token" placeholder="Reset token" required>
+                    <input type="password" id="token" autocomplete="off" placeholder="Reset token" required>
                     <label class="sr-only" for="password">New password</label>
                     <input type="password" id="password" placeholder="New password" minlength="8" autocomplete="new-password" required>
                     <button class="solid-btn" type="submit">Update password</button>
@@ -39,6 +40,7 @@
         const tokenFromUrl = params.get('token');
         if (tokenFromUrl) {
             tokenInput.value = tokenFromUrl;
+            history.replaceState(null, '', window.location.pathname);
         }
 
         form.addEventListener('submit', async (event) => {
@@ -57,6 +59,8 @@
                 if (!response.ok) {
                     throw new Error(data.detail || 'Reset failed');
                 }
+                form.reset();
+                form.hidden = true;
                 statusEl.textContent = 'Password updated. You can close this page.';
             } catch (error) {
                 statusEl.textContent = error.message;

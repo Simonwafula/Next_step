@@ -211,4 +211,54 @@ async function accounts() {
     check(edits.phone === '0712 345 678', 'phone sent for server normalisation');
 }
 
-search().then(accounts).catch(error => { console.error(error); process.exitCode = 1; });
+async function alertPreview() {
+    let previewBody;
+    let mode = 'results';
+    const api = async (url, options = {}) => {
+        if (url === '/api/users/job-alerts/preview') {
+            previewBody = JSON.parse(options.body);
+            if (mode === 'empty') {
+                return response({
+                    count: 0, results: [], reason: 'outside_window',
+                    message: '1 matching job found, but none were first seen in the last 24 hours. Choose a wider frequency.',
+                });
+            }
+            return response({
+                count: 1,
+                message: '1 matching job first seen in the last 24 hours.',
+                results: [{
+                    id: 31,
+                    title: '<img src=x onerror=alert(1)> Analyst',
+                    organization: 'Acme & Partners',
+                    location: 'Nairobi',
+                    apply_url: '/r/apply/31',
+                    why_match: 'Lists <b>Excel</b>',
+                }],
+            });
+        }
+        return response({});
+    };
+    const home = setup('main.js', api, 'bootstrapAuth');
+    const {get, storage} = home;
+    storage.setItem('nextstep_auth', JSON.stringify({access_token: 'preview-token'}));
+    get('jobAlertQuery').value = 'data analyst';
+    get('jobAlertFrequency').value = 'daily';
+    get('locationFilter').value = 'Nairobi';
+    await get('jobAlertPreviewBtn').click();
+    check(previewBody.query === 'data analyst' && previewBody.frequency === 'daily'
+        && previewBody.filters.location === 'Nairobi', 'preview sends current criteria');
+    check(!('name' in previewBody), 'preview does not require alert name');
+    const preview = get('jobAlertPreview');
+    check(preview.hidden === false, 'preview shown');
+    check(preview.children[0].textContent.includes('1 matching job'), 'preview count summary');
+    const cardHtml = preview.children[1].children[0].html;
+    check(cardHtml.includes('&lt;img src=x onerror=alert(1)&gt;'), 'preview title escaped');
+    check(cardHtml.includes('https://example.org/r/apply/31'), 'preview link resolved');
+    check(cardHtml.includes('Lists &lt;b&gt;Excel&lt;/b&gt;'), 'preview reason escaped');
+    mode = 'empty';
+    await get('jobAlertPreviewBtn').click();
+    check(preview.children.length === 1, 'empty preview has no cards');
+    check(preview.children[0].textContent.includes('wider frequency'), 'empty preview explains why');
+}
+
+search().then(accounts).then(alertPreview).catch(error => { console.error(error); process.exitCode = 1; });
