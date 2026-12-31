@@ -31,6 +31,8 @@ def _destination_key(url):
 
 def destination(job):
     """Ingestion often copies the listing URL into application_url."""
+    if getattr(job, "expiry_observed_at", None) is not None:
+        return None, None
     listing = listing_url(job.source_url, job.url)
     form = _http_url(job.application_url)
     if form and (not listing or _destination_key(form) != _destination_key(listing)):

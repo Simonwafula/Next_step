@@ -134,7 +134,7 @@
         if (canon) canon.href = 'https://nextstep.co.ke/job-detail.html?id=' + job.id;
 
         const ldEl = document.getElementById('nextstep-job-ld');
-        if (ldEl) ldEl.textContent = JSON.stringify(buildLd(job));
+        if (ldEl) ldEl.textContent = job.publisher_expired ? '' : JSON.stringify(buildLd(job));
 
         $('jobHeadline').textContent = job.title;
 
@@ -238,7 +238,7 @@
 
         const actions = $('jobActions');
         actions.innerHTML = '';
-        const destination = actionFields(job);
+        const destination = job.publisher_expired ? null : actionFields(job);
         if (destination) {
             const link = document.createElement('a');
             link.href = destination.href;
@@ -248,7 +248,10 @@
             link.textContent = destination.action === 'apply' ? 'Apply' : 'View listing';
             actions.appendChild(link);
         }
-        actions.hidden = !destination;
+        if (job.publisher_expired) {
+            actions.textContent = 'This vacancy has expired. It remains available for reference.';
+        }
+        actions.hidden = !destination && !job.publisher_expired;
 
         const src = $('jobSource');
         const parts = [];

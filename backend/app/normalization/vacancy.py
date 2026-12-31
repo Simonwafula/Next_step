@@ -11,6 +11,7 @@ _HEADINGS = {
         "job purpose",
         "role overview",
         "job description and requirements",
+        "job descriptions and requirements",
     },
     "duties": {
         "the role",
@@ -23,6 +24,8 @@ _HEADINGS = {
         "roles and responsibilities",
         "main responsibilities",
         "key accountabilities",
+        "main activities",
+        "mission description",
         "what you will do",
         "what you'll do",
     },
@@ -32,6 +35,11 @@ _HEADINGS = {
         "minimum requirements",
         "qualifications",
         "minimum qualifications",
+        "application requirements",
+        "academic background",
+        "professional certification",
+        "work experience",
+        "what you'll bring",
         "education and experience",
         "qualifications and experience",
         "person specification",
@@ -43,6 +51,7 @@ _HEADINGS = {
     "skills": {
         "skills",
         "key skills",
+        "other skills and competencies",
         "skills and competencies",
         "required skills",
         "competencies",
@@ -54,6 +63,7 @@ _HEADINGS = {
         "preferred qualifications",
         "preferred skills",
         "desired qualifications",
+        "desirable",
         "nice to have",
     },
     "ignore": {
@@ -67,6 +77,10 @@ _HEADINGS = {
         "method of application",
         "application procedure",
         "related jobs",
+        "log in and apply",
+        "important safety tips",
+        "application form",
+        "don't keep share!",
     },
 }
 _KIND = {title: kind for kind, titles in _HEADINGS.items() for title in titles}
@@ -160,6 +174,14 @@ def split_vacancy(raw: str) -> Vacancy | None:
         if not line:
             continue
         key = line.rstrip(": ").casefold().replace("’", "'").replace("&", "and")
+        if key.startswith("how to apply for "):
+            active = "ignore"
+            continue
+        if key == "profile" and active == "duties":
+            active = "required"
+            continue
+        if key == "essential" and active == "required":
+            continue
         if key in _KIND:
             active = _KIND[key]
             found |= active != "ignore"

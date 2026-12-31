@@ -283,6 +283,7 @@ def job_detail(
         "application_url": links["application_url"],
         "apply_url": links["apply_url"],
         "action": links["action"],
+        "publisher_expired": job.expiry_observed_at is not None,
         "posted_at": publication_date(entity),
         "closing_date": metadata.get("closing_date", {}).get("value"),
         "safety_notice": metadata.get("safety_notice", {}).get("value"),
@@ -613,13 +614,14 @@ def graduate_programs(
     from ..db.models import JobPost, Location, Organization
 
     conditions = [
+        JobPost.available_to_seekers(),
         or_(
             JobPost.seniority.ilike("%graduate%"),
             JobPost.seniority.ilike("%entry%"),
             JobPost.seniority.ilike("%trainee%"),
             JobPost.title_raw.ilike("%graduate%"),
             JobPost.title_raw.ilike("%trainee%"),
-        )
+        ),
     ]
 
     if location:

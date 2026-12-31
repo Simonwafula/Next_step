@@ -91,7 +91,7 @@ Alerts start in-app only, including existing alerts. Check the email box when sa
 
 ### Account privacy
 
-In **Profile**, verified users can request account deletion and confirm the request. This pauses alerts and withdraws email consent immediately. Your account remains active while an administrator reviews the request. You can withdraw it and resume alerts individually. Email requires a new opt-in.
+In **Profile**, verified users can request account deletion and confirm the request. This pauses alerts and withdraws email consent immediately. Your account remains active while an administrator reviews the request. You can withdraw it and resume alerts individually. Email requires a new opt-in. After manual approval, sign-in is disabled and your profile, applications, saved jobs, activity and alerts are removed. Completed payment records remain for reconciliation. Operators must reapply approved removals when restoring a backup.
 
 ### Notifications
 

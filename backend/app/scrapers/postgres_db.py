@@ -56,13 +56,17 @@ class PostgresJobDatabase:
 
     def batch_insert(
         self,
-        rows: List[Tuple[str, str, str] | Tuple[str, str, str, Optional[str]]],
+        rows: List[
+            Tuple[str, str, str]
+            | Tuple[str, str, str, Optional[str]]
+            | Tuple[str, str, str, Optional[str], str]
+        ],
     ) -> int:
         """
         Insert multiple rows into the job_post table.
 
         `rows` is an iterable of (title, full_link, content) or
-        (title, full_link, content, application_url) tuples. Only a real
+        (title, full_link, content, application_url[, expiry_evidence]) tuples. Only a real
         application destination is stored; the listing page is kept in `url`
         and `source_url` so the API can distinguish the two.
         Returns number of new rows inserted.
@@ -76,6 +80,7 @@ class PostgresJobDatabase:
             for row in rows:
                 title, link, content = row[0], row[1], row[2]
                 application_url = row[3] if len(row) > 3 else None
+                evidence = row[4] if len(row) > 4 else None
                 link = (link or "").strip()
                 if not link:
                     continue
@@ -91,6 +96,9 @@ class PostgresJobDatabase:
                     if existing:
                         # Update last_seen timestamp
                         existing.last_seen = datetime.utcnow()
+                        if evidence and not existing.expiry_observed_at:
+                            existing.expiry_observed_at = existing.last_seen
+                            existing.expiry_evidence = evidence
                         continue
 
                     # Post-processing extracts employer and location with evidence.
@@ -103,6 +111,8 @@ class PostgresJobDatabase:
                         last_seen=datetime.utcnow(),
                         title_raw=title or "",
                         description_raw=content or "",
+                        expiry_observed_at=datetime.utcnow() if evidence else None,
+                        expiry_evidence=evidence,
                     )
 
                     self.session.add(job_post)

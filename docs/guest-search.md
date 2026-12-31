@@ -49,3 +49,27 @@ Run `node backend/tests/seeker_flows.cjs` and `PYTHONPATH=backend python backend
 - For a degree and a keyword query, confirm the skill and duty station are supported by the advert. Verify publisher dates where available and “First seen by NextStep” otherwise. Neither date should appear if both are missing.
 - Verify Apply for a distinct form, View listing for the source fallback and no action without a usable target. Read each public redirect without submitting an application.
 - For live verification, record a dated catalogue snapshot and repeat the ten queries. Inspect each visible link for a specific vacancy still accepting applications. Record unavailable, expired and unverified destinations separately. Do not infer live availability from a successful redirect.
+
+## Catalogue review on 31 December 2026
+
+At 17:11:43 UTC, a single read-only PostgreSQL repeatable-read snapshot `130497:130497:` held 99,279 active records through ID 99485. The latest discovery time was 12:05:54 UTC. Ran `search_jobs(q=query, limit=5)` on the pre-expiry implementation with transformers disabled. These combined queries use SQL preferences. No browser analytics or application submissions were generated. This measures the catalogue and ranking code, not deployed page behaviour.
+
+I counted a single vacancy in a related occupation with the requested skill as a distinct term and the requested city as duty station. I reviewed role, skill and location separately from the ranking score. Finance, business analysis and research count for economics. Legal operations does not. Business intelligence counts for data analysis. A financial accountant does not count as an auditor. Roundups with several jobs cannot establish all three criteria for one role. The role judgement does not establish degree eligibility.
+
+| Query | IDs in rank order | Relevant / 5 | Expired | Directory | Open |
+| --- | --- | ---: | ---: | ---: | ---: |
+| economics degree, Excel, Nairobi | 92809, 91749, 91509, 91229, 89929 | 4 | 5 | 0 | 0 |
+| statistics graduate, SQL, Kisumu | 82830, 58031, 5403, 96737, 90424 | 0 | 4 | 1 | 0 |
+| degree in finance, CPA, Mombasa | 62907, 47886, 31307, 18416, 17172 | 5 | 5 | 0 | 0 |
+| computer science degree, Python, Nakuru | 51810, 95530, 95371, 94035, 90424 | 0 | 5 | 0 | 0 |
+| public health degree, DHIS2, Eldoret | 98810, 98773, 98170, 96779, 96492 | 0 | 5 | 0 | 0 |
+| marketing graduate, SEO, Nairobi | 89803, 83905, 70678, 70149, 70043 | 5 | 5 | 0 | 0 |
+| education degree, Moodle, Thika | 38024, 12885, 10464, 98912, 98884 | 0 | 5 | 0 | 0 |
+| psychology graduate, HRIS, Machakos | 52928, 96378, 85785, 83961, 66221 | 0 | 5 | 0 | 0 |
+| auditor, Excel, Mombasa | 95650, 93379, 91643, 84891, 73446 | 0 | 5 | 0 | 0 |
+| data analyst, SQL, Nairobi | 99093, 98715, 98225, 98086, 97862 | 2 | 5 | 0 | 0 |
+| **Total** | **50 slots** | **16** | **49** | **1** | **0** |
+
+All 50 actions led to listings. There were 49 distinct destinations because 90424 appeared twice. The 48 MyJobMag pages returned HTTP 200 and carried an explicit expiry notice in `#expired-suggestion-jobs`, outside the advert body. ID 5403 led to the BrighterMonday jobs directory. The vacancy there could not be verified. No other destination was unresolved. None of these slots established an open vacancy. This is a targeted top-five check and cannot estimate expiry across the full catalogue.
+
+Retain all source records for modelling and trend analysis. [Publisher evidence](vacancy-extraction-review.md#publisher-review-on-31-december-2026) can exclude confirmed closures from current search. Existing records require a new observation. Repeat this exercise after rollout and report the new top five, including any empty slots.

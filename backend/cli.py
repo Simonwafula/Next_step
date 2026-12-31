@@ -195,6 +195,29 @@ def post_process(
             db.close()
 
 
+@app.command("review-deletion")
+def review_deletion(
+    user_id: int = typer.Argument(..., min=1),
+    approve: Optional[str] = typer.Option(
+        None,
+        "--approve-request",
+        help="Exact UTC timestamp from the reviewed request. Permanently erases seeker data.",
+    ),
+):
+    """Preview one verified request. Only approve after manual review."""
+    from app.services.account_erasure import ReviewRequired, review_erasure
+
+    try:
+        with SessionLocal() as db:
+            result = review_erasure(db, user_id, approve=approve)
+            if approve is not None:
+                db.commit()
+    except ReviewRequired as exc:
+        typer.echo(str(exc), err=True)
+        raise typer.Exit(code=1) from exc
+    typer.echo(json.dumps(result, sort_keys=True))
+
+
 @app.command("verify-admin")
 def verify_admin_cmd(email: str = typer.Argument(..., help="Registered admin email")):
     """Mark a registered account verified if its email is in ADMIN_EMAILS."""

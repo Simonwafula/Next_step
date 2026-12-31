@@ -302,6 +302,10 @@ async function main() {
     check(listingAction.textContent === 'View listing', 'listing fallback says View listing');
     check(listingAction.href === 'https://nextstep.test/r/apply/42', 'listing uses the redirect link');
 
+    const archived = await jobDetailScenario({ ...applyJob, publisher_expired: true });
+    check(archived.get('jobActions').children.length === 0, 'expired adverts have no apply link');
+    check(archived.get('jobActions').textContent.includes('expired'), 'closed vacancies stay readable');
+
     // No usable destination: no action at all.
     const noDestination = await jobDetailScenario({
         ...applyJob,

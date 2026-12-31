@@ -177,3 +177,28 @@ PGOPTIONS="-c default_transaction_read_only=on" psql -XAt -v ON_ERROR_STOP=1 -c 
 ```
 
 For EXTRACT-03, review evidence on a private copy, match each URL to the same vacancy, preserve verified fields, compare skill additions and removals, regenerate impacted embeddings, and test rollback and a second run. Get owner approval before writing to production. Reprocessing alone appends skill links and cannot safely resolve stale links.
+
+## Publisher review on 31 December 2026
+
+Eight additional HTML pages from five ingestion paths passed isolated processing, storage, the job detail API and Chromium at 390 pixels. Each evidence span matched the saved raw text. The stored requirements matched the API response and rendered list items matched the response in order. Counts represent displayed items, including some subheadings. They are regression evidence, not precision scores.
+
+| Source path | Catalogue ID and example | Duties | Required | Skills | Preferred |
+| --- | --- | ---: | ---: | ---: | ---: |
+| BrighterMonday | 99439 Lecturer | 13 | 5 | 5 | 0 |
+| BrighterMonday | 99437 WASH associate | 0 | 15 | 0 | 2 |
+| Government careers connector | 99459 Sidian Bank analyst | 62 | 4 | 7 | 0 |
+| JobWebKenya | 99374 Accounts assistant | 17 | 13 | 0 | 0 |
+| JobWebKenya | 99373 Climate specialist | 37 | 6 | 0 | 8 |
+| MyJobMag | 99485 Field operator | 16 | 3 | 0 | 1 |
+| Runinga | 3713 SHA roundup | 0 | 7 | 0 | 0 |
+| Runinga | 3712 ADAK roundup | 0 | 7 | 0 | 1 |
+
+The Runinga index yielded ten links after the selector update. Roundups retain shared criteria without assigning every item to each position. The government connector example is a bank careers page. It exercises HTML only. No PDF or public-service employer claim follows from that check. The tests cover repeated bullets, missing headings, optional criteria, table cells, duplicates, adverts and application form text. Private publisher HTML stays outside Git.
+
+### Historical records and current availability
+
+Keep vacancies, including expired adverts, in the catalogue for model training and labour-market analysis. PostgreSQL ingestion records the first explicit MyJobMag expiry notice and its UTC observation time separately from the vacancy text. A repeat visit can add evidence and update last seen. It does not replace the original advert, rewrite publisher dates or change the active flag. An observation time is not a closing date. A missing banner never automatically reopens a vacancy.
+
+Current search, alert matching, graduate programmes, guided search and personalized recommendations omit confirmed closures. Direct detail links still show the advert with an expiry message and no application action or JobPosting markup. Historical reporting retains those records. No age cutoff, historical rewrite or production backfill is part of this change. Unobserved records may still be closed. The [guest review](guest-search.md#catalogue-review-on-31-december-2026) records the baseline.
+
+In a separate SQLite replay, the 49 distinct guest records retained identical original descriptions and active flags after two passes. The 48 publisher notices produced stable observation times. Only the unresolved directory record remained eligible in that isolated set. This does not predict which jobs will replace those slots in production.

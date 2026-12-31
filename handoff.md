@@ -1,5 +1,27 @@
 # Handoff
 
+## EXTRACT-01, PLAN-4.1, TODO-F03, AUD-09 and AUD-15 · 2026-12-31
+
+### Historical vacancies and the guest journey
+
+The owner uses past vacancies for model training and trend analysis. Keep the original text, links, dates and catalogue flags. [Eight additional pages](docs/vacancy-extraction-review.md#publisher-review-on-31-december-2026) across five ingestion paths passed extraction, isolated storage, evidence offsets, API and Chromium rendering. Updated Runinga selectors, long careers HTML, vacancy headings, preferred criteria and publisher noise handling.
+
+The [ten-query review](docs/guest-search.md#catalogue-review-on-31-december-2026) found 16 relevant slots out of 50. None led to a confirmed open vacancy. Forty-nine slots had explicit expiry notices and one led to a directory. Two local replays preserved the original descriptions and active flags for all 49 distinct records. The 48 publisher closures had stable timestamps and were absent from current search. No live vacancy was changed. New MyJobMag observations can record evidence separately. Unvisited records still need review.
+
+### Manual review and release checks
+
+The owner selected manual approval. Updated the public notices and [operator guide](docs/runbook.md#manual-account-review). The CLI defaults to a preview and binds approval to the current request. Synthetic checks covered a stale decision, another seeker, pending orders, rollback, financial retention and reapplication after an offline restore. A fresh PostgreSQL 16 rehearsal initially failed with `relation "beta_activities" does not exist`. The migration chain omits both optional beta tables. Review now handles a fully absent pair and blocks a partial pair. Repeating on PostgreSQL passed preview, rollback and restore. No live seeker data was removed.
+
+The disposable PostgreSQL 16 chain passed upgrade from `d0e1f2a3b4c5`, downgrade and re-upgrade to `e3f4a5b6c7d8`. Reconcile and preserve live T-209 and profile edits and the AUD-01 withdrawal before any approved deployment. Back up and migrate before starting workers or API code. No production migration, timer activation or restart was attempted.
+
+Ruff lint and format passed for 356 backend files. Node syntax, frontend audit, payment callback and seeker checks passed. The backend suite passed all 1,103 collected tests. Repeated all eight browser replays on the final schema. A separate run covered two tests added after collection. All 24 focused tests passed after correcting the scraper test to call real persistence and adding checks for absent and partial beta schemas, graduate listings and alerts.
+
+### BLOCKED · Provider and staging checks
+
+- TODO-F03. The installed timer reports `inactive`. SMTP host, user and password are absent. A temporary systemd timer produced one notification, one ledger entry and one email in a loopback mailbox. The signed link paused delivery and cleared consent. Verify the installed timer and a real test inbox after staging configuration.
+- AUD-09. No Paystack test secret or staging URL was configured. The browser used synthetic checkout responses. Cancellation, failed verification, retry, callback reload and two signed replays produced one 30-day grant and one notification. Repeat with hosted test card and M-Pesa, then verify a genuine provider webhook and duplicate. No provider charge was attempted.
+- AUD-15. The staging origin was unavailable. Local Chromium passed sign-in, guest and account search, save, tracking, redirect, simulated checkout, both sign-outs and protected 401 responses after reload. Repeat independently over staging HTTPS and recheck open vacancies after rollout.
+
 ## AUD-01 · 2026-12-31 · Public download withdrawal
 
 The owner approved withdrawal of `frontend/assets/analysis_outputs/cleaned_sample.csv`. Moved the live file to a private backup outside the web root, verified byte equality and set file mode 0600 inside a 0700 directory. HTTPS changed from 200 to 404. A fresh Playwright client and curl both returned 404, with 200 on `/assets/mark.svg` and `/api/health`. Both clients ran on the host. The separate external fetch tool could not access either URL. No vhost or API change.

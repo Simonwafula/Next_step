@@ -398,7 +398,7 @@ def search_jobs(
         .join(Organization, Organization.id == JobPost.org_id, isouter=True)
         .join(Location, Location.id == JobPost.location_id, isouter=True)
         .join(TitleNorm, TitleNorm.id == JobPost.title_norm_id, isouter=True)
-        .where(JobPost.is_active.is_(True))
+        .where(JobPost.available_to_seekers())
     )
 
     filters = []
@@ -569,7 +569,7 @@ def search_jobs(
                 .join(Organization, Organization.id == JobPost.org_id, isouter=True)
                 .join(Location, Location.id == JobPost.location_id, isouter=True)
                 .join(TitleNorm, TitleNorm.id == JobPost.title_norm_id, isouter=True)
-                .where(JobPost.is_active.is_(True))
+                .where(JobPost.available_to_seekers())
                 .where(job_text)
             )
             if filters:
@@ -591,7 +591,7 @@ def search_jobs(
                     .join(
                         TitleNorm, TitleNorm.id == JobPost.title_norm_id, isouter=True
                     )
-                    .where(JobPost.is_active.is_(True))
+                    .where(JobPost.available_to_seekers())
                 )
                 if filters:
                     ids_base = ids_base.where(*filters)
@@ -614,7 +614,7 @@ def search_jobs(
                     .join(
                         TitleNorm, TitleNorm.id == JobPost.title_norm_id, isouter=True
                     )
-                    .where(JobPost.is_active.is_(True))
+                    .where(JobPost.available_to_seekers())
                 )
                 if filters:
                     recent_desc_subq = recent_desc_subq.where(*filters)
@@ -634,7 +634,7 @@ def search_jobs(
                     .join(
                         TitleNorm, TitleNorm.id == JobPost.title_norm_id, isouter=True
                     )
-                    .where(JobPost.is_active.is_(True))
+                    .where(JobPost.available_to_seekers())
                 )
                 if filters:
                     recent_req_subq = recent_req_subq.where(*filters)
@@ -696,7 +696,7 @@ def search_jobs(
         .join(Organization, Organization.id == JobPost.org_id, isouter=True)
         .join(Location, Location.id == JobPost.location_id, isouter=True)
         .join(TitleNorm, TitleNorm.id == JobPost.title_norm_id, isouter=True)
-        .where(JobPost.is_active.is_(True))
+        .where(JobPost.available_to_seekers())
     )
     if filters:
         stmt_facets = stmt_facets.where(*filters)

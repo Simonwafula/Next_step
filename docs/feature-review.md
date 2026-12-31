@@ -62,7 +62,7 @@ This review records product capabilities and supporting evidence. The [master ta
 ## Main gaps and risks
 
 1. **LinkedIn import remains deferred.** Users can save a LinkedIn URL and import a CV. Scanned PDFs and LinkedIn account synchronization remain unsupported.
-2. **Job alerts need rollout.** Apply through `e2f3a4b5c6d7`, enable the alert timer and verify a scheduled run. Email requires explicit consent, verification and an approved SMTP mailbox.
+2. **Job alerts need rollout.** Apply through `e3f4a5b6c7d8`, enable the alert timer and verify a scheduled run. Email requires explicit consent, verification and an approved SMTP mailbox.
 3. **Notification center is implemented.** The dashboard now supports unread state, mark-read, mark-all-read and delivery status; live deployment and browser verification remain.
 4. **Profile editing is implemented (TODO-F02, pending rollout).** The form exposes every stored profile field and uses the canonical experience levels. Suggestions are grounded counts from active postings, not predictions. Remaining gap: no typeahead on the form yet.
 5. **Career tools are mock/unrouted.** `career_tools_service.py` has placeholder generation and no callers; only `career-advice` is wired to a real provider-backed service, and it can degrade to an unconfigured message.
@@ -91,7 +91,7 @@ These are repeatable checks. See the [register](../PLAN.md) and [release evidenc
 - Google OAuth real browser round trip with production credentials and registered redirect URI.
 - Password reset email delivery (`SMTP_*` configured) and reset link on the public origin.
 - AI career advice against each configured provider (Groq primary / Gemini fallback / OpenAI) from the server region.
-- Apply through `e2f3a4b5c6d7` and deploy preview with the alert worker. Enable the timer after approval. Verify a scheduled run with a verified test account, explicit consent and a test mailbox. Check the notification, email and unsubscribe behavior.
+- Apply through `e3f4a5b6c7d8` and deploy preview with the alert worker. Enable the timer after approval. Verify a scheduled run with a verified test account, explicit consent and a test mailbox. Check the notification, email and unsubscribe behavior.
 - Twilio WhatsApp outbound credentials; public routing/TwiML decision if inbound WhatsApp is ever exposed. WhatsApp job-alert delivery is not offered until budget/credentials are approved.
 - Verified admin/manager account provisioning (`ADMIN_EMAILS`, `verify-admin`) and live role checks.
 - Seven systemd timers installed and reporting in production if operational claims depend on them (including `nextstep-job-alerts.timer` after TODO-F03 deploys).

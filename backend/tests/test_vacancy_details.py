@@ -204,3 +204,121 @@ def test_required_experience_and_preferred_education_keep_their_context():
     assert parsed.text("required") == "Experience: 3 years"
     assert parsed.text("preferred") == "Master's degree"
     assert "Master" not in parsed.masked("required")
+
+
+def test_current_runinga_list_and_roundup():
+    spider = SiteSpider("runinga", use_postgres=True)
+    page = """<article class="post-card category-jobs-in-kenya">
+    <h2 class="post-card__title"><a href="https://runinga.com/example/">Vacancies</a></h2></article>"""
+    assert list(spider.parse_listings(page)) == [
+        ("Vacancies", "https://runinga.com/example/")
+    ]
+    advert = """<article class="single-post"><div class="entry-content">
+    <p>Several positions</p><h2>Application Requirements</h2><ul><li>Clearance</li></ul>
+    <h2>How to Apply for Example Jobs</h2><p>Send your CV</p></div></article>"""
+    vacancy = split_vacancy(spider.parse_content(advert))
+    assert vacancy.text("required") == "Clearance"
+    assert not vacancy.text("duties")
+
+
+def test_current_publisher_boundaries_and_long_html():
+    role = "<h2>Duties and Responsibilities</h2><p>Plan classes</p><p>Other Skills And Competencies</p><p>Excel</p>"
+    raw = SiteSpider("brighter_monday", use_postgres=True).parse_content(
+        f'<article class="job__details"><p>Share link</p><p>Job descriptions &amp; requirements</p>{role}{role}<p>Log In and Apply</p><p>Report Job</p></article>'
+    )
+    vacancy = split_vacancy(raw)
+    assert "Share link" not in raw
+    assert vacancy.text("duties") == "Plan classes"
+    assert vacancy.text("skills") == "Excel"
+    jobweb = SiteSpider("jobwebkenya", use_postgres=True).parse_content(
+        """<div class="section single"><p>Resubmit your Resume Today</p><h2>Job Description</h2>
+        <p>Requirements</p><p>Essential</p><p>CPA</p><p>Desirable</p><p>SQL</p>
+        <p>Don't Keep Share!:</p><p>Tweet</p></div>"""
+    )
+    assert "Resume" not in jobweb
+    vacancy = split_vacancy(jobweb)
+    assert vacancy.text("required") == "CPA"
+    assert vacancy.text("preferred") == "SQL"
+    _, raw = _extract_page_content(
+        "<article><h2>Job Purpose</h2><p>"
+        + "Budgeting. " * 500
+        + "</p><p>Academic Background</p><p>Degree</p><p>Work Experience</p><p>3 years</p>"
+        "<p>Application Form</p><form>Upload CV</form></article>"
+    )
+    assert "Upload CV" not in raw
+    assert split_vacancy(raw).text("required") == "Degree\n3 years"
+    vacancy = split_vacancy("Mission Description\nManage operations\nProfile\nDiploma")
+    assert vacancy.text("duties") == "Manage operations"
+    assert vacancy.text("required") == "Diploma"
+
+
+def test_expired_myjobmag_listing_is_preserved_for_research(
+    monkeypatch, db_session_factory
+):
+    from types import SimpleNamespace
+    from app.scrapers.vacancy import myjobmag_expiry_evidence
+
+    closed = '<div id="expired-suggestion-jobs">Oops! It seems this job from Example has expired</div>'
+    assert myjobmag_expiry_evidence(closed)
+    assert myjobmag_expiry_evidence(closed.replace("from Example", ""))
+    assert not myjobmag_expiry_evidence("<p>This job has expired</p>")
+    spider = SiteSpider("myjobmag", use_postgres=True, max_pages=1)
+    listing = '<li class="mag-b"><a href="/job/expired">Closed</a><a href="/job/current">Current</a></li>'
+
+    def fetch(url):
+        content = (
+            listing
+            if "page" in url
+            else (closed if "expired" in url else "") + PAGE.format(body=OFFICE)
+        )
+        return SimpleNamespace(status_code=200, text=content)
+
+    batch = []
+    monkeypatch.setattr(spider, "fetch", fetch)
+    persist = spider.db.batch_insert
+    monkeypatch.setattr(spider.db, "connect", lambda: None)
+    monkeypatch.setattr(
+        spider.db, "batch_insert", lambda rows: batch.extend(rows) or len(rows)
+    )
+    assert spider.run() == 2
+    assert [r[0] for r in batch] == ["Closed", "Current"]
+    assert spider.stats["expired_observed"] == 1
+    with db_session_factory() as db:
+        spider.db.session = db
+        assert persist(batch) == 2
+        archived = db.query(JobPost).filter_by(title_raw="Closed").one()
+        assert archived.is_active and archived.description_raw
+        assert archived.expiry_evidence == "this job from Example has expired"
+        detail = job_detail(archived.id, db)
+        assert detail["publisher_expired"] and detail["apply_url"] is None
+        assert [row["title"] for row in search_jobs(db)["results"]] == ["Current"]
+        assert db.query(JobPost).filter(JobPost.is_active.is_(True)).count() == 2
+        # Re-fetching an existing vacancy preserves its original evidence.
+        before = batch[1]
+        assert persist([(*before[:2], "new text", None, archived.expiry_evidence)]) == 0
+        current = db.query(JobPost).filter_by(title_raw="Current").one()
+        assert current.description_raw == before[2] and current.expiry_observed_at
+        assert not search_jobs(db)["results"]
+
+
+def test_graduate_programs_and_alerts_exclude_confirmed_closures(db_session_factory):
+    from datetime import datetime
+
+    from app.api.routes import graduate_programs
+    from app.services.job_alert_service import match_alert_jobs
+
+    with db_session_factory() as db:
+        for name, expiry in (("Closed", datetime.utcnow()), ("Current", None)):
+            db.add(
+                JobPost(
+                    title_raw=f"Graduate Analyst {name}",
+                    url=f"https://example.org/{name}",
+                    source="test",
+                    expiry_observed_at=expiry,
+                )
+            )
+        db.commit()
+        programs = graduate_programs(location=None, sector=None, db=db)
+        matches = match_alert_jobs(db, query="Analyst")
+        for group in (programs["graduate_programs"], matches):
+            assert [item["title"] for item in group] == ["Graduate Analyst Current"]

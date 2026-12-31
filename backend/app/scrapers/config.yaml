@@ -39,10 +39,10 @@ sites:
   runinga:
     base_url: "https://runinga.com"
     listing_path: "/category/jobs-in-kenya/page/{page}/"
-    listing_selector: "article.vce-post.category-jobs-in-kenya h2.entry-title a[href^='https://runinga.com/']"
+    listing_selector: ":is(article.vce-post,article.post-card).category-jobs-in-kenya :is(h2.entry-title,h2.post-card__title) a[href^='https://runinga.com/']"
     title_attribute: null
     preserve_blocks: true
-    content_selector: "article.vce-single .entry-content"
+    content_selector: ":is(article.vce-single,article.single-post) .entry-content"
     content_separator: "\n"
     verify_tls: true
     pagination_selector: "a[href*='/category/jobs-in-kenya/page/']"

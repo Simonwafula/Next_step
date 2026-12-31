@@ -23,7 +23,7 @@ from app.db.models import Base
 @pytest.fixture(scope="session")
 def expected_alembic_head() -> str:
     """The release revision expected by both the runtime and migration tests."""
-    return "e2f3a4b5c6d7"
+    return "e3f4a5b6c7d8"
 
 
 @pytest.fixture()

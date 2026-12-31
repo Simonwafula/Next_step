@@ -29,9 +29,9 @@ Use the [master task register](../PLAN.md) for status, priority and sequencing. 
 - **Acceptance:** every form field round-trips through `GET/PUT /api/auth/profile`; profile completeness reflects new fields; tests cover the UI contract and backend validation.
 
 ### TODO-F03 — Real job-alert delivery and in-app notification center
-- **31 December 2026** — CLI and Celery share one matcher. The worker commits unique delivery records and in-app notifications before any email attempt. Existing alerts and new defaults are in-app only. Sending requires an explicit choice, verification and SMTP. See the [runbook](runbook.md#job-alerts-and-account-privacy) for recovery and the remaining scheduled run.
+- **31 December 2026** — CLI and Celery share one matcher. The worker commits unique delivery records and in-app notifications before any email attempt. Existing alerts and new defaults are in-app only. Sending requires an explicit choice, verification and SMTP. A temporary systemd timer delivered one synthetic message over loopback SMTP and created one notification. Following the signed link paused the alert and cleared email consent. Verify the installed timer and external mailbox in staging using the [runbook](runbook.md#job-alerts-and-account-privacy).
 - **Legacy claim:** "Job alerts (notification system)", "email/WhatsApp alerts", and "priority alerts".
-- **Verdict:** **Adopt (email/in-app first).** Alert CRUD already exists, so users create alerts that currently never send.
+- **Verdict:** **Adopt (email/in-app first).** The alert worker and notification controls are implemented. Scheduled delivery awaits rollout.
 - **Scope:**
   - Move the existing alert-matching logic out of the Celery-only entry point into a CLI callable that runs under the current systemd timer/wrapper model.
   - Generate `UserNotification` rows for matching new jobs; mark alerted jobs so reruns do not duplicate.

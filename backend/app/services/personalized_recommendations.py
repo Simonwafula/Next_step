@@ -42,7 +42,9 @@ class PersonalizedRecommendationService:
                 select(JobPost, Organization, Location)
                 .join(Organization, Organization.id == JobPost.org_id, isouter=True)
                 .join(Location, Location.id == JobPost.location_id, isouter=True)
-                .where(JobPost.first_seen >= cutoff_date)
+                .where(
+                    JobPost.available_to_seekers(), JobPost.first_seen >= cutoff_date
+                )
             )
 
             # Apply user preferences
@@ -194,6 +196,7 @@ class PersonalizedRecommendationService:
                         UserJobRecommendation.user_id == user_id,
                         UserJobRecommendation.recommended_at >= cutoff_date,
                         UserJobRecommendation.is_active.is_(True),
+                        JobPost.available_to_seekers(),
                     )
                 )
                 .order_by(desc(UserJobRecommendation.match_score))

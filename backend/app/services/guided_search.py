@@ -238,7 +238,7 @@ def _starter_jobs_for_family(
         .join(TitleNorm, TitleNorm.id == JobPost.title_norm_id)
         .where(
             TitleNorm.family == family,
-            JobPost.is_active.is_(True),
+            JobPost.available_to_seekers(),
             or_(
                 JobPost.seniority.ilike("%entry%"),
                 JobPost.seniority.ilike("%junior%"),
@@ -377,7 +377,7 @@ def _target_jobs_for_family(
     rows = db.execute(
         select(JobPost, TitleNorm)
         .join(TitleNorm, TitleNorm.id == JobPost.title_norm_id)
-        .where(TitleNorm.family == family, JobPost.is_active.is_(True))
+        .where(TitleNorm.family == family, JobPost.available_to_seekers())
         .order_by(JobPost.last_seen.desc())
         .limit(limit)
     ).all()

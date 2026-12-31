@@ -32,3 +32,7 @@ Run the offline checks from the repo root with the development environment activ
 DATABASE_URL=sqlite:// pytest -q backend/tests/test_payment_webhooks.py backend/tests/test_subscription_paywall.py backend/tests/test_frontend_audit_fixes.py
 node backend/tests/payment_callback.cjs
 ```
+
+## Isolated browser check on 31 December 2026
+
+The [seeker journey](../backend/tests/seeker_browser.py) opens checkout from the Profile tab and checks that the request offers both card and mobile money. A local browser route intercepts the synthetic checkout URL and a stub supplies the provider responses. Cancellation and failed verification leave the plan unchanged. A successful retry, two signed duplicate events and a callback reload produce one fulfilled order, one 30-day entitlement and one notification. This exercises the application only. The hosted test-mode and provider delivery checks above remain open.

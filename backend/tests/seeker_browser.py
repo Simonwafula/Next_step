@@ -14,6 +14,96 @@ from fastapi.staticfiles import StaticFiles
 from playwright.sync_api import expect, sync_playwright
 
 
+def check_checkout(page, origin):
+    """Exercise Next Step with synthetic responses. No network calls to Paystack."""
+    import hashlib
+    import hmac
+    import json
+    from datetime import timedelta
+    from unittest.mock import patch
+
+    from app.core.config import settings
+    from app.db.database import SessionLocal
+    from app.db.models import PaymentOrder, User, UserNotification
+    from app.services import paystack_service
+
+    hosted = "https://checkout.paystack.com/synthetic"
+    callback = origin + "/payment-callback.html"
+    charge = {}
+    responses = iter(["failed", "success"])
+
+    def provider(method, path, **kwargs):
+        if method == "POST":
+            assert path == "initialize"
+            order = kwargs["json"]
+            assert set(order["channels"]) == {"card", "mobile_money"}
+            assert order["callback_url"] == callback
+            charge.update(
+                id=123,
+                domain="test",
+                reference=order["reference"],
+                metadata=json.loads(order["metadata"]),
+                currency=order["currency"],
+                amount=int(order["amount"]),
+            )
+            return {"reference": order["reference"], "authorization_url": hosted}
+        assert method == "GET" and path == "verify/" + charge["reference"]
+        charge["status"] = next(responses)
+        return charge.copy()
+
+    page.route(
+        hosted,
+        lambda route: route.fulfill(
+            body="Synthetic checkout", content_type="text/html"
+        ),
+    )
+    with (
+        patch.object(settings, "PAYSTACK_SECRET_KEY", "sk_test_synthetic"),
+        patch.object(settings, "PAYSTACK_WEBHOOK_SECRET", ""),
+        patch.object(settings, "PAYSTACK_CALLBACK_URL", callback),
+        patch.object(paystack_service, "_request", provider),
+    ):
+        page.click('[data-tab="profile"]')
+        page.click("#upgradeBtn")
+        page.wait_for_url(hosted)
+        page.goto(charge["metadata"]["cancel_action"])
+        title = page.locator("#paymentTitle")
+        expect(title).to_have_text("Checkout cancelled")
+        page.click("#retryBtn")
+        expect(title).to_have_text("Payment unsuccessful")
+        with SessionLocal() as db:
+            assert db.query(User).one().subscription_tier == "basic"
+        page.click("#retryBtn")
+        expect(title).to_have_text("Payment successful")
+        body = json.dumps({"event": "charge.success", "data": charge}).encode()
+        signature = hmac.new(
+            settings.PAYSTACK_SECRET_KEY.encode(), body, hashlib.sha512
+        ).hexdigest()
+        for _ in range(2):
+            response = page.request.post(
+                origin + "/api/payments/webhooks/paystack",
+                data=body,
+                headers={
+                    "x-paystack-signature": signature,
+                    "Content-Type": "application/json",
+                },
+            )
+            assert response.json() == {"status": "duplicate"}
+        page.goto(callback + "?reference=" + charge["reference"])
+        expect(title).to_have_text("Payment successful")
+        with SessionLocal() as db:
+            user = db.query(User).one()
+            order = db.query(PaymentOrder).one()
+            assert order.status == "fulfilled"
+            assert abs(
+                user.subscription_expires - order.fulfilled_at - timedelta(days=30)
+            ) < timedelta(seconds=5)
+            notice = (
+                db.query(UserNotification).filter_by(type="subscription_upgrade").one()
+            )
+            assert notice.data["order_ref"] == order.order_ref
+
+
 def check_browser(origin):
     errors = []
     with sync_playwright() as playwright:
@@ -213,6 +303,7 @@ def check_browser(origin):
         page.locator("#appliedStage select").select_option("interview")
         expect(page.locator("#interviewStage select")).to_have_value("interview")
         check_widths()
+        check_checkout(page, origin)
         page.goto(origin + "/?q=Analyst")
         expect(page.locator("#searchInput")).to_have_value("Analyst")
         page.click("#clearSearch")

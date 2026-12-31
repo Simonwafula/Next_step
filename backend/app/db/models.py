@@ -87,6 +87,9 @@ class JobPost(Base):
     url_hash: Mapped[str | None] = mapped_column(String(64), index=True)
     first_seen: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     last_seen: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    # Discovery time of a publisher closure, never a substitute for the closing date.
+    expiry_observed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    expiry_evidence: Mapped[str | None] = mapped_column(Text, nullable=True)
     repost_count: Mapped[int] = mapped_column(Integer, default=0)
     org_id: Mapped[int | None] = mapped_column(ForeignKey("organization.id"))
     title_raw: Mapped[str] = mapped_column(String(255))
@@ -105,6 +108,10 @@ class JobPost(Base):
     quality_score: Mapped[float | None] = mapped_column(Float)
     processed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
+
+    @classmethod
+    def available_to_seekers(cls):
+        return cls.is_active.is_(True) & cls.expiry_observed_at.is_(None)
 
     organization: Mapped["Organization"] = relationship(
         "Organization", foreign_keys=[org_id], lazy="select"

@@ -103,7 +103,7 @@ baseline descriptions; legacy rows are backfilled once on the next run.
 
 ### Migrations and runtime checks (PIPE-05)
 
-- `alembic heads` reports a single head (`e2f3a4b5c6d7`). Before deploying a
+- `alembic heads` reports a single head (`e3f4a5b6c7d8`). Before deploying a
   schema change run `python scripts/check_runtime.py` with the production
   interpreter and compare with `alembic -c alembic.ini current` from
   `backend/`. Back up the database before an approved migration.
@@ -169,7 +169,7 @@ timers, and prints `systemctl list-timers`).
 | `nextstep-pipeline.timer` | every 6h at 00/06/12/18 | `cli pipeline --scrape --no-ingest --process --dedupe --no-embed --no-analytics --strict` |
 | `nextstep-ingestion.timer` | every 4h at 01/05/09/13/17/21 | `cli ingest-incremental --min-interval-seconds 10800` |
 | `nextstep-embeddings.timer` | every 30m at :15/:45 | `cli embed --batch-size 8 --require-semantic` |
-| `nextstep-job-alerts.timer` | after rollout at :07/:22/:37/:52 | `cli job-alerts` requires the schema at `e2f3a4b5c6d7` |
+| `nextstep-job-alerts.timer` | after rollout at :07/:22/:37/:52 | `cli job-alerts` requires the schema at `e3f4a5b6c7d8` |
 | `nextstep-analytics.timer` | daily 02:00 | `cli analytics` |
 | `nextstep-ranking-train.timer` | Monday 03:00 | `cli train-ranking --days-back 30` |
 | `nextstep-drift.timer` | daily 04:00 | `cli drift` |
@@ -204,11 +204,33 @@ timers, and prints `systemctl list-timers`).
 
 After an approved deployment, check `journalctl -u nextstep-job-alerts.service` and the `job_alerts` processing log. On staging use a synthetic verified account, one new matching job and a test mailbox. Compare the preview and first scheduled delivery, then rerun. Expect one in-app notification and at most one email. Check pause, resume, unsubscribe, read state and deletion. Windows are one hour, one day and seven days.
 
-The worker commits the unique alert/job claim, notification and last delivery time before sending email. If a process stops after that commit, an email may be missed. Treat `unknown` as unconfirmed and avoid resending. Keep the ledger when rolling back code. A schema downgrade removes the ledger, opt-in timestamps, certifications and pending requests. Back up the database before migration and stop the alert timer before recovery.
+The worker commits the unique alert/job claim, notification and last delivery time before sending email. If a process stops after that commit, an email may be missed. Treat `unknown` as unconfirmed and avoid resending. Keep the ledger when rolling back code. A schema downgrade removes the ledger, opt-in timestamps, certifications, pending requests and publisher expiry evidence. Back up the database before migration and stop the alert timer before recovery.
 
 Old alerts start in-app only. New and edited alerts require both `delivery_methods: ["email"]` and `email_opt_in: true` to enable email. Older pages sent the delivery method automatically. A signed-in owner can also change the preference via `PUT /api/users/job-alerts/{id}/email`. For new mail require an explicit opt-in and a verified account. The worker reports `unverified`, `not_configured`, `sent`, `failed` or `unknown`. Check SMTP and the HTTPS destinations `WEBSITE_URL` and `PASSWORD_RESET_URL` before a test delivery. A signed unsubscribe link pauses one alert and removes email permission.
 
-Verified seekers can request review under Profile and withdraw while pending. `GET /api/users/admin/deletion-requests` lists account IDs and UTC request times for administrators, oldest first, with limit and offset. Recheck the queue before acting. Requests pause all alerts and remove consent. Withdrawal leaves alerts paused. No erasure job or retention period is defined. The owner must decide retention, backup handling and the manual review procedure before any data removal.
+Verified seekers can request review under Profile and withdraw while pending. `GET /api/users/admin/deletion-requests` lists account IDs and UTC request times for administrators, oldest first, with limit and offset. Recheck the queue before acting. Requests pause all alerts and remove consent. Withdrawal leaves alerts paused. Erasure requires manual approval for one request at a time. There is no automatic deletion timer.
+
+#### Manual account review
+
+1. Use the operator shell in `backend/` with the intended database and active administrator settings. Run `python -m cli review-deletion USER_ID` without flags first. This previews row counts, the account UUID and the exact request timestamp. Match them with the verified request and the review record. Keep the output private.
+2. Resolve employer responsibilities, administrator access and unsettled orders before proceeding. The legacy beta tables must be present together or absent together. If only one exists, reconcile it before approval. Review retention needs and any external copies separately. Pause writes and workers during the operation. Take a protected recovery backup. Do not proceed on a withdrawn, stale or disputed request.
+3. Only after individual approval, run `python -m cli review-deletion USER_ID --approve-request EXACT_UTC_TIMESTAMP` with the timestamp from that preview. A changed request requires fresh review. Store the successful JSON receipt and approval in an access-controlled log separate from restorable backups. Preserve the receipt for as long as an older copy could be restored. Never include receipts in source control or public reports.
+4. Check that the request has left the queue, old sessions fail and the unrelated accounts are unchanged. The transaction removes seeker records, including profile, applications, alerts, recommendations, beta participation and user-linked activity. It keeps fulfilled order records for reconciliation and a disabled account with replaced identifiers to preserve financial links. Unsettled orders block the operation. Public vacancies and market history remain intact. External mail, provider systems and private backups require separate handling. No fixed financial retention interval was specified.
+
+#### Restore before reopening service
+
+Keep the restored database offline with outbound jobs disabled. Apply migrations first. Compare it with the independent approval log, including approvals made after the backup date. For each matching identity, authenticate the receipt and operator approval outside the database. In an isolated maintenance session bound only to the restored copy, pass that completed JSON object as `receipt` to the service below. Do not accept uploaded receipts or run this against the live site.
+
+```python
+from app.db.database import SessionLocal
+from app.services.account_erasure import reapply_on_restore
+
+with SessionLocal.begin() as db:
+    result = reapply_on_restore(db, receipt)
+    assert result["applied"]
+```
+
+The service checks both numeric ID and original UUID before reconstructing a missing request. It enforces the same eligibility, payment and timestamp checks. Reconcile missing accounts, changed identities, already applied receipts and conflicts manually before reopening. Never substitute a different UUID. Verify that no approved personal data or alert permission has returned. Recheck withdrawals and consent changes since the backup, then restart workers.
 
 ### Observability and audit fields (PIPE-06)
 

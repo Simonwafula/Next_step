@@ -83,6 +83,8 @@ GENERIC_LINK_TEXT = {
 }
 
 MAX_DESCRIPTION_CHARS = 4000
+# Long HTML adverts can place mandatory qualifications after 10,000 characters.
+MAX_HTML_DESCRIPTION_CHARS = 20000
 MAX_DOCUMENT_BYTES = 8 * 1024 * 1024
 
 _DOCX_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -149,7 +151,7 @@ def _best_anchor_text(anchor) -> str:
 
 def _extract_page_content(html: str) -> tuple[str, str]:
     soup = BeautifulSoup(html, "html.parser")
-    for tag in soup(["script", "style", "noscript"]):
+    for tag in soup(["script", "style", "noscript", "form"]):
         tag.decompose()
 
     title = ""
@@ -169,8 +171,8 @@ def _extract_page_content(html: str) -> tuple[str, str]:
             text = block_text(body)
 
     title = _clean_text(title)
-    if text and len(text) > MAX_DESCRIPTION_CHARS:
-        text = text[:MAX_DESCRIPTION_CHARS]
+    if text and len(text) > MAX_HTML_DESCRIPTION_CHARS:
+        text = text[:MAX_HTML_DESCRIPTION_CHARS]
 
     return title, text
 

@@ -1,11 +1,11 @@
 {
   "id": "EXTRACT-01",
   "title": "Preserve vacancy sections and requirements",
-  "branch": "feat/EXTRACT-01-vacancy-details",
+  "branch": "feat/AUD-15-critical-verification",
   "status": "in_progress",
   "register": "PLAN.md",
   "evidence": "docs/vacancy-extraction-review.md",
   "remaining": [
-    "Review additional publisher layouts and release separately from historical repair."
+    "Verify integration after the eight replays through five ingestion paths."
   ]
 }

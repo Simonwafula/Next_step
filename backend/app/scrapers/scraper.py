@@ -19,7 +19,7 @@ from bs4 import BeautifulSoup
 from .config import SITES, USE_POSTGRES, get_site_cfg
 from .db import Database
 from .postgres_db import PostgresJobDatabase
-from .vacancy import vacancy_text
+from .vacancy import myjobmag_expiry_evidence, vacancy_text
 from .utils import extract_application_url, get_session, rate_limited_get
 
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
@@ -86,6 +86,7 @@ class SiteSpider:
                 "listings_seen": 0,
                 "detail_requests": 0,
                 "detail_failures": 0,
+                "expired_observed": 0,
                 "listings_inserted": 0,
                 "http_status": None,
                 "http_errors": [],
@@ -236,13 +237,22 @@ class SiteSpider:
                 )
             )
             self._record_detail_result(status_code, link, error=error)
+            evidence = (
+                myjobmag_expiry_evidence(resp.text)
+                if ok and self.base_url == "https://www.myjobmag.co.ke"
+                else None
+            )
+            if evidence:
+                with self._stats_lock:
+                    self.stats["expired_observed"] += 1
             content = self.parse_content(resp.text) if ok else ""
             application_url = (
                 self.parse_application_url(resp.text, link) if ok else None
             )
             if content_max_chars and len(content) > content_max_chars:
                 content = content[:content_max_chars]
-            return (title, link, content, application_url)
+            row = (title, link, content, application_url)
+            return (*row, evidence) if evidence else row
 
         executor = ThreadPoolExecutor(max_workers=max_workers)
         try:

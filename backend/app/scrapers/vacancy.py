@@ -14,6 +14,8 @@ _BLOCKS = {
     "li",
     "br",
     "tr",
+    "td",
+    "th",
     "h1",
     "h2",
     "h3",
@@ -22,6 +24,18 @@ _BLOCKS = {
     "h6",
 }
 _SKIP = {"script", "style", "noscript", "nav", "aside", "footer", "template"}
+
+
+def myjobmag_expiry_evidence(html: str) -> str | None:
+    """Return the publisher's explicit notice, never generic expiry language."""
+    if "expired-suggestion-jobs" not in html:
+        return None
+    banner = BeautifulSoup(html, "html.parser").select_one("#expired-suggestion-jobs")
+    if not banner:
+        return None
+    text = " ".join(banner.stripped_strings)
+    match = re.search(r"\bthis job(?: from .{1,255}?)?\s+has expired\b", text, re.I)
+    return match.group() if match else None
 
 
 def block_text(node: Tag) -> str:
@@ -66,7 +80,26 @@ def _visible_dates(soup: BeautifulSoup) -> list[str]:
 
 def vacancy_text(soup: BeautifulSoup, node: Tag) -> str:
     if node.get("id") != "printable":
-        return block_text(node)
+        raw = block_text(node)
+        classes = set(node.get("class", []))
+        if "job__details" in classes:
+            # The new BrighterMonday page repeats the body for mobile and desktop.
+            _, marker, body = raw.partition("Job descriptions & requirements\n")
+            if marker:
+                return marker + body
+        if {"section", "single"} <= classes:
+            header, marker, body = raw.partition("\nJob Description\n")
+            if marker:
+                # JobWebKenya places two recruitment ads among the job metadata.
+                metadata = [
+                    line
+                    for line in header.splitlines()
+                    if line.startswith(
+                        ("• Company:", "• Location:", "• State:", "• Job type:")
+                    )
+                ]
+                return "\n".join([*metadata, "Job Description", body])
+        return raw
     bodies = node.select(".job-details")
     if len(bodies) != 1:
         # Never attach the first vacancy's metadata to a roundup.

@@ -2,7 +2,7 @@
 
 Updated 31 December 2026 · [OPS-27 handoff](handoff.md#ops-27--2026-12-27) · Last recorded deployment `a3b4345` · Schema `d0e1f2a3b4c5`
 
-**AUD-01 is closed.** The flagged CSV was withdrawn with owner approval. Before rollout, preserve the live T-209 and profile edits, review the [schema changes](#draft-migration-dependencies) and run the payment and browser checks in staging. Check the remaining [vacancy layouts](docs/vacancy-extraction-review.md) before planning historical repairs.
+**AUD-01 is closed.** The flagged CSV was withdrawn with owner approval. Before rollout, preserve the live T-209 and profile edits, review the [schema changes](#draft-migration-dependencies) and run the payment and browser checks in staging. Keep historical vacancies for training and market trends. The [guest check](docs/guest-search.md#catalogue-review-on-31-december-2026) found no confirmed open vacancy in 50 slots. Check fresh results after rollout.
 
 **50 open items** · [5 first priorities](#p0-first-priorities) · [35 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
 
@@ -14,11 +14,11 @@ Use this register for current status and priority. The total includes 9 [feature
 
 | ID | State | Work | Lead | Next action and completion check |
 | --- | --- | --- | --- | --- |
-| EXTRACT-01 | Verify | Preserve vacancy sections and requirements | Ingestion and frontend | The [two MyJobMag replays](docs/vacancy-extraction-review.md#replay-on-28-december-2026) passed. Review the remaining live layouts. Keep headings and bullets, isolate duties, skills and required vs preferred qualifications, and exclude site text. Preserve original evidence. Test stored fields, API and rendered lists on both layouts, repeated bullets and missing headings. Check all five sources before rollout. |
-| TODO-F03 | Verify | Deliver alerts and add notification controls | Product engineering | Two isolated wrapper runs produced one in-app notification. Verify the timer and opted-in delivery to an approved test mailbox, then follow the signed unsubscribe link. [Runbook](docs/runbook.md#job-alerts-and-account-privacy) |
-| AUD-09 | Verify | Paystack card and M-Pesa checkout | Payments and QA | In test mode exercise success, cancellation, decline, retry, provider webhook delivery and replay. Verify one settled order produces one 30-day entitlement and one notification. Check account isolation. [Payment checks](docs/payments.md#test-before-going-live) |
-| AUD-15 | Verify | Complete browser journey and live vacancies | QA | The isolated seeker journey passed through both sign-outs. Repeat the ten guest queries on one dated snapshot. Independently judge the first five results per query, record relevance out of 50 and inspect live destinations separately. Record open, expired and unverifiable links. In staging test login, search, save, tracking, employer redirect, AUD-09 checkout and both sign-out buttons. Reload and confirm the account returns 401. [Guest protocol](docs/guest-search.md#guest-checks-for-aud-15) |
-| PLAN-4.1 | Decision | Privacy, consent and deletion | Owner and product | Explicit email opt-in, withdrawal and a reversible deletion request are implemented. Decide retention, backups, manual review, erasure and public notices. Verify approved removal on a synthetic account before rollout. |
+| EXTRACT-01 | Verify | Preserve vacancy sections and requirements | Ingestion and frontend | [Eight publisher replays](docs/vacancy-extraction-review.md#publisher-review-on-31-december-2026) passed across five ingestion paths. Verify integration on GitHub. |
+| TODO-F03 | Verify | Deliver alerts and add notification controls | Product engineering | A one-shot systemd timer sent one message to a local SMTP capture. The signed link paused delivery and withdrew consent. Verify the installed schedule and approved external mailbox in staging. [Runbook](docs/runbook.md#job-alerts-and-account-privacy) |
+| AUD-09 | Verify | Paystack card and M-Pesa checkout | Payments and QA | [Simulated checkout](docs/payments.md#isolated-browser-check-on-31-december-2026) passed. Verify both hosted test channels, cancellation, decline, retry, genuine webhook and replay. Confirm one 30-day entitlement, one notification and account isolation. |
+| AUD-15 | Verify | Complete browser journey and live vacancies | QA | [Dated review](docs/guest-search.md#catalogue-review-on-31-december-2026) found 16/50 relevant, 49 expired and one directory. Repeat after rollout. On staging verify independent HTTPS, sign-in, both search paths, save, tracking, employer redirect, AUD-09 checkout, both sign-outs and 401 after reload. The isolated browser journey passed. |
+| PLAN-4.1 | Verify | Privacy, consent and deletion | Owner and product | Owner chose manual approval. Synthetic [review and restore](docs/runbook.md#manual-account-review) passed on SQLite and PostgreSQL. Confirm integration on GitHub. |
 
 ## P1 Next work
 
@@ -36,7 +36,7 @@ Use this register for current status and priority. The total includes 9 [feature
 | PLAN-2.3 | Partial | Personalized search | Search | [The search route](backend/app/api/routes.py) sets response flags. Demonstrate that different signed-in profiles affect ordering when requested and that guest and opt-out results remain stable. |
 | T-209 | Draft | Extraction regression checks | Data engineering | Preserve the uncommitted regression CLI and synthetic fixtures on `feat/T-209-extraction-regression-checks`. Separate them from the profile edits. Include the government connector alongside the four publishers. Use ML-EVAL-01 labels to verify per-source precision, recall, F1, coverage, boundaries, evidence and regression exits. |
 | T-UX-330 | Partial | More roles in pathways and skills-gap scans | Product and data | Measure coverage, extend the existing market baselines and test supported and sparse roles. Record the coverage change. |
-| PLAN-4.2 | Verify | Vacancy freshness across locations | Data operations | Measure distinct active and still-open listings in Nairobi, Mombasa, Kisumu and Nakuru. Test deadline handling and report gaps separately from raw catalogue counts. |
+| PLAN-4.2 | Verify | Vacancy freshness across locations | Data operations | Measure distinct active and still-open listings in Nairobi, Mombasa, Kisumu and Nakuru. Check publisher expiry evidence and deadlines separately from catalogue counts. Preserve original text and training history. [Guest baseline](docs/guest-search.md#catalogue-review-on-31-december-2026). |
 | EMB-02 | Draft | PostgreSQL vector storage | ML and database | Review the [draft migration](#draft-migration-dependencies). Load vectors before building the IVFFlat fallback on an isolated PostgreSQL copy. Check indexed queries, recall, latency, storage and rollback before deciding on production use. [Transition plan](docs/ml-db-production-plan.md) |
 
 ### Extraction and model evaluation
@@ -116,9 +116,10 @@ Production is at `d0e1f2a3b4c5`. These changes are outside that release.
 | TODO-F02 | `668b15b` | `e7f8a9b0c1d2` | Profile certifications follow the deployed `d0e1f2a3b4c5`. |
 | TODO-F03 | Alert integration | `e1f2a3b4c5d6` | Delivery ledger and explicit opt-in follow `e7f8a9b0c1d2`. |
 | PLAN-4.1 | Privacy controls | `e2f3a4b5c6d7` | Pending requests follow `e1f2a3b4c5d6`. |
+| AUD-15 | Publisher expiry | `e3f4a5b6c7d8` | Evidence and observation time follow `e2f3a4b5c6d7`. No historical updates. |
 | EMB-02 | `2a526f5` | `e6f7a8b9c0d1` | Parent `d0e1f2a3b4c5` on `feat/EMB-02-vector-storage`. A separate pgvector worktree has uncommitted changes. |
 
-The integrated chain at `599fb78` has one head. PostgreSQL 16 passed a fresh install through the deployed revision, upgrade to head, rollback to the deployed revision and re-upgrade. Reconcile EMB-02 before combining it with this chain. See the [deployment guide](docs/deployment.md).
+The chain through `e3f4a5b6c7d8` has one head. PostgreSQL 16 passed a fresh install through the deployed revision, upgrade to head, rollback to the deployed revision and re-upgrade. Reconcile EMB-02 before combining it with this chain. See the [deployment guide](docs/deployment.md).
 
 ## Completed work
 
@@ -131,7 +132,7 @@ These are the milestones reconciled in this review. The [change log](changemap.m
 | TODO-F04 | Preview uses the delivery matcher. Chromium verified an empty result, one matching job and no alert before save. | [Preview tests](backend/tests/test_job_alert_preview.py) and [browser journey](backend/tests/seeker_browser.py). Deploy with TODO-F03. |
 | MGT-00 through MGT-05 | Overview, companies, vacancies, roles, skills, education and market indicators reconciled against independent counts. | [Snapshot and limits](docs/ops-29-review.md#management-directories). Staff authorization stays under PLAN-1.2. |
 | OPS-27.1 | Compared the first scheduled run after restart and the next nonempty run with the previous run. | [Pipeline evidence](docs/ops-29-review.md#scheduled-pipeline). No historical repair approved. |
-| EXTRACT-02 | Verified both saved vacancy layouts, metadata, employer-labelled application routes, rejected links and listing fallback. | [Replay](docs/ops-29-review.md#vacancy-links). Additional layouts stay in EXTRACT-01 and live employer checks in AUD-15. |
+| EXTRACT-02 | Verified both saved vacancy layouts, metadata, employer-labelled application routes, rejected links and listing fallback. | [Replay](docs/ops-29-review.md#vacancy-links). Additional layouts are covered by EXTRACT-01. Live employer checks stay in AUD-15. |
 | OPS-27, M-07, M-10, AUD-37 core | Four production migrations, session revocation and rotation, single-use resets, salary events, input limits, ranking and deduplication shipped. | [Release record](handoff.md#ops-27--2026-12-27). Follow up on the three AUD-37 rows above. No further migration is pending for this release. Historical backfill remains a separate decision. |
 | FEAT-01, TODO-F01 | Feature review and reviewed CV import shipped. | [CV checks](backend/tests/test_cv_import.py). PDF, DOCX and TXT are supported. Scanned PDF recognition remains out of scope. |
 | AUD-21, DS-01, EMB-01 | Runtime dependencies, semantic search and canonical embeddings were verified. | [Deployment](docs/deployment.md) and [OPS-24](handoff.md#ops-24--2026-12-22). EMB-02 is separate. |
