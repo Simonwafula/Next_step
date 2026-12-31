@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## AUD-01 · 2026-12-31 · Public download withdrawal
+
+The owner approved withdrawal of `frontend/assets/analysis_outputs/cleaned_sample.csv`. Moved the live file to a private backup outside the web root, verified byte equality and set file mode 0600 inside a 0700 directory. HTTPS changed from 200 to 404. A fresh Playwright client and curl both returned 404, with 200 on `/assets/mark.svg` and `/api/health`. Both clients ran on the host. The separate external fetch tool could not access either URL. No vhost or API change.
+
+The withdrawn file contained 24 apparent email addresses and five possible phone matches. The same pattern checks found none in the eight other files, including DOCX document text. Those files remain unchanged. The existing `analysis_outputs/` ignore rule prevents normal re-addition. Keep future samples outside the served directory. Earlier commits and third-party copies remain. Preserve the approved CSV deletion when reconciling the live T-209 checkout. The last 1,096-test pass covers the unchanged application code.
+
 ## TODO-F02 and TODO-F04 · 2026-12-31 · Remote verification
 
 Verified the [integration commit](https://github.com/Simonwafula/Next_step/commit/599fb788b2251ee9fdce62a408e6105c2fba4e0b) on GitHub after the 1,096-test run, browser checks and isolated migration rehearsal. Closed profile editing and alert preview. The [register](PLAN.md) now has 51 open items, with 6 first priorities, 35 next and 10 later. TODO-F03 remains open for scheduled delivery and provider verification. No production changes.

@@ -2,9 +2,9 @@
 
 Updated 31 December 2026 · [OPS-27 handoff](handoff.md#ops-27--2026-12-27) · Last recorded deployment `a3b4345` · Schema `d0e1f2a3b4c5`
 
-**Start with AUD-01.** The owner needs to decide what may remain public in the analysis downloads. Before rollout, preserve the live T-209 and profile edits, review the [schema changes](#draft-migration-dependencies) and run the payment and browser checks in staging. Check the remaining [vacancy layouts](docs/vacancy-extraction-review.md) before planning historical repairs.
+**AUD-01 is closed.** The flagged CSV was withdrawn with owner approval. Before rollout, preserve the live T-209 and profile edits, review the [schema changes](#draft-migration-dependencies) and run the payment and browser checks in staging. Check the remaining [vacancy layouts](docs/vacancy-extraction-review.md) before planning historical repairs.
 
-**51 open items** · [6 first priorities](#p0-first-priorities) · [35 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
+**50 open items** · [5 first priorities](#p0-first-priorities) · [35 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
 
 Use this register for current status and priority. The total includes 9 [feature tasks](docs/feature-todo.md) and two [design decisions](#management-and-design). The [31 December audit](docs/ops-29-review.md) records the management checks, scheduled runs and branch review. Priorities and lead roles are suggestions. No individual assignments or deadlines have been set.
 
@@ -14,7 +14,6 @@ Use this register for current status and priority. The total includes 9 [feature
 
 | ID | State | Work | Lead | Next action and completion check |
 | --- | --- | --- | --- | --- |
-| AUD-01 | Decision | Public analysis downloads | Owner | The document root is fixed. Review `frontend/assets/analysis_outputs/`, including the CSV flagged for contact details. Decide what to withdraw, redact or retain. Record the approved disposition and verify access from an independent client. [Hosting history](AGENTS.md#operational-log) |
 | EXTRACT-01 | Verify | Preserve vacancy sections and requirements | Ingestion and frontend | The [two MyJobMag replays](docs/vacancy-extraction-review.md#replay-on-28-december-2026) passed. Review the remaining live layouts. Keep headings and bullets, isolate duties, skills and required vs preferred qualifications, and exclude site text. Preserve original evidence. Test stored fields, API and rendered lists on both layouts, repeated bullets and missing headings. Check all five sources before rollout. |
 | TODO-F03 | Verify | Deliver alerts and add notification controls | Product engineering | Two isolated wrapper runs produced one in-app notification. Verify the timer and opted-in delivery to an approved test mailbox, then follow the signed unsubscribe link. [Runbook](docs/runbook.md#job-alerts-and-account-privacy) |
 | AUD-09 | Verify | Paystack card and M-Pesa checkout | Payments and QA | In test mode exercise success, cancellation, decline, retry, provider webhook delivery and replay. Verify one settled order produces one 30-day entitlement and one notification. Check account isolation. [Payment checks](docs/payments.md#test-before-going-live) |
@@ -127,6 +126,7 @@ These are the milestones reconciled in this review. The [change log](changemap.m
 
 | IDs | Verified outcome | Evidence and remaining boundary |
 | --- | --- | --- |
+| AUD-01 | Withdrew the flagged CSV from public hosting and the release tree. Private copy verified. | 31 December 2026. HTTPS 404 on the withdrawn path and 200 on public controls. [Evidence](changemap.md#aud-01--2026-12-31--public-download-withdrawal). Git history retained. |
 | TODO-F02 | Direct profile editing, validation, completeness and persistence after reload passed. | [Integration](https://github.com/Simonwafula/Next_step/commit/599fb788b2251ee9fdce62a408e6105c2fba4e0b) and [profile tests](backend/tests/test_profile_completion.py). Deployment pending. |
 | TODO-F04 | Preview uses the delivery matcher. Chromium verified an empty result, one matching job and no alert before save. | [Preview tests](backend/tests/test_job_alert_preview.py) and [browser journey](backend/tests/seeker_browser.py). Deploy with TODO-F03. |
 | MGT-00 through MGT-05 | Overview, companies, vacancies, roles, skills, education and market indicators reconciled against independent counts. | [Snapshot and limits](docs/ops-29-review.md#management-directories). Staff authorization stays under PLAN-1.2. |
