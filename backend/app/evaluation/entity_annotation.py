@@ -51,8 +51,9 @@ def build_label(
     text_hash: str,
     status: str = "reviewed",
     prefilled: bool = False,
+    review_method: str | None = None,
 ) -> Dict[str, Any]:
-    return {
+    record = {
         "job_id": int(job_id),
         "text_sha256": text_hash,
         "status": status,
@@ -62,6 +63,9 @@ def build_label(
         "organization": locate_surface(title, description, organization),
         "location": locate_surface(title, description, location),
     }
+    if review_method:
+        record["review_method"] = review_method
+    return record
 
 
 def latest_labels(records: Iterable[Mapping[str, Any]]) -> Dict[int, Dict[str, Any]]:
@@ -97,6 +101,65 @@ def _predicted(predictions: Mapping[str, Any], name: str) -> str | None:
     return entity.get("value") if entity else None
 
 
+def _evidence_preview(
+    document: Mapping[str, Any], entity: Mapping[str, Any] | None
+) -> str:
+    if not isinstance(entity, Mapping):
+        return ""
+    snippet = ""
+    field = entity.get("field")
+    start, end = entity.get("start"), entity.get("end")
+    if (
+        field in ("title", "description")
+        and isinstance(start, int)
+        and isinstance(end, int)
+        and not isinstance(start, bool)
+        and not isinstance(end, bool)
+        and 0 <= start < end
+    ):
+        text = document.get(field) or ""
+        if end <= len(text):
+            snippet = text[start:end]
+    if not snippet:
+        snippet = str(entity.get("evidence") or "")
+    compact = " ".join(snippet.split())
+    if len(compact) > 160:
+        compact = compact[:157] + "..."
+    return compact
+
+
+def _value_key(value: Any) -> str:
+    if not value:
+        return ""
+    return " ".join(str(value).split()).casefold()
+
+
+def _echo_queue_context(
+    document: Mapping[str, Any],
+    row: Mapping[str, Any],
+    prediction: Mapping[str, Any],
+    echo: Callable[[str], None],
+) -> None:
+    issues = ", ".join(
+        f"{issue.get('field')} {issue.get('type')}" for issue in row.get("issues") or []
+    )
+    echo(
+        f"Queue: {row.get('status')} priority={row.get('priority')} "
+        f"issues={issues or 'none'}"
+    )
+    fields = row.get("fields") or {}
+    for field in ("organization", "location"):
+        entity = prediction.get(field)
+        evidence = _evidence_preview(document, entity)
+        if evidence:
+            source = (entity or {}).get("field") or "-"
+            echo(f"  {field} evidence ({source}): {evidence}")
+        reference = ((fields.get(field) or {}).get("reference") or {}).get("value")
+        current = _predicted(prediction, field)
+        if reference and _value_key(reference) != _value_key(current):
+            echo(f"  {field} reference: {reference}")
+
+
 def run_annotation_session(
     documents: Sequence[Mapping[str, Any]],
     existing_labels: Mapping[int, Mapping[str, Any]],
@@ -106,6 +169,7 @@ def run_annotation_session(
     annotator: str,
     prompt: Callable[[str], str] = input,
     echo: Callable[[str], None] = print,
+    queue: Mapping[int, Mapping[str, Any]] | None = None,
 ) -> Dict[str, int]:
     """Walk unlabelled benchmark docs; persist each review immediately."""
     reviewed = accepted = edited = marked_none = 0
@@ -125,6 +189,9 @@ def run_annotation_session(
         echo(_preview(document.get("description")))
         echo(f"Predicted employer: {company or '-'}")
         echo(f"Predicted location: {place or '-'}")
+        queue_row = (queue or {}).get(job_id)
+        if queue_row:
+            _echo_queue_context(document, queue_row, prediction, echo)
         while True:
             try:
                 action = (

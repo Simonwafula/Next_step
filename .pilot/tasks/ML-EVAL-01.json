@@ -1,13 +1,15 @@
 {
   "id": "ML-EVAL-01",
   "title": "Build the human-reviewed vacancy reference set",
-  "branch": "feat/ML-EVAL-01-extraction-review",
+  "branch": "feat/ML-EVAL-01-review-workflow",
   "status": "in_progress",
   "register": "PLAN.md",
   "evidence": "docs/runbook.md#reviewed-label-acceptance",
   "remaining": [
-    "Create anonymized fixtures for the two layouts and review the frozen 150-advert benchmark.",
-    "Review the remaining 92 flagged value or boundary differences; the 15 evidence cases are fixed.",
+    "Review and merge feat/EXTRACT-04-hybrid-evidence and feat/ML-EVAL-01-review-workflow.",
+    "Review the 92 flagged rows and spot-check the 58 agreement rows; write private reviewed labels.jsonl.",
+    "Create anonymized fixtures for the two layouts and stratify the reference by source, role and county.",
     "Adjudicate disputed labels and freeze distinct development and evaluation groups."
-  ]
+  ],
+  "verification": "Read-only production replay produced 92 needs_review and 58 agreement rows; no labels were written and reviewed-label acceptance stays pending."
 }

@@ -34,6 +34,12 @@ from app.evaluation.extraction_regression import (  # noqa: E402
     compare_to_baseline,
     validate_baseline,
     evaluate_fixtures,
+    predict_document,
+)
+from app.evaluation.review_queue import (  # noqa: E402
+    accept_queue_agreements,
+    build_review_queue,
+    queue_prediction_map,
 )
 from app.ingestion.runner import (  # noqa: E402
     run_all_sources,
@@ -434,6 +440,85 @@ def extraction_regression_benchmark_cmd(
         raise typer.Exit(code=1)
 
 
+@app.command("ner-review-queue")
+def ner_review_queue_cmd(
+    benchmark: Path = typer.Option(
+        BENCHMARK_DIR, help="ML-EVAL-01 benchmark directory"
+    ),
+    predictions: Optional[Path] = typer.Option(
+        None,
+        help="Current predictions JSONL; default runs the extractor fresh",
+    ),
+    reference: Optional[Path] = typer.Option(
+        None,
+        help="Reference predictions JSONL; default benchmark/predictions.jsonl",
+    ),
+    labels: Optional[Path] = typer.Option(
+        None, help="Existing review labels JSONL; default benchmark/labels.jsonl"
+    ),
+    out: Optional[Path] = typer.Option(
+        None, help="Write the prioritized queue as JSONL to this file"
+    ),
+):
+    """Build a prioritized review queue from current and reference predictions."""
+    manifest = read_jsonl(benchmark / "manifest.jsonl")
+    if not manifest:
+        typer.echo(f"No benchmark manifest at {benchmark}")
+        raise typer.Exit(code=1)
+    reference_path = reference or (benchmark / "predictions.jsonl")
+    if not reference_path.exists():
+        typer.echo(f"Reference predictions not found: {reference_path}")
+        raise typer.Exit(code=1)
+    if predictions is not None and not predictions.exists():
+        typer.echo(f"Current predictions not found: {predictions}")
+        raise typer.Exit(code=1)
+    db = SessionLocal()
+    try:
+        try:
+            documents = load_documents(db, manifest)
+        except BenchmarkDriftError as exc:
+            typer.echo(str(exc))
+            raise typer.Exit(code=1)
+    finally:
+        db.close()
+    if predictions is not None:
+        current_records = read_jsonl(predictions)
+    else:
+        current_records = []
+        for document in documents:
+            prediction = predict_document(document)
+            current_records.append(
+                {
+                    "job_id": int(document["job_id"]),
+                    "organization": prediction.get("organization"),
+                    "location": prediction.get("location"),
+                }
+            )
+    label_path = labels or (benchmark / "labels.jsonl")
+    existing = latest_labels(read_jsonl(label_path)) if label_path.exists() else {}
+    payload = build_review_queue(
+        documents,
+        current_records,
+        read_jsonl(reference_path),
+        existing_labels=existing,
+    )
+    summary = payload["summary"]
+    summary["current"] = str(predictions) if predictions is not None else "fresh"
+    summary["reference"] = str(reference_path)
+    if out:
+        write_jsonl(out, payload["rows"])
+        typer.echo(json.dumps(summary, indent=2, sort_keys=True))
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(
+            json.dumps(
+                {"summary": summary, "rows": payload["rows"]},
+                indent=2,
+                sort_keys=True,
+            )
+        )
+
+
 @app.command("ner-benchmark")
 def ner_benchmark_cmd(
     out: Path = typer.Option(BENCHMARK_DIR, help="Benchmark output directory"),
@@ -577,8 +662,24 @@ def ner_annotate_cmd(
     benchmark: Path = typer.Option(BENCHMARK_DIR, help="Benchmark directory"),
     labels: Optional[Path] = typer.Option(None, help="Review JSONL output"),
     annotator: str = typer.Option("operator", help="Reviewer name"),
+    queue: Optional[Path] = typer.Option(
+        None, "--queue", help="Review queue JSONL from ner-review-queue"
+    ),
+    include_agreements: bool = typer.Option(
+        False,
+        "--include-agreements",
+        help="Include agreement rows in the interactive review session",
+    ),
+    accept_agreements: bool = typer.Option(
+        False,
+        "--accept-agreements",
+        help="Record queue agreement rows as reviewed before interactive review",
+    ),
 ):
     """Review the benchmark: accept, edit, or mark posts with no entity."""
+    if accept_agreements and queue is None:
+        typer.echo("--accept-agreements requires --queue")
+        raise typer.Exit(code=1)
     label_path = labels or (benchmark / "labels.jsonl")
     db = SessionLocal()
     try:
@@ -593,12 +694,53 @@ def ner_annotate_cmd(
             for item in read_jsonl(benchmark / "predictions.jsonl")
             if item.get("job_id")
         }
+        queue_by_job: dict[int, dict] = {}
+        if queue is not None:
+            queue_rows = read_jsonl(queue)
+            if not queue_rows:
+                typer.echo(f"No review queue rows at {queue}")
+                raise typer.Exit(code=1)
+            queue_by_job = {
+                int(row["job_id"]): row
+                for row in queue_rows
+                if row.get("job_id") is not None
+            }
+            if accept_agreements:
+                accept_queue_agreements(
+                    documents,
+                    queue_rows,
+                    label_path,
+                    existing,
+                    annotator=annotator,
+                    echo=typer.echo,
+                )
+            predictions.update(queue_prediction_map(queue_rows))
+            docs_by_id = {int(doc["job_id"]): doc for doc in documents}
+            selected_docs = []
+            seen: set[int] = set()
+            for row in queue_rows:
+                if row.get("job_id") is None:
+                    continue
+                job_id = int(row["job_id"])
+                if job_id in seen:
+                    continue
+                seen.add(job_id)
+                if not include_agreements and row.get("status") != "needs_review":
+                    continue
+                document = docs_by_id.get(job_id)
+                if document is not None:
+                    selected_docs.append(document)
+            if not selected_docs:
+                typer.echo("Nothing left to review in this queue.")
+                return
+            documents = selected_docs
         run_annotation_session(
             documents,
             existing,
             predictions,
             label_path,
             annotator=annotator,
+            queue=queue_by_job or None,
         )
     finally:
         db.close()

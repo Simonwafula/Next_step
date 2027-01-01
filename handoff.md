@@ -2347,3 +2347,13 @@ Fixed the six documented hybrid failures and the 15 T-209 location-evidence defe
 Checks: Ruff check passed; Ruff format reported 358 files already formatted; full backend suite passed `1144` tests in `patterns` mode and `1144` tests in `hybrid` mode with isolated SQLite. Focused extraction/entity tests passed in both modes. The frozen T-209 pattern gate exited 0 without regenerating the baseline. The read-only pre-label replay matched all 150 hashes: unsupported evidence failures went from 15 to 0, location evidence support from 0.877 to 1.0 (1.0 by source), and flagged records from 104 to 92 (89 location, 3 organization) with location precision/recall/F1 unchanged.
 
 T-209 remains in Verify and ML-EVAL-01 remains Partial: human-reviewed `labels.jsonl` is still absent and reviewed-label acceptance cannot be claimed. The 92 remaining value/boundary differences need review; next open item is independent review and merge of `feat/EXTRACT-04-hybrid-evidence`. No production settings, data or services changed.
+
+## ML-EVAL-01 · 2027-01-01 · Prioritized review queue
+
+Branch `feat/ML-EVAL-01-review-workflow` stacked on `feat/EXTRACT-04-hybrid-evidence` (`e932528`); not merged or deployed. No production settings, data or extractor mode changed.
+
+Added `review_queue.py` and the `ner-review-queue` CLI to classify fresh predictions against frozen benchmark pre-labels: 92 `needs_review` rows are ordered before 58 deterministic `agreement` rows, with issue-type priority, per-source and per-issue summaries, and no descriptions stored in the queue. `ner-annotate --queue` now focuses on flagged rows and prints evidence and reference differences; `--accept-agreements` is an explicit reviewer action that records `status: reviewed`, `prefilled: true` and `review_method: queue_agreement` while skipping stale text hashes. Benchmark label metadata now reports `review_methods` and `prefilled_labels`.
+
+Checks: new review-queue tests plus entity evaluation and extraction regression suites 39 passed; full backend suite 1148 passed (isolated SQLite, patterns mode); Ruff check clean and format 360 files. Read-only production replay matched all 150 hashes and produced the 92/58 split above; queue written only to the private cache.
+
+ML-EVAL-01 remains Partial and T-209 remains open: human-reviewed `labels.jsonl` is still absent, so reviewed-label acceptance cannot be claimed. Next: independent review/merge of this branch, then reviewers adjudicate the 92 flagged rows and spot-check the 58 agreements. No production data or services changed.

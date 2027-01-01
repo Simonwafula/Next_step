@@ -133,6 +133,8 @@ def build_label_documents(
     stale = 0
     unmatched = 0
     statuses: set[str] = set()
+    review_methods: Dict[str, int] = {}
+    prefilled = 0
     for job_id, record in sorted(by_job.items()):
         document = documents_by_id.get(job_id)
         if document is None:
@@ -155,6 +157,10 @@ def build_label_documents(
                 gold[field] = record[field]
         fixtures.append({**document, "gold": gold, "label_status": status})
         statuses.add(status)
+        method = str(record.get("review_method") or "unrecorded")
+        review_methods[method] = review_methods.get(method, 0) + 1
+        if record.get("prefilled"):
+            prefilled += 1
 
     if not fixtures:
         raise ValueError("no usable labels match the benchmark documents")
@@ -181,6 +187,8 @@ def build_label_documents(
         "unmatched_labels_skipped": unmatched,
         "stale_labels_skipped": stale,
         "gold_fields": gold_fields,
+        "review_methods": dict(sorted(review_methods.items())),
+        "prefilled_labels": prefilled,
     }
     return fixtures, metadata
 
@@ -382,6 +390,27 @@ def _evidence_ok(
             for span in _offset_spans(document, start, end, source_field)
         )
     return True
+
+
+def entity_evidence_ok(
+    field: str,
+    document: Mapping[str, Any],
+    entity: Mapping[str, Any] | None,
+) -> bool:
+    """Return whether an entity prediction is supported by the document."""
+    if field not in ("organization", "location"):
+        raise ValueError(f"entity field required, got {field!r}")
+    if not entity:
+        return True
+    return _evidence_ok(
+        field,
+        document,
+        entity.get("value") or "",
+        entity.get("evidence") or "",
+        entity.get("start"),
+        entity.get("end"),
+        entity.get("field"),
+    )
 
 
 def _gold_scalar(gold: Any) -> str:
