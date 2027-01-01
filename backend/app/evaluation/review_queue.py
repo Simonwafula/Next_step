@@ -141,6 +141,14 @@ def build_review_queue(
         current = current_by_id.get(job_id) or {}
         reference_available = job_id in reference_by_id
         reference = reference_by_id.get(job_id) or {}
+        for name, record in (("current", current), ("reference", reference)):
+            if name == "reference" and not reference_available:
+                continue
+            if not all(key in record for key in ENTITY_FIELDS):
+                raise ValueError(f"Incomplete {name} predictions for job {job_id}")
+            digest = record.get("text_sha256")
+            if digest and digest != document.get("text_sha256"):
+                raise ValueError(f"Stale {name} predictions for job {job_id}")
         fields = {
             field: _classify_field(
                 field,
@@ -191,6 +199,28 @@ def queue_prediction_map(
     return predictions
 
 
+def _confirmed_agreement(row: Mapping[str, Any]) -> bool:
+    if row.get("issues") != []:
+        return False
+    for key in ENTITY_FIELDS:
+        field = (row.get("fields") or {}).get(key) or {}
+        if (
+            "current" not in field
+            or "reference" not in field
+            or field.get("issues") != []
+        ):
+            return False
+        current = field["current"] or {}
+        reference = field["reference"] or {}
+        if current and field.get("evidence_ok") is not True:
+            return False
+        if normalize_text(current.get("value")) != normalize_text(
+            reference.get("value")
+        ):
+            return False
+    return True
+
+
 def accept_queue_agreements(
     documents: Sequence[Mapping[str, Any]],
     queue_rows: Iterable[Mapping[str, Any]],
@@ -213,7 +243,9 @@ def accept_queue_agreements(
         if (
             job_id in existing_labels
             or document is None
-            or (row_hash and document_hash and row_hash != document_hash)
+            or not row_hash
+            or row_hash != document_hash
+            or not _confirmed_agreement(row)
         ):
             skipped += 1
             continue

@@ -6,7 +6,7 @@
   "register": "PLAN.md",
   "evidence": "docs/runbook.md#reviewed-label-acceptance",
   "remaining": [
-    "Review and merge feat/EXTRACT-04-hybrid-evidence and feat/ML-EVAL-01-review-workflow.",
+    "Triage the 85 additional locations against source context. Keep candidate decisions separate from reviewed labels.",
     "Review the 92 flagged rows and spot-check the 58 agreement rows; write private reviewed labels.jsonl.",
     "Create anonymized fixtures for the two layouts and stratify the reference by source, role and county.",
     "Adjudicate disputed labels and freeze distinct development and evaluation groups."

@@ -2,11 +2,10 @@
   "id": "EXTRACT-04",
   "title": "Extract role skills separately from site copy",
   "branch": "feat/EXTRACT-04-hybrid-evidence",
-  "status": "in_review",
+  "status": "in_progress",
   "register": "PLAN.md",
   "evidence": "docs/ops-29-review.md#extractor-configuration",
   "remaining": [
-    "Review and merge the hybrid evidence, offset and SQL alias fixes on feat/EXTRACT-04-hybrid-evidence.",
     "Verify additional publisher layouts and stale tags on a copy before EXTRACT-03."
   ],
   "verification": "Both full 1,144-test suites pass with patterns and hybrid extraction; six known hybrid failures fixed; production mode unchanged."

@@ -26,6 +26,7 @@ from app.evaluation.entity_benchmark import (  # noqa: E402
     sample_benchmark,
     write_jsonl,
 )
+from app.normalization.entities import extract_job_entities  # noqa: E402
 from app.evaluation.entity_metrics import evaluate, format_report  # noqa: E402
 from app.evaluation.entity_predictions import predict_benchmark  # noqa: E402
 from app.evaluation.extraction_regression import (  # noqa: E402
@@ -34,7 +35,6 @@ from app.evaluation.extraction_regression import (  # noqa: E402
     compare_to_baseline,
     validate_baseline,
     evaluate_fixtures,
-    predict_document,
 )
 from app.evaluation.review_queue import (  # noqa: E402
     accept_queue_agreements,
@@ -486,22 +486,27 @@ def ner_review_queue_cmd(
     else:
         current_records = []
         for document in documents:
-            prediction = predict_document(document)
+            organization, location = extract_job_entities(
+                document.get("title") or "", document.get("description") or ""
+            )
             current_records.append(
                 {
                     "job_id": int(document["job_id"]),
-                    "organization": prediction.get("organization"),
-                    "location": prediction.get("location"),
+                    "organization": organization,
+                    "location": location,
                 }
             )
     label_path = labels or (benchmark / "labels.jsonl")
     existing = latest_labels(read_jsonl(label_path)) if label_path.exists() else {}
-    payload = build_review_queue(
-        documents,
-        current_records,
-        read_jsonl(reference_path),
-        existing_labels=existing,
-    )
+    try:
+        payload = build_review_queue(
+            documents,
+            current_records,
+            read_jsonl(reference_path),
+            existing_labels=existing,
+        )
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
     summary = payload["summary"]
     summary["current"] = str(predictions) if predictions is not None else "fresh"
     summary["reference"] = str(reference_path)
@@ -705,6 +710,14 @@ def ner_annotate_cmd(
                 for row in queue_rows
                 if row.get("job_id") is not None
             }
+            hashes = {int(doc["job_id"]): doc.get("text_sha256") for doc in documents}
+            if len(queue_by_job) != len(queue_rows) or any(
+                not row.get("text_sha256") or row["text_sha256"] != hashes.get(job_id)
+                for job_id, row in queue_by_job.items()
+            ):
+                raise typer.BadParameter(
+                    "Stale, unknown or duplicate queue rows. Rebuild the queue."
+                )
             if accept_agreements:
                 accept_queue_agreements(
                     documents,

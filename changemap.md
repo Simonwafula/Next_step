@@ -1,5 +1,13 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## ML-EVAL-01 and EXTRACT-04/05 · 2027-01-01 · Integration review
+
+Accepted the extraction fixes at `e932528` and review workflow at `a3332b3` for main. Queue generation now uses just the entity extractor to avoid SkillNER output breaking JSON. Missing current records, mismatching prediction hashes and stale or duplicate queue rows fail validation. Bulk acceptance skips inconsistent agreements.
+
+Ruff lint and formatting passed on 360 files. The full SQLite pattern suite passed 1,150 tests. After the CLI adjustment the 150 affected tests passed in each of pattern and hybrid modes. OpenCode's earlier extraction commit passed 1,144 tests in each mode. The frozen baseline is unchanged.
+
+The read-only replay matched all 150 IDs, hashes, values, issues and statuses against the previous queue. The private queue is `~/.cache/t209-review.y66moC/queue.jsonl` under the site account. There are 58 agreements and 92 differences with zero unsupported snippets. Start with 85 additional locations, then four differing locations and three employer cases. Preserve prediction provenance. No reviewed labels were created. T-209 and ML-EVAL-01 remain open for adjudication. EXTRACT-04/05 still need the layout and per-source checks in PLAN.md. No service restart, mode change or production data update.
+
 ## T-209 · 2027-01-01 · Integration checks
 
 Accepted the CLI tooling on seven synthetic adverts across five sources. Both commands reuse saved reports and reject invalid baselines. Entity evidence must appear in the declared source field. Missing labels and a changed location both failed the synthetic gate. Ruff lint and format passed, 29 focused tests passed and all 1,134 SQLite tests passed with the site's pattern mode. The unconfigured hybrid run had 1,128 passes and the [six known failures](docs/ops-29-review.md#extractor-configuration). The sales evidence failure also reproduced on unchanged main at `12f3d86`.

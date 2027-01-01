@@ -359,6 +359,29 @@ def test_cli_review_queue_and_focused_annotate(
     assert queue_rows[1]["status"] == "agreement"
 
     labels_path = tmp_path / "labels.jsonl"
+    stale = tmp_path / "stale.jsonl"
+    stale.write_text(
+        "\n".join(
+            json.dumps(row)
+            for row in [dict(queue_rows[0], text_sha256="old"), queue_rows[1]]
+        )
+    )
+    rejected = runner.invoke(
+        cli.app,
+        [
+            "ner-annotate",
+            "--benchmark",
+            str(benchmark),
+            "--queue",
+            str(stale),
+            "--accept-agreements",
+            "--labels",
+            str(labels_path),
+        ],
+        input="a\n",
+    )
+    assert rejected.exit_code == 2
+    assert not labels_path.exists()
     annotated = runner.invoke(
         cli.app,
         [
@@ -393,3 +416,33 @@ def test_cli_review_queue_and_focused_annotate(
     )
     assert no_queue.exit_code == 1
     assert "--accept-agreements requires --queue" in no_queue.output
+
+
+def test_missing_or_stale_predictions_cannot_become_agreements():
+    import pytest
+
+    docs = _documents()
+    current, reference = _predictions(docs)
+    current[4]["text_sha256"] = "old"
+    with pytest.raises(ValueError, match="Stale current"):
+        build_review_queue(docs, current, reference)
+    del current[4]
+    with pytest.raises(ValueError, match="Incomplete current"):
+        build_review_queue(docs, current, reference)
+
+
+def test_bulk_review_skips_malformed_agreements(tmp_path):
+    docs = _documents()
+    current, reference = _predictions(docs)
+    rows = build_review_queue(docs, current, reference)["rows"]
+    row = next(r for r in rows if r["job_id"] == 1)
+    path = tmp_path / "labels.jsonl"
+    result = accept_queue_agreements(
+        docs,
+        [dict(row, fields={}), dict(row, text_sha256="")],
+        path,
+        {},
+        annotator="tester",
+    )
+    assert result == {"accepted": 0, "skipped": 2}
+    assert not path.exists()
