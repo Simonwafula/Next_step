@@ -8,6 +8,8 @@ Checks: 16 focused tests passed; full backend suite 1,121 passed; Ruff lint and 
 
 Not done: no human-reviewed `labels.jsonl` exists yet (ML-EVAL-01 Partial), so real-label per-source acceptance is pending. Not merged or deployed. Branch pushed to origin with remote head verified. Next: complete ML-EVAL-01 human review, rerun the benchmark gate, then merge T-209.
 
+Correction pass: evidence checks accept the segmented description variant for glued source text and require skill evidence to support the canonical skill value; partial offsets fail. The gate now fails when expected documents or gold items disappear, and label loading ignores skipped/stale/unmatched records before status validation. 21 focused tests and the full 1,126-test suite passed; Ruff clean. Read-only pre-label replay location evidence support moved from 0.2705 to 1.0 without changing F1. Correction commit pushed and remote head verified.
+
 ## EXTRACT-01 and PLAN-4.1 · 2026-12-31 · Integration verified
 
 Verified [the integration commit](https://github.com/Simonwafula/Next_step/commit/5f484e472f956d4a2515187164d71962e843c713) on GitHub main. Closed the vacancy layout review and manual privacy workflow. Including AUD-01, three of six first priorities are complete. [PLAN.md](PLAN.md) has 48 open items with 3 first priorities, 35 next and 10 later.

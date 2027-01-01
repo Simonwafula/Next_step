@@ -23,10 +23,15 @@ an absent requirements section.
 
 from __future__ import annotations
 
+import re
+from functools import lru_cache
 from typing import Any, Dict, Iterable, List, Mapping, Sequence, Tuple
 
 from ..normalization.entities import extract_job_entities
 from ..normalization.role_skills import extract_role_skills, split_sections
+from ..normalization.skill_mapping import canonicalize_skill, load_skill_mapping
+from ..normalization.skills import SKILL_PATTERNS, custom_skills
+from ..normalization.text_segmentation import segment_glued_fields
 from .entity_annotation import latest_labels
 
 FIELDS = ("organization", "location", "skills", "requirements")
@@ -34,6 +39,7 @@ REQUIREMENT_KINDS = frozenset({"requirements", "role"})
 SET_FIELDS = frozenset({"skills", "requirements"})
 DEFAULT_TOLERANCE = 0.02
 GATE_METRICS = ("precision", "recall", "f1", "coverage", "evidence_support")
+GATE_COUNT_METRICS = ("documents", "gold")
 
 
 def normalize_text(value: Any) -> str:
@@ -119,32 +125,18 @@ def build_label_documents(
     because scoring them measures self-consistency, not model accuracy.
     """
     by_job = latest_labels(label_records)
-    labels = [
-        record
-        for job_id, record in sorted(by_job.items())
-        if str(record.get("status") or "predicted").lower() != "skipped"
-    ]
-    statuses = sorted(
-        {str(record.get("status") or "predicted").lower() for record in labels}
-    )
-    prelabel_statuses = [status for status in statuses if status != "reviewed"]
-    if prelabel_statuses and not allow_prelabels:
-        raise ValueError(
-            "labels contain pre-labels ("
-            + ", ".join(prelabel_statuses)
-            + "); review them with ner-annotate or pass --allow-prelabels "
-            "for self-consistency scoring only"
-        )
-
-    documents_by_id = {int(doc["job_id"]): doc for doc in documents}
-    if not labels:
+    if not by_job:
         raise ValueError("labels file has no label records")
 
+    documents_by_id = {int(doc["job_id"]): doc for doc in documents}
     fixtures: List[Dict[str, Any]] = []
     stale = 0
+    unmatched = 0
+    statuses: set[str] = set()
     for job_id, record in sorted(by_job.items()):
         document = documents_by_id.get(job_id)
         if document is None:
+            unmatched += 1
             continue
         status = str(record.get("status") or "predicted").lower()
         if status == "skipped":
@@ -162,19 +154,31 @@ def build_label_documents(
             if field in record:
                 gold[field] = record[field]
         fixtures.append({**document, "gold": gold, "label_status": status})
+        statuses.add(status)
 
     if not fixtures:
         raise ValueError("no usable labels match the benchmark documents")
 
+    label_statuses = sorted(statuses)
+    prelabel_statuses = [status for status in label_statuses if status != "reviewed"]
+    if prelabel_statuses and not allow_prelabels:
+        raise ValueError(
+            "labels contain pre-labels ("
+            + ", ".join(prelabel_statuses)
+            + "); review them with ner-annotate or pass --allow-prelabels "
+            "for self-consistency scoring only"
+        )
+
     labelled_ids = {int(item["job_id"]) for item in fixtures}
     gold_fields = sorted({field for item in fixtures for field in item["gold"]})
     metadata = {
-        "label_statuses": statuses,
-        "reviewed": bool(statuses) and not prelabel_statuses,
+        "label_statuses": label_statuses,
+        "reviewed": bool(label_statuses) and not prelabel_statuses,
         "labelled_documents": len(fixtures),
         "unlabelled_documents": sum(
             1 for doc in documents if int(doc["job_id"]) not in labelled_ids
         ),
+        "unmatched_labels_skipped": unmatched,
         "stale_labels_skipped": stale,
         "gold_fields": gold_fields,
     }
@@ -182,6 +186,8 @@ def build_label_documents(
 
 
 def _gold_set(field: str, gold: Any) -> set[str]:
+    if isinstance(gold, Mapping):
+        gold = gold.get("value")
     if gold is None:
         return set()
     if field == "requirements":
@@ -225,31 +231,104 @@ def _predicted_evidence(
     ]
 
 
-def _source_contains(document: Mapping[str, Any], needle: str) -> bool:
-    for key in ("description", "title"):
+def _candidate_texts(
+    document: Mapping[str, Any], source_field: Any = None
+) -> List[Tuple[str, str]]:
+    """Return raw and segmented text variants for span/evidence checks.
+
+    Entity extraction segments glued field labels before locating spans, so a
+    span can refer to the segmented description when the stored description is
+    a single glued block. Both forms are checked; titles are never segmented.
+    """
+    keys = ("description", "title")
+    if source_field in ("description", "title"):
+        keys = (source_field,)
+    candidates: List[Tuple[str, str]] = []
+    seen: set[Tuple[str, str]] = set()
+    for key in keys:
         text = document.get(key) or ""
-        if normalize_text(needle) in normalize_text(text):
+        variants = [text]
+        if key == "description":
+            segmented = segment_glued_fields(text)
+            if segmented != text:
+                variants.append(segmented)
+        for variant in variants:
+            marker = (key, variant)
+            if marker not in seen:
+                seen.add(marker)
+                candidates.append(marker)
+    return candidates
+
+
+def _source_contains(document: Mapping[str, Any], needle: str) -> bool:
+    normalized = normalize_text(needle)
+    if not normalized:
+        return False
+    return any(
+        normalized in normalize_text(text) for _key, text in _candidate_texts(document)
+    )
+
+
+@lru_cache(maxsize=None)
+def _skill_support_terms(value: str) -> Tuple[str, ...]:
+    terms: set[str] = {value}
+    aliases = load_skill_mapping().get("aliases") or {}
+    for alias, canonical in aliases.items():
+        if normalize_text(canonical) == value:
+            terms.add(alias)
+    for entry in custom_skills():
+        name = entry.get("name")
+        if normalize_text(canonicalize_skill(name or "")) == value:
+            if name:
+                terms.add(name)
+            for alias in entry.get("aliases") or []:
+                terms.add(alias)
+    for needle in SKILL_PATTERNS.get(value, []):
+        cleaned = str(needle).strip()
+        if cleaned:
+            terms.add(cleaned)
+    return tuple(sorted(term for term in terms if term))
+
+
+def _skill_evidence_supports(value: Any, evidence: str) -> bool:
+    if not value or not evidence:
+        return False
+    canonical = normalize_text(value)
+    haystack = normalize_text(evidence)
+    for term in _skill_support_terms(canonical):
+        normalized_term = normalize_text(term)
+        if normalized_term and re.search(
+            rf"(?<!\w){re.escape(normalized_term)}(?!\w)", haystack
+        ):
             return True
     return False
 
 
-def _offsets_in_document(
+def _has_offsets(start: Any, end: Any) -> bool:
+    return start is not None or end is not None
+
+
+def _offset_spans(
     document: Mapping[str, Any],
     start: Any,
     end: Any,
     source_field: Any = None,
-) -> Tuple[bool, str]:
-    """Return whether offsets are valid in one source field and its span."""
-    if not isinstance(start, int) or not isinstance(end, int):
-        return False, ""
-    keys = ("description", "title")
-    if source_field in ("description", "title"):
-        keys = (source_field,)
-    for key in keys:
-        text = document.get(key) or ""
-        if 0 <= start <= end <= len(text):
-            return True, text[start:end]
-    return False, ""
+) -> List[str]:
+    """Return source spans for valid offsets, or none for malformed offsets."""
+    if (
+        not isinstance(start, int)
+        or not isinstance(end, int)
+        or isinstance(start, bool)
+        or isinstance(end, bool)
+        or start < 0
+        or end < start
+    ):
+        return []
+    spans: List[str] = []
+    for _key, text in _candidate_texts(document, source_field):
+        if end <= len(text):
+            spans.append(text[start:end])
+    return spans
 
 
 def _evidence_ok(
@@ -262,25 +341,33 @@ def _evidence_ok(
     source_field: Any = None,
 ) -> bool:
     if field == "requirements":
-        text = document.get("description") or ""
-        if isinstance(start, int) and isinstance(end, int):
-            valid, span = _offsets_in_document(document, start, end, source_field)
-            return valid and normalize_text(value) in normalize_text(span)
-        return normalize_text(value) in normalize_text(text)
+        if _has_offsets(start, end):
+            return any(
+                normalize_text(value) in normalize_text(span)
+                for span in _offset_spans(document, start, end, source_field)
+            )
+        return any(
+            normalize_text(value) in normalize_text(text)
+            for _key, text in _candidate_texts(document, "description")
+        )
     if field in ("organization", "location"):
         if not evidence or normalize_text(value) not in normalize_text(evidence):
             return False
-        has_offsets = isinstance(start, int) and isinstance(end, int)
-        if has_offsets:
-            valid, span = _offsets_in_document(document, start, end, source_field)
-            return valid and normalize_text(value) in normalize_text(span)
+        if _has_offsets(start, end):
+            return any(
+                normalize_text(value) in normalize_text(span)
+                for span in _offset_spans(document, start, end, source_field)
+            )
         return _source_contains(document, evidence)
-    # Skills: the matched source snippet supports the canonical skill name.
-    if not evidence or not _source_contains(document, evidence):
+    if not _skill_evidence_supports(value, evidence):
         return False
-    if isinstance(start, int) and isinstance(end, int):
-        valid, span = _offsets_in_document(document, start, end, source_field)
-        return valid and normalize_text(evidence) in normalize_text(span)
+    if not _source_contains(document, evidence):
+        return False
+    if _has_offsets(start, end):
+        return any(
+            normalize_text(evidence) in normalize_text(span)
+            for span in _offset_spans(document, start, end, source_field)
+        )
     return True
 
 
@@ -478,6 +565,26 @@ def _collect_regressions(
                         "metric": metric,
                         "baseline": before[metric],
                         "current": after.get(metric, 0.0),
+                        "drop": drop,
+                    }
+                )
+        for metric in GATE_COUNT_METRICS:
+            if metric not in before:
+                continue
+            try:
+                baseline_count = int(before[metric])
+                current_count = int(after.get(metric, 0))
+            except (TypeError, ValueError):
+                continue
+            drop = baseline_count - current_count
+            if drop > 0:
+                regressions.append(
+                    {
+                        "source": source,
+                        "field": field,
+                        "metric": metric,
+                        "baseline": baseline_count,
+                        "current": current_count,
                         "drop": drop,
                     }
                 )

@@ -521,6 +521,144 @@ def test_ml_eval_labels_exercise_evidence_and_regression_exit():
     assert ("gov_careers", "location", "recall") in regressed
 
 
+def test_glued_description_evidence_uses_segmented_span_variant():
+    document = {
+        "job_id": 45,
+        "source": "myjobmag.co.ke",
+        "title": "ICT Assistant",
+        "description": (
+            "Employer: Example CoExperience2 - 4 yearsLocationNairobiJob FieldICT"
+        ),
+        "gold": {
+            "organization": "Example Co",
+            "location": "Nairobi",
+        },
+    }
+    report = evaluate_fixtures([document])
+
+    for field in ("organization", "location"):
+        metrics = report["fields"][field]
+        assert metrics["precision"] == 1.0
+        assert metrics["recall"] == 1.0
+        assert metrics["f1"] == 1.0
+        assert metrics["evidence_support"] == 1.0
+        assert metrics["boundary_accuracy"] == 1.0
+    assert report["failures"] == []
+
+
+def test_skill_evidence_must_support_canonical_value():
+    documents = _load_documents()
+    predictions = _all_predictions(documents)
+    skills = {item["value"]: item for item in predictions[1]["skills"]}
+    communication = skills["communication"]
+    procurement = skills["procurement"]
+    communication["evidence"] = procurement["evidence"]
+    communication["start"] = procurement["start"]
+    communication["end"] = procurement["end"]
+    report = evaluate_fixtures(documents, predictions)
+
+    metrics = report["fields"]["skills"]
+    assert metrics["f1"] == 1.0
+    assert metrics["boundary_accuracy"] == 1.0
+    assert metrics["evidence_support"] == 0.8571
+    failure = next(
+        item
+        for item in report["failures"]
+        if item["job_id"] == 1 and item["field"] == "skills"
+    )
+    assert failure["evidence_ok"] is False
+
+
+def test_partial_offsets_are_rejected_as_evidence():
+    documents = _load_documents()
+    predictions = _all_predictions(documents)
+    predictions[1]["organization"]["end"] = None
+    report = evaluate_fixtures(documents, predictions)
+
+    metrics = report["fields"]["organization"]
+    assert metrics["f1"] == 1.0
+    assert metrics["evidence_support"] == 0.8571
+    failure = next(
+        item
+        for item in report["failures"]
+        if item["job_id"] == 1 and item["field"] == "organization"
+    )
+    assert failure["evidence_ok"] is False
+
+
+def test_gate_fails_when_samples_or_gold_shrink():
+    documents = _load_documents()
+    baseline = evaluate_fixtures(documents)
+    reduced = [doc for doc in documents if doc["source"] != "gov_careers"]
+    report = evaluate_fixtures(reduced)
+    gate = compare_to_baseline(baseline, report)
+
+    assert gate["status"] == "fail"
+    regressed = {
+        (item["source"], item["field"], item["metric"]) for item in gate["regressions"]
+    }
+    assert (None, "organization", "documents") in regressed
+    assert (None, "organization", "gold") in regressed
+    assert ("gov_careers", "organization", "documents") in regressed
+    assert all(
+        item["drop"] > 0
+        for item in gate["regressions"]
+        if item["metric"] in {"documents", "gold"}
+    )
+
+
+def test_stale_and_unmatched_prelabels_do_not_block_reviewed_labels():
+    documents = [
+        {
+            "job_id": 70,
+            "source": "myjobmag.co.ke",
+            "title": "Role",
+            "description": "Employer: Example Charity\nLocation: Nairobi\n",
+            "text_sha256": "hash-70",
+        },
+        {
+            "job_id": 71,
+            "source": "gov_careers",
+            "title": "Role",
+            "description": "Employer: Example County Government\nLocation: Nakuru\n",
+            "text_sha256": "hash-71",
+        },
+    ]
+    labels = [
+        {
+            "job_id": 70,
+            "status": "reviewed",
+            "text_sha256": "hash-70",
+            "organization": {"value": "Example Charity"},
+            "location": {"value": "Nairobi"},
+        },
+        {
+            "job_id": 71,
+            "status": "predicted",
+            "text_sha256": "stale-hash",
+            "organization": {"value": "Stale Org"},
+            "location": None,
+        },
+        {
+            "job_id": 99,
+            "status": "predicted",
+            "text_sha256": "hash-99",
+            "organization": {"value": "Unmatched Org"},
+            "location": None,
+        },
+    ]
+
+    fixtures, metadata = build_label_documents(documents, labels)
+
+    assert [int(item["job_id"]) for item in fixtures] == [70]
+    assert metadata["label_statuses"] == ["reviewed"]
+    assert metadata["reviewed"] is True
+    assert metadata["stale_labels_skipped"] == 1
+    assert metadata["unmatched_labels_skipped"] == 1
+    assert metadata["labelled_documents"] == 1
+    assert metadata["unlabelled_documents"] == 1
+
+
 def test_ml_eval_prelabels_require_explicit_allowance():
     documents = [
         {
