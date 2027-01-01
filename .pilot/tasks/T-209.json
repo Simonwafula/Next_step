@@ -1,0 +1,13 @@
+{
+  "id": "T-209",
+  "title": "Extraction regression checks",
+  "branch": "feat/T-209-extraction-regression-checks",
+  "status": "in_progress",
+  "register": "PLAN.md",
+  "evidence": "docs/runbook.md#field-level-extraction-regression-t-209",
+  "remaining": [
+    "Merge and verify the extraction regression gate on frozen fixtures.",
+    "ML-EVAL-01 human-reviewed labels.jsonl is still pending; pre-label scores are self-consistency only.",
+    "Deployment after merge."
+  ]
+}

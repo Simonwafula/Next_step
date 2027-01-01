@@ -20,6 +20,7 @@ from app.evaluation.entity_annotation import (  # noqa: E402
 from app.evaluation.entity_benchmark import (  # noqa: E402
     DEFAULT_SEED,
     DEFAULT_SIZE,
+    BenchmarkDriftError,
     load_documents,
     read_jsonl,
     sample_benchmark,
@@ -27,6 +28,12 @@ from app.evaluation.entity_benchmark import (  # noqa: E402
 )
 from app.evaluation.entity_metrics import evaluate, format_report  # noqa: E402
 from app.evaluation.entity_predictions import predict_benchmark  # noqa: E402
+from app.evaluation.extraction_regression import (  # noqa: E402
+    DEFAULT_TOLERANCE,
+    build_label_documents,
+    compare_to_baseline,
+    evaluate_fixtures,
+)
 from app.ingestion.runner import (  # noqa: E402
     run_all_sources,
     run_incremental_sources,
@@ -291,7 +298,131 @@ def quality_drift_cmd(
         raise typer.Exit(code=1)
 
 
+DEFAULT_EXTRACTION_FIXTURES = (
+    Path(__file__).resolve().parent
+    / "tests"
+    / "fixtures"
+    / "extraction_regression"
+    / "fixtures.jsonl"
+)
+
+
+@app.command("extraction-regression")
+def extraction_regression_cmd(
+    fixtures: Path = typer.Option(
+        DEFAULT_EXTRACTION_FIXTURES, help="Frozen labelled fixture JSONL"
+    ),
+    baseline: Optional[Path] = typer.Option(
+        None, help="Baseline report JSON; gate fails on a field regression"
+    ),
+    tolerance: float = typer.Option(
+        DEFAULT_TOLERANCE, help="Allowed drop in a field metric"
+    ),
+    out: Optional[Path] = typer.Option(None, help="Write JSON to this file"),
+):
+    """Evaluate extractors on frozen fixtures and optionally gate on a baseline."""
+    documents = [
+        json.loads(line)
+        for line in fixtures.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    report = evaluate_fixtures(documents)
+    payload: dict = {"report": report}
+    gate = None
+    if baseline is not None:
+        saved = json.loads(baseline.read_text(encoding="utf-8"))
+        gate = compare_to_baseline(saved, report, tolerance=tolerance)
+        payload["gate"] = gate
+    encoded = json.dumps(payload, indent=2, sort_keys=True)
+    if out:
+        out.write_text(encoded + "\n", encoding="utf-8")
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(encoded)
+    if gate is not None and gate["status"] == "fail":
+        raise typer.Exit(code=1)
+
+
 BENCHMARK_DIR = Path(__file__).resolve().parent / "var" / "ner" / "ner-benchmark-v1"
+
+
+@app.command("extraction-regression-benchmark")
+def extraction_regression_benchmark_cmd(
+    benchmark: Path = typer.Option(
+        BENCHMARK_DIR, help="ML-EVAL-01 benchmark directory"
+    ),
+    labels: Optional[Path] = typer.Option(
+        None, help="Reviewed labels JSONL; defaults to labels.jsonl"
+    ),
+    baseline: Optional[Path] = typer.Option(
+        None, help="Baseline report JSON; gate fails on a field regression"
+    ),
+    tolerance: float = typer.Option(
+        DEFAULT_TOLERANCE, help="Allowed drop in a field metric"
+    ),
+    allow_prelabels: bool = typer.Option(
+        False,
+        "--allow-prelabels",
+        help="Score predictions.jsonl pre-labels (self-consistency only)",
+    ),
+    out: Optional[Path] = typer.Option(None, help="Write JSON to this file"),
+):
+    """Evaluate extractors against ML-EVAL-01 benchmark labels by source."""
+    manifest = read_jsonl(benchmark / "manifest.jsonl")
+    if not manifest:
+        typer.echo(f"No benchmark manifest at {benchmark}")
+        raise typer.Exit(code=1)
+    label_path = labels
+    if label_path is None:
+        reviewed = benchmark / "labels.jsonl"
+        if reviewed.exists():
+            label_path = reviewed
+        elif allow_prelabels and (benchmark / "predictions.jsonl").exists():
+            label_path = benchmark / "predictions.jsonl"
+        else:
+            typer.echo(
+                f"No reviewed labels at {reviewed}. Run ner-annotate first, "
+                "or pass --labels or --allow-prelabels for self-consistency."
+            )
+            raise typer.Exit(code=1)
+    if not label_path.exists():
+        typer.echo(f"Labels file not found: {label_path}")
+        raise typer.Exit(code=1)
+    db = SessionLocal()
+    try:
+        documents = load_documents(db, manifest)
+    except BenchmarkDriftError as exc:
+        typer.echo(str(exc))
+        raise typer.Exit(code=1)
+    finally:
+        db.close()
+    try:
+        fixtures, label_metadata = build_label_documents(
+            documents,
+            read_jsonl(label_path),
+            allow_prelabels=allow_prelabels,
+        )
+    except ValueError as exc:
+        typer.echo(str(exc))
+        raise typer.Exit(code=1)
+    report = evaluate_fixtures(fixtures)
+    payload: dict = {
+        "report": report,
+        "labels": {**label_metadata, "path": str(label_path)},
+    }
+    gate = None
+    if baseline is not None:
+        saved = json.loads(baseline.read_text(encoding="utf-8"))
+        gate = compare_to_baseline(saved, report, tolerance=tolerance)
+        payload["gate"] = gate
+    encoded = json.dumps(payload, indent=2, sort_keys=True)
+    if out:
+        out.write_text(encoded + "\n", encoding="utf-8")
+        typer.echo(f"Wrote {out}")
+    else:
+        typer.echo(encoded)
+    if gate is not None and gate["status"] == "fail":
+        raise typer.Exit(code=1)
 
 
 @app.command("ner-benchmark")

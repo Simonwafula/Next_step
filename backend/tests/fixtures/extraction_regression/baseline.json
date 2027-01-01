@@ -1,0 +1,330 @@
+{
+  "by_source": {
+    "brightermonday.co.ke": {
+      "location": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 1,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "tp": 1
+      },
+      "organization": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 1,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "tp": 1
+      },
+      "requirements": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 4,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 4,
+        "recall": 1.0,
+        "tp": 4
+      },
+      "skills": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 1,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "tp": 1
+      }
+    },
+    "gov_careers": {
+      "location": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 1,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "tp": 1
+      },
+      "organization": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 1,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "tp": 1
+      },
+      "requirements": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 4,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 4,
+        "recall": 1.0,
+        "tp": 4
+      },
+      "skills": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 6,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 6,
+        "recall": 1.0,
+        "tp": 6
+      }
+    },
+    "jobwebkenya.com": {
+      "location": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 1,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "tp": 1
+      },
+      "organization": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 1,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "tp": 1
+      },
+      "requirements": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 3,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 3,
+        "recall": 1.0,
+        "tp": 3
+      },
+      "skills": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 1,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 1,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "tp": 1
+      }
+    },
+    "myjobmag.co.ke": {
+      "location": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 2,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 2,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "tp": 2
+      },
+      "organization": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 2,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 2,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "tp": 2
+      },
+      "requirements": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 2,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 5,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 5,
+        "recall": 1.0,
+        "tp": 5
+      },
+      "skills": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 2,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 8,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 8,
+        "recall": 1.0,
+        "tp": 8
+      }
+    },
+    "runinga.com": {
+      "location": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 2,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 1,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 1,
+        "recall": 1.0,
+        "tp": 1
+      },
+      "organization": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 2,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 2,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "tp": 2
+      },
+      "requirements": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 2,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 3,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 3,
+        "recall": 1.0,
+        "tp": 3
+      },
+      "skills": {
+        "boundary_accuracy": 1.0,
+        "coverage": 1.0,
+        "documents": 2,
+        "evidence_support": 1.0,
+        "f1": 1.0,
+        "gold": 2,
+        "missing_fields": 0,
+        "precision": 1.0,
+        "predicted": 2,
+        "recall": 1.0,
+        "tp": 2
+      }
+    }
+  },
+  "documents": 7,
+  "failures": [],
+  "fields": {
+    "location": {
+      "boundary_accuracy": 1.0,
+      "coverage": 1.0,
+      "documents": 7,
+      "evidence_support": 1.0,
+      "f1": 1.0,
+      "gold": 6,
+      "missing_fields": 0,
+      "precision": 1.0,
+      "predicted": 6,
+      "recall": 1.0,
+      "tp": 6
+    },
+    "organization": {
+      "boundary_accuracy": 1.0,
+      "coverage": 1.0,
+      "documents": 7,
+      "evidence_support": 1.0,
+      "f1": 1.0,
+      "gold": 7,
+      "missing_fields": 0,
+      "precision": 1.0,
+      "predicted": 7,
+      "recall": 1.0,
+      "tp": 7
+    },
+    "requirements": {
+      "boundary_accuracy": 1.0,
+      "coverage": 1.0,
+      "documents": 7,
+      "evidence_support": 1.0,
+      "f1": 1.0,
+      "gold": 19,
+      "missing_fields": 0,
+      "precision": 1.0,
+      "predicted": 19,
+      "recall": 1.0,
+      "tp": 19
+    },
+    "skills": {
+      "boundary_accuracy": 1.0,
+      "coverage": 1.0,
+      "documents": 7,
+      "evidence_support": 1.0,
+      "f1": 1.0,
+      "gold": 18,
+      "missing_fields": 0,
+      "precision": 1.0,
+      "predicted": 18,
+      "recall": 1.0,
+      "tp": 18
+    }
+  }
+}

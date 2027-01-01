@@ -1,5 +1,13 @@
 # Handoff
 
+## T-209 · 2027-01-01 · Extraction regression checks
+
+Branch `feat/T-209-extraction-regression-checks` off `main` (`12f3d86`). Preserved the uncommitted regression CLI and synthetic fixtures on the branch separately from the profile edits, which are backed up at `/tmp/opencode/t209-backup/` and were superseded upstream. Seven synthetic fixtures cover the four benchmark publisher domains plus `gov_careers`, with per-source precision, recall, F1, coverage, evidence and boundary metrics plus gate exits. `extraction-regression-benchmark` scores ML-EVAL-01 reviewed `labels.jsonl` when present, scores only labelled fields, and rejects pre-labels unless `--allow-prelabels` is passed for self-consistency.
+
+Checks: 16 focused tests passed; full backend suite 1,121 passed; Ruff lint and format clean; fixture CLI exit 0 on the baseline and exit 1 on a degraded copy. A read-only replay of the 150 benchmark pre-labels was run by source and is reported as self-consistency only.
+
+Not done: no human-reviewed `labels.jsonl` exists yet (ML-EVAL-01 Partial), so real-label per-source acceptance is pending. Not merged or deployed. Branch pushed to origin with remote head verified. Next: complete ML-EVAL-01 human review, rerun the benchmark gate, then merge T-209.
+
 ## EXTRACT-01 and PLAN-4.1 · 2026-12-31 · Integration verified
 
 Verified [the integration commit](https://github.com/Simonwafula/Next_step/commit/5f484e472f956d4a2515187164d71962e843c713) on GitHub main. Closed the vacancy layout review and manual privacy workflow. Including AUD-01, three of six first priorities are complete. [PLAN.md](PLAN.md) has 48 open items with 3 first priorities, 35 next and 10 later.
