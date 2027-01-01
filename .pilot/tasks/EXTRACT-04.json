@@ -1,12 +1,12 @@
 {
   "id": "EXTRACT-04",
   "title": "Extract role skills separately from site copy",
-  "branch": "feat/EXTRACT-04-hybrid-evidence",
+  "branch": "feat/EXTRACT-04-layout-verification",
   "status": "in_progress",
   "register": "PLAN.md",
-  "evidence": "docs/ops-29-review.md#extractor-configuration",
+  "evidence": "docs/vacancy-extraction-review.md#role-sections-and-historical-skill-links-on-1-january-2027",
   "remaining": [
-    "Verify additional publisher layouts and stale tags on a copy before EXTRACT-03."
+    "Verify publisher layouts and historical skill links against matching records on a private catalogue copy before EXTRACT-03."
   ],
-  "verification": "Both full 1,144-test suites pass with patterns and hybrid extraction; six known hybrid failures fixed; production mode unchanged."
+  "verification": "Three SQLite layouts through two repeat passes preserve role evidence. The audit flags both stale API links in each layout. Production unchanged."
 }

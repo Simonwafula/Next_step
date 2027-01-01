@@ -322,3 +322,67 @@ def test_graduate_programs_and_alerts_exclude_confirmed_closures(db_session_fact
         matches = match_alert_jobs(db, query="Analyst")
         for group in (programs["graduate_programs"], matches):
             assert [item["title"] for item in group] == ["Graduate Analyst Current"]
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "About us: Marketing services\nDuties: Use Excel\nPreferred skills: SQL\nHow to apply: Contact sales",
+        "Company profile\nMarketing services\nDuties and Responsibilities\nUse Excel\nRequirements for Appointment\nSQL\nMethod of Application\nContact sales",
+        "Job Description\nUse Excel\nWhat you’ll need\nSQL\nAbout Example Ltd: Marketing and sales",
+    ],
+)
+def test_role_skill_boundaries_and_stale_links(db_session_factory, raw):
+    from app.services.extraction_quality import check_unsupported_skills
+
+    with db_session_factory() as db:
+        job = JobPost(
+            source="synthetic",
+            title_raw="Analyst",
+            url=URL,
+            description_raw="Requirements\nMarketing and sales",
+        )
+        db.add(job)
+        db.commit()
+        assert process_job_posts(db)["processed"] == 1
+        job.description_raw = raw
+        db.commit()
+        for _ in range(2):
+            assert process_job_posts(db, only_unprocessed=False)["processed"] == 1
+            current = db.query(JobEntities).one().skills
+            names = {item["value"] for item in current}
+            assert {"excel", "sql"} <= names
+            assert not names & {"sales", "marketing"}
+            for item in current:
+                assert (
+                    raw[item["start"] : item["end"]].lower() == item["evidence"].lower()
+                )
+            # Historical links survive reprocessing until EXTRACT-03 reconciliation.
+            links = job_detail(job.id, db)["skills"]
+            assert {"sales", "marketing", "excel", "sql"} <= {s["name"] for s in links}
+            findings = check_unsupported_skills(raw, None, links)
+            assert {
+                f.evidence.lower()
+                for f in findings
+                if f.check == "publisher_copy_skill"
+            } == {"sales", "marketing"}
+            assert not any(f.check == "unsupported_skill" for f in findings)
+
+
+def test_inline_headings_keep_preference_and_repeated_word_offsets():
+    from app.normalization.role_skills import extract_role_skills
+    from app.services.extraction_quality import criteria_summary
+
+    raw = "About the role: Use Excel\nSkills: Skills assessment\nPreferred skills: SQL"
+    vacancy = split_vacancy(raw)
+    assert vacancy.text("overview") == "Use Excel"
+    assert vacancy.groups["skills"][0]["start"] == raw.index("Skills assessment")
+    assert vacancy.text("preferred") == "SQL"
+    role = extract_role_skills(raw)["skills"]
+    assert role["sql"]["criterion"] == "preferred"
+    assert "excel" in role
+    assert criteria_summary("Preferred skills: SQL") == {"required": 0, "preferred": 1}
+    assert criteria_summary("About the role: Use Excel") == {
+        "required": 0,
+        "preferred": 0,
+    }

@@ -202,3 +202,15 @@ Keep vacancies, including expired adverts, in the catalogue for model training a
 Current search, alert matching, graduate programmes, guided search and personalized recommendations omit confirmed closures. Direct detail links still show the advert with an expiry message and no application action or JobPosting markup. Historical reporting retains those records. No age cutoff, historical rewrite or production backfill is part of this change. Unobserved records may still be closed. The [guest review](guest-search.md#catalogue-review-on-31-december-2026) records the baseline.
 
 In a separate SQLite replay, the 49 distinct guest records retained identical original descriptions and active flags after two passes. The 48 publisher notices produced stable observation times. Only the unresolved directory record remained eligible in that isolated set. This does not predict which jobs will replace those slots in production.
+
+## Role sections and historical skill links on 1 January 2027
+
+The [SQLite regression cases](../backend/tests/test_vacancy_details.py) use three synthetic layouts. They cover inline labels, a company profile followed by duties and requirements for appointment, and a named employer paragraph after the qualifications. Before the fix all three added marketing to the current extraction. Two also added sales.
+
+The test first processes a vacancy that genuinely requires marketing and sales. It then replaces the description with one requiring Excel and listing SQL, runs processing twice and compares three outputs.
+
+- The fresh `JobEntities.skills` should contain Excel and SQL with evidence in the replacement text. It should exclude the old marketing and sales tags.
+- The detail API reads accumulated `JobSkill` links. Reprocessing preserves the two old links.
+- The quality audit should flag both stale links as `publisher_copy_skill` and leave the supported skills alone.
+
+For EXTRACT-03, compare stored links with fresh evidence before proposing removals. A repeat pass alone cannot clear old API tags. These synthetic cases do not measure stale link prevalence in the catalogue. Verify matched publisher records on a private copy before rollout.

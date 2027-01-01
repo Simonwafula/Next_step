@@ -19,8 +19,9 @@ import re
 from typing import Any, Dict, List, Tuple
 
 from .skills import SKILL_PATTERNS, extract_skills_detailed
+from .vacancy import COMPANY_ABOUT, VACANCY_HEADINGS
 
-ROLE_KINDS = frozenset({"duties", "requirements", "role"})
+ROLE_KINDS = frozenset({"overview", "duties", "requirements", "preferred", "role"})
 
 _HEADING_KINDS: Dict[str, str] = {}
 
@@ -125,6 +126,20 @@ _register(
     ),
 )
 
+# Recognise the same role boundaries the ingestion parser uses.
+for _kind, _audit_kind in (
+    ("overview", "overview"),
+    ("duties", "duties"),
+    ("required", "requirements"),
+    ("skills", "requirements"),
+    ("preferred", "preferred"),
+    ("ignore", "site"),
+):
+    for _heading in VACANCY_HEADINGS[_kind]:
+        _HEADING_KINDS.setdefault(_heading, _audit_kind)
+        if "'" in _heading:
+            _HEADING_KINDS.setdefault(_heading.replace("'", "’"), _audit_kind)
+
 _HEADING_ALT = "|".join(
     re.escape(h) for h in sorted(_HEADING_KINDS, key=len, reverse=True)
 )
@@ -136,7 +151,6 @@ _MID_LINE = re.compile(
     rf"(?<=[.;!?)])\s+(?P<h>{_HEADING_ALT})\s*:\s*(?=\S)", re.IGNORECASE
 )
 
-_COMPANY_ABOUT = re.compile(r"about\s+[^:\n]{1,60}:\s*(?=\S)", re.IGNORECASE)
 _SENTENCE_BREAKS = ".\n;!?"
 
 _BOILERPLATE = re.compile(
@@ -211,7 +225,7 @@ def split_sections(text: str) -> List[Dict[str, Any]]:
                 )
             )
             continue
-        about = _COMPANY_ABOUT.match(body)
+        about = COMPANY_ABOUT.match(body)
         if about:
             boundaries.append(
                 (
@@ -278,8 +292,10 @@ def _sentence_spans(masked: str) -> List[Tuple[int, int]]:
 def _criterion(kind: str, sentence: str | None) -> str:
     if kind == "duties":
         return "duty"
-    if kind == "role":
+    if kind in {"overview", "role"}:
         return "role"
+    if kind == "preferred":
+        return "preferred"
     if kind == "requirements" and sentence and _PREFERRED.search(sentence):
         return "preferred"
     return "required"

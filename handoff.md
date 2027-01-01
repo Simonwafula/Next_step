@@ -1,5 +1,13 @@
 # Handoff
 
+## EXTRACT-04 · 2027-01-01 · Role boundaries and stale links
+
+Branch `feat/EXTRACT-04-layout-verification` adds inline heading support and shares vacancy headings with the audit. All three new [SQLite layouts](docs/vacancy-extraction-review.md#role-sections-and-historical-skill-links-on-1-january-2027) leaked employer or application skills before the change. Fresh evidence now excludes both stale tags. The audit flags both links still served by the API after two passes. Preferred SQL stays preferred and overview text does not count as requirements.
+
+Ruff check and format passed. An initial full run during edits failed the preferred SQL assertion. A fresh SQLite pattern run passed all 1,154 tests. Focused checks passed 97 in patterns and 68 in hybrid. Frozen extraction regression exited 0. Dev tools used the runtime packages via PYTHONPATH without installing anything.
+
+EXTRACT-04 stays in Verify. Compare matched publisher pages and historical links on a private copy before EXTRACT-03 reconciliation. No deployment, service or production data change.
+
 ## ML-EVAL-01 and EXTRACT-04/05 · 2027-01-01 · Integration review
 
 Accepted the extraction fixes at `e932528` and review workflow at `a3332b3` for main. Queue generation now uses just the entity extractor to avoid SkillNER output breaking JSON. Missing current records, mismatching prediction hashes and stale or duplicate queue rows fail validation. Bulk acceptance skips inconsistent agreements.

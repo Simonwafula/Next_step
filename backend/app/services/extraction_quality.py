@@ -31,7 +31,7 @@ from sqlalchemy.orm import Session, joinedload
 from ..db.models import JobEntities, JobPost, JobSkill, Skill
 from ..normalization.role_skills import extract_role_skills, split_sections
 
-REQUIREMENT_KINDS = frozenset({"requirements", "role"})
+REQUIREMENT_KINDS = frozenset({"requirements", "preferred", "role"})
 CHUNK_SIZE = 500
 
 _BOILERPLATE_TERMS = (
@@ -686,7 +686,11 @@ def criteria_summary(source: Optional[str]) -> Dict[str, int]:
     text = source or ""
     for section in _requirement_sections(text):
         for _, _, sentence in _sentence_spans(text[section["start"] : section["end"]]):
-            key = "preferred" if _PREFERRED_RE.search(sentence) else "required"
+            key = (
+                "preferred"
+                if section["kind"] == "preferred" or _PREFERRED_RE.search(sentence)
+                else "required"
+            )
             counts[key] += 1
     return counts
 

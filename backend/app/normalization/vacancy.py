@@ -4,12 +4,14 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 
-_HEADINGS = {
+VACANCY_HEADINGS = {
     "overview": {
         "job description",
         "job summary",
         "job purpose",
         "role overview",
+        "about the role",
+        "about the job",
         "job description and requirements",
         "job descriptions and requirements",
     },
@@ -32,6 +34,7 @@ _HEADINGS = {
     "required": {
         "requirements",
         "job requirements",
+        "requirements for appointment",
         "minimum requirements",
         "qualifications",
         "minimum qualifications",
@@ -68,6 +71,7 @@ _HEADINGS = {
     },
     "ignore": {
         "about us",
+        "company profile",
         "about the company",
         "company overview",
         "about the employer",
@@ -83,7 +87,10 @@ _HEADINGS = {
         "don't keep share!",
     },
 }
-_KIND = {title: kind for kind, titles in _HEADINGS.items() for title in titles}
+_KIND = {title: kind for kind, titles in VACANCY_HEADINGS.items() for title in titles}
+COMPANY_ABOUT = re.compile(
+    r"about\s+(?!the (?:role|job)\s*:)[^:\n]{1,60}:\s*(?=\S)", re.I
+)
 _OPTIONAL = re.compile(
     r"\b(?:preferred|desirable|nice to have|(?:an?|added) (?:added )?(?:advantage|plus))\b",
     re.I,
@@ -188,6 +195,15 @@ def split_vacancy(raw: str) -> Vacancy | None:
             continue
         label, sep, value = line.partition(":")
         label = label.strip().casefold().lstrip("• ")
+        content_start = match.start()
+        inline_kind = _KIND.get(label.replace("’", "'").replace("&", "and"))
+        if sep and inline_kind:
+            active = inline_kind
+            found |= active != "ignore"
+            content_start += match[0].index(":") + 1
+            line = value.strip()
+        elif COMPANY_ABOUT.match(line):
+            active = "ignore"
         if active == "ignore":
             continue
         if (
@@ -214,7 +230,7 @@ def split_vacancy(raw: str) -> Vacancy | None:
         if not text or (kind, text.casefold()) in seen:
             continue
         seen.add((kind, text.casefold()))
-        start = match.start() + match[0].index(text)
+        start = raw.index(text, content_start, match.end())
         result.groups.setdefault(kind, []).append(
             dict(
                 value=text,
