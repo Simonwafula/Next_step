@@ -702,6 +702,11 @@ def test_cli_passes_on_frozen_fixtures_and_fails_on_degraded_copy(tmp_path):
     assert passed.exit_code == 0, passed.output
     assert json.loads(passed.output)["gate"]["status"] == "pass"
 
+    saved = tmp_path / "saved.json"
+    assert (
+        runner.invoke(cli.app, ["extraction-regression", "--out", str(saved)]).exit_code
+        == 0
+    )
     documents = _load_documents()
     for document in documents:
         document["description"] = "\n".join(
@@ -724,7 +729,7 @@ def test_cli_passes_on_frozen_fixtures_and_fails_on_degraded_copy(tmp_path):
             "--fixtures",
             str(degraded_path),
             "--baseline",
-            str(BASELINE),
+            str(saved),
         ],
     )
     assert failed.exit_code == 1, failed.output
@@ -861,6 +866,7 @@ def test_cli_extraction_regression_benchmark_uses_reviewed_labels(
     assert payload["report"]["fields"]["skills"]["documents"] == 0
     assert set(payload["report"]["by_source"]) == {"gov_careers", "myjobmag.co.ke"}
 
+    baseline_path.write_text(passed.output, encoding="utf-8")
     bad_labels = [
         {**labels[0]},
         {**labels[1], "location": {"value": "Mombasa"}},
@@ -937,3 +943,33 @@ def test_cli_extraction_regression_benchmark_uses_reviewed_labels(
     prelabel_payload = json.loads(prelabels.output)
     assert prelabel_payload["labels"]["label_statuses"] == ["predicted"]
     assert prelabel_payload["labels"]["reviewed"] is False
+
+
+@pytest.mark.parametrize(
+    "bad", ["{}", "null", "{", '{"report":{"fields":{}}}', '{"by_source":{"x":{}}}']
+)
+def test_cli_rejects_invalid_baseline(tmp_path, bad):
+    path = tmp_path / "invalid.json"
+    path.write_text(bad)
+    result = CliRunner().invoke(
+        cli.app, ["extraction-regression", "--baseline", str(path)]
+    )
+    assert result.exit_code == 2
+    assert "baseline" in result.output
+
+
+@pytest.mark.parametrize(
+    "snippet,field",
+    [("Acme invented", "title"), ("Acme", "description"), ("Acme", "other")],
+)
+def test_entity_evidence_requires_matching_source(snippet, field):
+    doc = {"job_id": 1, "title": "Acme", "gold": {"organization": "Acme"}}
+    entity = {
+        "value": "Acme",
+        "start": 0,
+        "end": 4,
+        "field": field,
+        "evidence": snippet,
+    }
+    report = evaluate_fixtures([doc], {1: {"organization": entity}})
+    assert report["fields"]["organization"]["evidence_support"] == 0

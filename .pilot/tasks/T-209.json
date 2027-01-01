@@ -6,8 +6,8 @@
   "register": "PLAN.md",
   "evidence": "docs/runbook.md#field-level-extraction-regression-t-209",
   "remaining": [
-    "Merge and verify the extraction regression gate on frozen fixtures.",
-    "ML-EVAL-01 human-reviewed labels.jsonl is still pending; pre-label scores are self-consistency only.",
-    "Deployment after merge."
-  ]
+    "Verify the frozen benchmark with adjudicated ML-EVAL-01 labels by source. Predictions measure self-consistency only.",
+    "Record rollout separately."
+  ],
+  "verification": "Seven synthetic adverts across five sources passed. Missing labels and a wrong location failed as expected."
 }

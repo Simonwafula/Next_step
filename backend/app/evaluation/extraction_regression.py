@@ -241,6 +241,8 @@ def _candidate_texts(
     a single glued block. Both forms are checked; titles are never segmented.
     """
     keys = ("description", "title")
+    if source_field is not None and source_field not in keys:
+        return []
     if source_field in ("description", "title"):
         keys = (source_field,)
     candidates: List[Tuple[str, str]] = []
@@ -315,20 +317,24 @@ def _offset_spans(
     source_field: Any = None,
 ) -> List[str]:
     """Return source spans for valid offsets, or none for malformed offsets."""
-    if (
+    if not _valid_offsets(start, end):
+        return []
+    return [
+        text[start:end]
+        for _, text in _candidate_texts(document, source_field)
+        if end <= len(text)
+    ]
+
+
+def _valid_offsets(start: Any, end: Any) -> bool:
+    return not (
         not isinstance(start, int)
         or not isinstance(end, int)
         or isinstance(start, bool)
         or isinstance(end, bool)
         or start < 0
         or end < start
-    ):
-        return []
-    spans: List[str] = []
-    for _key, text in _candidate_texts(document, source_field):
-        if end <= len(text):
-            spans.append(text[start:end])
-    return spans
+    )
 
 
 def _evidence_ok(
@@ -353,12 +359,19 @@ def _evidence_ok(
     if field in ("organization", "location"):
         if not evidence or normalize_text(value) not in normalize_text(evidence):
             return False
-        if _has_offsets(start, end):
-            return any(
-                normalize_text(value) in normalize_text(span)
-                for span in _offset_spans(document, start, end, source_field)
-            )
-        return _source_contains(document, evidence)
+        # Entity offsets identify the value. The snippet can include its label.
+        for _, text in _candidate_texts(document, source_field):
+            if normalize_text(evidence) not in normalize_text(text):
+                continue
+            if not _has_offsets(start, end):
+                return True
+            if (
+                _valid_offsets(start, end)
+                and end <= len(text)
+                and normalize_text(value) in normalize_text(text[start:end])
+            ):
+                return True
+        return False
     if not _skill_evidence_supports(value, evidence):
         return False
     if not _source_contains(document, evidence):
@@ -591,12 +604,45 @@ def _collect_regressions(
     return regressions
 
 
+def validate_baseline(payload: Any) -> Mapping[str, Any]:
+    """Require a complete raw or CLI-generated extraction report on disk."""
+    if not isinstance(payload, Mapping):
+        raise ValueError("expected a JSON object")
+    report = payload.get("report", payload)
+    if not isinstance(report, Mapping):
+        raise ValueError("invalid report")
+    sources = report.get("by_source")
+    if not isinstance(sources, Mapping) or not sources:
+        raise ValueError("missing source metrics")
+    for group in (report.get("fields"), *sources.values()):
+        if not isinstance(group, Mapping) or set(group) != set(FIELDS):
+            raise ValueError("incompatible extraction fields")
+        for field, metrics in group.items():
+            if not isinstance(metrics, Mapping):
+                raise ValueError(f"invalid metrics for {field}")
+            for key in (*GATE_METRICS, "boundary_accuracy"):
+                value = metrics.get(key)
+                if type(value) not in (int, float) or not 0 <= value <= 1:
+                    raise ValueError(f"invalid {field}.{key}")
+            for key in GATE_COUNT_METRICS:
+                count = metrics.get(key)
+                if type(count) is not int or count < 0:
+                    raise ValueError(f"invalid {field}.{key}")
+        if not any(metrics["documents"] for metrics in group.values()):
+            raise ValueError("no labelled documents")
+    return report
+
+
 def compare_to_baseline(
     baseline: Mapping[str, Any],
     current: Mapping[str, Any],
     tolerance: float = DEFAULT_TOLERANCE,
 ) -> Dict[str, Any]:
     """Fail when any field's or source's metrics drop more than ``tolerance``."""
+    if "report" in baseline:
+        baseline = validate_baseline(baseline)
+    if not baseline.get("fields") or not 0 <= tolerance <= 1:
+        raise ValueError("missing baseline fields or invalid tolerance")
     regressions = _collect_regressions(
         baseline.get("fields") or {},
         current.get("fields") or {},

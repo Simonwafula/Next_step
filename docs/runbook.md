@@ -319,13 +319,40 @@ The summary reports pass rate, average score and finding counts per source. A po
 
 ### Field-level extraction regression (T-209)
 
+Run from `backend/` with the development environment. The committed baseline uses pattern extraction. An ambient hybrid or SkillNER configuration can load a different matcher and change the scores. Pin the same mode for both runs.
+
+```bash
+export SKILL_EXTRACTOR_MODE=patterns
+python -m cli extraction-regression --baseline tests/fixtures/extraction_regression/baseline.json
+```
+
+Both commands accept a raw report or a complete JSON file saved with `--out`. Exit 2 indicates invalid baseline input or tolerance. Keep the frozen reference separate from new reports. Compare the same source set, labels and extractor configuration. Do not substitute a prediction report for a reviewed reference.
+
 `python -m cli extraction-regression [--fixtures <jsonl>] --baseline <json> [--tolerance 0.02] [--out <file>]` evaluates the production extractors on frozen labelled fixtures and gates against a saved baseline. It needs no database and is read-only. Without `--baseline` it prints the report and exits 0; with a baseline it exits 1 when any field or source metric drops by more than `--tolerance`.
 
 - Fields: `organization` and `location` (one value or none), `skills` (canonical role-section skill names) and `requirements` (requirement section lines). Each field reports precision, recall, F1, coverage (expected documents with a prediction), evidence support, missing fields and `boundary_accuracy`, overall and by source. Boundary accuracy catches an extra line from another section such as "About" entering the requirements span, or a missing or extra value, and exact-set mismatches for skills. The gate checks both overall and per-source metrics, and fails if a baseline field or source loses expected `documents` or `gold` items, naming the source, field and metric in each regression.
-- Evidence checks: entities need evidence containing the value and offsets inside the declared title or description span; when source text is glued, spans are also checked against the segmented description variant. Partial or malformed offsets fail. Skills need the matched snippet at its offsets and evidence that actually supports the canonical skill name via its name, aliases or patterns (for example "database" supporting "database management"); requirements need their lines inside the recorded span.
+- Evidence checks: entities need a source snippet containing the value in the declared field. When present, the offsets must locate the value in that same field; when source text is glued, spans are also checked against the segmented description variant. Partial or malformed offsets fail. Skills need the matched snippet at its offsets and evidence that actually supports the canonical skill name via its name, aliases or patterns (for example "database" supporting "database management"); requirements need their lines inside the recorded span.
 - Fixtures: `backend/tests/fixtures/extraction_regression/fixtures.jsonl` holds seven synthetic adverts covering five sources: the four publisher domains identified in the local benchmark (`myjobmag.co.ke`, `brightermonday.co.ke`, `jobwebkenya.com`, `runinga.com`) and the government connector (`gov_careers`). They include reviewed Front Office and Reservations layouts and a no-heading control. `baseline.json` is the current frozen report. No real applicant or contact data is included.
-- ML-EVAL-01 labels: `python -m cli extraction-regression-benchmark [--benchmark <dir>] [--labels <jsonl>] [--baseline <json>] [--tolerance 0.02] [--allow-prelabels] [--out <file>]` loads the frozen benchmark manifest, verifies each job's text hash against the database read-only, and scores the extractors against reviewed labels (`labels.jsonl` by default). Only fields present in each label's `gold` are scored, so entity-only labels do not penalise unlabelled skills or requirements. Stale hashes, skipped labels and labels for jobs absent from the manifest are ignored before status validation. Missing reviewed labels exit 1. `--allow-prelabels` falls back to `predictions.jsonl`; its status is reported as `predicted` and the score is self-consistency only, not accuracy. Run database-backed commands in the service environment (see [AGENTS.md](../AGENTS.md#operational-log)).
+- ML-EVAL-01 labels: `python -m cli extraction-regression-benchmark [--benchmark <dir>] [--labels <jsonl>] [--baseline <json>] [--tolerance 0.02] [--allow-prelabels] [--out <file>]` loads the frozen benchmark manifest, verifies each job's text hash against the database read-only, and scores the extractors against reviewed labels (`labels.jsonl` by default). The adapter reads top-level organization and location values and includes skills and requirements only when provided, so entity-only labels do not penalise unlabelled skills or requirements. Stale hashes, skipped labels and labels for jobs absent from the manifest are ignored before status validation. Missing reviewed labels exit 1. `--allow-prelabels` falls back to `predictions.jsonl`; its status is reported as `predicted` and the score is self-consistency only, not accuracy. Run database-backed commands in the service environment (see [AGENTS.md](../AGENTS.md#operational-log)).
 - Limits: ML-EVAL-01 human review is still pending, so there is no `labels.jsonl` evidence yet and the reviewed two adverts exist only as free-text readings in `docs/vacancy-extraction-review.md`. The frozen 150-advert benchmark predates the government connector and contains only the four publisher sources; government coverage is currently in the synthetic fixture. A read-only self-consistency replay of the 150 pre-labels on 1 January 2027 scored 150 documents by source but cannot be reported as accuracy. A degraded copy of the fixtures makes `extraction-regression` exit 1 with the regressed fields named.
+
+#### Reviewed-label acceptance
+
+On 1 January 2027 an in-memory SQLite replay passed all seven synthetic adverts across five sources through the benchmark command. Missing labels returned 1, matching labels returned 0 and changing one Nairobi label to Mombasa returned 1. Location precision and recall fell from 1.0 to 0.8333. These checks exercise the input format and gate.
+
+The read-only pattern replay on 1 January matched all 150 hashes. Comparing current results with the original predictions flagged 92 value differences (89 locations and three employers) and 15 unsupported location snippets. Three records had both issues. The private queue puts evidence cases first, other differences second and the 46 agreements last. Agreement still needs review.
+
+| Source | Frozen adverts | Flagged for review |
+| --- | ---: | ---: |
+| BrighterMonday | 24 | 1 |
+| JobWebKenya | 45 | 37 |
+| MyJobMag | 63 | 59 |
+| Runinga | 18 | 7 |
+| Total | 150 | 104 |
+
+For evidence failures, check whether the same town occurs in both title and description. The span locator prefers the title while the evidence selector can choose a description line. Verify the field, text variant and supporting occurrence together before changing an extractor.
+
+For ML-EVAL-01, use a private copy of the matching catalogue. Have reviewers run `python -m cli ner-annotate --benchmark <dir> --annotator <reviewer-id>` with separate private label files via `--labels`. Reconcile disagreements before using the adjudicated file. Run `python -m cli extraction-regression-benchmark --benchmark <dir> --labels <adjudicated.jsonl> --out <private-report.json>` without enabling pre-labels. Check the reviewed flag, counts by source, missing labels and stale hashes before accepting the reference. The original manifest contains 63 MyJobMag, 45 JobWebKenya, 24 BrighterMonday and 18 Runinga records. Record exclusions and holdout membership. Compare subsequent runs with the reviewed reference via `--baseline`. Keep raw labels and reports outside Git and the public document root.
 
 ## Known Failure Modes
 - Scraper 403/429 responses (rate limits, selector drift).

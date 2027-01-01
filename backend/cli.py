@@ -32,6 +32,7 @@ from app.evaluation.extraction_regression import (  # noqa: E402
     DEFAULT_TOLERANCE,
     build_label_documents,
     compare_to_baseline,
+    validate_baseline,
     evaluate_fixtures,
 )
 from app.ingestion.runner import (  # noqa: E402
@@ -307,6 +308,16 @@ DEFAULT_EXTRACTION_FIXTURES = (
 )
 
 
+def _extraction_gate(path: Path, report: dict, tolerance: float) -> dict:
+    try:
+        saved = validate_baseline(json.loads(path.read_text(encoding="utf-8")))
+        return compare_to_baseline(saved, report, tolerance=tolerance)
+    except (OSError, ValueError) as exc:
+        raise typer.BadParameter(
+            str(exc), param_hint="--baseline / --tolerance"
+        ) from exc
+
+
 @app.command("extraction-regression")
 def extraction_regression_cmd(
     fixtures: Path = typer.Option(
@@ -330,8 +341,7 @@ def extraction_regression_cmd(
     payload: dict = {"report": report}
     gate = None
     if baseline is not None:
-        saved = json.loads(baseline.read_text(encoding="utf-8"))
-        gate = compare_to_baseline(saved, report, tolerance=tolerance)
+        gate = _extraction_gate(baseline, report, tolerance)
         payload["gate"] = gate
     encoded = json.dumps(payload, indent=2, sort_keys=True)
     if out:
@@ -412,8 +422,7 @@ def extraction_regression_benchmark_cmd(
     }
     gate = None
     if baseline is not None:
-        saved = json.loads(baseline.read_text(encoding="utf-8"))
-        gate = compare_to_baseline(saved, report, tolerance=tolerance)
+        gate = _extraction_gate(baseline, report, tolerance)
         payload["gate"] = gate
     encoded = json.dumps(payload, indent=2, sort_keys=True)
     if out:

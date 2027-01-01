@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## T-209 · 2027-01-01 · Integration checks
+
+Accepted the CLI tooling on seven synthetic adverts across five sources. Both commands reuse saved reports and reject invalid baselines. Entity evidence must appear in the declared source field. Missing labels and a changed location both failed the synthetic gate. Ruff lint and format passed, 29 focused tests passed and all 1,134 SQLite tests passed with the site's pattern mode. The unconfigured hybrid run had 1,128 passes and the [six known failures](docs/ops-29-review.md#extractor-configuration). The sales evidence failure also reproduced on unchanged main at `12f3d86`.
+
+The [private replay](docs/runbook.md#reviewed-label-acceptance) matched all 150 frozen records. The site account owns the report and queue in `~/.cache/t209-review.zr6oRy/`. Review 15 location evidence cases first. Of 104 flagged records, 92 disagree with earlier predictions. No human-reviewed labels were available. Keep T-209 in Verify until ML-EVAL-01 supplies an adjudicated reference. No deployment, service restart or production data change.
+
 ## EXTRACT-01 and PLAN-4.1 · 2026-12-31 · Integration verified
 
 Verified [the integration commit](https://github.com/Simonwafula/Next_step/commit/5f484e472f956d4a2515187164d71962e843c713) on GitHub main. Closed the vacancy layout review and manual privacy workflow. Including AUD-01, three of six first priorities are complete. [PLAN.md](PLAN.md) has 48 open items with 3 first priorities, 35 next and 10 later.
