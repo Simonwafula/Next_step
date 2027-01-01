@@ -1,0 +1,13 @@
+{
+  "id": "EXTRACT-05",
+  "title": "Detect incomplete vacancies automatically",
+  "branch": "feat/EXTRACT-04-hybrid-evidence",
+  "status": "in_review",
+  "register": "PLAN.md",
+  "evidence": "docs/runbook.md#extraction-quality-audit-extract-05",
+  "remaining": [
+    "Review and merge the company-only sales evidence fix for hybrid mode.",
+    "Compare per-source findings with publisher pages, replay and API results on a copy, including government vacancies."
+  ],
+  "verification": "Hybrid publisher-only sales and marketing evidence passes the extraction quality checks; frozen T-209 gate remains green."
+}

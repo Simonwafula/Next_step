@@ -4,9 +4,10 @@
   "branch": "feat/ML-EVAL-01-extraction-review",
   "status": "in_progress",
   "register": "PLAN.md",
-  "evidence": "docs/vacancy-extraction-review.md",
+  "evidence": "docs/runbook.md#reviewed-label-acceptance",
   "remaining": [
     "Create anonymized fixtures for the two layouts and review the frozen 150-advert benchmark.",
+    "Review the remaining 92 flagged value or boundary differences; the 15 evidence cases are fixed.",
     "Adjudicate disputed labels and freeze distinct development and evaluation groups."
   ]
 }

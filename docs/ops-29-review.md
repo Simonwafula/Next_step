@@ -41,6 +41,8 @@ EXTRACT-02 repeated the [saved-page comparison](vacancy-extraction-review.md#rep
 
 The configured site mode is `SKILL_EXTRACTOR_MODE=patterns`. All 1,042 SQLite tests passed with this setting. When this variable is absent and SkillNER is installed, the default hybrid extractor changes the results. The first SQLite run passed 1,036 tests and failed six. The reservation audit missed sales evidence in company copy, a training skill pointed at the wrong text, and four source cases returned an extra SQL alias. Keep EXTRACT-04 and EXTRACT-05 open. Reproduce with `SKILL_EXTRACTOR_MODE=hybrid` on the vacancy detail and extraction quality tests before changing the site mode. The offline drift comparison consumes recorded counts and does not change extraction.
 
+Update, 1 January 2027: branch `feat/EXTRACT-04-hybrid-evidence` fixes all six failures. SkillNER matches now map its transformed-text token offsets back to the original source, so stored evidence and spans agree; `sql (programming language)` canonicalises to `sql`; and publisher-only sales and marketing stays excluded. The full 1,144-test backend suite passes in both `patterns` and `hybrid` with isolated SQLite, and the frozen T-209 pattern gate remains exit 0. The site still uses `patterns`; keep both rows open pending branch review and merge, the remaining layout checks, and the per-source audit comparison.
+
 ## Branch decisions
 
 - Four GitHub branches already belonged to main. Their tips were EXTRACT-01 at `72285a1`, EXTRACT-04 at `e2414b3`, EXTRACT-05 at `6d6c3ba` and the integration at `e4acf96`. All four were removed with exact tip checks. Git also removed 26 merged local names, including these four. Clean worktrees retained their original commits and files.

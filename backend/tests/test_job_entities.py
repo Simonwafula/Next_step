@@ -266,6 +266,84 @@ def test_location_without_supporting_text_is_dropped():
     assert entity is None or "nairobi" in entity["evidence"].lower()
 
 
+def test_location_evidence_span_uses_the_selected_description_occurrence():
+    title = "Territory Sales Manager (Nairobi)"
+    description = (
+        "Our teams cover Nairobi and surrounding counties with a long "
+        "description that is deliberately longer than the evidence line limit "
+        "so it cannot be chosen as the supporting line.\n"
+        "Location: Nairobi, covering an assigned territory\n"
+        "Apply now."
+    )
+
+    entity = extract_location_detailed(title, description)
+
+    assert entity["field"] == "description"
+    assert entity["source"] == "description_line"
+    assert entity["evidence"] == "Location: Nairobi, covering an assigned territory"
+    assert description[entity["start"] : entity["end"]] == "Nairobi"
+    assert entity["start"] == description.lower().rfind("nairobi")
+
+
+def test_location_phrase_evidence_span_stays_in_description():
+    title = "Systems Engineer Job at NTT Ltd - Nairobi, Kenya"
+    description = "The role is based in Nairobi."
+
+    entity = extract_location_detailed(title, description)
+
+    assert entity["source"] == "location_phrase"
+    assert entity["field"] == "description"
+    assert description[entity["start"] : entity["end"]] == "Nairobi"
+    assert entity["evidence"] == "based in Nairobi"
+
+
+def test_location_short_line_evidence_span_stays_in_description():
+    title = "Chief Executive Officer at Machakos County Public Service Board"
+    description = "Machakos, Kenya\nAbout the employer"
+
+    entity = extract_location_detailed(title, description)
+
+    assert entity["source"] == "description_place_line"
+    assert entity["field"] == "description"
+    assert description[entity["start"] : entity["end"]] == "Machakos"
+    assert entity["evidence"] == "Machakos, Kenya"
+
+
+def test_title_location_evidence_span_stays_in_title():
+    title = "Coordinator - Moyale at Save the Children"
+
+    entity = extract_location_detailed(title, "")
+
+    assert entity["field"] == "title"
+    assert entity["source"] == "title"
+    assert title[entity["start"] : entity["end"]] == "Moyale"
+    assert entity["evidence"] in title
+
+
+def test_company_labelled_evidence_span_uses_description_occurrence():
+    title = "Example Bank Accountant"
+    description = (
+        "We serve Example Bank clients across the region.\nEmployer: Example Bank\n"
+    )
+
+    entity = extract_company_detailed(title, description)
+
+    assert entity["field"] == "description"
+    assert entity["evidence"] == "Employer: Example Bank"
+    assert description[entity["start"] : entity["end"]] == "Example Bank"
+    assert entity["start"] == description.rfind("Example Bank")
+
+
+def test_company_title_evidence_tolerates_normalised_whitespace():
+    title = "Manager  at  Equity  Bank"
+
+    entity = extract_company_detailed(title)
+
+    assert entity["value"] == "Equity Bank"
+    assert entity["field"] == "title"
+    assert " ".join(title[entity["start"] : entity["end"]].split()) == "Equity Bank"
+
+
 @pytest.mark.parametrize(
     ("title", "expected"),
     [

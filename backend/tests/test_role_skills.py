@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import pytest
 
+from app.normalization import skillner_adapter
 from app.normalization.role_skills import extract_role_skills, split_sections
 from app.normalization.skills import extract_skills_detailed
 
@@ -258,3 +259,72 @@ def test_merged_reception_aliases_keep_the_full_evidence(term):
 def test_database_management_has_a_single_canonical_tag():
     skills = extract_skills_detailed("Database management")
     assert set(skills) & {"databases", "database management"} == {"database management"}
+
+
+def _require_skillner():
+    if not skillner_adapter._ensure_skillner_context():
+        pytest.skip("SkillNER is not available")
+
+
+def test_hybrid_skill_offsets_match_original_source(monkeypatch):
+    _require_skillner()
+    monkeypatch.setenv("SKILL_EXTRACTOR_MODE", "hybrid")
+    text = (
+        "Requirements:\n"
+        "- 7+ years of experience leading teams\n"
+        "- Tourism training is an advantage\n"
+        "- Working knowledge of SQL and Excel"
+    )
+
+    detailed = extract_skills_detailed(text)
+
+    assert detailed
+    for name, entry in detailed.items():
+        assert entry["start"] is not None, name
+        assert (
+            text[entry["start"] : entry["end"]].lower() == entry["evidence"].lower()
+        ), name
+
+
+def test_hybrid_role_skill_offsets_point_at_source_text(monkeypatch):
+    _require_skillner()
+    monkeypatch.setenv("SKILL_EXTRACTOR_MODE", "hybrid")
+    text = (
+        "Requirements:\n"
+        "- 7+ years of experience leading teams\n"
+        "- Tourism training is an advantage\n"
+        "- Experience with Tourplan or WETU reservation systems"
+    )
+
+    role = extract_role_skills(text)
+
+    assert role["skills"]
+    for name, entry in role["skills"].items():
+        assert entry["start"] is not None, name
+        assert (
+            text[entry["start"] : entry["end"]].lower() == entry["evidence"].lower()
+        ), name
+
+
+def test_hybrid_publisher_copy_keeps_skillner_offsets(monkeypatch):
+    _require_skillner()
+    monkeypatch.setenv("SKILL_EXTRACTOR_MODE", "hybrid")
+
+    role = extract_role_skills(RESERVATIONS)
+
+    assert "sales" not in role["skills"]
+    assert "marketing" not in role["skills"]
+    excluded = {item["value"]: item for item in role["excluded"]}
+    assert excluded["sales"]["reason"] == "publisher_or_company_copy"
+    assert excluded["sales"]["section"] == "company"
+    assert excluded["marketing"]["reason"] == "publisher_or_company_copy"
+
+
+def test_hybrid_sql_aliases_collapse_to_one_canonical_skill(monkeypatch):
+    _require_skillner()
+    monkeypatch.setenv("SKILL_EXTRACTOR_MODE", "hybrid")
+
+    detailed = extract_skills_detailed("Preferred skills\nSQL")
+
+    assert "sql" in detailed
+    assert not [name for name in detailed if name.startswith("sql (")]

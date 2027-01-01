@@ -92,6 +92,7 @@ def _ensure_skillner_context() -> bool:
             text_class = importlib.import_module("skillNer.text_class")
             matcher_class = importlib.import_module("skillNer.matcher_class")
             utils_mod = importlib.import_module("skillNer.utils")
+            general_params = importlib.import_module("skillNer.general_params")
         except Exception:
             logger.exception("Failed to import SkillNER modules.")
             return False
@@ -113,20 +114,115 @@ def _ensure_skillner_context() -> bool:
             "skill_getters": skill_getters,
             "utils": utils,
             "text_class": text_class,
+            "punctuations": tuple(general_params.LIST_PUNCTUATIONS),
         }
         _SKILLNER_READY = True
     return True
 
 
-def _build_evidence(text: str, words_position, node_ids: List[int]) -> Dict[str, Any]:
-    if not node_ids:
-        return {"start": None, "end": None, "snippet": ""}
-    valid_ids = [idx for idx in node_ids if 0 <= idx < len(words_position)]
+def _original_position_map(
+    original: str,
+    transformed: str,
+    punctuations: tuple[str, ...],
+) -> List[int] | None:
+    """Map each character of SkillNER's transformed text back to ``original``.
+
+    SkillNER replaces punctuation with spaces, collapses whitespace, and
+    lowercases the text before matching. Offsets into that transformed string
+    are therefore not offsets into the stored source. This rebuilds the same
+    cleaned text while keeping the original character index for every
+    transformed character.
+    """
+    if not original:
+        return None
+    punc = set(punctuations)
+    tokens: List[List[tuple[str, int]]] = []
+    current: List[tuple[str, int]] = []
+    for index, char in enumerate(original):
+        if char in punc:
+            char = " "
+        if char.isspace():
+            if current:
+                tokens.append(current)
+                current = []
+        else:
+            current.append((char, index))
+    if current:
+        tokens.append(current)
+
+    chars: List[str] = []
+    positions: List[int] = []
+    for token_index, token in enumerate(tokens):
+        if token_index:
+            chars.append(" ")
+            positions.append(-1)
+        for char, orig_index in token:
+            chars.append(char)
+            positions.append(orig_index)
+    joined = "".join(chars)
+    if joined.lower() != transformed:
+        return None
+    if len(joined) == len(transformed):
+        # Lowercasing can differ in codepoint (for example Greek final sigma)
+        # while preserving length, so the positions still line up one-to-one.
+        return positions
+
+    # A few Unicode lowercase expansions change the character count. Expand
+    # the provenance map the same way when per-character lowercase matches.
+    lowered_chars: List[str] = []
+    expanded_positions: List[int] = []
+    for char, orig_position in zip(joined, positions):
+        lowered = char.lower()
+        lowered_chars.extend(lowered)
+        expanded_positions.extend([orig_position] * len(lowered))
+    if "".join(lowered_chars) == transformed:
+        return expanded_positions
+    return None
+
+
+def _token_spans(text_obj, transformed_text: str) -> List[tuple[int, int]] | None:
+    """Return char spans for ``text_obj.list_words`` in transformed text.
+
+    SkillNER's word list comes from the spaCy tokenizer, which can split tokens
+    differently from ``str.split(" ")`` (for example ``7+`` is two tokens).
+    Locate each token sequentially so node ids index the same tokens.
+    """
+    spans: List[tuple[int, int]] = []
+    pointer = 0
+    for word in text_obj.list_words:
+        token = str(word)
+        start = transformed_text.find(token, pointer)
+        if start < 0:
+            return None
+        end = start + len(token)
+        spans.append((start, end))
+        pointer = end
+    return spans
+
+
+def _build_evidence(
+    original_text: str,
+    token_spans: List[tuple[int, int]],
+    original_positions: List[int] | None,
+    node_ids: List[int],
+) -> Dict[str, Any] | None:
+    if not node_ids or original_positions is None:
+        return None
+    valid_ids = [idx for idx in node_ids if 0 <= idx < len(token_spans)]
     if not valid_ids:
-        return {"start": None, "end": None, "snippet": ""}
-    start_idx = words_position[min(valid_ids)].start
-    end_idx = words_position[max(valid_ids)].end
-    snippet = text[start_idx:end_idx]
+        return None
+    start_char = min(token_spans[idx][0] for idx in valid_ids)
+    end_char = max(token_spans[idx][1] for idx in valid_ids)
+    if end_char <= start_char or end_char > len(original_positions):
+        return None
+    start_idx = original_positions[start_char]
+    end_last = original_positions[end_char - 1]
+    if start_idx < 0 or end_last < 0:
+        return None
+    end_idx = end_last + 1
+    if end_idx <= start_idx or end_idx > len(original_text):
+        return None
+    snippet = original_text[start_idx:end_idx]
     return {"start": start_idx, "end": end_idx, "snippet": snippet}
 
 
@@ -163,7 +259,10 @@ def extract_skillner_matches(text: str) -> List[Dict[str, Any]]:
     process_n_gram = utils.process_n_gram(to_process, text_obj)
 
     transformed_text = text_obj.transformed_text
-    words_position = text_class.Text.words_start_end_position(transformed_text)
+    token_spans = _token_spans(text_obj, transformed_text)
+    original_positions = _original_position_map(
+        text, transformed_text, context["punctuations"]
+    )
 
     matches: List[Dict[str, Any]] = []
 
@@ -172,8 +271,10 @@ def extract_skillner_matches(text: str) -> List[Dict[str, Any]]:
         if skill_id not in skills_db:
             continue
         evidence = _build_evidence(
-            transformed_text, words_position, match["doc_node_id"]
+            text, token_spans or [], original_positions, match["doc_node_id"]
         )
+        if evidence is None:
+            continue
         matches.append(
             {
                 "skill": skills_db[skill_id]["skill_name"].lower(),
@@ -192,8 +293,10 @@ def extract_skillner_matches(text: str) -> List[Dict[str, Any]]:
         score = float(match.get("score", 0.5))
         confidence = 0.6 + (0.35 * min(score, 1.0))
         evidence = _build_evidence(
-            transformed_text, words_position, match["doc_node_id"]
+            text, token_spans or [], original_positions, match["doc_node_id"]
         )
+        if evidence is None:
+            continue
         matches.append(
             {
                 "skill": skills_db[skill_id]["skill_name"].lower(),

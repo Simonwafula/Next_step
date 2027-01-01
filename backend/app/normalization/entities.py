@@ -123,17 +123,63 @@ def _clean_candidate(raw: str | None) -> str | None:
     return text
 
 
+def _value_pattern(value: str) -> re.Pattern[str] | None:
+    tokens = [re.escape(part) for part in re.split(r"\s+", value.strip()) if part]
+    if not tokens:
+        return None
+    return re.compile(r"\s+".join(tokens), flags=re.IGNORECASE)
+
+
+def _find_value_span(
+    text: str | None,
+    value: str | None,
+    start: int = 0,
+    end: int | None = None,
+    *,
+    prefer_last: bool = False,
+) -> tuple[int, int] | None:
+    """Locate ``value`` in ``text``, tolerating whitespace normalisation."""
+    if not text or not value:
+        return None
+    pattern = _value_pattern(value)
+    if pattern is None:
+        return None
+    end = len(text) if end is None else min(end, len(text))
+    matches = list(pattern.finditer(text, start, end))
+    if not matches:
+        return None
+    match = matches[-1] if prefer_last else matches[0]
+    return match.start(), match.end()
+
+
+def _line_entries(text: str, trim_chars: str = " \t-*•|") -> list[tuple[int, str, str]]:
+    """Return (offset, raw line, stripped line) for each non-empty line."""
+    entries: list[tuple[int, str, str]] = []
+    for match in re.finditer(r"[^\r\n]+", text):
+        raw_line = match.group(0)
+        stripped = raw_line.strip(trim_chars)
+        if stripped:
+            entries.append((match.start(), raw_line, stripped))
+    return entries
+
+
 def _company_from_labelled_lines(description: str) -> Dict[str, Any] | None:
     if not description:
         return None
     for match in _LABELLED_COMPANY.finditer(description):
         candidate = _clean_candidate(match.group(1))
         if candidate:
+            span = _find_value_span(
+                description, candidate, match.start(1), match.end(1)
+            ) or _find_value_span(description, candidate)
             return {
                 "value": candidate,
                 "confidence": 0.75,
                 "evidence": match.group(0).strip(),
                 "source": "labelled_description",
+                "field": "description",
+                "start": span[0] if span else None,
+                "end": span[1] if span else None,
             }
     return None
 
@@ -146,11 +192,8 @@ def _company_from_suffix_lines(description: str) -> Dict[str, Any] | None:
     """
     if not description:
         return None
-    lines = [line.strip(" \t-*•|") for line in description.splitlines()]
     checked = 0
-    for line in lines:
-        if not line:
-            continue
+    for line_start, raw_line, line in _line_entries(description):
         checked += 1
         if checked > 30:
             break
@@ -168,32 +211,19 @@ def _company_from_suffix_lines(description: str) -> Dict[str, Any] | None:
         candidate = _clean_candidate(line)
         if candidate:
             candidate = re.sub(r"^the\s+", "", candidate).strip()
+            span = _find_value_span(description, candidate, line_start) or (
+                _find_value_span(description, candidate)
+            )
             return {
                 "value": candidate,
                 "confidence": 0.62,
                 "evidence": line,
                 "source": "suffix_line",
+                "field": "description",
+                "start": span[0] if span else None,
+                "end": span[1] if span else None,
             }
     return None
-
-
-def _locate_span(
-    value: str | None, title: str | None, description: str | None
-) -> Dict[str, Any]:
-    """Character offsets for a value, preferring the title (AUD-26 eval)."""
-    for field, text in (("title", title), ("description", description)):
-        if not value or not text:
-            continue
-        match = re.search(re.escape(value), text, flags=re.IGNORECASE)
-        if match:
-            return {"field": field, "start": match.start(), "end": match.end()}
-    return {"field": None, "start": None, "end": None}
-
-
-def _with_span(
-    entity: Dict[str, Any], title: str | None, description: str | None
-) -> Dict[str, Any]:
-    return {**entity, **_locate_span(entity.get("value"), title, description)}
 
 
 def extract_company_detailed(
@@ -214,44 +244,44 @@ def extract_company_detailed(
     description = segment_glued_fields(description)
     from_title = extract_company_from_title(title)
     if from_title:
-        return _with_span(
-            {
-                "value": from_title,
-                "confidence": 0.8,
-                "evidence": title or "",
-                "source": "title_at_pattern",
-            },
-            title,
-            description,
-        )
+        span = _find_value_span(title, from_title, prefer_last=True)
+        return {
+            "value": from_title,
+            "confidence": 0.8,
+            "evidence": title or "",
+            "source": "title_at_pattern",
+            "field": "title",
+            "start": span[0] if span else None,
+            "end": span[1] if span else None,
+        }
 
     if known_orgs:
         known = match_known_company(title, known_orgs)
         if known:
-            return _with_span(
-                {
-                    "value": known,
-                    "confidence": 0.78,
-                    "evidence": title or "",
-                    "source": "known_org_prefix",
-                },
-                title,
-                description,
-            )
+            span = _find_value_span(title, known)
+            return {
+                "value": known,
+                "confidence": 0.78,
+                "evidence": title or "",
+                "source": "known_org_prefix",
+                "field": "title",
+                "start": span[0] if span else None,
+                "end": span[1] if span else None,
+            }
 
     if is_roundup_title(title):
         ner = extract_company_ner(title, description)
         if ner:
-            return _with_span(
-                {
-                    "value": ner,
-                    "confidence": 0.7,
-                    "evidence": title or "",
-                    "source": "roundup_ner",
-                },
-                title,
-                description,
-            )
+            span = _find_value_span(title, ner)
+            return {
+                "value": ner,
+                "confidence": 0.7,
+                "evidence": title or "",
+                "source": "roundup_ner",
+                "field": "title",
+                "start": span[0] if span else None,
+                "end": span[1] if span else None,
+            }
 
     # A count-led roundup aggregates many employers ("10 Government Agencies
     # with Open Job ... Opportunities"); its description names the publisher
@@ -261,47 +291,69 @@ def extract_company_detailed(
 
     labelled = _company_from_labelled_lines(description or "")
     if labelled:
-        return _with_span(labelled, title, description)
+        return labelled
 
     suffix = _company_from_suffix_lines(description or "")
-    return _with_span(suffix, title, description) if suffix else None
+    return suffix if suffix else None
 
 
 def _location_evidence(
     title: str | None, description: str | None, value: str
-) -> tuple[str, str] | None:
-    """Find the text and source that support an extracted location value.
+) -> Dict[str, Any] | None:
+    """Find the text, source field and span that support a location value.
 
-    Evidence must always contain the value it supports (AUD-29); when no line
-    or title segment does, a bounded window around the match is returned, and
-    a value that appears nowhere yields ``None`` so the caller drops it.
+    Evidence, field and offsets must describe the same occurrence: a
+    description line cannot be paired with a title span. Evidence must always
+    contain the value it supports (AUD-29); when no line or title segment
+    does, a bounded window around the match is returned, and a value that
+    appears nowhere yields ``None`` so the caller drops it.
     """
     lowered = (value or "").lower()
     if not lowered:
         return None
     if description:
-        for line in description.splitlines():
-            stripped = line.strip(" \t-*•|")
-            if not stripped:
+        for line_start, raw_line, stripped in _line_entries(description):
+            if len(stripped) > 120:
                 continue
-            if lowered in stripped.lower() and len(stripped) <= 120:
-                return stripped, "description_line"
+            span = _find_value_span(raw_line, value)
+            if span is None:
+                continue
+            return {
+                "evidence": stripped,
+                "source": "description_line",
+                "field": "description",
+                "start": line_start + span[0],
+                "end": line_start + span[1],
+            }
     role_part = re.split(r"\s+at\s+", title or "", flags=re.IGNORECASE)[0]
-    if lowered in role_part.lower():
-        return role_part.strip(), "title"
+    title_span = _find_value_span(role_part, value)
+    if title_span is not None:
+        return {
+            "evidence": role_part.strip(),
+            "source": "title",
+            "field": "title",
+            "start": title_span[0],
+            "end": title_span[1],
+        }
     for field, text in (("description", description), ("title", title)):
         if not text:
             continue
-        match = re.search(re.escape(value), text, flags=re.IGNORECASE)
-        if match:
-            start = max(0, match.start() - 40)
-            end = min(len(text), match.end() + 40)
+        span = _find_value_span(text, value)
+        if span is not None:
+            start = max(0, span[0] - 40)
+            end = min(len(text), span[1] + 40)
             window = " ".join(text[start:end].split()).strip()
-            return window, field
+            return {
+                "evidence": window,
+                "source": field,
+                "field": field,
+                "start": span[0],
+                "end": span[1],
+            }
     return None
 
 
-def _location_from_phrase(description: str) -> tuple[str, str, str] | None:
+def _location_from_phrase(description: str) -> Dict[str, Any] | None:
     """Read job-ad phrases such as "based in Nairobi" or "operates in Kisii"."""
     if not description:
         return None
@@ -309,12 +361,22 @@ def _location_from_phrase(description: str) -> tuple[str, str, str] | None:
         window = match.group(1).strip()
         place = extract_place_mention(window)
         if place:
+            span = _find_value_span(description, place, match.start(), match.end())
+            if span is None:
+                continue
             evidence = " ".join(match.group(0).split())
-            return place, evidence, "location_phrase"
+            return {
+                "value": place,
+                "evidence": evidence,
+                "source": "location_phrase",
+                "field": "description",
+                "start": span[0],
+                "end": span[1],
+            }
     return None
 
 
-def _location_from_short_line(description: str) -> tuple[str, str] | None:
+def _location_from_short_line(description: str) -> Dict[str, Any] | None:
     """Read a standalone place line such as "Nairobi, Kenya".
 
     Prose lines are ignored: the line must be short, must contain no sentence
@@ -323,10 +385,7 @@ def _location_from_short_line(description: str) -> tuple[str, str] | None:
     if not description:
         return None
     checked = 0
-    for line in description.splitlines():
-        stripped = line.strip(" \t-*•|:")
-        if not stripped:
-            continue
+    for line_start, raw_line, stripped in _line_entries(description, " \t-*•|:"):
         checked += 1
         if checked > 25:
             break
@@ -338,7 +397,17 @@ def _location_from_short_line(description: str) -> tuple[str, str] | None:
             continue
         place = extract_location_raw(stripped, None)
         if place:
-            return place, stripped
+            span = _find_value_span(raw_line, place)
+            if span is None:
+                continue
+            return {
+                "value": place,
+                "evidence": stripped,
+                "source": "description_place_line",
+                "field": "description",
+                "start": line_start + span[0],
+                "end": line_start + span[1],
+            }
     return None
 
 
@@ -355,63 +424,43 @@ def extract_location_detailed(
     if not value:
         phrase = _location_from_phrase(description or "")
         if phrase:
-            value, evidence, source = phrase
-            city, region, country = normalize_location(value)
-            return _with_span(
-                {
-                    "value": value,
-                    "confidence": 0.65,
-                    "evidence": evidence,
-                    "source": source,
-                    "city": city,
-                    "region": region,
-                    "country": country,
-                },
-                title,
-                description,
-            )
-        fallback = _location_from_short_line(description or "")
-        if not fallback:
-            return None
-        value, line = fallback
-        city, region, country = normalize_location(value)
-        return _with_span(
-            {
-                "value": value,
-                "confidence": 0.6,
-                "evidence": line,
-                "source": "description_place_line",
+            city, region, country = normalize_location(phrase["value"])
+            return {
+                **phrase,
+                "confidence": 0.65,
                 "city": city,
                 "region": region,
                 "country": country,
-            },
-            title,
-            description,
-        )
+            }
+        fallback = _location_from_short_line(description or "")
+        if not fallback:
+            return None
+        city, region, country = normalize_location(fallback["value"])
+        return {
+            **fallback,
+            "confidence": 0.6,
+            "city": city,
+            "region": region,
+            "country": country,
+        }
 
     support = _location_evidence(title, description, value)
     if support is None:
         return None
-    evidence, source = support
     confidence = {
         "description_line": 0.9,
         "description": 0.75,
         "title": 0.8,
-    }.get(source, 0.7)
+    }.get(support["source"], 0.7)
     city, region, country = normalize_location(value)
-    return _with_span(
-        {
-            "value": value,
-            "confidence": confidence,
-            "evidence": evidence,
-            "source": source,
-            "city": city,
-            "region": region,
-            "country": country,
-        },
-        title,
-        description,
-    )
+    return {
+        "value": value,
+        "confidence": confidence,
+        **support,
+        "city": city,
+        "region": region,
+        "country": country,
+    }
 
 
 def extract_job_entities(

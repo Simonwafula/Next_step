@@ -2337,3 +2337,13 @@ Deployed e86decd to 3f2f0e6 and verified live HEAD against GitHub main. Private 
 - Docs updated: `docs/feature-todo.md`, `docs/feature-review.md`, `docs/features.md`, `docs/user-guide.md`, `docs/userjourney.md`, `PLAN.md`, `changemap.md`, `.pilot/tasks/TODO-F02.json`.
 - Deploy: needs `alembic -c backend/alembic.ini upgrade heads` before backend restart (startup `create_all` does not alter existing tables). Merge order: FEAT-01 -> TODO-F01 -> TODO-F02, then rebase onto current `main` (`cc06c1d`) and move migration onto production head `d0e1f2a3b4c5`.
 - Push: attempted `git push -u origin feat/TODO-F02-profile-completion`; failed with `git@github.com: Permission denied (publickey)` (exit 128), so the branch and commit remain local and push is pending until SSH access is restored.
+
+## EXTRACT-04 + EXTRACT-05 · 2027-01-01 · Hybrid evidence and offsets
+
+Branch `feat/EXTRACT-04-hybrid-evidence` off `main` (`4b20b3a`), committed and pushed for independent review; not merged or deployed. Production remains on `SKILL_EXTRACTOR_MODE=patterns`.
+
+Fixed the six documented hybrid failures and the 15 T-209 location-evidence defects. SkillNER transformed-text offsets now map back to the original source and exact occurrence, so stored evidence and spans agree and publisher-only sales/marketing stays excluded. Added the `sql (programming language)` canonical alias so hybrid emits one `sql` skill. Entity evidence, field and offsets now identify one source occurrence: description lines/phrases/short lines use description offsets, title evidence uses title offsets, and repeated values resolve to the selected occurrence rather than always the title.
+
+Checks: Ruff check passed; Ruff format reported 358 files already formatted; full backend suite passed `1144` tests in `patterns` mode and `1144` tests in `hybrid` mode with isolated SQLite. Focused extraction/entity tests passed in both modes. The frozen T-209 pattern gate exited 0 without regenerating the baseline. The read-only pre-label replay matched all 150 hashes: unsupported evidence failures went from 15 to 0, location evidence support from 0.877 to 1.0 (1.0 by source), and flagged records from 104 to 92 (89 location, 3 organization) with location precision/recall/F1 unchanged.
+
+T-209 remains in Verify and ML-EVAL-01 remains Partial: human-reviewed `labels.jsonl` is still absent and reviewed-label acceptance cannot be claimed. The 92 remaining value/boundary differences need review; next open item is independent review and merge of `feat/EXTRACT-04-hybrid-evidence`. No production settings, data or services changed.

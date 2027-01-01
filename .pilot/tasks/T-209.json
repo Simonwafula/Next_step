@@ -7,7 +7,8 @@
   "evidence": "docs/runbook.md#field-level-extraction-regression-t-209",
   "remaining": [
     "Verify the frozen benchmark with adjudicated ML-EVAL-01 labels by source. Predictions measure self-consistency only.",
+    "Review the remaining 92 value or boundary differences (89 location, three organization) after the 15 evidence fixes.",
     "Record rollout separately."
   ],
-  "verification": "Seven synthetic adverts across five sources passed. Missing labels and a wrong location failed as expected."
+  "verification": "Seven synthetic adverts across five sources passed. A read-only 150-record pattern replay has zero unsupported snippets and location evidence support 1.0; frozen fixture gate exit 0."
 }
