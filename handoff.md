@@ -1,5 +1,13 @@
 # Handoff
 
+## OPS-33 directory verification
+
+2 January 2027 · Deployed `c3e174e` with `f0a1b2c3d4e6` after validating the private backup and exercising a PostgreSQL upgrade, rollback and re-upgrade on a scratch table. Ruff lint and format, Node syntax, frontend audit and 60 focused tests passed. The broader SQLite run passed 1,141 tests with the payment webhooks module omitted and five cases deselected at the owner's request. No Paystack or provider configuration changes. Runtime requirements passed 50/50 and both health checks passed.
+
+[Fourth batch](docs/guest-search.md#directory-verification-on-2-january-2027) recorded 40 confirmed closures and two BrighterMonday directory redirects. All 185 historical records remain active. Neither directory redirects to an external site from the application route. All ten live searches returned 200 and excluded all flagged records. New results still require verification.
+
+**TODO-F03 BLOCKED** · An isolated systemd timer and SMTP capture on `0fc920b` produced one notification, one email and one delivery record. The retry produced no duplicates. Unsubscribe returned 200, paused the alert and withdrew consent. The designated staging mailbox was created and local IMAP authentication passed. Postfix reported `/etc/postfix/postfix-files is not a file` and `Postfix integrity check failed!`. The existing backlog was left untouched. A separate DKIM-verified synthetic message submitted directly over TLS received Gmail 550 5.7.25 for missing IPv6 reverse DNS. All five IPv4 mail exchangers timed out before submission. No external delivery or recurring alert timer was verified. Configure an authenticated relay or correct provider DNS and egress before retrying. Review the shared queue separately before any restart.
+
 ## OPS-32 search verification
 
 2 January 2027 · Deployed `6f7e1ad` from `feat/M-06-guest-search-expiry`. Backed up PostgreSQL outside the web root and validated the archive listing and full decompression. Applied `e4f5a6b7c8d9` concurrently. The 163 MB index was valid and used in facet and page plans. Scratch PostgreSQL upgrade, rollback and re-upgrade passed. Ruff lint and format, 42 focused tests and all 1,179 SQLite tests passed in patterns mode with transformers disabled. Runtime requirements passed 50/50. After restart health and semantic search returned 200 and anonymous account access returned 401.

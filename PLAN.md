@@ -1,8 +1,8 @@
 # Next Step master task register
 
-Updated 2 January 2027 · [OPS-32 deployment](handoff.md#ops-32-search-verification) · Last application deployment `6f7e1ad` · Schema `e4f5a6b7c8d9`
+Updated 2 January 2027 · [OPS-33 deployment](handoff.md#ops-33-directory-verification) · Last application deployment `c3e174e` · Schema `f0a1b2c3d4e6`
 
-**AUD-01 is closed.** The flagged CSV was withdrawn with owner approval. The profile changes are integrated and the earlier edits were backed up. The [application migrations](#draft-migration-dependencies) are live. Hosted payment and staging browser checks remain open. Keep historical vacancies for training and market trends. The [indexed replay](docs/guest-search.md#indexed-replay-and-closure-checks) returned all ten searches within 27 seconds on three runs. Historical listings still require publisher checks.
+**AUD-01 is closed.** The flagged CSV was withdrawn with owner approval. The profile changes are integrated and the earlier edits were backed up. The [application migrations](#draft-migration-dependencies) are live. Hosted payment and staging browser checks remain open. Keep historical vacancies for training and market trends. The [latest replay](docs/guest-search.md#directory-verification-on-2-january-2027) excluded all 185 flagged records. The slowest search took 36.35 seconds. Historical listings still require publisher checks.
 
 **45 open items** · [3 first priorities](#p0-first-priorities) · [32 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
 
@@ -14,9 +14,9 @@ Use this register for current status and priority. The total includes 9 [feature
 
 | ID | State | Work | Lead | Next action and completion check |
 | --- | --- | --- | --- | --- |
-| TODO-F03 | Verify | Deliver alerts and add notification controls | Product engineering | A one-shot systemd timer sent one message to a local SMTP capture. The signed link paused delivery and withdrew consent. Verify the installed schedule and approved external mailbox in staging. [Runbook](docs/runbook.md#job-alerts-and-account-privacy) |
+| TODO-F03 | Verify | Deliver alerts and add notification controls | Product engineering | Local timer, SMTP capture, retry and unsubscribe passed. [External delivery blocked](handoff.md#ops-33-directory-verification). Verify the outbound route, mailbox receipt and installed schedule in staging. [Runbook](docs/runbook.md#job-alerts-and-account-privacy) |
 | AUD-09 | Verify | Paystack card and M-Pesa checkout | Payments and QA | [Simulated checkout](docs/payments.md#isolated-browser-check-on-31-december-2026) passed. Verify both hosted test channels, cancellation, decline, retry, genuine webhook and replay. Confirm one 30-day entitlement, one notification and account isolation. |
-| AUD-15 | Verify | Complete browser journey and live vacancies | QA | [Three batches](docs/guest-search.md#third-batch-and-final-replay) excluded 143 confirmed closures and identified two directory redirects. Continue publisher rechecks and verify usable replacements. On staging verify independent HTTPS, sign-in, both search paths, save, tracking, employer redirect, AUD-09 checkout, both sign-outs and 401 after reload. The isolated browser journey passed. |
+| AUD-15 | Verify | Complete browser journey and live vacancies | QA | [Four batches](docs/guest-search.md#directory-verification-on-2-january-2027) excluded 183 confirmed closures and two directory redirects. Continue publisher rechecks and verify usable replacements. On staging verify independent HTTPS, sign-in, both search paths, save, tracking, employer redirect, AUD-09 checkout, both sign-outs and 401 after reload. The isolated browser journey passed. |
 
 ## P1 Next work
 
@@ -69,7 +69,7 @@ The [management checks](docs/ops-29-review.md#management-directories) are comple
 | --- | --- | --- | --- | --- |
 | H-04 | Partial | UTC handling | Backend | Inventory remaining naive timestamps. Normalize boundaries consistently and test expiry, week changes and stored timestamps across time zones. |
 | H-05 | Partial | Login throttling | Backend | Trusted proxy handling and IP limits exist. Add account-aware backoff and test retry timing, recovery and independent users behind a shared IP. |
-| M-06 | Partial | Performance and memory | Backend | [Indexed searches](docs/guest-search.md#indexed-replay-and-closure-checks) took 15–27 and 10–21 seconds in three replays. Profile repeated advert matching for facets and ranking, recommendation, role directory and export workloads. The second role page exceeded 12 seconds during the [snapshot check](docs/ops-29-review.md#management-directories). Bound expensive queries and repeated model loads. Compare p95 latency and peak memory under concurrent requests. |
+| M-06 | Partial | Performance and memory | Backend | [Indexed searches](docs/guest-search.md#indexed-replay-and-closure-checks) took 15–37 and 10–21 seconds in four replays. Profile repeated advert matching for facets and ranking, recommendation, role directory and export workloads. The second role page exceeded 12 seconds during the [snapshot check](docs/ops-29-review.md#management-directories). Bound expensive queries and repeated model loads. Compare p95 latency and peak memory under concurrent requests. |
 | M-08 | Draft | Reproducible builds | Platform | Review `f397425` on `feat/M-08-deps-build`. Pin the base image digest, build the image and verify non-root startup, the CPU wheel, CLI and migrations without reload. Runtime verification under AUD-21 passed. |
 | M-09 | Partial | Statistical and concurrency tests | QA and data | Compare current coverage to the audit. Add missing cases for sparse and non-finite inputs, model fallback, evaluation splits and competing writes. Run affected checks on SQLite and PostgreSQL. |
 | GOV-01.1 | Decision | Government feed scheduling | Data operations | Investigate the 31 December service timeout. Compare the government-only draft with the [dedicated ingestion timer](deploy/systemd/nextstep-ingestion.service). Confirm each source runs once per interval. Retire redundant scheduling or test the chosen schedule and update the runbook. |
@@ -104,7 +104,7 @@ The [feature specifications](docs/feature-todo.md) contain the detailed acceptan
 
 ## Draft migration dependencies
 
-OPS-30 applied the first four revisions below. OPS-32 added the guest index. EMB-02 remains a separate draft.
+OPS-30 applied the first four revisions below. OPS-32 added the guest index and OPS-33 added directory observations. EMB-02 remains a separate draft.
 
 | Task | Source | Migration | Parent and dependency |
 | --- | --- | --- | --- |
@@ -113,9 +113,10 @@ OPS-30 applied the first four revisions below. OPS-32 added the guest index. EMB
 | PLAN-4.1 | Privacy controls | `e2f3a4b5c6d7` | Pending requests follow `e1f2a3b4c5d6`. |
 | AUD-15 | Publisher expiry | `e3f4a5b6c7d8` | Evidence and observation time follow `e2f3a4b5c6d7`. The migration alone leaves historical records unchanged. |
 | M-06 | Combined keyword search | `e4f5a6b7c8d9` | Concurrent advert trigram index follows `e3f4a5b6c7d8`. |
+| AUD-15 | Directory redirects | `f0a1b2c3d4e6` | Nullable observation time follows `e4f5a6b7c8d9`. |
 | EMB-02 | `2a526f5` | `e6f7a8b9c0d1` | Parent `d0e1f2a3b4c5` on `feat/EMB-02-vector-storage`. A separate pgvector worktree has uncommitted changes. |
 
-The chain through `e4f5a6b7c8d9` has one head. PostgreSQL 16 passed a fresh install through `d0e1f2a3b4c5`, upgrade to `e3f4a5b6c7d8`, rollback to that revision and re-upgrade. Reconcile EMB-02 before combining it with this chain. See the [deployment guide](docs/deployment.md).
+The chain through `f0a1b2c3d4e6` has one head. PostgreSQL 16 passed a fresh install through `d0e1f2a3b4c5`, upgrade to `e3f4a5b6c7d8`, rollback to that revision and re-upgrade. Reconcile EMB-02 before combining it with this chain. See the [deployment guide](docs/deployment.md).
 
 ## Completed work
 

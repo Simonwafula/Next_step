@@ -134,3 +134,24 @@ All ten final HTTPS requests returned 200. None of the 143 records appeared in t
 | psychology graduate, HRIS, Machakos | 1.35 | 5495, 91018, 85867, 85726, 85562 |
 | auditor, Excel, Mombasa | 17.57 | 39901, 38116, 37997, 35743, 34210 |
 | data analyst, SQL, Nairobi | 20.84 | 93078, 92957, 92820, 92815, 92350 |
+
+### Directory verification on 2 January 2027
+
+Release `c3e174e` checked the 44 distinct IDs from the third replay. Both the dry run and the apply check saw 40 explicit MyJobMag expiry notices and two permanent BrighterMonday redirect chains ending at the jobs directory. ID 99284 lacked confirmed expiry evidence and 99417 was outside the supported publisher set. Neither was changed.
+
+For 5403 and 5495, the deployed detail API returned HTTP 200, `listing_redirected=true`, `publisher_expired=false` and no action. The two public application redirects returned 400 without a Location header. The deployed detail script matched the release. A separate application or source link can restore a usable destination. See [publisher rechecks](runbook.md#recheck-selected-publisher-closures).
+
+All 185 affected records remain active for historical analysis, including 183 confirmed closures and two directory redirects. All ten HTTPS searches from the VPS returned 200. None of those 185 IDs occurred in the 50 result slots. These are individual timings. The new destinations still require availability and relevance review.
+
+| Query | Seconds | IDs in order |
+| --- | ---: | --- |
+| economics degree, Excel, Nairobi | 2.78 | 78780, 76138, 75903, 75814, 75600 |
+| statistics graduate, SQL, Kisumu | 1.02 | 63944, 59531, 55332, 50019, 47761 |
+| degree in finance, CPA, Mombasa | 1.21 | 99417, 99284, 98646, 98596, 97783 |
+| computer science degree, Python, Nakuru | 0.97 | 62285, 59099, 58628, 58485, 57435 |
+| public health degree, DHIS2, Eldoret | 1.00 | 83435, 82809, 82790, 82729, 82512 |
+| marketing graduate, SEO, Nairobi | 1.02 | 16291, 14891, 12658, 4164, 99289 |
+| education degree, Moodle, Thika | 0.92 | 89910, 89849, 89701, 89682, 89585 |
+| psychology graduate, HRIS, Machakos | 0.93 | 83435, 82790, 82729, 82512, 81637 |
+| auditor, Excel, Mombasa | 36.35 | 33021, 20790, 19811, 15468, 12364 |
+| data analyst, SQL, Nairobi | 14.06 | 91920, 91762, 91703, 91647, 91474 |
