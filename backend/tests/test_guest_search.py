@@ -143,3 +143,40 @@ def test_lever_form_is_retained_on_refresh(db_session_factory, monkeypatch):
         result = search_jobs(db, q="accounting degree")["results"][0]
         assert result["action"] == "apply"
         assert result["application_url"] == post["applyUrl"]
+
+
+def test_combined_keyword_paths_keep_all_eligible_matches_once(db_session_factory):
+    from app.db.models import TitleNorm
+
+    with db_session_factory() as db:
+        for index, fields in enumerate(
+            [
+                {"description_raw": "auditor"},
+                {"description_clean": "auditor Excel", "description_raw": "old"},
+                {"requirements_raw": "auditor"},
+                {"title_norm": TitleNorm(canonical_title="Auditor", family="finance")},
+                {"title_raw": "Auditor", "requirements_raw": "auditor Excel"},
+                {"description_raw": "auditor", "description_clean": "unrelated"},
+                {"title_raw": "Auditor", "expiry_observed_at": datetime(2026, 1, 1)},
+            ],
+            1,
+        ):
+            db.add(
+                JobPost(
+                    id=index,
+                    source="fixture",
+                    url=f"https://example.org/{index}",
+                    title_raw=fields.pop("title_raw", "Assistant"),
+                    **fields,
+                )
+            )
+        db.commit()
+
+        def page(offset):
+            result = search_jobs(
+                db, q="auditor, Excel, Mombasa", limit=2, offset=offset
+            )
+            return [job["id"] for job in result["results"]]
+
+        assert set(page(0)) == {2, 5}
+        assert sorted(page(2) + page(4)) == [1, 3, 4]

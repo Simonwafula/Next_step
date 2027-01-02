@@ -528,40 +528,31 @@ def search_jobs(
         like = f"%{escape_like(keyword.lower())}%"
         like_norm = f"%{escape_like(normalized_title.lower())}%"
 
-        # Postgres query planning for large ORs across multiple joined tables is
-        # extremely expensive (it can devolve into full table scans + hash joins).
-        # Prefer a title-focused predicate that keeps queries index-friendly.
-        if is_postgres and not order:
-            title_norm_stmt = select(TitleNorm.id)
-            title_norm_clauses = [
-                TitleNorm.canonical_title.ilike(like_norm, escape="\\")
-            ]
-            if normalized_family and normalized_family != "other":
-                title_norm_clauses.append(
-                    TitleNorm.family.ilike(
-                        f"%{escape_like(normalized_family)}%", escape="\\"
-                    )
+        title_clauses = [TitleNorm.canonical_title.ilike(like_norm, escape="\\")]
+        if normalized_family and normalized_family != "other":
+            title_clauses.append(
+                TitleNorm.family.ilike(
+                    f"%{escape_like(normalized_family)}%", escape="\\"
                 )
-            title_norm_ids = title_norm_stmt.where(or_(*title_norm_clauses)).limit(2000)
-
-            job_text = or_(
-                JobPost.title_raw.ilike(like, escape="\\"),
-                JobPost.title_norm_id.in_(title_norm_ids),
             )
+        title_ids = select(TitleNorm.id).where(or_(*title_clauses))
+        raw_title = JobPost.title_raw.ilike(like, escape="\\")
+        if is_postgres and not order:
+            title_norm_ids = title_ids.limit(2000)
+            job_text = or_(raw_title, JobPost.title_norm_id.in_(title_norm_ids))
         else:
-            clauses = [
-                JobPost.title_raw.ilike(like, escape="\\"),
-                ADVERT_DESCRIPTION.ilike(like, escape="\\"),
-                JobPost.requirements_raw.ilike(like, escape="\\"),
-                TitleNorm.canonical_title.ilike(like_norm, escape="\\"),
-            ]
-            if normalized_family and normalized_family != "other":
-                clauses.append(
-                    TitleNorm.family.ilike(
-                        f"%{escape_like(normalized_family)}%", escape="\\"
-                    )
+            # An OR across joined tables forces a full scan of advert text.
+            # Keep both index paths independent. IN handles duplicate matches
+            # without truncating the set before skill and location ordering.
+            adverts = select(JobPost.id).where(
+                or_(
+                    raw_title,
+                    ADVERT_DESCRIPTION.ilike(like, escape="\\"),
+                    JobPost.requirements_raw.ilike(like, escape="\\"),
                 )
-            job_text = or_(*clauses)
+            )
+            titles = select(JobPost.id).where(JobPost.title_norm_id.in_(title_ids))
+            job_text = JobPost.id.in_(adverts.union_all(titles))
 
     elif intent.skills:
         job_text = intent.skill_filter()
