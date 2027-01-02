@@ -92,3 +92,45 @@ At 08:10:28 UTC PostgreSQL repeatable-read snapshot `132937:132937:` contained 9
 | Nakuru | 623 | 602 | 597 | 99312, 99287, 98742 |
 
 Checked the three newest rows per city separately. JobWebKenya displayed 19 January 2027 closing dates for [99510](https://jobwebkenya.com/jobs/transport-manager-diageo-2/), [99509](https://jobwebkenya.com/jobs/community-civil-society-engagement-ccse-manager-kenya-villagereach/) and [99493](https://jobwebkenya.com/jobs/senior-investments-analyst-jubilee-insurance/). Employer acceptance remains unverified. MyJobMag explicitly marked 98940 and 98742 expired. BrighterMonday 99437 timed out and returned 502 on retry. The other six lacked a confirmed closing date in this check. Citywide open counts remain unknown. The sample cannot establish an open rate.
+
+## Indexed replay and closure checks
+
+On 2 January 2027, PostgreSQL explained the previous cross-table predicate as a sequential scan. The search now selects matching advert and title IDs separately. An expression index covers the same cleaned description with raw fallback used by the search. Both the facet and page plans used the new 163 MB index. Before closure updates the two slow searches returned the same top five IDs as the original replay. During concurrent tests their read-only service calls took 53.30 and 25.73 seconds with embeddings disabled.
+
+The [recheck command](runbook.md#recheck-selected-publisher-closures) confirmed all 48 distinct expired search destinations plus 98940 and 98742 from the city sample. The dry run made no updates. The apply run fetched the pages again and marked all 50. A checksum over every field except the two expiry fields was unchanged. The first live replay then yielded 48 further explicit closures. The second batch marked those 48. Both BrighterMonday IDs, 5403 and 5495, redirected twice to `/jobs` and were left unchanged. All 98 postings retained their active flags and evidence, with zero still eligible for guest search.
+
+Both HTTPS replays below used the deployed service from the VPS with a five-result limit. Every request returned 200. Times in seconds are individual observations. Server load and the eligible catalogue varied. The earlier 93.12 and 73.84 seconds were server measurements after client timeout. The follow-up results do not establish p95 latency.
+
+| Query | After 50 (s) | IDs in order | After 98 (s) | IDs in order |
+| --- | ---: | --- | ---: | --- |
+| economics degree, Excel, Nairobi | 2.18 | 89560, 89068, 87939, 86337, 85793 | 2.95 | 85770, 84028, 82718, 82386, 81374 |
+| statistics graduate, SQL, Kisumu | 1.23 | 5403, 79192, 78133, 72777, 71804 | 1.35 | 5403, 71412, 70550, 69691, 69134 |
+| degree in finance, CPA, Mombasa | 1.12 | 13792, 6499, 6095, 90835, 68270 | 1.25 | 66593, 25344, 18607, 16606, 99417 |
+| computer science degree, Python, Nakuru | 1.02 | 85679, 84085, 82987, 78543, 77079 | 1.24 | 76969, 72305, 71412, 69691, 66250 |
+| public health degree, DHIS2, Eldoret | 1.17 | 96441, 95364, 93511, 90905, 90459 | 1.07 | 90348, 88675, 88655, 88498, 85895 |
+| marketing graduate, SEO, Nairobi | 1.51 | 68607, 66792, 59626, 56467, 56230 | 1.27 | 55257, 54640, 51078, 38562, 35438 |
+| education degree, Moodle, Thika | 1.56 | 98595, 98047, 98007, 96728, 96620 | 1.00 | 96618, 96017, 95997, 95544, 94518 |
+| psychology graduate, HRIS, Machakos | 1.48 | 58438, 31063, 11585, 5495, 97337 | 1.65 | 5495, 95460, 92483, 92409, 91279 |
+| auditor, Excel, Mombasa | 15.17 | 66203, 65559, 63678, 61547, 61438 | 26.48 | 57556, 55081, 52923, 47570, 44153 |
+| data analyst, SQL, Nairobi | 10.32 | 97324, 96897, 96014, 95105, 94602 | 12.14 | 94591, 94318, 94246, 93862, 93429 |
+
+The second replay contained none of the 98 excluded IDs. The remaining two directory redirects need a separate destination-quality rule. Check links without submitting applications and preserve the historical text. The original relevance assessment does not transfer to the replacement IDs.
+
+### Third batch and final replay
+
+Of 48 distinct IDs after batch two, 45 carried explicit MyJobMag expiry notices in both the dry run and the fresh apply check. The two directory links and TUM posting 99417 remained unchanged. TUM returned HTTP 200 without a verified deadline in this check. Across the three batches 143 records retained active flags, publisher evidence and observation times. Zero were eligible for guest search.
+
+All ten final HTTPS requests returned 200. None of the 143 records appeared in the 50 slots. These checks establish exclusion only. The remaining destinations still require verification, including replacement listings and the two directory redirects. Run targeted publisher checks in bounded batches and respect rate limits. Do not infer that the remaining catalogue is open from the absence of closure evidence.
+
+| Query | Seconds | Final IDs in order |
+| --- | ---: | --- |
+| economics degree, Excel, Nairobi | 2.16 | 81279, 80810, 79975, 79476, 79413 |
+| statistics graduate, SQL, Kisumu | 1.20 | 5403, 65575, 65060, 65002, 64654 |
+| degree in finance, CPA, Mombasa | 1.07 | 99417, 99284, 99110, 99043, 98647 |
+| computer science degree, Python, Nakuru | 0.94 | 65060, 64654, 63080, 62496, 62356 |
+| public health degree, DHIS2, Eldoret | 1.14 | 85867, 85726, 85562, 84504, 83574 |
+| marketing graduate, SEO, Nairobi | 1.13 | 31840, 31408, 29560, 29094, 20125 |
+| education degree, Moodle, Thika | 1.33 | 93263, 92867, 92064, 91018, 90025 |
+| psychology graduate, HRIS, Machakos | 1.35 | 5495, 91018, 85867, 85726, 85562 |
+| auditor, Excel, Mombasa | 17.57 | 39901, 38116, 37997, 35743, 34210 |
+| data analyst, SQL, Nairobi | 20.84 | 93078, 92957, 92820, 92815, 92350 |

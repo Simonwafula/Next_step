@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## OPS-32 search verification
+
+2 January 2027 · Deployed `6f7e1ad` from `feat/M-06-guest-search-expiry`. Backed up PostgreSQL outside the web root and validated the archive listing and full decompression. Applied `e4f5a6b7c8d9` concurrently. The 163 MB index was valid and used in facet and page plans. Scratch PostgreSQL upgrade, rollback and re-upgrade passed. Ruff lint and format, 42 focused tests and all 1,179 SQLite tests passed in patterns mode with transformers disabled. Runtime requirements passed 50/50. After restart health and semantic search returned 200 and anonymous account access returned 401.
+
+[Live replay and evidence](docs/guest-search.md#indexed-replay-and-closure-checks) covers three MyJobMag batches of 50, 48 and 45. All 143 closures have publisher evidence and remain active for research. None appeared in the final ten searches. The final keyword requests took 17.57 and 20.84 seconds. M-06 remains open for repeated index rechecks and concurrency profiling. AUD-15 remains open for further publisher verification, directory redirects 5403 and 5495, and the independent staging journey. No new scheduled jobs.
+
 ## OPS-31 release verification
 
 2 January 2027 · Pushed `feat/PLAN-2.3-search-and-reporting` and main to `dbc3ba8`, fast-forwarded the live site from `f156108` and restarted the backend. All 50 runtime requirements passed. Alembic heads from the root failed with “Path doesn't exist” because the configuration resolves relative to the working directory. Running in backend confirmed head and database at `e3f4a5b6c7d8`. No migration. Existing local edits preserved.
