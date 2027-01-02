@@ -1,5 +1,14 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## DES-27 · 2027-01-02 · Dashboard visual alignment
+
+Branch `feat/DES-27-dashboard-alignment` off `main` (`32b8bc2`); not merged or deployed. Live docroot is `frontend/`, so merge requires owner approval.
+
+Aligned `frontend/dashboard.html`, `frontend/admin.html` and `frontend/management.html` on the green/paper workspace visual language in new shared `frontend/styles/workspace.css`, loaded after each page's stylesheet. Preserved every existing ID, route, tab order, permission, API call, copy string and test-asserted markup. Admin and management headers use the shared brand mark and Georgia/system typography; admin external Google Fonts links were removed. Public pages remain on their existing stylesheets.
+
+Fixed three seeker rendering defects in `frontend/js/dashboard-ui.js`: `betaProgressPanel` toggles `hidden` so the panel can become visible; momentum bars use `.momentum-track`/`.momentum-fill` with day and value labels plus a load-error message; the activity feed uses class-based markers without inline styles or emoji icons.
+
+Checks: `node --check` on changed scripts passed; frontend Node harnesses (`frontend_audit_ui.cjs`, `seeker_flows.cjs`, `payment_callback.cjs`) passed; targeted UI suites `87 passed`; Ruff check passed and Ruff format reported 360 files already formatted. Chromium mocked-API checks at 1440, 834 and 390 passed for all three dashboards and public pages with no horizontal overflow, console errors, failed requests or external font requests; management kept `aria-current="location"` and section routing; hidden beta panel and failed-data empty states verified. Full backend suite passed `1150` tests (isolated SQLite, patterns mode).
 ## EXTRACT-04 and EXTRACT-05 · 2027-01-02 · Skill context corrections
 
 The initial focused check reproduced false teaching, machine learning and cybersecurity labels and a missing duty. The [eight-page replay](docs/vacancy-extraction-review.md#skill-context-corrections-on-2-january-2027) now accepts leadership and flags all ten historical differences. Both passes preserved 34 seeded links. Review those ten individually before reconciliation. Eight bullet warnings and public-service coverage remain open.

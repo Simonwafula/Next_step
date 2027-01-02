@@ -1,0 +1,23 @@
+{
+  "id": "DES-27",
+  "title": "Align seeker, admin and management dashboards on the shared workspace style",
+  "branch": "feat/DES-27-dashboard-alignment",
+  "status": "done_on_branch",
+  "register": "PLAN.md",
+  "evidence": [
+    "frontend/styles/workspace.css",
+    "changemap.md",
+    "handoff.md"
+  ],
+  "checks": [
+    "Ruff check and format clean",
+    "Node syntax and UI harnesses passed",
+    "Targeted UI suites: 87 passed",
+    "Chromium mocked-API checks at 1440, 834, 390: no overflow, console errors or request failures",
+    "Full backend suite: 1150 passed (isolated SQLite, patterns mode)"
+  ],
+  "remaining": [
+    "Push branch to origin",
+    "Owner approval to merge and deploy"
+  ]
+}

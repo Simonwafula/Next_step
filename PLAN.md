@@ -1,6 +1,6 @@
 # Next Step master task register
 
-Updated 2 January 2027 · [OPS-27 handoff](handoff.md#ops-27--2026-12-27) · Last recorded deployment `a3b4345` · Schema `d0e1f2a3b4c5`
+Updated 2 January 2027 · [DES-27 handoff](handoff.md#des-27--2027-01-02) · Last recorded deployment `a3b4345` · Schema `d0e1f2a3b4c5`
 
 **AUD-01 is closed.** The flagged CSV was withdrawn with owner approval. The profile changes are integrated and the earlier edits were backed up. Before rollout, review the [schema changes](#draft-migration-dependencies) and run the payment and browser checks in staging. Keep historical vacancies for training and market trends. The [guest check](docs/guest-search.md#catalogue-review-on-31-december-2026) found no confirmed open vacancy in 50 slots. Check fresh results after rollout.
 
@@ -125,6 +125,7 @@ These are the milestones reconciled in this review. The [change log](changemap.m
 
 | IDs | Verified outcome | Evidence and remaining boundary |
 | --- | --- | --- |
+| DES-27 | Unified the seeker, admin and management dashboards on the shared green/paper workspace style without changing routes, IDs, permissions, data or copy. Restored the hidden beta progress panel and repaired the momentum chart and activity feed. | [Shared dashboard styles](frontend/styles/workspace.css). Chromium checks at 1440, 834 and 390 passed with no console, network or overflow errors; public pages remain on their existing styles. Deployment pending owner approval. |
 | EXTRACT-01 | Verified eight additional HTML pages across all five ingestion paths through storage, API and Chromium. | [Publisher review](docs/vacancy-extraction-review.md#publisher-review-on-31-december-2026) at `5f484e4`. Historical reconciliation stays in EXTRACT-03. |
 | PLAN-4.1 | Explicit email consent, withdrawal, manual approval, seeker erasure, financial retention and offline restore verified with synthetic accounts. | [Operator workflow](docs/runbook.md#manual-account-review) and [tests](backend/tests/test_account_erasure.py) at `5f484e4`. No live requests processed. |
 | AUD-01 | Withdrew the flagged CSV from public hosting and the release tree. Private copy verified. | 31 December 2026. HTTPS 404 on the withdrawn path and 200 on public controls. [Evidence](changemap.md#aud-01--2026-12-31--public-download-withdrawal). Git history retained. |

@@ -1,5 +1,12 @@
 # Handoff
 
+## DES-27 · 2027-01-02
+
+Aligned `frontend/dashboard.html`, `frontend/admin.html` and `frontend/management.html` on the shared green/paper workspace visual language through new `frontend/styles/workspace.css`, loaded after each page's existing stylesheet. All existing IDs, routes, tab order, permission behavior, API calls, copy and test-asserted markup are preserved. Admin and management headers use the shared mark and Georgia/system typography. Public pages using `main.css` or `seeker.css` remain unchanged.
+
+Fixed the seeker beta progress panel (`hidden` now toggled rather than inline display), the momentum chart (track-based bars with labels and fallback message) and activity feed markers (class-based, no inline styles or emoji). Removed admin's external Google Fonts request.
+
+Checks: `node --check` on changed scripts; frontend Node harnesses passed; targeted UI suites 87 passed; Ruff check and format clean; Chromium mocked-API checks at 1440, 834 and 390 passed for all three dashboards with no overflow, console errors or request failures. Full backend suite passed `1150` tests with isolated SQLite. Branch `feat/DES-27-dashboard-alignment` is not merged or deployed; owner approval is required before merge because live docroot is `frontend/`.
 ## EXTRACT-04 and EXTRACT-05 · 2027-01-02 · Skill context corrections
 
 The initial focused check reproduced false teaching, machine learning and cybersecurity labels and a missing duty. The [eight-page replay](docs/vacancy-extraction-review.md#skill-context-corrections-on-2-january-2027) now accepts leadership and flags all ten historical differences. Both passes preserved 34 seeded links. Review those ten individually before reconciliation. Eight bullet warnings and public-service coverage remain open.

@@ -250,11 +250,11 @@ const loadBetaProgress = async (token, email) => {
         const betaUser = await requestJson(`${apiBase}/beta/me`);
 
         if (!betaUser) {
-            betaPanel.style.display = 'none';
+            betaPanel.hidden = true;
             return;
         }
 
-        betaPanel.style.display = 'block';
+        betaPanel.hidden = false;
 
         const signupDate = new Date(betaUser.signed_up_at);
         const endDate = new Date(signupDate);
@@ -276,7 +276,7 @@ const loadBetaProgress = async (token, email) => {
 
     } catch (error) {
         console.log('Not a beta user:', error);
-        betaPanel.style.display = 'none';
+        betaPanel.hidden = true;
     }
 };
 
@@ -329,13 +329,11 @@ const loadActivityFeed = async (token) => {
         const html = activities.map(item => {
             const timeAgo = item.time ? _relativeTime(item.time) : '';
             return `
-                <div class="data-row">
-                    <div style="display: flex; align-items: center; gap: 12px;">
-                        <div style="font-size: 20px;">${item.icon || '📌'}</div>
-                        <div>
-                            <strong>${escapeHtml(item.text)}</strong>
-                            <span style="font-size: 12px; color: #718096;">${escapeHtml(timeAgo)}</span>
-                        </div>
+                <div class="data-row activity-row">
+                    <span class="activity-marker" aria-hidden="true"></span>
+                    <div class="activity-content">
+                        <strong>${escapeHtml(item.text)}</strong>
+                        <span class="activity-time">${escapeHtml(timeAgo)}</span>
                     </div>
                 </div>
             `;
@@ -362,30 +360,33 @@ const renderMomentumChart = async (token) => {
     const chartContainer = document.getElementById('momentumChart');
     if (!chartContainer) return;
 
-    let data = [0, 0, 0, 0, 0, 0, 0];
+    let days = [0, 0, 0, 0, 0, 0, 0].map(count => ({ count, date: '' }));
     try {
         const resp = await requestJson(`${apiBase}/users/momentum`, {
             headers: { Authorization: `Bearer ${token}` },
         });
-        data = (resp.days || []).map(d => d.count);
-    } catch { /* fall through to zero bars */ }
+        days = (resp.days || []).map(d => ({ count: Number(d.count) || 0, date: d.date || '' }));
+    } catch {
+        chartContainer.innerHTML = '<p class="panel-note">Could not load momentum.</p>';
+        return;
+    }
 
-    const maxValue = Math.max(...data, 1);
+    const maxValue = Math.max(...days.map(d => d.count), 1);
 
-    const bars = data.map((value) => {
-        const height = (value / maxValue) * 100;
-        const color = height > 70 ? '#48bb78' : height > 40 ? '#ed8936' : '#cbd5e0';
+    const bars = days.map((day) => {
+        const height = (day.count / maxValue) * 100;
+        const level = height > 70 ? 'is-high' : height > 40 ? 'is-mid' : '';
+        const dayLabel = day.date
+            ? new Date(`${day.date}T00:00:00`).toLocaleDateString(undefined, { weekday: 'short' })
+            : '';
 
         return `
-            <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;">
-                <div style="
-                    width: 100%;
-                    height: ${height}%;
-                    background: ${color};
-                    border-radius: 4px 4px 0 0;
-                    transition: all 0.3s;
-                    min-height: 8px;
-                " title="${value} activities"></div>
+            <div class="momentum-bar ${level}" title="${day.count} activities">
+                <span class="momentum-value">${day.count}</span>
+                <div class="momentum-track" aria-hidden="true">
+                    <span class="momentum-fill" style="--bar-height: ${height.toFixed(1)}%"></span>
+                </div>
+                <span class="momentum-day">${escapeHtml(dayLabel)}</span>
             </div>
         `;
     }).join('');
