@@ -1,0 +1,1883 @@
+/* Shared visual system for the seeker, admin and management dashboards.
+   Loaded after each page's own stylesheet; scoped to body.workspace. */
+body.workspace [hidden] {
+    display: none !important;
+}
+
+body.workspace {
+    --paper: #f5f7f4;
+    --tile: #ffffff;
+    --line: #dfe6e0;
+    --ink: #152f29;
+    --dim: #59706a;
+    --green: #006349;
+    --mint: #e5f4eb;
+    --gold: #975616;
+    --warm: #fff3dd;
+    --blue: #3c5e9c;
+    --sky: #3c5e9c;
+    --pine: #073d33;
+    --sand: #eef4f0;
+    --muted: var(--dim);
+    --teal: var(--green);
+    --outline: var(--line);
+    --glass: var(--tile);
+    --surface: var(--paper);
+    --border: var(--line);
+    --text: var(--ink);
+    --heading: Georgia, "Times New Roman", serif;
+    --shadow: 0 6px 20px rgba(7, 61, 51, 0.07);
+    color: var(--ink);
+    background: var(--paper);
+    font: 14px/1.5 "Lato", "Segoe UI", Arial, sans-serif;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    min-height: 100vh;
+}
+
+body.workspace *,
+body.workspace *::before,
+body.workspace *::after {
+    box-sizing: border-box;
+}
+
+body.workspace :is(h1, h2, h3, h4, p, figure, blockquote) {
+    margin-top: 0;
+}
+
+body.workspace :is(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+}
+
+body.workspace a {
+    color: var(--green);
+    text-underline-offset: 0.18em;
+}
+
+body.workspace h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.9rem, 3.4vw, 2.65rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+}
+
+body.workspace h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+
+body.workspace h3 {
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+}
+
+body.workspace .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 8px;
+    font: 700 10px/1.3 "Segoe UI", Arial, sans-serif;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--green);
+}
+
+body.workspace .eyebrow::before {
+    content: "";
+    width: 20px;
+    height: 2px;
+    flex: none;
+    background: currentColor;
+}
+
+body.workspace :focus-visible {
+    outline: 3px solid #2f6fd6;
+    outline-offset: 3px;
+}
+
+/* Shared buttons and pills */
+body.workspace :is(.ghost-btn, .solid-btn) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 9px;
+    border: 1px solid var(--line);
+    box-shadow: none;
+    font-family: inherit;
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+}
+
+body.workspace .ghost-btn {
+    background: var(--tile);
+    color: var(--ink);
+}
+
+body.workspace .ghost-btn:hover:not(:disabled) {
+    background: var(--mint);
+    border-color: #9fc7b3;
+    color: var(--green);
+}
+
+body.workspace .solid-btn {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+body.workspace .solid-btn:hover:not(:disabled) {
+    background: #004b37;
+    border-color: #004b37;
+    color: #fff;
+}
+
+body.workspace .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+body.workspace .chip small {
+    color: var(--dim);
+    font-weight: 500;
+}
+
+body.workspace .chip:hover {
+    background: var(--mint);
+    border-color: #9fc7b3;
+    color: var(--green);
+}
+
+/* Dashboard headers for the admin console and management workspace */
+body.admin-console .site-header,
+body.management > header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--tile);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: none;
+}
+
+body.admin-console .site-header .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding: 0;
+}
+
+body.management > header {
+    min-height: 64px;
+    padding: 8px 5%;
+    gap: 16px;
+}
+
+body.workspace :is(.brand, .brand-logo) {
+    display: inline-flex;
+    align-items: center;
+}
+
+body.workspace .brand {
+    gap: 9px;
+    flex: none;
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    text-decoration: none;
+}
+
+body.workspace .brand img,
+body.workspace .brand-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+body.workspace .brand-name {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+body.workspace .brand-tag {
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.72rem;
+}
+
+body.management > header .brand > span {
+    padding-left: 10px;
+    border-left: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+body.admin-console .nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2.2vw, 26px);
+    font-size: 0.86rem;
+    font-weight: 500;
+}
+
+body.admin-console .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    color: var(--dim);
+    text-decoration: none;
+}
+
+body.admin-console .nav-links a:hover,
+body.admin-console .nav-links a[aria-current] {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+body.workspace .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+body.admin-console .header-actions > .ghost-btn {
+    border-color: transparent;
+}
+
+body.workspace .user-chip {
+    max-width: 180px;
+    padding: 5px 11px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* Page hero */
+body.workspace .dashboard-hero {
+    padding: 24px 0 22px;
+    background: var(--tile);
+    border-bottom: 1px solid var(--line);
+}
+
+body.workspace .dashboard-hero h1 {
+    margin-bottom: 6px;
+}
+
+body.workspace .dashboard-hero .hero-subtitle {
+    max-width: 68ch;
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.9rem;
+}
+
+body.workspace .dashboard {
+    padding: 20px 0 48px;
+}
+
+/* Section headings */
+body.workspace .section-heading {
+    display: block;
+    margin: 0 0 4px;
+    padding: 0;
+    border: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.35rem, 2.2vw, 1.7rem);
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+
+body.workspace .section-subtitle {
+    margin: 0 0 16px;
+    color: var(--dim);
+    font-size: 0.88rem;
+}
+
+/* Seeker dashboard tabs */
+body.workspace .dashboard-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 18px;
+    padding-bottom: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--line);
+}
+
+body.workspace .dashboard-tab {
+    gap: 7px;
+    padding: 10px 14px;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 9px 9px 0 0;
+    background: transparent;
+    color: var(--dim);
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+body.workspace .dashboard-tab .icon {
+    width: 17px;
+    height: 17px;
+}
+
+body.workspace .dashboard-tab:hover {
+    background: var(--paper);
+    color: var(--ink);
+}
+
+body.workspace .dashboard-tab.active {
+    background: var(--mint);
+    border-bottom-color: var(--green);
+    color: var(--green);
+}
+
+/* Panels, KPI tiles and grids */
+body.workspace :is(.panel, .kpi-card) {
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-radius: var(--radius, 14px);
+    box-shadow: none;
+}
+
+body.workspace .panel {
+    padding: 16px 18px;
+}
+
+body.workspace .panel > h3 {
+    margin-bottom: 6px;
+}
+
+body.workspace .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin-bottom: 10px;
+    padding-bottom: 9px;
+    border-bottom: 1px solid var(--line);
+}
+
+body.workspace .panel-header h3 {
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+body.workspace .panel-note {
+    color: var(--dim);
+    font-size: 0.78rem;
+    line-height: 1.45;
+}
+
+body.workspace .panel-body {
+    display: grid;
+    gap: 12px;
+}
+
+body.workspace .panel-label {
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.78rem;
+}
+
+body.workspace .panel-value {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+body.workspace .kpi-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+body.workspace .kpi-card {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+    margin: 0;
+    padding: 14px 16px;
+}
+
+body.workspace .kpi-label {
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+body.workspace .kpi-value {
+    margin: 0;
+    color: var(--ink);
+    font-size: 1.65rem;
+    font-weight: 700;
+    line-height: 1.15;
+}
+
+body.workspace .kpi-note {
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.78rem;
+}
+
+body.workspace .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+    align-items: start;
+}
+
+body.workspace .dashboard-grid.three {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+}
+
+/* Lists, rows and badges */
+body.workspace .data-list {
+    display: grid;
+    gap: 0;
+}
+
+body.workspace .data-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0;
+    padding: 10px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+}
+
+body.workspace .data-row:first-child {
+    padding-top: 2px;
+}
+
+body.workspace .data-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+body.workspace .data-row > div {
+    min-width: 0;
+}
+
+body.workspace .data-row strong {
+    display: block;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+body.workspace .data-row span {
+    display: block;
+    margin-top: 2px;
+    color: var(--dim);
+    font-size: 0.77rem;
+    line-height: 1.45;
+}
+
+body.workspace .data-row .badge {
+    display: inline-flex;
+    margin-top: 0;
+    flex: none;
+}
+
+body.workspace .result-link {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    min-height: 28px;
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--tile);
+    color: var(--green);
+    font-size: 0.74rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.workspace .result-link:hover {
+    background: var(--mint);
+    border-color: #9fc7b3;
+}
+
+body.workspace .panel-placeholder {
+    margin: 0;
+    padding: 10px 0;
+    color: var(--dim);
+    font-size: 0.82rem;
+}
+
+body.workspace .metric-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.82rem;
+}
+
+body.workspace .metric-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+body.workspace .metric-row span {
+    color: var(--dim);
+}
+
+body.workspace .metric-row strong {
+    color: var(--ink);
+    font-weight: 700;
+}
+
+body.workspace .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+body.workspace .kpi-mini-grid {
+    gap: 8px;
+}
+
+body.workspace .kpi-mini {
+    padding: 10px 6px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+body.workspace .kpi-mini-value {
+    color: var(--ink);
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+body.workspace .kpi-mini-label {
+    color: var(--dim);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+}
+
+/* ── Seeker workspace details ── */
+body.workspace .beta-progress-panel {
+    margin-bottom: 16px;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 14px;
+    background: var(--pine);
+    color: #fff;
+    box-shadow: none;
+}
+
+body.workspace .beta-hero {
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+}
+
+body.workspace .beta-hero-title {
+    margin: 0 0 2px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+body.workspace .beta-hero-sub {
+    margin: 0;
+    color: #cfe4db;
+    font-size: 0.78rem;
+    opacity: 1;
+}
+
+body.workspace .beta-hero-countdown {
+    text-align: right;
+}
+
+body.workspace .beta-days {
+    color: #c0ef9e;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+body.workspace .beta-days-label {
+    color: #cfe4db;
+    font-size: 0.72rem;
+    opacity: 1;
+}
+
+body.workspace .beta-kpis {
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.06);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.workspace .beta-kpis .kpi-mini {
+    padding: 4px 0;
+    background: transparent;
+    border: 0;
+}
+
+body.workspace .beta-kpis .kpi-mini-value {
+    color: #fff;
+    font-size: 1.05rem;
+}
+
+body.workspace .beta-kpis .kpi-mini-label {
+    color: #b9d2c7;
+    font-size: 0.64rem;
+}
+
+body.workspace .beta-reward {
+    margin: 0;
+    padding: 9px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cfe4db;
+    font-size: 0.76rem;
+    opacity: 1;
+}
+
+body.workspace .quick-actions-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 16px;
+}
+
+body.workspace .quick-action-card {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--tile);
+    color: var(--green);
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-align: left;
+}
+
+body.workspace .quick-action-card:hover {
+    background: var(--mint);
+    border-color: #9fc7b3;
+    box-shadow: none;
+}
+
+body.workspace .quick-action-card .icon {
+    width: 17px;
+    height: 17px;
+}
+
+body.workspace .quick-action-title {
+    margin: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: 700;
+}
+
+body.workspace .quick-action-desc {
+    display: none;
+}
+
+body.workspace .momentum-panel {
+    margin-bottom: 0;
+}
+
+body.workspace .momentum-body {
+    padding: 4px 0 0;
+}
+
+body.workspace .momentum-chart {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 140px;
+}
+
+body.workspace .momentum-bar {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 4px;
+    min-width: 0;
+}
+
+body.workspace .momentum-value {
+    color: var(--dim);
+    font-size: 0.66rem;
+    line-height: 1;
+}
+
+body.workspace .momentum-track {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 100%;
+    height: 98px;
+    padding: 2px;
+    border-radius: 6px;
+    background: var(--paper);
+}
+
+body.workspace .momentum-fill {
+    display: block;
+    width: 100%;
+    max-width: 30px;
+    height: var(--bar-height, 0%);
+    min-height: 3px;
+    border-radius: 5px 5px 2px 2px;
+    background: #c9d9d1;
+    transition: height 0.25s ease;
+}
+
+body.workspace .momentum-day {
+    color: var(--dim);
+    font-size: 0.64rem;
+    line-height: 1;
+}
+
+body.workspace .activity-time {
+    color: var(--dim);
+    font-size: 0.72rem;
+}
+
+body.workspace .momentum-bar.is-high .momentum-fill {
+    background: var(--green);
+}
+
+body.workspace .momentum-bar.is-mid .momentum-fill {
+    background: #5c9b82;
+}
+
+body.workspace .momentum-axis {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 0.7rem;
+}
+
+body.workspace .data-row .activity-marker {
+    display: block;
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 5px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 0 3px var(--mint);
+}
+
+body.workspace .activity-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: 10px;
+}
+
+body.workspace .activity-content {
+    min-width: 0;
+}
+
+body.workspace .match-distribution {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 10px;
+}
+
+body.workspace .match-category {
+    padding: 12px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+body.workspace .match-category-header {
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+body.workspace .match-badge {
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+body.workspace .match-badge.strong {
+    background: var(--mint);
+    color: var(--green);
+}
+
+body.workspace .match-badge.close {
+    background: #eaf0fe;
+    color: var(--blue);
+}
+
+body.workspace .match-badge.pivot {
+    background: var(--warm);
+    color: var(--gold);
+}
+
+body.workspace .match-count {
+    color: var(--ink);
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+body.workspace .match-category-desc {
+    margin: 0;
+    color: var(--dim);
+    font-size: 0.76rem;
+}
+
+body.workspace .checklist-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 9px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+body.workspace .checklist-row:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+body.workspace .checklist-row:hover {
+    background: var(--paper);
+    color: var(--green);
+}
+
+body.workspace .checklist-row strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+body.workspace .kanban-board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr));
+    gap: 8px;
+    min-height: 0;
+}
+
+body.workspace .kanban-column {
+    padding: 10px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+body.workspace .kanban-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 0 8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+body.workspace .kanban-count {
+    min-width: 20px;
+    height: auto;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--green);
+    font-size: 0.68rem;
+    line-height: 1.4;
+}
+
+body.workspace .kanban-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-height: 60px;
+}
+
+body.workspace .kanban-card {
+    padding: 9px;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    cursor: grab;
+}
+
+body.workspace .kanban-card:hover {
+    transform: none;
+    border-color: #a9c9b9;
+    box-shadow: 0 2px 8px rgba(7, 61, 51, 0.07);
+}
+
+body.workspace .kanban-empty {
+    margin: 0;
+    padding: 8px 0;
+    color: var(--dim);
+    font-size: 0.74rem;
+    text-align: left;
+}
+
+body.workspace .kanban-card-title {
+    color: var(--ink);
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+body.workspace .kanban-card-company {
+    margin: 0 0 2px;
+    color: var(--dim);
+    font-size: 0.74rem;
+}
+
+body.workspace .kanban-card-meta {
+    margin: 0 0 5px;
+    color: var(--dim);
+    font-size: 0.68rem;
+}
+
+body.workspace .kanban-card-notes {
+    margin: 5px 0 0;
+    padding: 6px 7px;
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.72rem;
+    line-height: 1.4;
+}
+
+body.workspace .kanban-card select {
+    min-height: 32px;
+    margin: 6px 0 4px;
+    padding: 4px 7px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--tile);
+    font-size: 0.74rem;
+}
+
+body.workspace .kanban-card .link-btn {
+    display: inline-flex;
+    margin-top: 2px;
+    color: var(--green);
+    font-size: 0.74rem;
+    font-weight: 600;
+}
+
+body.workspace .deadline-indicator {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--dim);
+    font-size: 0.64rem;
+    font-weight: 700;
+}
+
+/* Forms, profile and CV */
+body.workspace .auth-form {
+    gap: 12px;
+}
+
+body.workspace .form-field {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+}
+
+body.workspace :is(.field-label, .form-label) {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+body.workspace .auth-form :is(input, select),
+body.admin-console .mapping-form input,
+body.admin-console .operations-controls :is(input, select),
+body.admin-console .summary-controls select {
+    width: 100%;
+    min-width: 0;
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #b7c9c0;
+    border-radius: 8px;
+    background: var(--tile);
+    color: var(--ink);
+    font-size: 0.84rem;
+}
+
+body.workspace .auth-form :is(input, select):focus {
+    border-color: var(--green);
+    outline: 2px solid rgba(0, 99, 73, 0.18);
+    outline-offset: 1px;
+}
+
+body.workspace #profileEditForm,
+body.workspace #cvPreviewForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 18px;
+    align-items: start;
+}
+
+body.workspace #profileSaveBtn {
+    grid-column: 1 / -1;
+    justify-self: start;
+}
+
+body.workspace fieldset.form-field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+body.workspace fieldset.form-field legend {
+    padding: 0;
+}
+
+body.workspace .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+body.workspace .form-actions :is(input, select) {
+    flex: 1 1 110px;
+    min-width: 0;
+}
+
+body.workspace #profileSalaryCurrency {
+    max-width: 110px;
+}
+
+body.workspace .suggestion-group {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+body.workspace .suggestion-group .field-label {
+    margin-bottom: 6px;
+}
+
+body.workspace .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+body.workspace .suggestion-group .data-list {
+    gap: 0;
+}
+
+body.workspace #accountPrivacy {
+    margin-bottom: 16px;
+}
+
+body.workspace #accountPrivacy .panel-note {
+    margin: 0 0 10px;
+}
+
+body.workspace #cvImportPanel .panel-body > .panel-note {
+    margin: 0;
+}
+
+body.workspace #cvPreviewPanel {
+    display: grid;
+    gap: 12px;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+}
+
+body.workspace #cvPreviewPanel h4 {
+    margin: 0;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 700;
+}
+
+body.workspace #cvEvidenceList .data-row {
+    align-items: flex-start;
+    gap: 8px;
+}
+
+body.workspace #cvEvidenceList input[type="checkbox"] {
+    margin-top: 3px;
+    accent-color: var(--green);
+}
+
+body.workspace .notification-row {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 8px;
+    border: 1px solid transparent;
+    border-bottom-color: var(--line);
+    border-radius: 8px;
+}
+
+body.workspace .notification-row.is-unread {
+    background: #f2faf5;
+    border-color: #cfe4d8;
+}
+
+body.workspace .notification-row .notification-message {
+    white-space: pre-line;
+}
+
+body.workspace .notification-row .notification-meta {
+    color: var(--dim);
+    font-size: 0.72rem;
+}
+
+body.workspace .notification-row .notification-unread {
+    color: var(--green);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+body.workspace .notification-row .btn-sm {
+    flex: none;
+    min-height: 30px;
+    padding: 0 9px;
+    font-size: 0.72rem;
+}
+
+body.workspace .notification-actions {
+    gap: 8px;
+}
+
+body.workspace .job-card {
+    margin: 0;
+    padding: 12px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.workspace .job-card:first-child {
+    padding-top: 2px;
+    border-top: 0;
+}
+
+body.workspace .job-title {
+    margin: 0 0 2px;
+    color: var(--ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+body.workspace .job-company {
+    color: var(--dim);
+    font-size: 0.78rem;
+}
+
+body.workspace .score-chip {
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+body.workspace .job-badges {
+    gap: 5px;
+    margin: 6px 0;
+}
+
+body.workspace .job-badge {
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+body.workspace .badge-success,
+body.workspace .badge-verified {
+    background: var(--mint);
+    color: var(--green);
+}
+
+body.workspace .badge-info,
+body.workspace .badge-new {
+    background: #eaf0fe;
+    color: var(--blue);
+}
+
+body.workspace .badge-warning,
+body.workspace .badge-stretch {
+    background: var(--warm);
+    color: var(--gold);
+}
+
+body.workspace .badge-remote {
+    background: #e8f1ec;
+    color: #2e6754;
+}
+
+body.workspace .badge-default {
+    background: var(--paper);
+    color: var(--dim);
+}
+
+body.workspace .job-card-actions {
+    gap: 8px;
+    margin-top: 10px;
+}
+
+body.workspace .job-card-actions .btn-sm {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 0.78rem;
+}
+
+/* ── Admin console details ── */
+body.admin-console .ambient {
+    display: none;
+}
+
+body.admin-console .admin-actions {
+    gap: 8px;
+    margin-top: 14px;
+}
+
+body.admin-console .action-progress {
+    max-width: 360px;
+    margin-top: 12px;
+}
+
+body.admin-console .action-progress-track {
+    height: 6px;
+    border-radius: 999px;
+    background: var(--line);
+}
+
+body.admin-console .action-progress-bar {
+    border-radius: 999px;
+    background: var(--green);
+}
+
+body.admin-console .action-progress-label,
+body.admin-console .admin-progress {
+    color: var(--dim);
+    font-size: 0.78rem;
+}
+
+body.admin-console .admin-section-nav {
+    gap: 6px;
+    margin-top: 16px;
+}
+
+body.admin-console .admin-section-nav a {
+    padding: 5px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--tile);
+    color: var(--dim);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+body.admin-console .admin-section-nav a:hover {
+    border-color: #9fc7b3;
+    background: var(--mint);
+    color: var(--green);
+}
+
+body.admin-console .admin-section-nav a.active {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+}
+
+body.admin-console .dashboard-grid {
+    align-items: stretch;
+}
+
+body.workspace .admin-section {
+    margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 84px;
+}
+
+body.workspace .admin-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+body.workspace .admin-section > .section-heading {
+    margin-bottom: 12px;
+}
+
+body.admin-console .coverage-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+body.admin-console .coverage-row > div:first-child {
+    display: grid;
+    flex: 1 1 120px;
+    gap: 2px;
+    min-width: 0;
+}
+
+body.admin-console .coverage-meter {
+    flex: 1 1 100px;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--line);
+}
+
+body.admin-console .coverage-meter span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--green);
+}
+
+body.admin-console .summary-controls {
+    gap: 6px;
+    color: var(--dim);
+    font-size: 0.76rem;
+}
+
+body.admin-console .summary-controls select {
+    width: auto;
+}
+
+body.admin-console .table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+body.admin-console .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8rem;
+}
+
+body.admin-console .summary-table th {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--dim);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+body.admin-console .summary-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink);
+    text-align: left;
+    vertical-align: top;
+}
+
+body.admin-console .summary-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+body.admin-console .summary-table th:last-child,
+body.admin-console .summary-table td:last-child {
+    text-align: right;
+}
+
+body.admin-console .summary-table .summary-value {
+    font-weight: 600;
+}
+
+body.admin-console .summary-table .summary-action {
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--tile);
+    color: var(--green);
+    font-size: 0.72rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body.admin-console .summary-table .summary-action:hover {
+    border-color: #9fc7b3;
+    background: var(--mint);
+}
+
+body.admin-console .mapping-form {
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+body.admin-console .mapping-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 10px;
+}
+
+body.admin-console .mapping-form label {
+    display: grid;
+    gap: 4px;
+    color: var(--dim);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+body.admin-console .mapping-form input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    min-height: 0;
+    accent-color: var(--green);
+}
+
+body.admin-console .operations-panel {
+    display: grid;
+    gap: 12px;
+}
+
+body.admin-console .operations-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.7fr)) auto;
+    gap: 8px;
+    align-items: end;
+}
+
+body.admin-console .operations-controls label {
+    display: grid;
+    gap: 4px;
+    color: var(--dim);
+    font-size: 0.76rem;
+    font-weight: 600;
+}
+
+body.admin-console .operations-controls .solid-btn {
+    min-height: 38px;
+}
+
+body.admin-console .ops-kpi-grid {
+    gap: 8px;
+}
+
+body.admin-console .ops-chart {
+    min-height: 190px;
+    align-items: stretch;
+    gap: 8px;
+    padding: 4px 2px 0;
+}
+
+body.admin-console .ops-column {
+    min-width: 46px;
+    grid-template-rows: 130px auto auto;
+    gap: 4px;
+    color: var(--dim);
+    font-size: 0.68rem;
+}
+
+body.admin-console .ops-column strong {
+    color: var(--ink);
+    font-size: 0.78rem;
+}
+
+body.admin-console .ops-column-track {
+    height: 130px;
+    border-radius: 7px;
+    background: var(--paper);
+}
+
+body.admin-console .ops-column-fill {
+    display: block;
+    width: 100%;
+    height: var(--bar-height, 0%);
+    border-radius: 6px 6px 2px 2px;
+    background: var(--green);
+}
+
+body.admin-console .ops-bar-list {
+    gap: 10px;
+}
+
+body.admin-console .ops-bar-row {
+    gap: 4px;
+}
+
+body.admin-console .ops-bar-label {
+    font-size: 0.78rem;
+}
+
+body.admin-console .ops-bar-label strong {
+    color: var(--ink);
+    font-weight: 600;
+}
+
+body.admin-console .ops-bar-track {
+    height: 7px;
+    border-radius: 999px;
+    background: var(--line);
+}
+
+body.admin-console .ops-bar-fill {
+    display: block;
+    width: var(--bar-width, 0%);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--green);
+}
+
+body.admin-console .admin-quality-section {
+    gap: 6px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+}
+
+body.admin-console .admin-quality-section:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+body.admin-console .admin-quality-gaps {
+    gap: 5px;
+}
+
+body.admin-console .admin-quality-trend-grid {
+    gap: 8px;
+}
+
+body.admin-console .admin-quality-trend-grid .kpi-mini {
+    padding: 8px 5px;
+}
+
+body.admin-console .dedup-actions,
+body.admin-console .admin-btn-row {
+    gap: 8px;
+    margin-top: 10px;
+}
+
+body.admin-console .dedup-actions button,
+body.admin-console .admin-btn-row button {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--tile);
+    color: var(--ink);
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+
+body.admin-console .dedup-actions button:hover,
+body.admin-console .admin-btn-row button:hover {
+    border-color: #9fc7b3;
+    background: var(--mint);
+    color: var(--green);
+}
+
+body.admin-console :is(.dedup-actions, .admin-btn-row) .solid-btn {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+}
+
+body.admin-console :is(.dedup-actions, .admin-btn-row) .solid-btn:hover {
+    border-color: #004b37;
+    background: #004b37;
+    color: #fff;
+}
+
+/* ── Management workspace details ── */
+body.management section {
+    scroll-margin-top: 84px;
+}
+
+body.management section:focus,
+body.management section:focus-visible {
+    outline: none;
+}
+
+body.management button {
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--tile);
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+body.management button:hover {
+    border-color: #9fc7b3;
+    background: var(--mint);
+    color: var(--green);
+    box-shadow: none;
+}
+
+body.management button.primary,
+body.management #refresh {
+    border-color: var(--green);
+    background: var(--green);
+    color: #fff;
+}
+
+body.management button.primary:hover,
+body.management #refresh:hover {
+    border-color: #004b37;
+    background: #004b37;
+    color: #fff;
+}
+
+body.management .filters input,
+body.management .filters select,
+body.management #vacancyState {
+    min-height: 38px;
+    padding: 7px 10px;
+    border: 1px solid #b7c9c0;
+    border-radius: 8px;
+    background: var(--tile);
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.84rem;
+}
+
+body.management .metric > a:not(.browse) {
+    color: inherit;
+}
+
+body.management #inventory .metric:first-child,
+body.management #inventory .metric:first-child a {
+    color: #f4fff8;
+}
+
+body.management #inventory .metric:first-child a.browse {
+    color: #c8f0da;
+}
+
+body.management .layout > aside {
+    padding-right: 4px;
+}
+
+body.management #role {
+    color: var(--dim);
+}
+
+body.management .notice {
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--tile);
+    color: var(--ink);
+}
+
+body.workspace .auth-gate {
+    padding: 32px 0 48px;
+}
+
+body.workspace .gate-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--tile);
+    box-shadow: none;
+}
+
+body.workspace .auth-subtext {
+    color: var(--dim);
+    font-size: 0.84rem;
+}
+
+body.admin-console .auth-modal .auth-card {
+    padding: 20px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 18px 44px rgba(7, 61, 51, 0.18);
+}
+
+body.admin-console .auth-modal .auth-card h3 {
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+body.admin-console .auth-modal .auth-backdrop {
+    background: rgba(7, 61, 51, 0.42);
+}
+
+@media (max-width: 900px) {
+    body.admin-console .site-header .header-inner {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px 12px;
+        padding: 10px 0;
+    }
+
+    body.admin-console .site-header .brand {
+        margin-right: auto;
+    }
+
+    body.admin-console .site-header .nav-links {
+        order: 3;
+        width: 100%;
+        gap: 16px;
+        padding-top: 4px;
+        overflow-x: auto;
+        border-top: 1px solid var(--line);
+    }
+
+    body.admin-console .site-header .nav-links a {
+        min-height: 36px;
+        white-space: nowrap;
+    }
+
+    body.workspace .admin-section {
+        scroll-margin-top: 132px;
+    }
+}
+
+@media (max-width: 640px) {
+    body.workspace .admin-section {
+        scroll-margin-top: 176px;
+    }
+
+    body.workspace .beta-kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    body.workspace .dashboard-tabs {
+        gap: 2px;
+    }
+
+    body.workspace .dashboard-tab {
+        flex: 1;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 3px;
+        font-size: 0.72rem;
+    }
+
+    body.workspace .dashboard-tab .tab-label {
+        display: block;
+        font-size: 0.7rem;
+    }
+
+    body.admin-console .header-actions {
+        width: auto;
+        margin-left: auto;
+        flex-wrap: nowrap;
+    }
+
+    body.admin-console .operations-controls {
+        grid-template-columns: 1fr;
+    }
+
+    body.admin-console .ops-chart {
+        overflow-x: auto;
+    }
+
+    body.admin-console .admin-section-nav {
+        flex-wrap: nowrap;
+        padding-bottom: 2px;
+        overflow-x: auto;
+    }
+
+    body.admin-console .admin-section-nav a {
+        white-space: nowrap;
+    }
+
+    body.workspace #profileEditForm,
+    body.workspace #cvPreviewForm {
+        grid-template-columns: 1fr;
+    }
+}

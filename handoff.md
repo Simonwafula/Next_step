@@ -1,5 +1,13 @@
 # Handoff
 
+## DES-27 · 2027-01-02
+
+Aligned `frontend/dashboard.html`, `frontend/admin.html` and `frontend/management.html` on the shared green/paper workspace visual language through new `frontend/styles/workspace.css`, loaded after each page's existing stylesheet. All existing IDs, routes, tab order, permission behavior, API calls, copy and test-asserted markup are preserved. Admin and management headers use the shared mark and Georgia/system typography. Public pages using `main.css` or `seeker.css` remain unchanged.
+
+Fixed the seeker beta progress panel (`hidden` now toggled rather than inline display), the momentum chart (track-based bars with labels and fallback message) and activity feed markers (class-based, no inline styles or emoji). Removed admin's external Google Fonts request.
+
+Checks: `node --check` on changed scripts; frontend Node harnesses passed; targeted UI suites 87 passed; Ruff check and format clean; Chromium mocked-API checks at 1440, 834 and 390 passed for all three dashboards with no overflow, console errors or request failures. Full backend suite passed `1150` tests with isolated SQLite. Branch `feat/DES-27-dashboard-alignment` is not merged or deployed; owner approval is required before merge because live docroot is `frontend/`.
+
 ## ML-EVAL-01 and EXTRACT-04/05 · 2027-01-01 · Integration review
 
 Accepted the extraction fixes at `e932528` and review workflow at `a3332b3` for main. Queue generation now uses just the entity extractor to avoid SkillNER output breaking JSON. Missing current records, mismatching prediction hashes and stale or duplicate queue rows fail validation. Bulk acceptance skips inconsistent agreements.
