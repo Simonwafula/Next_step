@@ -127,7 +127,17 @@ def search(
     - "I studied economics"
     - "statistician jobs"
     """
-    # Note: personalization will be implemented in P0.3
+    profile = getattr(current_user, "profile", None) if personalized else None
+    saved = getattr(profile, "skills", None)
+    profile_skills = (
+        {
+            name.strip().lower()
+            for name in saved
+            if isinstance(name, str) and name.strip()
+        }
+        if isinstance(saved, dict)
+        else set()
+    )
     payload = search_jobs(
         db,
         q=q,
@@ -141,6 +151,7 @@ def search(
         high_confidence_only=high_confidence_only,
         limit=limit,
         offset=offset,
+        profile_skills=profile_skills,
     )
 
     response_payload = _normalize_search_response(payload)
@@ -174,8 +185,8 @@ def search(
     if current_user and personalized:
         response_payload = {
             **response_payload,
-            "personalized": True,
-            "user_profile_used": bool(current_user.profile),
+            "personalized": bool(profile_skills),
+            "user_profile_used": bool(profile_skills),
             "total": int(response_payload.get("total") or len(search_results)),
         }
 

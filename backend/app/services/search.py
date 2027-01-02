@@ -12,6 +12,8 @@ from sqlalchemy.orm import Session
 from ..db.models import (
     JobDedupeMap,
     JobPost,
+    JobSkill,
+    Skill,
     Location,
     Organization,
     SearchServingLog,
@@ -367,6 +369,17 @@ def extract_degree_from_query(query: str) -> str | None:
     return None
 
 
+def _skill_overlap(names: set[str]):
+    """Count each supported profile skill once, even for duplicate links."""
+    name = func.lower(Skill.name)
+    return (
+        select(JobSkill.job_post_id, func.count(func.distinct(name)).label("hits"))
+        .join(Skill, Skill.id == JobSkill.skill_id)
+        .where(name.in_(names), JobSkill.confidence >= get_top_skill_min_confidence())
+        .group_by(JobSkill.job_post_id)
+    )
+
+
 def search_jobs(
     db: Session,
     q: str = "",
@@ -380,6 +393,7 @@ def search_jobs(
     high_confidence_only: bool = False,
     limit: int = 20,
     offset: int = 0,
+    profile_skills: set[str] | None = None,
 ):
     """Public search (O0): jobs + title/company aggregates for filtering."""
 
@@ -447,6 +461,12 @@ def search_jobs(
     # Check if query contains degree information
     degree = extract_degree_from_query(q)
     intent = preferences(q, degree, location or county)
+    order = intent.ordering()
+    # Explicit preferences come first. Keep jobs without matches eligible.
+    if profile_skills and (degree or order):
+        overlap = _skill_overlap(profile_skills).subquery()
+        stmt_jobs = stmt_jobs.outerjoin(overlap, overlap.c.job_post_id == JobPost.id)
+        order.append(func.coalesce(overlap.c.hits, 0).desc())
     if degree:
         degree_query = stmt_jobs.where(*filters) if filters else stmt_jobs
         if title:
@@ -458,7 +478,7 @@ def search_jobs(
                 Organization.name.ilike(f"%{escape_like(company)}%", escape="\\")
             )
         jobs = search_by_degree(
-            db, degree, degree_query, seniority, limit + 1, offset, intent
+            db, degree, degree_query, seniority, limit + 1, offset, intent, order
         )
         has_more = len(jobs) > limit
         jobs = jobs[:limit]
@@ -498,7 +518,6 @@ def search_jobs(
     ids_subq = None
 
     keyword = intent.keyword
-    order = intent.ordering()
     # Keep each relevance window independent of page size and offset.
     start = (int(offset) // RANK_CANDIDATE_LIMIT) * RANK_CANDIDATE_LIMIT
     end = (
@@ -948,11 +967,24 @@ def search_jobs(
     if seniority:
         user_context["seniority"] = seniority
     if rank_window:
+        hits = {}
+        if profile_skills and job_ids:
+            hits = dict(
+                db.execute(
+                    _skill_overlap(profile_skills).where(
+                        JobSkill.job_post_id.in_(job_ids)
+                    )
+                ).all()
+            )
         ranked = []
         for i in range(0, len(results), RANK_CANDIDATE_LIMIT):
-            ranked.extend(
-                rank_results(results[i : i + RANK_CANDIDATE_LIMIT], q, user_context)
+            window = rank_results(
+                results[i : i + RANK_CANDIDATE_LIMIT], q, user_context
             )
+            if hits:
+                # Stable sort preserves model order among equal skill counts.
+                window.sort(key=lambda row: hits.get(row["id"], 0), reverse=True)
+            ranked.extend(window)
         results = ranked
         page_start = int(offset) - start
         page_end = page_start + int(limit)
@@ -1077,6 +1109,7 @@ def search_by_degree(
     limit: int,
     offset: int,
     intent: Preferences | None = None,
+    order=None,
 ):
     """Apply career terms to the same filtered query as ordinary searches."""
     career_suggestions = get_careers_for_degree(degree)
@@ -1107,7 +1140,8 @@ def search_by_degree(
         )
 
     stmt = stmt.where(*conditions)
-    order = intent.ordering() if intent else []
+    if order is None:
+        order = intent.ordering() if intent else []
     rows = db.execute(
         stmt.order_by(*order, JobPost.first_seen.desc(), JobPost.id.desc())
         .limit(limit)
