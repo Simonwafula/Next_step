@@ -4,6 +4,12 @@ CV upload and reviewed import shipped on 27 December 2026 in [OPS-27](../PLAN.md
 For the full feature-by-feature matrix, evidence, gaps, and operator verification list, see
 [`docs/feature-review.md`](feature-review.md).
 
+## Pending verification on the search and reporting branch
+
+- Signed-in requests to `GET /api/search?personalized=true` rank jobs by the number of distinct saved skill names matched case-insensitively to job links meeting the top-skill confidence threshold (default 0.68). Explicit query preferences take priority. Ordinary keyword searches preserve model order for ties within each existing 200-job window. Guests, opt-outs and empty profiles retain the original order. The API reads skills from the account and keeps them out of public result fields.
+- Dashboard fit uses only comparable factors. The strong band starts at 65% and the close band at 35%. Jobs with no comparable factors are counted separately. Recommendations adjust fit for recency. The skills-gap scan reports the fraction of role skills present in the profile and shows a dash when either list is unavailable. Neither score predicts hiring.
+- Administrator exports use the same active postings as their corresponding reports. The UTC first-seen period includes both endpoints, from `generated_at` minus `window_days` through `generated_at`. Skills gap defaults to 180 days and market snapshot to 90. The legacy `active_postings_6m` field follows the selected period. A job contributes at most once per skill. Extracted skills supply the fallback when no linked skills exist.
+
 ## Live user-facing features
 
 - **Public job search** with keyword, degree/course, skill, location, seniority, facets, pagination, and ranked results.

@@ -1,5 +1,11 @@
 # Handoff
 
+## PLAN-2.3, AUD-37.3 and DS-08 · 2 January 2027
+
+Local branch `feat/PLAN-2.3-search-and-reporting` starts at `f156108`. The opt-in search regression returned job 3 instead of 1 before the fix. Saved skills now change keyword and degree ordering before paging (`5fce764`). The university and county reports and exports share active first-seen windows (`5247b66`). The dashboard and skills-gap scan distinguish weighted fit, coverage and missing evidence (`906e2fc`). See [feature details](docs/features.md#pending-verification-on-the-search-and-reporting-branch).
+
+Ruff lint and format passed across 360 files. Both changed frontend scripts passed Node syntax checks. Seeker flows and frontend audit passed. All 87 focused and 1,176 full backend tests passed on isolated SQLite in patterns mode with transformers disabled (11,532 warnings in the full suite). The dev runner lacked SQLAlchemy, so tests used existing runtime libraries read-only with dev pytest 8.4.2. No installation, push, deployment or live database change. Remote verification remains pending. Staging mailbox, hosted checkout and independent browser checks remain open.
+
 ## OPS-30 live sync
 
 2 January 2027 · Merged EXTRACT-04 through `3cca38d` and DES-27 `0a238cd` as `df9a699`, pushed main and fast-forwarded the live checkout. Only register and log conflicts needed resolution. Preserved local edits and excluded the ADVIS-01 reuse decision and unfinished local drafts.
