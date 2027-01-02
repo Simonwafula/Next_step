@@ -519,3 +519,69 @@ def test_expiry_recheck_protects_concurrent_edits(monkeypatch, db_session_factor
     assert not result["updated"]
     with db_session_factory() as db:
         assert db.get(JobPost, 1).expiry_observed_at is None
+
+
+def test_directory_redirect_is_not_expiry(monkeypatch, db_session_factory):
+    import httpx
+    from app.scrapers import expiry
+    from app.services.job_links import destination
+
+    root = expiry.BM_ORIGIN
+    listing = root + "/listings/"
+    targets = {
+        "a": "/listings/new",
+        "new": "/jobs",
+        "b": "https://example.org/jobs",
+        "c": "/jobs?filter=all",
+        "d": "/listings/d",
+        "e": "/jobs",
+        "f": "/jobs",
+    }
+
+    def publisher(request):
+        assert request.url.host == "www.brightermonday.co.ke"
+        name = request.url.path.split("/")[-1]
+        if name == "jobs":
+            return httpx.Response(200)
+        return httpx.Response(
+            302 if name == "e" else 301, headers={"Location": targets[name]}
+        )
+
+    client = httpx.Client
+    monkeypatch.setattr(
+        expiry.httpx,
+        "Client",
+        lambda **kw: client(transport=httpx.MockTransport(publisher), **kw),
+    )
+    monkeypatch.setattr(expiry, "sleep", lambda _: None)
+    ids = list(range(1, 7))
+    with db_session_factory() as db:
+        for i, name in enumerate("abcdef", 1):
+            db.add(
+                JobPost(
+                    id=i,
+                    title_raw="Analyst",
+                    source="fixture",
+                    url=listing + name,
+                    application_url="https://example.org/form" if i == 6 else None,
+                )
+            )
+        db.commit()
+    assert expiry.recheck_expiry(db_session_factory, ids)["updated"] == []
+    result = expiry.recheck_expiry(db_session_factory, ids, apply=True)
+    assert result["updated"] == [1]
+    assert result["statuses"][6] == "ineligible"
+    assert not expiry.recheck_expiry(db_session_factory, ids, apply=True)["updated"]
+    with db_session_factory() as db:
+        job = db.get(JobPost, 1)
+        assert job.directory_observed_at and job.is_active and not job.expiry_evidence
+        assert destination(job) == (None, None)
+        detail = job_detail(1, db)
+        assert detail["listing_redirected"] and not detail["publisher_expired"]
+        assert not detail["apply_url"]
+        assert db.query(JobPost).filter(JobPost.available_to_seekers()).count() == 5
+        job.application_url = "https://example.org/recovered"
+        db.commit()
+        assert destination(job) == (job.application_url, "apply")
+        assert not job_detail(1, db)["listing_redirected"]
+        assert db.query(JobPost).filter(JobPost.available_to_seekers()).count() == 6

@@ -306,6 +306,11 @@ async function main() {
     check(archived.get('jobActions').children.length === 0, 'expired adverts have no apply link');
     check(archived.get('jobActions').textContent.includes('expired'), 'closed vacancies stay readable');
 
+    const directory = await jobDetailScenario({ ...applyJob, listing_redirected: true });
+    const directoryActions = directory.get('jobActions');
+    check(!directoryActions.hidden && !directoryActions.children.length, 'no link to a directory');
+    check(directoryActions.textContent.includes('directory') && !directoryActions.textContent.includes('expired'), 'directory notice differs from expiry');
+
     // No usable destination: no action at all.
     const noDestination = await jobDetailScenario({
         ...applyJob,

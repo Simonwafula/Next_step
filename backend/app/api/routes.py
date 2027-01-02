@@ -295,6 +295,8 @@ def job_detail(
         "apply_url": links["apply_url"],
         "action": links["action"],
         "publisher_expired": job.expiry_observed_at is not None,
+        "listing_redirected": job.directory_observed_at is not None
+        and not links["action"],
         "posted_at": publication_date(entity),
         "closing_date": metadata.get("closing_date", {}).get("value"),
         "safety_notice": metadata.get("safety_notice", {}).get("value"),

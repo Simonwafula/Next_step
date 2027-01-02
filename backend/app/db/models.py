@@ -89,6 +89,9 @@ class JobPost(Base):
     last_seen: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     # Discovery time of a publisher closure, never a substitute for the closing date.
     expiry_observed_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+    directory_observed_at: Mapped[datetime | None] = mapped_column(
+        DateTime, nullable=True
+    )
     expiry_evidence: Mapped[str | None] = mapped_column(Text, nullable=True)
     repost_count: Mapped[int] = mapped_column(Integer, default=0)
     org_id: Mapped[int | None] = mapped_column(ForeignKey("organization.id"))
@@ -110,8 +113,20 @@ class JobPost(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, index=True)
 
     @classmethod
+    def has_distinct_destination(cls):
+        def separate(field):
+            return field.is_not(None) & (field != "") & (field != cls.url)
+
+        return separate(cls.application_url) | separate(cls.source_url)
+
+    @classmethod
     def available_to_seekers(cls):
-        return cls.is_active.is_(True) & cls.expiry_observed_at.is_(None)
+        # A directory observation applies only to the original fallback link.
+        return (
+            cls.is_active.is_(True)
+            & cls.expiry_observed_at.is_(None)
+            & (cls.directory_observed_at.is_(None) | cls.has_distinct_destination())
+        )
 
     organization: Mapped["Organization"] = relationship(
         "Organization", foreign_keys=[org_id], lazy="select"

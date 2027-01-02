@@ -249,10 +249,14 @@ def verify_admin_cmd(email: str = typer.Argument(..., help="Registered admin ema
 
 @app.command("recheck-expiry")
 def recheck_expiry_cmd(
-    job_ids: list[int] = typer.Argument(..., help="1 to 60 MyJobMag job IDs"),
-    apply: bool = typer.Option(False, "--apply", help="Store confirmed closures"),
+    job_ids: list[int] = typer.Argument(
+        ..., help="1 to 60 MyJobMag or BrighterMonday job IDs"
+    ),
+    apply: bool = typer.Option(
+        False, "--apply", help="Store confirmed closures and directory redirects"
+    ),
 ):
-    """Recheck selected listings for publisher expiry notices. Defaults to dry run."""
+    """Recheck selected listings for expiry notices and directory redirects. Defaults to dry run."""
     from app.scrapers.expiry import recheck_expiry
 
     try:

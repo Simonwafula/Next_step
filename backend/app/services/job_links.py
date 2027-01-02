@@ -37,6 +37,8 @@ def destination(job):
     form = _http_url(job.application_url)
     if form and (not listing or _destination_key(form) != _destination_key(listing)):
         return form, "apply"
+    if getattr(job, "directory_observed_at", None) and listing == job.url:
+        return None, None
     if listing:
         return listing, "listing"
     return None, None

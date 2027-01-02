@@ -55,7 +55,7 @@ def test_fresh_sqlite_upgrade_downgrade_round_trip(
             "account_deletion_requests",
         } <= tables
 
-        assert {"expiry_observed_at", "expiry_evidence"} <= {
+        assert {"expiry_observed_at", "expiry_evidence", "directory_observed_at"} <= {
             c["name"] for c in inspector.get_columns("job_post")
         }
         assert "certifications" in {
