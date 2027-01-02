@@ -2,7 +2,7 @@
   "id": "DES-27",
   "title": "Align seeker, admin and management dashboards on the shared workspace style",
   "branch": "feat/DES-27-dashboard-alignment",
-  "status": "done_on_branch",
+  "status": "done",
   "register": "PLAN.md",
   "evidence": [
     "frontend/styles/workspace.css",
@@ -14,10 +14,8 @@
     "Node syntax and UI harnesses passed",
     "Targeted UI suites: 87 passed",
     "Chromium mocked-API checks at 1440, 834, 390: no overflow, console errors or request failures",
-    "Full backend suite: 1150 passed (isolated SQLite, patterns mode)"
+    "Full backend suite: 1150 passed (isolated SQLite, patterns mode)",
+    "OPS-30 deployed df9a699. All three dashboard pages and both changed assets matched over HTTPS."
   ],
-  "remaining": [
-    "Push branch to origin",
-    "Owner approval to merge and deploy"
-  ]
+  "remaining": []
 }

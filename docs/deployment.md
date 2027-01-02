@@ -111,7 +111,7 @@ Live server files:
 - Fresh upgrade/downgrade/re-upgrade chain is covered by `backend/tests/test_migration_chain.py` and the per-revision migration tests on SQLite (PIPE-01/02/EMB-01 also verified on a temporary PostgreSQL 16 cluster).
 - Canonical embedding identity (EMB-01): `embedding_models` has a partial unique index allowing one active row; `get_active_embedding_model(db)` reads that metadata (falling back to the algorithm registry), and search filters `job_embeddings` by the active model name and expected dimension, returning `embedding_model` metadata in the response. `python -m cli backfill-embeddings` is a dry-run by default; add `--apply` (optionally `--limit`/`--batch-size`) after owner approval to delete legacy alias rows and embed pending active jobs with usable descriptions.
 - `python scripts/check_runtime.py` is the read-only preflight: it compares installed distributions with `backend/requirements.txt` and runs `python -m alembic -c backend/alembic.ini heads` to verify Alembic is importable and reports one head. `--json` emits machine-readable output.
-- The OPS-27 runtime check passed all 50 requirements and found one Alembic head at `d0e1f2a3b4c5`. The preflight reads migration files. Use `alembic current` to check the database itself. Apply all three new revisions before starting the updated API or enabling the job alert timer.
+- The OPS-27 runtime check passed all 50 requirements and found one Alembic head at `d0e1f2a3b4c5`. The preflight reads migration files. Use `alembic current` to check the database itself. OPS-30 applied all four subsequent revisions through `e3f4a5b6c7d8` on 2 January 2027. The job alert timer remains a separate staging decision.
 
 ### OPS-27 audit and CV release
 

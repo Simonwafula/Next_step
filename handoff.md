@@ -1,5 +1,13 @@
 # Handoff
 
+## OPS-30 live sync
+
+2 January 2027 · Merged EXTRACT-04 through `3cca38d` and DES-27 `0a238cd` as `df9a699`, pushed main and fast-forwarded the live checkout. Only register and log conflicts needed resolution. Preserved local edits and excluded the ADVIS-01 reuse decision and unfinished local drafts.
+
+The 06:03 UTC pipeline run failed with `column job_post.expiry_observed_at does not exist`. Verified a private PostgreSQL archive by reading its table of contents and decompressing it with pg_restore. Upgraded `d0e1f2a3b4c5` through `e3f4a5b6c7d8` and verified the four columns and two tables. The worker's pending-job query succeeded read-only. The failed run remains recorded until the next scheduled run at 12:00 UTC. No manual scrape, historical repair or new timer.
+
+The merged backend matches the 1,160-test extraction tree. The frontend matches the dashboard branch. Ruff lint and format, 101 focused SQLite tests, JavaScript syntax, frontend audit, seeker and payment callback harnesses passed. All 50 runtime requirements passed. After API restart the homepage, health, job detail and both guest searches returned HTTP 200. Anonymous account access returned 401. All three dashboards, workspace stylesheet and dashboard script matched live HTTPS bytes from the VPS. Independent browser and hosted provider checks remain open.
+
 ## DES-27 · 2027-01-02
 
 Aligned `frontend/dashboard.html`, `frontend/admin.html` and `frontend/management.html` on the shared green/paper workspace visual language through new `frontend/styles/workspace.css`, loaded after each page's existing stylesheet. All existing IDs, routes, tab order, permission behavior, API calls, copy and test-asserted markup are preserved. Admin and management headers use the shared mark and Georgia/system typography. Public pages using `main.css` or `seeker.css` remain unchanged.

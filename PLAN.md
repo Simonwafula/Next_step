@@ -1,8 +1,8 @@
 # Next Step master task register
 
-Updated 2 January 2027 · [DES-27 handoff](handoff.md#des-27--2027-01-02) · Last recorded deployment `a3b4345` · Schema `d0e1f2a3b4c5`
+Updated 2 January 2027 · [OPS-30 deployment](handoff.md#ops-30-live-sync) · Last application deployment `df9a699` · Schema `e3f4a5b6c7d8`
 
-**AUD-01 is closed.** The flagged CSV was withdrawn with owner approval. The profile changes are integrated and the earlier edits were backed up. Before rollout, review the [schema changes](#draft-migration-dependencies) and run the payment and browser checks in staging. Keep historical vacancies for training and market trends. The [guest check](docs/guest-search.md#catalogue-review-on-31-december-2026) found no confirmed open vacancy in 50 slots. Check fresh results after rollout.
+**AUD-01 is closed.** The flagged CSV was withdrawn with owner approval. The profile changes are integrated and the earlier edits were backed up. The [four application migrations](#draft-migration-dependencies) are live. Hosted payment and staging browser checks remain open. Keep historical vacancies for training and market trends. The [guest check](docs/guest-search.md#catalogue-review-on-31-december-2026) found no confirmed open vacancy in 50 slots. Check fresh results after rollout.
 
 **48 open items** · [3 first priorities](#p0-first-priorities) · [35 next](#p1-next-work) · [10 later](#p2-later-work) · [Completed work](#completed-work) · [How to update](#how-to-update)
 
@@ -107,17 +107,17 @@ The [feature specifications](docs/feature-todo.md) contain the detailed acceptan
 
 ## Draft migration dependencies
 
-Production is at `d0e1f2a3b4c5`. These changes are outside that release.
+OPS-30 applied the first four revisions below through `e3f4a5b6c7d8`. EMB-02 remains a separate draft.
 
 | Task | Source | Migration | Parent and dependency |
 | --- | --- | --- | --- |
-| TODO-F02 | `668b15b` | `e7f8a9b0c1d2` | Profile certifications follow the deployed `d0e1f2a3b4c5`. |
+| TODO-F02 | `668b15b` | `e7f8a9b0c1d2` | Profile certifications follow `d0e1f2a3b4c5`. |
 | TODO-F03 | Alert integration | `e1f2a3b4c5d6` | Delivery ledger and explicit opt-in follow `e7f8a9b0c1d2`. |
 | PLAN-4.1 | Privacy controls | `e2f3a4b5c6d7` | Pending requests follow `e1f2a3b4c5d6`. |
 | AUD-15 | Publisher expiry | `e3f4a5b6c7d8` | Evidence and observation time follow `e2f3a4b5c6d7`. No historical updates. |
 | EMB-02 | `2a526f5` | `e6f7a8b9c0d1` | Parent `d0e1f2a3b4c5` on `feat/EMB-02-vector-storage`. A separate pgvector worktree has uncommitted changes. |
 
-The chain through `e3f4a5b6c7d8` has one head. PostgreSQL 16 passed a fresh install through the deployed revision, upgrade to head, rollback to the deployed revision and re-upgrade. Reconcile EMB-02 before combining it with this chain. See the [deployment guide](docs/deployment.md).
+The chain through `e3f4a5b6c7d8` has one head. PostgreSQL 16 passed a fresh install through `d0e1f2a3b4c5`, upgrade to head, rollback to that revision and re-upgrade. Reconcile EMB-02 before combining it with this chain. See the [deployment guide](docs/deployment.md).
 
 ## Completed work
 
@@ -125,7 +125,7 @@ These are the milestones reconciled in this review. The [change log](changemap.m
 
 | IDs | Verified outcome | Evidence and remaining boundary |
 | --- | --- | --- |
-| DES-27 | Unified the seeker, admin and management dashboards on the shared green/paper workspace style without changing routes, IDs, permissions, data or copy. Restored the hidden beta progress panel and repaired the momentum chart and activity feed. | [Shared dashboard styles](frontend/styles/workspace.css). Chromium checks at 1440, 834 and 390 passed with no console, network or overflow errors; public pages remain on their existing styles. Deployment pending owner approval. |
+| DES-27 | Unified the seeker, admin and management dashboards on the shared green/paper workspace style without changing routes, IDs, permissions, data or copy. Restored the hidden beta progress panel and repaired the momentum chart and activity feed. | [Shared dashboard styles](frontend/styles/workspace.css). Chromium checks at 1440, 834 and 390 passed with no console, network or overflow errors; public pages remain on their existing styles. Deployed in OPS-30. |
 | EXTRACT-01 | Verified eight additional HTML pages across all five ingestion paths through storage, API and Chromium. | [Publisher review](docs/vacancy-extraction-review.md#publisher-review-on-31-december-2026) at `5f484e4`. Historical reconciliation stays in EXTRACT-03. |
 | PLAN-4.1 | Explicit email consent, withdrawal, manual approval, seeker erasure, financial retention and offline restore verified with synthetic accounts. | [Operator workflow](docs/runbook.md#manual-account-review) and [tests](backend/tests/test_account_erasure.py) at `5f484e4`. No live requests processed. |
 | AUD-01 | Withdrew the flagged CSV from public hosting and the release tree. Private copy verified. | 31 December 2026. HTTPS 404 on the withdrawn path and 200 on public controls. [Evidence](changemap.md#aud-01--2026-12-31--public-download-withdrawal). Git history retained. |
