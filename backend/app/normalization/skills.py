@@ -188,8 +188,17 @@ def _pattern_enabled() -> bool:
     }
 
 
-def _build_word_boundary_pattern(term: str) -> re.Pattern:
-    return re.compile(rf"(?<!\w){re.escape(term)}(?!\w)", re.IGNORECASE)
+# Keep looking for later valid mentions when the first is a CV or a
+# money laundering / terrorist financing abbreviation.
+_TERM_EXCLUSIONS = {
+    "curriculum": r"(?!\s+vitae\b)",
+    "ml": r"(?!\s*/\s*tf\b)",
+}
+
+
+def skill_term_pattern(term: str) -> re.Pattern:
+    suffix = _TERM_EXCLUSIONS.get(term.lower(), "")
+    return re.compile(rf"(?<!\w){re.escape(term)}(?!\w){suffix}", re.IGNORECASE)
 
 
 def extract_skill_phrases(text: str) -> list[str]:
@@ -242,7 +251,7 @@ def _extract_pattern_matches(text: str) -> List[Dict[str, Any]]:
             needle_clean = needle.strip()
             if not needle_clean:
                 continue
-            pattern = _build_word_boundary_pattern(needle_clean)
+            pattern = skill_term_pattern(needle_clean)
             match = pattern.search(text)
             if match:
                 matches.append(
@@ -268,7 +277,7 @@ def _extract_custom_matches(text: str) -> List[Dict[str, Any]]:
             continue
         terms = [name] + [alias for alias in entry.get("aliases", []) if alias]
         for term in terms:
-            pattern = _build_word_boundary_pattern(term)
+            pattern = skill_term_pattern(term)
             match = pattern.search(lowered)
             if not match:
                 continue

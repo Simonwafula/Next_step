@@ -4,9 +4,9 @@
   "branch": "feat/EXTRACT-04-inline-boundaries",
   "status": "in_progress",
   "register": "PLAN.md",
-  "evidence": "docs/vacancy-extraction-review.md#matched-publisher-replay-on-2-january-2027",
+  "evidence": "docs/vacancy-extraction-review.md#skill-context-corrections-on-2-january-2027",
   "remaining": [
-    "Check corrected skill flags and bullet warnings. Verify a public-service example separately from the bank connector case."
+    "Review the eight bullet warnings and verify a public-service vacancy."
   ],
-  "verification": "Eight matching publisher pages across five paths. Two repeated SQLite runs retained 34 seeded API links including seven absent from fresh extraction. Six of seven were flagged."
+  "verification": "Repeated pattern replay across eight adverts. All ten differences flagged, zero fresh skill warnings and 34 seeded API links retained."
 }

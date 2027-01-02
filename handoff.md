@@ -1,5 +1,11 @@
 # Handoff
 
+## EXTRACT-04 and EXTRACT-05 · 2027-01-02 · Skill context corrections
+
+The initial focused check reproduced false teaching, machine learning and cybersecurity labels and a missing duty. The [eight-page replay](docs/vacancy-extraction-review.md#skill-context-corrections-on-2-january-2027) now accepts leadership and flags all ten historical differences. Both passes preserved 34 seeded links. Review those ten individually before reconciliation. Eight bullet warnings and public-service coverage remain open.
+
+Ruff lint and formatting passed. Both pattern and hybrid modes passed 76 focused tests each. All 1,160 pattern tests passed on SQLite. No production change.
+
 ## EXTRACT-04 and EXTRACT-05 · 2027-01-02 · Matched publisher replay
 
 [Eight pages across five paths](docs/vacancy-extraction-review.md#matched-publisher-replay-on-2-january-2027) matched the catalogue. Two pattern-mode SQLite runs at `91dedb3` each compared clean and seeded databases over two passes. All 29 public links persisted alongside five additions. The audit flagged six of seven public-only links and disputed a genuine leadership duty. Review CV wording, food security, physical seals and ML/TF before reconciliation. The bank example leaves public-service coverage open.

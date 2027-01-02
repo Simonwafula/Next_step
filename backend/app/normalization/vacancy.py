@@ -21,6 +21,7 @@ VACANCY_HEADINGS = {
         "key duties",
         "responsibilities",
         "key responsibilities",
+        "job responsibilities and professional areas",
         "duties and responsibilities",
         "key duties and responsibilities",
         "roles and responsibilities",

@@ -496,7 +496,7 @@
     {"name": "api integration", "aliases": ["api development", "restful api", "rest api"]},
     {"name": "microservices", "aliases": ["micro services"]},
     {"name": "linux", "aliases": ["unix", "shell scripting", "bash scripting"]},
-    {"name": "cybersecurity", "aliases": ["information security", "infosec", "security"]},
+    {"name": "cybersecurity", "aliases": ["information security", "infosec", "cyber security", "network security"]},
     {"name": "networking", "aliases": ["computer networking", "network administration"]},
     {"name": "business analysis", "aliases": ["business analyst skills"]},
     {"name": "data governance", "aliases": []},

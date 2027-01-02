@@ -249,3 +249,19 @@ The audit flagged six of the seven public-only links. The seventh, teaching on 3
 Three links survived both fresh extraction and the audit with misleading evidence. Food security on 99373 and physical security seals on 99374 produced cybersecurity. The anti-money-laundering abbreviation ML/TF on 99459 produced machine learning. A correct text offset alone cannot validate the meaning.
 
 Keep EXTRACT-04 and EXTRACT-05 in Verify. Cover these contexts with synthetic regression cases and compare the two section parsers before EXTRACT-03. Review the seven differences individually against original records and preserve verified links. Neither a missing fresh match nor a warning alone authorizes deletion. No production write or historical removal was attempted.
+
+## Skill context corrections on 2 January 2027
+
+Repeated the [matched publisher replay](#matched-publisher-replay-on-2-january-2027) on the same eight saved pages and public skill snapshots. The pattern extractor now skips curriculum in a CV request and ML in ML/TF, while still accepting later valid mentions. Cybersecurity requires an explicit term such as network security or infosec. The two parsers recognize the Runinga responsibilities heading.
+
+| Check across eight adverts | Before | After |
+| --- | ---: | ---: |
+| Fresh skill links | 27 | 24 |
+| Public links missing from fresh extraction | 7 | 10 |
+| Those links flagged by the audit | 6 | 10 |
+| Fresh links questioned by the skill audit | 1 | 0 |
+| Total links served after seeding with the public data | 34 | 34 |
+
+The three newly excluded matches are cybersecurity on 99373 and 99374 and machine learning on 99459. Teaching on 3713 was already absent from fresh extraction. The audit now flags the historical link. On 3712, seven items moved into duties and the leadership match has duty evidence. These items span multiple posts and should stay grouped at advert level.
+
+Both passes returned identical counts, skill names and audit checks in each database. Skill offsets matched source text. The ten differences are review candidates for EXTRACT-03. The audit and ingestion share rules, so agreement cannot establish accuracy. Keep verified records intact. All eight clean-text bullet warnings remain for EXTRACT-05, along with public-service coverage.

@@ -18,7 +18,7 @@ from __future__ import annotations
 import re
 from typing import Any, Dict, List, Tuple
 
-from .skills import SKILL_PATTERNS, extract_skills_detailed
+from .skills import SKILL_PATTERNS, extract_skills_detailed, skill_term_pattern
 from .vacancy import COMPANY_ABOUT, VACANCY_HEADINGS, heading_variants
 
 ROLE_KINDS = frozenset({"overview", "duties", "requirements", "preferred", "role"})
@@ -306,7 +306,7 @@ def _alternatives(name: str, text: str) -> List[str]:
         clean = term.strip()
         if not clean:
             continue
-        if re.search(rf"(?<!\w){re.escape(clean)}(?!\w)", text, re.IGNORECASE):
+        if skill_term_pattern(clean).search(text):
             if clean not in found:
                 found.append(clean)
     return found

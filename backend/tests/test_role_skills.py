@@ -328,3 +328,18 @@ def test_hybrid_sql_aliases_collapse_to_one_canonical_skill(monkeypatch):
 
     assert "sql" in detailed
     assert not [name for name in detailed if name.startswith("sql (")]
+
+
+def test_roundup_duties_resume_after_employer_copy():
+    from app.normalization.vacancy import split_vacancy
+
+    text = (
+        "Why work at: Marketing services.\n"
+        "Job Responsibilities and Professional Areas\n"
+        "Provide leadership for the team.\n"
+        "Application Requirements\nSubmit a curriculum vitae."
+    )
+    assert split_vacancy(text).text("duties") == "Provide leadership for the team."
+    skills = extract_role_skills(text)["skills"]
+    assert skills["leadership"]["criterion"] == "duty"
+    assert not {"marketing", "teaching"}.intersection(skills)

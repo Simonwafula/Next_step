@@ -4,9 +4,9 @@
   "branch": "feat/EXTRACT-04-inline-boundaries",
   "status": "in_progress",
   "register": "PLAN.md",
-  "evidence": "docs/vacancy-extraction-review.md#matched-publisher-replay-on-2-january-2027",
+  "evidence": "docs/vacancy-extraction-review.md#skill-context-corrections-on-2-january-2027",
   "remaining": [
-    "Resolve the Runinga leadership boundary, CV wording, security contexts and ML/TF before historical reconciliation."
+    "Review ten historical links individually and protect verified links before EXTRACT-03."
   ],
-  "verification": "Eight matching publisher pages across five paths. Two repeated SQLite runs retained 34 seeded API links including seven absent from fresh extraction. Six of seven were flagged."
+  "verification": "Repeated pattern replay across eight adverts. All ten differences flagged, zero fresh skill warnings and 34 seeded API links retained."
 }
