@@ -384,3 +384,11 @@ For ML-EVAL-01, use a private copy of the matching catalogue. Build a private qu
 ## Next Additions
 - Define runbooks for drift thresholds, evidence tracking, and regression suites.
 - Document alert routing and escalation paths.
+
+## Recheck selected publisher closures
+
+Use the backend service environment and application user from the deployment guide. From `backend/`, run `python -m cli recheck-expiry 123 456` with the reviewed posting IDs in place of the examples. Each run accepts 1–60 IDs. The default dry run reads publisher pages and prints statuses without changing records. Check for the expected IDs and explicit `expired` observations.
+
+For an approved update with a verified backup, repeat the command with `--apply`. It checks the pages again. Only an explicit MyJobMag expiry banner on a successful listing response can set `expiry_observed_at` and `expiry_evidence`. The observation time is UTC. Original text, links, discovery times and active flags stay intact. Updated rows are excluded by the existing seeker filter. A repeat run skips them.
+
+A redirect, unsupported URL, oversized page, fetch failure or missing notice cannot establish vacancy status. A 429 ends the batch. Respect the publisher's retry guidance before revisiting unchecked IDs. Check the returned `updated` IDs and rerun guest searches. If evidence is disputed, compare the affected IDs with the private pre-update archive and review the current publisher page before correcting those fields.

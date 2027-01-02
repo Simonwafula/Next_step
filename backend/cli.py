@@ -247,6 +247,21 @@ def verify_admin_cmd(email: str = typer.Argument(..., help="Registered admin ema
         db.close()
 
 
+@app.command("recheck-expiry")
+def recheck_expiry_cmd(
+    job_ids: list[int] = typer.Argument(..., help="1 to 60 MyJobMag job IDs"),
+    apply: bool = typer.Option(False, "--apply", help="Store confirmed closures"),
+):
+    """Recheck selected listings for publisher expiry notices. Defaults to dry run."""
+    from app.scrapers.expiry import recheck_expiry
+
+    try:
+        report = recheck_expiry(SessionLocal, job_ids, apply=apply)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from exc
+    typer.echo(json.dumps(report, sort_keys=True))
+
+
 @app.command("backfill-org-location")
 def backfill_org_location_cmd(
     limit: int = typer.Option(5000, help="Max job posts to scan"),

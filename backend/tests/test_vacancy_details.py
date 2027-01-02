@@ -408,3 +408,114 @@ def test_same_line_sections_preserve_offsets_and_plain_prose():
     assert not {"marketing", "sales"} & skills.keys()
     prose = "Document requirements: SQL. Skills improve with practice."
     assert split_vacancy("Duties: " + prose).text("duties") == prose
+
+
+def test_expiry_recheck_cli_is_bounded_and_repeatable(monkeypatch, db_session_factory):
+    import json
+    import httpx
+    import cli
+    from typer.testing import CliRunner
+    from app.scrapers import expiry
+
+    urls = [
+        URL,
+        URL + "2",
+        URL + "3",
+        URL + "4",
+        URL + "5",
+        "https://www.myjobmag.co.ke.example.org/job/6",
+        URL + "7",
+        URL + "8",
+        URL + "9",
+    ]
+    with db_session_factory() as db:
+        for index, url in enumerate(urls, 1):
+            db.add(
+                JobPost(
+                    id=index,
+                    title_raw="Analyst",
+                    source="fixture",
+                    url=url,
+                    description_raw="Original text",
+                )
+            )
+        db.commit()
+
+    checked = []
+    banner = '<div id="expired-suggestion-jobs">This job has expired</div>'
+
+    def publisher(request):
+        url = str(request.url)
+        checked.append(url)
+        if url == urls[1]:
+            return httpx.Response(302, headers={"Location": urls[0]})
+        if url == urls[2]:
+            return httpx.Response(200, text="This job has expired")
+        if url == urls[3]:
+            raise httpx.ReadTimeout("timeout")
+        if url == urls[4]:
+            return httpx.Response(200, text=banner + " " * 100)
+        if url == urls[6]:
+            return httpx.Response(429)
+        return httpx.Response(200, text=banner)
+
+    client = httpx.Client
+    monkeypatch.setattr(
+        expiry.httpx,
+        "Client",
+        lambda **kw: client(transport=httpx.MockTransport(publisher), **kw),
+    )
+    monkeypatch.setattr(expiry, "sleep", lambda _: None)
+    monkeypatch.setattr(expiry, "MAX_BYTES", 100)
+    monkeypatch.setattr(cli, "SessionLocal", db_session_factory)
+    runner = CliRunner()
+
+    def invoke(*args):
+        result = runner.invoke(cli.app, ["recheck-expiry", *args])
+        assert result.exit_code == 0, result.output
+        return json.loads(result.output)
+
+    trial = invoke("1", "1", "2", "3", "4", "5", "6", "7", "8")
+    assert trial["dry_run"] and not trial["updated"]
+    assert checked == urls[:5] + [urls[6]]
+    assert trial["statuses"] == {
+        "1": "expired",
+        "2": "http_302",
+        "3": "unconfirmed",
+        "4": "fetch_failed",
+        "5": "oversize",
+        "6": "unsupported",
+        "7": "http_429",
+        "8": "not_checked",
+    }
+    assert invoke("1", "--apply")["updated"] == [1]
+    assert invoke("1", "--apply")["statuses"] == {"1": "ineligible"}
+    assert checked.count(URL) == 2
+    with db_session_factory() as db:
+        job = db.get(JobPost, 1)
+        assert job.expiry_evidence == "This job has expired" and job.expiry_observed_at
+        assert job.is_active and job.description_raw == "Original text"
+        assert db.query(JobPost).filter(JobPost.available_to_seekers()).count() == 8
+    with pytest.raises(ValueError):
+        expiry.recheck_expiry(db_session_factory, list(range(1, 62)))
+
+
+def test_expiry_recheck_protects_concurrent_edits(monkeypatch, db_session_factory):
+    from app.scrapers import expiry
+
+    with db_session_factory() as db:
+        db.add(JobPost(id=1, title_raw="Analyst", source="fixture", url=URL))
+        db.commit()
+
+    def change_url(client, url):
+        with db_session_factory() as db:
+            db.get(JobPost, 1).url = URL + "-replacement"
+            db.commit()
+        return "expired", "This job has expired"
+
+    monkeypatch.setattr(expiry, "_check_page", change_url)
+    result = expiry.recheck_expiry(db_session_factory, [1], apply=True)
+    assert result["statuses"] == {1: "changed_since_read"}
+    assert not result["updated"]
+    with db_session_factory() as db:
+        assert db.get(JobPost, 1).expiry_observed_at is None
