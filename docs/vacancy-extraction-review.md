@@ -214,3 +214,11 @@ The test first processes a vacancy that genuinely requires marketing and sales. 
 - The quality audit should flag both stale links as `publisher_copy_skill` and leave the supported skills alone.
 
 For EXTRACT-03, compare stored links with fresh evidence before proposing removals. A repeat pass alone cannot clear old API tags. These synthetic cases do not measure stale link prevalence in the catalogue. Verify matched publisher records on a private copy before rollout.
+
+## Multiple headings on one line on 2 January 2027
+
+Two more synthetic layouts put company, role and application sections on one line. At `c63e571` both included marketing and sales alongside Excel and SQL in fresh extraction. The audit also skipped later headings after an opening “About us” label.
+
+Ingestion now recognizes a known heading followed by a colon and content after sentence punctuation and whitespace. It replaces one separator character in a working copy so evidence offsets still refer to the original description. The audit continues scanning after an employer introduction. Both parsers accept curly apostrophes and ampersands in headings.
+
+The same two-pass SQLite checks cover all five layouts. The separate offset test checks duties, requirements and preferences, and keeps “Document requirements: SQL” intact as prose. A local sweep checked placement and offsets for 85 heading forms. These checks cover explicit labels. They leave historical links for EXTRACT-03.

@@ -1,12 +1,12 @@
 {
   "id": "EXTRACT-04",
   "title": "Extract role skills separately from site copy",
-  "branch": "feat/EXTRACT-04-layout-verification",
+  "branch": "feat/EXTRACT-04-inline-boundaries",
   "status": "in_progress",
   "register": "PLAN.md",
-  "evidence": "docs/vacancy-extraction-review.md#role-sections-and-historical-skill-links-on-1-january-2027",
+  "evidence": "docs/vacancy-extraction-review.md#multiple-headings-on-one-line-on-2-january-2027",
   "remaining": [
     "Verify publisher layouts and historical skill links against matching records on a private catalogue copy before EXTRACT-03."
   ],
-  "verification": "Three SQLite layouts through two repeat passes preserve role evidence. The audit flags both stale API links in each layout. Production unchanged."
+  "verification": "Five SQLite layouts through two repeat passes preserve role evidence. The audit flags both stale API links in each layout. Production unchanged."
 }

@@ -19,7 +19,7 @@ import re
 from typing import Any, Dict, List, Tuple
 
 from .skills import SKILL_PATTERNS, extract_skills_detailed
-from .vacancy import COMPANY_ABOUT, VACANCY_HEADINGS
+from .vacancy import COMPANY_ABOUT, VACANCY_HEADINGS, heading_variants
 
 ROLE_KINDS = frozenset({"overview", "duties", "requirements", "preferred", "role"})
 
@@ -136,9 +136,8 @@ for _kind, _audit_kind in (
     ("ignore", "site"),
 ):
     for _heading in VACANCY_HEADINGS[_kind]:
-        _HEADING_KINDS.setdefault(_heading, _audit_kind)
-        if "'" in _heading:
-            _HEADING_KINDS.setdefault(_heading.replace("'", "’"), _audit_kind)
+        for _variant in heading_variants(_heading):
+            _HEADING_KINDS.setdefault(_variant, _audit_kind)
 
 _HEADING_ALT = "|".join(
     re.escape(h) for h in sorted(_HEADING_KINDS, key=len, reverse=True)
@@ -235,8 +234,7 @@ def split_sections(text: str) -> List[Dict[str, Any]]:
                     "about",
                 )
             )
-            continue
-        inline = _INLINE.match(body)
+        inline = None if about else _INLINE.match(body)
         if inline:
             heading = inline.group("h")
             boundaries.append(
@@ -247,9 +245,9 @@ def split_sections(text: str) -> List[Dict[str, Any]]:
                     heading,
                 )
             )
-        for mid in _MID_LINE.finditer(line):
-            if inline and mid.start() < inline.end():
-                continue
+        first = about or inline
+        search_from = body_start + first.end() if first else body_start
+        for mid in _MID_LINE.finditer(line, search_from):
             heading = mid.group("h")
             boundaries.append(
                 (

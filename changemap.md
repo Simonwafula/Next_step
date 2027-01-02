@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## EXTRACT-04 · 2027-01-02 · Multiple sections on one line
+
+On top of `c63e571`, ingestion splits explicit headings after punctuation and the audit continues after an employer introduction. Both new SQLite layouts previously included marketing and sales. All five now retain Excel and SQL with correct offsets and flag both stale API links after two passes.
+
+Ruff lint and format passed, 1,157 SQLite pattern tests and 71 focused hybrid tests passed. A separate sweep checked 85 heading forms. [Publisher comparison](docs/vacancy-extraction-review.md#multiple-headings-on-one-line-on-2-january-2027) remains pending on a private copy before EXTRACT-03. No deployment or production writes.
+
 ## EXTRACT-04 · 2027-01-01 · Role boundaries and stale links
 
 Branch `feat/EXTRACT-04-layout-verification` adds inline heading support and shares vacancy headings with the audit. All three new [SQLite layouts](docs/vacancy-extraction-review.md#role-sections-and-historical-skill-links-on-1-january-2027) leaked employer or application skills before the change. Fresh evidence now excludes both stale tags. The audit flags both links still served by the API after two passes. Preferred SQL stays preferred and overview text does not count as requirements.

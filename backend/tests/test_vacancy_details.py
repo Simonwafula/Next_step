@@ -327,6 +327,8 @@ def test_graduate_programs_and_alerts_exclude_confirmed_closures(db_session_fact
 @pytest.mark.parametrize(
     "raw",
     [
+        "About us: Marketing services. Duties: Use Excel. Preferred skills: SQL. How to apply: Contact sales",
+        "Requirements: SQL. Company profile: Marketing services. Duties: Use Excel. Method of application: Contact sales",
         "About us: Marketing services\nDuties: Use Excel\nPreferred skills: SQL\nHow to apply: Contact sales",
         "Company profile\nMarketing services\nDuties and Responsibilities\nUse Excel\nRequirements for Appointment\nSQL\nMethod of Application\nContact sales",
         "Job Description\nUse Excel\nWhat you’ll need\nSQL\nAbout Example Ltd: Marketing and sales",
@@ -386,3 +388,23 @@ def test_inline_headings_keep_preference_and_repeated_word_offsets():
         "required": 0,
         "preferred": 0,
     }
+
+
+def test_same_line_sections_preserve_offsets_and_plain_prose():
+    from app.normalization.role_skills import extract_role_skills
+
+    raw = "About us: Marketing.  Duties & Responsibilities: Use Excel.\tWhat you’ll need: SQL. Preferred: Python. How to apply: Contact sales"
+    vacancy = split_vacancy(raw)
+    assert vacancy.text("duties") == "Use Excel."
+    assert vacancy.text("required") == "SQL."
+    assert vacancy.text("preferred") == "Python."
+    for items in vacancy.groups.values():
+        for item in items:
+            assert raw[item["start"] : item["end"]] == item["value"]
+    skills = extract_role_skills(raw)["skills"]
+    assert skills["python"]["criterion"] == "preferred"
+    assert skills["excel"]["criterion"] == "duty"
+    assert skills["sql"]["criterion"] == "required"
+    assert not {"marketing", "sales"} & skills.keys()
+    prose = "Document requirements: SQL. Skills improve with practice."
+    assert split_vacancy("Duties: " + prose).text("duties") == prose

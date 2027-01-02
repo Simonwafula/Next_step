@@ -88,6 +88,21 @@ VACANCY_HEADINGS = {
     },
 }
 _KIND = {title: kind for kind, titles in VACANCY_HEADINGS.items() for title in titles}
+
+
+def heading_variants(title: str) -> set[str]:
+    return {title, title.replace("'", "’"), title.replace(" and ", " & ")}
+
+
+_INLINE_TITLES = "|".join(
+    re.escape(variant)
+    for title in sorted(_KIND)
+    for variant in sorted(heading_variants(title))
+)
+# Replace just one separator character so offsets still index description_raw.
+_SECTION_BREAK = re.compile(
+    rf"(?<=[.;!?)])[ \t](?=[ \t]*(?:{_INLINE_TITLES})[ \t]*:[ \t]*\S)", re.I
+)
 COMPANY_ABOUT = re.compile(
     r"about\s+(?!the (?:role|job)\s*:)[^:\n]{1,60}:\s*(?=\S)", re.I
 )
@@ -176,7 +191,7 @@ def split_vacancy(raw: str) -> Vacancy | None:
     active = "overview"
     found = False
     seen = set()
-    for match in re.finditer(r"[^\r\n]+", raw):
+    for match in re.finditer(r"[^\r\n]+", _SECTION_BREAK.sub("\n", raw)):
         line = match[0].strip()
         if not line:
             continue
