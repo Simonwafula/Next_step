@@ -5,7 +5,10 @@ Covers T-DS-971, T-DS-972, T-DS-973, T-DS-974.
 
 from __future__ import annotations
 
+import csv
+from datetime import datetime, timedelta
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import pytest
 from fastapi import FastAPI
@@ -16,7 +19,10 @@ from app.core.config import settings
 from app.db.database import get_db
 from app.services.auth_service import get_current_user
 from app.db.models import (
+    JobEntities,
     JobPost,
+    JobSkill,
+    Skill,
     Location,
     Organization,
     RoleDemandSnapshot,
@@ -129,6 +135,12 @@ def seeded_db(db_session_factory):
             is_active=True,
         )
         db.add(jp)
+        db.flush()
+        db.add(
+            JobEntities(
+                job_id=jp.id, skills=["Python", "Django", "SQL", "Docker", "Git"]
+            )
+        )
     db.flush()
 
     # Role skill baseline
@@ -432,3 +444,78 @@ def test_export_market_snapshot_csv(seeded_db):
     resp = client.get("/api/intelligence/export/market-snapshot?fmt=csv")
     assert resp.status_code == 200
     assert "text/csv" in resp.headers["content-type"]
+
+
+def test_report_and_export_share_active_window(seeded_db, monkeypatch):
+    now = datetime(2027, 1, 2, 12)
+    monkeypatch.setattr(
+        "app.services.intelligence_products.datetime", Mock(utcnow=lambda: now)
+    )
+    cutoff = now - timedelta(days=30)
+    with seeded_db() as db:
+        jobs = db.query(JobPost).order_by(JobPost.id).all()
+        for job in jobs:
+            job.first_seen = cutoff - timedelta(microseconds=1)
+        jobs[0].first_seen = cutoff
+        jobs[0].education = "Bachelor"
+        jobs[1].first_seen = now
+        jobs[2].first_seen = now + timedelta(microseconds=1)
+        jobs[3].first_seen = now
+        jobs[3].is_active = False
+        skill = Skill(name="Rust")
+        db.add(skill)
+        db.flush()
+        for _ in range(2):
+            db.add(JobSkill(job_post_id=jobs[0].id, skill_id=skill.id))
+        db.commit()
+
+    client = TestClient(_build_app(seeded_db))
+
+    def get(path, fmt="json"):
+        response = client.get(f"/api/intelligence/{path}?window_days=30&fmt={fmt}")
+        assert response.status_code == 200
+        return (
+            response.json()
+            if fmt == "json"
+            else list(csv.reader(response.text.splitlines()))
+        )
+
+    university = get("reports/university")
+    assert get("export/skills-gap") == university
+    (family,) = university["role_families"]
+    assert family["demand_count"] == family["active_postings_6m"] == 2
+    assert family["confidence_tier"] == "low"
+    assert {
+        r["education_level"]: r["share"] for r in family["education_requirements"]
+    } == {"Bachelor's": 0.5, "Not specified": 0.5}
+    skills = {r["skill"]: r["share"] for r in family["top_skills"]}
+    assert skills == dict.fromkeys(
+        ["Rust", "Python", "Django", "SQL", "Docker", "Git"], 0.5
+    )
+    assert {r[1]: float(r[2]) for r in get("export/skills-gap", "csv")[1:]} == skills
+
+    county = get("reports/county")
+    assert get("export/market-snapshot") == county
+    assert (
+        county["total_postings"]
+        == county["salary_summary"]["postings_with_salary"]
+        == 2
+    )
+    assert county["top_hiring_organisations"][0]["postings"] == 2
+    assert get("export/market-snapshot", "csv")[1] == [
+        "software_engineering",
+        "2",
+        "1.0",
+    ]
+
+    with seeded_db() as db:
+        db.query(JobPost).update({JobPost.first_seen: cutoff - timedelta(days=1)})
+        db.commit()
+    assert get("export/skills-gap")["role_families"] == []
+    assert len(get("export/skills-gap", "csv")) == 1
+    assert get("export/market-snapshot")["total_postings"] == 0
+    assert get("export/market-snapshot", "csv") == [
+        ["role_family", "postings", "share"],
+        [],
+        ["organisation", "sector", "postings"],
+    ]

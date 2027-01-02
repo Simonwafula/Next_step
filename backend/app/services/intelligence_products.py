@@ -10,15 +10,19 @@ Covers:
 from __future__ import annotations
 
 import logging
-from collections import defaultdict
+from collections import Counter, defaultdict
+from itertools import groupby
 from datetime import datetime, timedelta
 from typing import Any
 
 from sqlalchemy import desc, func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, load_only
 
 from ..db.models import (
+    JobEntities,
     JobPost,
+    JobSkill,
+    Skill,
     Location,
     Organization,
     RoleDemandSnapshot,
@@ -27,6 +31,11 @@ from ..db.models import (
     RoleSkillBaseline,
     SalaryLowConfidenceEvent,
     TitleNorm,
+)
+from .mvil_service import (
+    _education_level_from_record,
+    _extract_nested_skill_values,
+    _is_low_confidence,
 )
 from .salary_service import SalaryService
 
@@ -257,101 +266,101 @@ def _confidence_note(tier: str, sample_size: int) -> str:
 # ---------------------------------------------------------------------------
 
 
+def _report_period(as_of: datetime, window_days: int):
+    return JobPost.is_active.is_(True) & JobPost.first_seen.between(
+        as_of - timedelta(days=window_days), as_of
+    )
+
+
+def _university_counts(
+    db: Session, role_families: list[str] | None, as_of: datetime, window_days: int
+) -> tuple[Counter, dict[str, Counter], dict[str, Counter]]:
+    # Stream only the evidence used by the baseline rules. A posting can have
+    # several skill links but contributes once to each skill and to demand.
+    stmt = (
+        select(TitleNorm.family, JobPost, JobEntities, Skill.name)
+        .select_from(JobPost)
+        .join(TitleNorm, TitleNorm.id == JobPost.title_norm_id)
+        .outerjoin(JobEntities, JobEntities.job_id == JobPost.id)
+        .outerjoin(JobSkill, JobSkill.job_post_id == JobPost.id)
+        .outerjoin(Skill, Skill.id == JobSkill.skill_id)
+        .options(
+            load_only(JobPost.education),
+            load_only(JobEntities.education, JobEntities.skills),
+        )
+        .where(
+            _report_period(as_of, window_days),
+            TitleNorm.family != "other",
+            TitleNorm.family != "",
+        )
+        .order_by(JobPost.id)
+        .execution_options(yield_per=500)
+    )
+    if role_families:
+        stmt = stmt.where(TitleNorm.family.in_(role_families))
+
+    demand = Counter()
+    skills = defaultdict(Counter)
+    education = defaultdict(Counter)
+    for _, rows in groupby(db.execute(stmt), key=lambda row: row[1].id):
+        family, job, entities, first_skill = next(rows)
+        names = {row[3] for row in rows if row[3]}
+        if first_skill:
+            names.add(first_skill)
+        if not names and entities:
+            names.update(_extract_nested_skill_values(entities.skills))
+        demand[family] += 1
+        skills[family].update(names)
+        education[family][_education_level_from_record(entities, job)] += 1
+    return demand, skills, education
+
+
+def _report_shares(
+    counts: Counter, total: int, field: str, limit: int | None = None
+) -> list[dict]:
+    ranked = sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))
+    return [
+        {
+            field: name,
+            "share": round(count / total, 4),
+            "low_confidence": _is_low_confidence(total),
+        }
+        for name, count in ranked[:limit]
+    ]
+
+
 def build_university_report(
     db: Session,
     role_families: list[str] | None = None,
     top_skills_per_family: int = 15,
     window_days: int = 180,
 ) -> dict[str, Any]:
-    """T-DS-972: Report dataset for universities and training institutions.
-
-    Shows top demanded skills per role family, education level distribution,
-    and gap between what graduates typically have vs. what employers demand.
-    """
-    since = datetime.utcnow() - timedelta(days=window_days)
-
-    # Active role families from demand snapshot
-    demand_q = select(RoleDemandSnapshot).order_by(
-        desc(RoleDemandSnapshot.demand_count)
+    """Report demand, skills and education for the same active postings."""
+    as_of = datetime.utcnow()
+    demand, skills, education = _university_counts(
+        db, role_families, as_of, window_days
     )
-    demand_rows = db.execute(demand_q).scalars().all()
-
-    families = (
-        role_families
-        if role_families
-        else [r.role_family for r in demand_rows if r.demand_count > 0]
-    )
-
-    demand_by_family = {r.role_family: r.demand_count for r in demand_rows}
-
-    skill_by_family: dict[str, list[dict]] = {}
-    for fam in families:
-        rows = (
-            db.execute(
-                select(RoleSkillBaseline)
-                .where(RoleSkillBaseline.role_family == fam)
-                .order_by(desc(RoleSkillBaseline.skill_share))
-                .limit(top_skills_per_family)
-            )
-            .scalars()
-            .all()
-        )
-        skill_by_family[fam] = [
-            {
-                "skill": r.skill_name,
-                "share": round(r.skill_share, 4),
-                "low_confidence": r.low_confidence,
-            }
-            for r in rows
-        ]
-
-    edu_by_family: dict[str, list[dict]] = {}
-    for fam in families:
-        rows = (
-            db.execute(
-                select(RoleEducationBaseline)
-                .where(RoleEducationBaseline.role_family == fam)
-                .order_by(desc(RoleEducationBaseline.education_share))
-            )
-            .scalars()
-            .all()
-        )
-        edu_by_family[fam] = [
-            {
-                "education_level": r.education_level,
-                "share": round(r.education_share, 4),
-                "low_confidence": r.low_confidence,
-            }
-            for r in rows
-        ]
-
-    # Recent posting counts per family
-    recent_counts = dict(
-        db.execute(
-            select(TitleNorm.family, func.count(JobPost.id))
-            .join(JobPost, JobPost.title_norm_id == TitleNorm.id)
-            .where(JobPost.is_active.is_(True), JobPost.first_seen >= since)
-            .group_by(TitleNorm.family)
-        ).all()
-    )
-
     families_data = []
-    for fam in families:
-        sample = demand_by_family.get(fam, 0)
+    for fam in sorted(demand, key=lambda name: (-demand[name], name)):
+        sample = demand[fam]
         families_data.append(
             {
                 "role_family": fam,
-                "active_postings_6m": recent_counts.get(fam, 0),
-                "demand_count": demand_by_family.get(fam, 0),
-                "top_skills": skill_by_family.get(fam, []),
-                "education_requirements": edu_by_family.get(fam, []),
+                "active_postings_6m": sample,  # Legacy key for the selected window.
+                "demand_count": sample,
+                "top_skills": _report_shares(
+                    skills[fam], sample, "skill", top_skills_per_family
+                ),
+                "education_requirements": _report_shares(
+                    education[fam], sample, "education_level"
+                ),
                 "confidence_tier": _confidence_tier(sample),
             }
         )
 
     return {
         "report_type": "university",
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": as_of.isoformat(),
         "window_days": window_days,
         "role_families_included": len(families_data),
         "role_families": families_data,
@@ -452,7 +461,8 @@ def build_county_report(
 
     Shows local demand by role family, salary bands, and top hiring sectors.
     """
-    since = datetime.utcnow() - timedelta(days=window_days)
+    as_of = datetime.utcnow()
+    period = _report_period(as_of, window_days)
 
     loc_filter = []
     if county:
@@ -470,7 +480,7 @@ def build_county_report(
         select(TitleNorm.family, func.count(JobPost.id).label("cnt"))
         .join(JobPost, JobPost.title_norm_id == TitleNorm.id)
         .join(Location, JobPost.location_id == Location.id)
-        .where(JobPost.is_active.is_(True), JobPost.first_seen >= since)
+        .where(period)
         .group_by(TitleNorm.family)
         .order_by(desc("cnt"))
     )
@@ -487,8 +497,7 @@ def build_county_report(
         )
         .join(Location, JobPost.location_id == Location.id)
         .where(
-            JobPost.is_active.is_(True),
-            JobPost.first_seen >= since,
+            period,
             JobPost.salary_min.is_not(None),
         )
     )
@@ -503,7 +512,7 @@ def build_county_report(
         )
         .join(JobPost, JobPost.org_id == Organization.id)
         .join(Location, JobPost.location_id == Location.id)
-        .where(JobPost.is_active.is_(True), JobPost.first_seen >= since)
+        .where(period)
         .group_by(Organization.name, Organization.sector)
         .order_by(desc("cnt"))
         .limit(15)
@@ -516,7 +525,7 @@ def build_county_report(
 
     return {
         "report_type": "county",
-        "generated_at": datetime.utcnow().isoformat(),
+        "generated_at": as_of.isoformat(),
         "county": county or "All counties",
         "window_days": window_days,
         "total_postings": total_postings,

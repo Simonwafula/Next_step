@@ -13,6 +13,10 @@ from app.services.auth_service import auth_service
 ADMIN_EMAIL = "ds-reports-admin@test.local"
 
 REPORT_CALLS = [
+    "/api/intelligence/export/market-snapshot",
+    "/api/intelligence/export/skills-gap",
+    "/api/intelligence/export/market-snapshot?fmt=csv",
+    "/api/intelligence/export/skills-gap?fmt=csv",
     "/api/intelligence/algorithm-registry",
     "/api/intelligence/feature-contract",
     "/api/intelligence/metric-registry",
