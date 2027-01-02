@@ -1,5 +1,11 @@
 # ChangeMap (Tasks, Subtasks, Logs)
 
+## EXTRACT-04 and EXTRACT-05 · 2027-01-02 · Matched publisher replay
+
+[Eight pages across five paths](docs/vacancy-extraction-review.md#matched-publisher-replay-on-2-january-2027) matched the catalogue. Two pattern-mode SQLite runs at `91dedb3` each compared clean and seeded databases over two passes. All 29 public links persisted alongside five additions. The audit flagged six of seven public-only links and disputed a genuine leadership duty. Review CV wording, food security, physical seals and ML/TF before reconciliation. The bank example leaves public-service coverage open.
+
+Both tasks stay in Verify. Backend unchanged since Ruff lint and format, 1,157 pattern tests and 71 focused hybrid tests passed. No production changes or historical removals.
+
 ## EXTRACT-04 · 2027-01-02 · Multiple sections on one line
 
 On top of `c63e571`, ingestion splits explicit headings after punctuation and the audit continues after an employer introduction. Both new SQLite layouts previously included marketing and sales. All five now retain Excel and SQL with correct offsets and flag both stale API links after two passes.

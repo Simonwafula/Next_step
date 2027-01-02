@@ -222,3 +222,30 @@ Two more synthetic layouts put company, role and application sections on one lin
 Ingestion now recognizes a known heading followed by a colon and content after sentence punctuation and whitespace. It replaces one separator character in a working copy so evidence offsets still refer to the original description. The audit continues scanning after an employer introduction. Both parsers accept curly apostrophes and ampersands in headings.
 
 The same two-pass SQLite checks cover all five layouts. The separate offset test checks duties, requirements and preferences, and keeps “Document requirements: SQL” intact as prose. A local sweep checked placement and offsets for 85 heading forms. These checks cover explicit labels. They leave historical links for EXTRACT-03.
+
+## Matched publisher replay on 2 January 2027
+
+At `91dedb3`, all eight [December examples](#publisher-review-on-31-december-2026) returned HTTP 200 at the URLs from `/api/jobs/{id}`. The final URLs matched and the normalized page titles contained the catalogue titles. This checks vacancy identity without establishing that applications remain open. The government connector example is a bank, leaving public-service vacancies and PDFs untested.
+
+For each page, use the source spider or government HTML parser. In two isolated SQLite databases, load the resulting description with the public ID, title, source, URL and application URL. Seed one database with the API skill names and confidence values. Leave the other without skills. Run `process_job_posts(only_unprocessed=False)` twice in pattern mode and compare `JobEntities.skills`, `job_detail` and `audit_database(include_jobs=True)` after each pass. The copies cover these fields only. They cannot establish verification history or reproduce every metadata warning.
+
+| Catalogue ID | Source | Public links | Fresh links | Only in public data | Only in fresh extraction | Skill flags after seeding |
+| --- | --- | ---: | ---: | --- | --- | --- |
+| 3712 | Runinga | 2 | 2 | HR | leadership | HR, leadership |
+| 3713 | Runinga | 3 | 2 | HR, teaching | leadership | HR |
+| 99373 | JobWebKenya | 7 | 7 | — | — | — |
+| 99374 | JobWebKenya | 6 | 4 | accounting, logistics | — | accounting, logistics |
+| 99437 | BrighterMonday | 1 | 1 | customer service | databases | customer service |
+| 99439 | BrighterMonday | 3 | 2 | customer service | — | customer service |
+| 99459 | Government connector | 6 | 8 | — | leadership, SQL | — |
+| 99485 | MyJobMag | 1 | 1 | — | — | — |
+
+The 29 public links and 27 fresh links overlap on 22 job and skill pairs. The seeded API retained all 34 distinct pairs on both passes. Fresh skill evidence matched the source offsets. All eight sets of section counts matched December and the detail handler returned stored requirements. A second independent run on the saved inputs reproduced section counts, skill names, skill flags and audit check names. The audit reported lost bullet markers in cleaned text on all eight rows even though the API retained structured sections.
+
+### Cases to resolve before reconciliation
+
+The audit flagged six of the seven public-only links. The seventh, teaching on 3713, was supported by an application request for a curriculum vitae. The audit also classified leadership on 3712 as site copy even though the advert describes a leadership duty. Both Runinga pages cover multiple positions, so avoid assigning one duty to every position.
+
+Three links survived both fresh extraction and the audit with misleading evidence. Food security on 99373 and physical security seals on 99374 produced cybersecurity. The anti-money-laundering abbreviation ML/TF on 99459 produced machine learning. A correct text offset alone cannot validate the meaning.
+
+Keep EXTRACT-04 and EXTRACT-05 in Verify. Cover these contexts with synthetic regression cases and compare the two section parsers before EXTRACT-03. Review the seven differences individually against original records and preserve verified links. Neither a missing fresh match nor a warning alone authorizes deletion. No production write or historical removal was attempted.
