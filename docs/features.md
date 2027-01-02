@@ -4,7 +4,7 @@ CV upload and reviewed import shipped on 27 December 2026 in [OPS-27](../PLAN.md
 For the full feature-by-feature matrix, evidence, gaps, and operator verification list, see
 [`docs/feature-review.md`](feature-review.md).
 
-## Pending verification on the search and reporting branch
+## Search and reporting release on 2 January 2027
 
 - Signed-in requests to `GET /api/search?personalized=true` rank jobs by the number of distinct saved skill names matched case-insensitively to job links meeting the top-skill confidence threshold (default 0.68). Explicit query preferences take priority. Ordinary keyword searches preserve model order for ties within each existing 200-job window. Guests, opt-outs and empty profiles retain the original order. The API reads skills from the account and keeps them out of public result fields.
 - Dashboard fit uses only comparable factors. The strong band starts at 65% and the close band at 35%. Jobs with no comparable factors are counted separately. Recommendations adjust fit for recency. The skills-gap scan reports the fraction of role skills present in the profile and shows a dash when either list is unavailable. Neither score predicts hiring.

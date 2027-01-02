@@ -1,5 +1,13 @@
 # Handoff
 
+## OPS-31 release verification
+
+2 January 2027 · Pushed `feat/PLAN-2.3-search-and-reporting` and main to `dbc3ba8`, fast-forwarded the live site from `f156108` and restarted the backend. All 50 runtime requirements passed. Alembic heads from the root failed with “Path doesn't exist” because the configuration resolves relative to the working directory. Running in backend confirmed head and database at `e3f4a5b6c7d8`. No migration. Existing local edits preserved.
+
+The same release passed 1,176 isolated tests, Ruff and Node checks. Local and HTTPS health passed, all four frontend assets matched, anonymous account and both exports returned 401. The initial keyword query timed out at 35 seconds. Repeats returned HTTP 200 with identical guest IDs for each search path with personalization enabled and disabled. Signed-in ranking and administrator report contents were tested with synthetic data only.
+
+[AUD-15 and PLAN-4.2](docs/guest-search.md#live-replay-on-2-january-2027) found 49 expired slots and a directory. Two searches exceeded the client timeout and finished server-side after 93 and 74 seconds. Address historical closure evidence and M-06 query latency. No vacancy edits. Independent HTTPS could not be established with the external client. Staging credentials and a designated test mailbox were unavailable. Hosted checkout, alert delivery and signed-in staging checks remain open.
+
 ## PLAN-2.3, AUD-37.3 and DS-08 · 2 January 2027
 
 Local branch `feat/PLAN-2.3-search-and-reporting` starts at `f156108`. The opt-in search regression returned job 3 instead of 1 before the fix. Saved skills now change keyword and degree ordering before paging (`5fce764`). The university and county reports and exports share active first-seen windows (`5247b66`). The dashboard and skills-gap scan distinguish weighted fit, coverage and missing evidence (`906e2fc`). See [feature details](docs/features.md#pending-verification-on-the-search-and-reporting-branch).

@@ -57,7 +57,7 @@ The `nextstep.co.ke` vhost should:
 4. Run runtime preflight and migrations carefully:
    - `cd /home/nextstep.co.ke/public_html`
    - `/home/nextstep.co.ke/.venv/bin/python scripts/check_runtime.py`
-   - `/home/nextstep.co.ke/.venv/bin/python -m alembic -c backend/alembic.ini heads` (must show one head)
+   - `(cd backend && /home/nextstep.co.ke/.venv/bin/python -m alembic -c alembic.ini heads)` (must show one head)
    - `cd /home/nextstep.co.ke/public_html/backend`
    - Compare `/home/nextstep.co.ke/.venv/bin/alembic -c alembic.ini current` with the release head. Review pending migrations and back up the database before an approved upgrade.
    - If the runtime venv lacks `alembic`, stop: installing it or changing the runtime venv requires owner approval (PIPE-05 / AUD-21).

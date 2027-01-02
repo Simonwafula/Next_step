@@ -73,3 +73,22 @@ I counted a single vacancy in a related occupation with the requested skill as a
 All 50 actions led to listings. There were 49 distinct destinations because 90424 appeared twice. The 48 MyJobMag pages returned HTTP 200 and carried an explicit expiry notice in `#expired-suggestion-jobs`, outside the advert body. ID 5403 led to the BrighterMonday jobs directory. The vacancy there could not be verified. No other destination was unresolved. None of these slots established an open vacancy. This is a targeted top-five check and cannot estimate expiry across the full catalogue.
 
 Retain all source records for modelling and trend analysis. [Publisher evidence](vacancy-extraction-review.md#publisher-review-on-31-december-2026) can exclude confirmed closures from current search. Existing records require a new observation. Repeat this exercise after rollout and report the new top five, including any empty slots.
+
+## Live replay on 2 January 2027
+
+At 08:11 UTC on release `dbc3ba8`, the ten queries above produced the same 50 ranked IDs, including the repeated 90424. The first eight requests returned five results each over public HTTPS from the VPS. The last two exceeded the 60-second client timeout. Server logs reported HTTP 200 after 93.12 seconds for “auditor, Excel, Mombasa” and 73.84 seconds for “data analyst, SQL, Nairobi”. Their ordered IDs came from the corresponding anonymous serving records. During the second request PostgreSQL was still running the facet query after 40 seconds. Profile that query separately from the final ranking step under M-06.
+
+The same relevance rubric gives 16/50. Rechecked all 49 distinct destinations. The deployed MyJobMag expiry parser matched an explicit publisher notice on 48 HTTP 200 pages representing 49 slots. BrighterMonday 5403 redirected twice to `/jobs`. **Zero of 50 slots established an open vacancy.** The deployed exclusion requires a stored observation. This read-only review did not update historical rows. Recheck publisher evidence before applying any closures, retain the original records and repeat the ten searches on the replacements.
+
+### Four-city snapshot
+
+At 08:10:28 UTC PostgreSQL repeatable-read snapshot `132937:132937:` contained 99,305 active rows, zero with an expiry observation. The latest first-seen time was 31 December at 18:02 UTC. Counts below group exact case-insensitive city names and count distinct canonical IDs, falling back to the posting ID for unmapped rows. The seven-day column counts groups with at least one recent discovery.
+
+| City | Active rows | Distinct active groups | First seen within seven days | Newest three posting IDs |
+| --- | ---: | ---: | ---: | --- |
+| Nairobi | 80,074 | 73,392 | 73,288 | 99511, 99510, 99509 |
+| Mombasa | 1,803 | 1,713 | 1,695 | 99493, 99442, 99394 |
+| Kisumu | 1,020 | 992 | 966 | 99437, 99290, 98940 |
+| Nakuru | 623 | 602 | 597 | 99312, 99287, 98742 |
+
+Checked the three newest rows per city separately. JobWebKenya displayed 19 January 2027 closing dates for [99510](https://jobwebkenya.com/jobs/transport-manager-diageo-2/), [99509](https://jobwebkenya.com/jobs/community-civil-society-engagement-ccse-manager-kenya-villagereach/) and [99493](https://jobwebkenya.com/jobs/senior-investments-analyst-jubilee-insurance/). Employer acceptance remains unverified. MyJobMag explicitly marked 98940 and 98742 expired. BrighterMonday 99437 timed out and returned 502 on retry. The other six lacked a confirmed closing date in this check. Citywide open counts remain unknown. The sample cannot establish an open rate.
