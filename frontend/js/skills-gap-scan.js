@@ -90,6 +90,23 @@ const renderProvenance = (result) => {
     scanProvenance.textContent = notes.length ? `Data notes: ${notes.join(' · ')}` : '';
 };
 
+const renderCoverage = (result) => {
+    const note = document.getElementById('scanCoverageNote');
+    const matched = result.matching_skills?.length;
+    const total = matched + result.missing_skills?.length;
+    scanMatchPercentage.textContent = '—';
+    if (!total) {
+        note.textContent = 'Too little role data to compare skills.';
+    } else if (result.has_profile_skills === false) {
+        note.textContent = 'Add skills to your profile to see coverage.';
+    } else if (!Number.isFinite(result.match_percentage)) {
+        note.textContent = 'Coverage unavailable.';
+    } else {
+        scanMatchPercentage.textContent = `${result.match_percentage}%`;
+        note.textContent = `${matched} of ${total} role skills listed in your profile.`;
+    }
+};
+
 const renderSkillChips = (container, skills) => {
     container.innerHTML = '';
     if (!Array.isArray(skills) || !skills.length) {
@@ -147,7 +164,7 @@ form.addEventListener('submit', async (event) => {
         });
 
         scanTargetRole.textContent = result.target_role || '--';
-        scanMatchPercentage.textContent = `${result.match_percentage || 0}%`;
+        renderCoverage(result);
         scanExpectedPay.textContent = result.expected_pay_range || '--';
         renderProvenance(result);
 

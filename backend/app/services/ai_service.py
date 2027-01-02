@@ -466,6 +466,7 @@ class AIService:
             fit_score = weighted_sum / weight_total if weight_total else 0.0
             # DS-08: label the composite as a fit score, not a hire-probability
             # percentage. overall_score is kept as a backward-compatible alias.
+            scores["fit_available"] = bool(evaluated)
             scores["fit_score"] = round(fit_score, 4)
             scores["overall_score"] = scores["fit_score"]
             scores["weights_used"] = dict(weights)
@@ -477,6 +478,7 @@ class AIService:
         except Exception as exc:
             logger.error(f"Error calculating job match score: {exc}")
             return {
+                "fit_available": False,
                 "fit_score": 0.0,
                 "overall_score": 0.0,
                 "skill_match": 0.0,

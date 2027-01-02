@@ -121,34 +121,36 @@
                         </div>
                     </article>
 
-                    <!-- Match Distribution -->
+                    <!-- Weighted fit by job -->
                     <article class="panel">
                         <div class="panel-header">
-                            <h3>Match Distribution</h3>
-                            <span class="panel-note">How you stack up</span>
+                            <h3>Weighted fit by job</h3>
+                            <span class="panel-note">Job counts</span>
                         </div>
                         <div class="panel-body">
+                            <p class="panel-note">Fit combines skills (40%), keywords (20%), location (15%), experience (15%) and salary (10%). Only comparable factors count. Fit does not predict your chance of being hired.</p>
+                            <p class="panel-note" id="fitAvailability"></p>
                             <div class="match-distribution" id="matchDistribution">
                                 <div class="match-category">
                                     <div class="match-category-header">
                                         <span class="match-badge strong">Strong Match</span>
                                         <span class="match-count" id="strongMatchCount">--</span>
                                     </div>
-                                    <p class="match-category-desc">80%+ skill overlap</p>
+                                    <p class="match-category-desc">65% fit or higher</p>
                                 </div>
                                 <div class="match-category">
                                     <div class="match-category-header">
                                         <span class="match-badge close">Close Match</span>
                                         <span class="match-count" id="closeMatchCount">--</span>
                                     </div>
-                                    <p class="match-category-desc">60-79% skill overlap</p>
+                                    <p class="match-category-desc">35% to under 65% fit</p>
                                 </div>
                                 <div class="match-category">
                                     <div class="match-category-header">
                                         <span class="match-badge pivot">Pivot Role</span>
                                         <span class="match-count" id="pivotMatchCount">--</span>
                                     </div>
-                                    <p class="match-category-desc">40-59% skill overlap, growth opportunity</p>
+                                    <p class="match-category-desc">Under 35% fit</p>
                                 </div>
                             </div>
                         </div>
@@ -191,7 +193,7 @@
                 <!-- ========== SMART FEED TAB ========== -->
                 <div class="dashboard-tab-content" data-tab-content="smart-feed" hidden>
                     <h2 class="section-heading">Recommended jobs</h2>
-                    <p class="section-subtitle">Based on your skills and preferences.</p>
+                    <p class="section-subtitle">Recommendations use weighted fit adjusted for how recently each job was first seen. Scores do not predict your chance of being hired.</p>
 
                     <!-- Quick Actions for this tab -->
                     <div class="quick-actions-grid">

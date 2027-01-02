@@ -261,4 +261,32 @@ async function alertPreview() {
     check(preview.children[0].textContent.includes('wider frequency'), 'empty preview explains why');
 }
 
-search().then(accounts).then(alertPreview).catch(error => { console.error(error); process.exitCode = 1; });
+function fitScores() {
+    const dashboard = read('../dashboard.html');
+    check(dashboard.includes('Weighted fit') && dashboard.includes('65% fit or higher')
+        && dashboard.includes('35% to under 65% fit') && dashboard.includes('Under 35% fit'),
+        'dashboard describes the weighted fit bands');
+    const scan = read('../skills-gap-scan.html');
+    check(scan.includes('Skill coverage'), 'scan measures role skill coverage');
+    for (const page of [dashboard, scan]) {
+        check(page.includes('does not predict your chance of being hired'), 'scores explain limits');
+    }
+
+    const {get, page} = setup('skills-gap-scan.js', null, 'renderCoverage');
+    const value = get('scanMatchPercentage');
+    const note = get('scanCoverageNote');
+    const noOverlap = {matching_skills: [], missing_skills: ['SQL'], match_percentage: 0};
+    page.renderCoverage({...noOverlap, missing_skills: []});
+    check(value.textContent === '—' && note.textContent.includes('role data'), 'no baseline');
+    page.renderCoverage({...noOverlap, has_profile_skills: false});
+    check(value.textContent === '—' && note.textContent.includes('Add skills'), 'empty profile');
+    page.renderCoverage(noOverlap);
+    check(value.textContent === '0%' && note.textContent.includes('0 of 1'), 'real zero');
+    page.renderCoverage({...noOverlap, match_percentage: null});
+    check(value.textContent === '—', 'missing percentage');
+    const {recommendationFit} = setup('dashboard-ui.js', null, 'recommendationFit').page;
+    check(recommendationFit(null) === 'Fit unavailable', 'missing recommendation score');
+    check(recommendationFit(0.65) === '65% recency-adjusted fit', 'recommendation label');
+}
+
+search().then(fitScores).then(accounts).then(alertPreview).catch(error => { console.error(error); process.exitCode = 1; });

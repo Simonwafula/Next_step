@@ -98,6 +98,39 @@ def test_market_fit_returns_empty_contract_without_profile(db_session_factory):
     assert payload["total_jobs_analyzed"] == 0
 
 
+def test_market_fit_separates_unavailable_from_zero(db_session_factory):
+    user_id = _create_user(db_session_factory, with_profile=False)
+    app = _create_test_app(db_session_factory, user_id)
+    with db_session_factory() as db:
+        db.add(UserProfile(user_id=user_id, skills={}))
+        db.add(
+            JobPost(
+                source="test",
+                url="https://example.com/jobs/unscored",
+                url_hash="unscored",
+                title_raw="Accountant",
+                first_seen=datetime.utcnow(),
+                is_active=True,
+            )
+        )
+        db.commit()
+
+    with TestClient(app) as client:
+        missing = client.get("/api/users/market-fit").json()
+        assert missing["unscored_jobs"] == 1
+        assert missing["match_distribution"]["pivot"] == 0
+
+        with db_session_factory() as db:
+            profile = db.scalar(
+                select(UserProfile).where(UserProfile.user_id == user_id)
+            )
+            profile.skills = {"python": 1.0}
+            db.commit()
+        zero = client.get("/api/users/market-fit").json()
+        assert zero["unscored_jobs"] == 0
+        assert zero["match_distribution"]["pivot"] == 1
+
+
 def test_market_fit_returns_dashboard_data(db_session_factory):
     user_id = _create_user(db_session_factory, with_profile=True)
     app = _create_test_app(db_session_factory, user_id)

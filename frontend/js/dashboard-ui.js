@@ -435,6 +435,10 @@ const restoreActiveTab = () => {
     switchDashboardTab(valid(requested) ? requested : valid(lastTab) ? lastTab : 'market-fit');
 };
 
+const recommendationFit = (score) => Number.isFinite(score)
+    ? `${Math.round(score * 100)}% recency-adjusted fit`
+    : 'Fit unavailable';
+
 // Render enhanced job recommendations with badges
 const renderEnhancedRecommendations = (container, recommendations) => {
     if (!recommendations || recommendations.length === 0) {
@@ -445,10 +449,9 @@ const renderEnhancedRecommendations = (container, recommendations) => {
     container.innerHTML = recommendations.map((rec) => {
         const title = escapeHtml(rec.title || 'Job opportunity');
         const company = escapeHtml(rec.company || rec.organization || 'Employer not listed');
-        const scores = [[rec.match_score, 'match'], [rec.quality_score, 'quality']]
-            .filter(([score]) => Number.isFinite(score))
-            .map(([score, label]) => `<span class="score-chip">${Math.round(score * 100)}% ${label}</span>`)
-            .join('');
+        const scores = `<span class="score-chip">${recommendationFit(rec.match_score)}</span>`
+            + (Number.isFinite(rec.quality_score)
+                ? `<span class="score-chip">${Math.round(rec.quality_score * 100)}% quality</span>` : '');
         const badges = rec.badges || [];
         const url = escapeHtml(safeUrl(rec.url));
 
@@ -549,9 +552,17 @@ const loadMarketFit = async (token) => {
         });
 
         // Update match distribution
-        document.getElementById('strongMatchCount').textContent = data.match_distribution.strong || 0;
-        document.getElementById('closeMatchCount').textContent = data.match_distribution.close || 0;
-        document.getElementById('pivotMatchCount').textContent = data.match_distribution.pivot || 0;
+        const counts = data.match_distribution;
+        for (const band of ['strong', 'close', 'pivot']) {
+            document.getElementById(`${band}MatchCount`).textContent = counts?.[band] ?? '—';
+        }
+        const availability = document.getElementById('fitAvailability');
+        availability.textContent = '';
+        if (!data.total_jobs_analyzed) {
+            availability.textContent = 'A profile and recent jobs are needed to compare fit.';
+        } else if (data.unscored_jobs) {
+            availability.textContent = `Jobs excluded because fit was unavailable: ${data.unscored_jobs}.`;
+        }
 
         // Render missing skills
         const missingSkillsList = document.getElementById('missingSkillsList');
@@ -1316,7 +1327,7 @@ const boot = async () => {
             recommendationsList,
             recs.map((item) => ({
                 title: item.title || 'Role match',
-                subtitle: `${item.company || 'Organization'} · score ${(item.match_score || 0).toFixed(2)}`,
+                subtitle: `${item.company || 'Organization'} · ${recommendationFit(item.match_score)}`,
                 link: item.url,
             })),
             'No recommendations yet.'

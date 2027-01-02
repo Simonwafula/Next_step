@@ -154,8 +154,8 @@ def test_skills_gap_scan_returns_gap_analysis(
     assert payload["target_role"] == "Data Scientist"
     assert isinstance(payload["missing_skills"], list)
     assert isinstance(payload["recommended_projects"], list)
-    assert payload["match_percentage"] >= 0
-    assert payload["match_percentage"] <= 100
+    assert payload["has_profile_skills"] is True
+    assert payload["match_percentage"] == 20
     assert payload["intelligence_provenance"]["sample_size"] == 40
     assert payload["intelligence_provenance"]["confidence_note"] == "market-derived"
     assert "salary_sample_size" in payload
@@ -194,3 +194,21 @@ def test_skills_gap_scan_requires_completed_profile(
 
     assert response.status_code == 400
     assert response.json()["detail"] == "Please complete your profile first"
+
+
+def test_scan_marks_missing_profile_skills(
+    db_session_factory, professional_user_with_profile
+):
+    user_id = professional_user_with_profile
+    with db_session_factory() as db:
+        profile = db.scalar(select(UserProfile).where(UserProfile.user_id == user_id))
+        profile.skills = {}
+        db.commit()
+
+    with TestClient(_create_test_app(db_session_factory, user_id)) as client:
+        result = client.post(
+            "/api/users/skills-gap-scan", json={"target_role": "Data Scientist"}
+        ).json()
+    assert result["has_profile_skills"] is False
+    assert result["match_percentage"] == 0
+    assert result["missing_skills"]

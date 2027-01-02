@@ -94,6 +94,7 @@ class SkillsGapService:
             "target_role": target_role.strip().title()
             if target_role
             else "General Role",
+            "has_profile_skills": bool(candidate_skills),
             "match_percentage": max(0, min(match_percentage, 100)),
             "matching_skills": matching_skills,
             "missing_skills": missing_skills,

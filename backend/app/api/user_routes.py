@@ -345,6 +345,7 @@ async def get_market_fit(
     if not profile:
         return {
             "match_distribution": {"strong": 0, "close": 0, "pivot": 0},
+            "unscored_jobs": 0,
             "missing_skills": [],
             "top_counties": [],
             "top_industries": [],
@@ -384,6 +385,7 @@ async def get_market_fit(
             normalized_skills_by_job.setdefault(job_id, []).append(skill_name)
 
     match_distribution = {"strong": 0, "close": 0, "pivot": 0}
+    unscored_jobs = 0
     county_counts: Counter[str] = Counter()
     industry_counts: Counter[str] = Counter()
     missing_skill_counts: Counter[str] = Counter()
@@ -400,7 +402,9 @@ async def get_market_fit(
             job_location_text=location_text,
         )
         overall_score = float(scores.get("overall_score") or 0.0)
-        if overall_score >= 0.65:
+        if not scores["fit_available"]:
+            unscored_jobs += 1
+        elif overall_score >= 0.65:
             match_distribution["strong"] += 1
         elif overall_score >= 0.35:
             match_distribution["close"] += 1
@@ -460,6 +464,7 @@ async def get_market_fit(
 
     return {
         "match_distribution": match_distribution,
+        "unscored_jobs": unscored_jobs,
         "missing_skills": missing_skills,
         "top_counties": top_counties,
         "top_industries": top_industries,
